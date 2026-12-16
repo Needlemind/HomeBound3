@@ -1,5 +1,9 @@
 # HOMEBOUND 3: the bible
 
+> A copy. The master is the Claude Doc "HOMEBOUND 3: the bible"
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39), edited by the owner. Last copied: 2026-12-16.
+> Don't edit this file; edit the doc, then copy it here.
+
 The owner's document. Current rules only, in plain words. Every item is **Decided** (by the owner),
 **Proposed** or **Open**. History lives in `CHANGELOG.md`; options and retired ideas in `NOTES.md`.
 Quoted lines are the owner's words, kept as given.
