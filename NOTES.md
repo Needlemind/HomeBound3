@@ -13,3 +13,21 @@ Claude's notes: options weighed, questions asked, retired ideas. Not rules; the 
   world (it is her home); Barnes leaves in the Kestrel with the youngling. The teaser: the Kestrel in space,
   the youngling's ping in orange rings, a far planet answering.
 - HB1: Jelly was his parachute. She held him up. (Relevant to HB3's final image: see session 1 questions.)
+
+## Names (from the bible, 2026-12-17)
+
+- **The Playground** is the kickoff's "Lookbook" (phase 2's sandbox level). Use Playground from now on.
+- **The Visual Dictionary**: the written look rules, kept outside the bible. The Engine also gets its own docs.
+- The bible's sections change only by Scott's hand (Bible Rule #1). Claude copies the doc to BIBLE.md and
+  never restructures it.
+
+## Tensions found in the 2026-12-17 bible (raised with Scott, not yet answered)
+
+1. Section 3 ends with a reversal (Barnes helpless, dependent on Moon); section 7 says the ending is equality.
+2. Section 5's final image no longer names a picture ("succeeded only by working together").
+3. Barnes gains powers, yet ends helpless: what happens to his powers?
+4. "Everything escalates" against the Garden principle and "never again: a pace that eats every spare moment".
+5. Moon "has a knack for finding trouble" against "no escort mission".
+6. "Jelly left Barnes behind": in HB2 Barnes flew away and Jelly stayed on her home world.
+7. The three test questions have no home now that "Pillars" became "The Principles".
+8. Bible Rule #3 answers part of "the rules of failure" (delay and retry, no death); what resets is still open.

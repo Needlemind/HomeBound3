@@ -4,5 +4,12 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-17 | The bible restructured: Purpose, Decisions, Sections; Bible Rules #1 to #7 (sections change only by Scott's hand; the moral; no player traps, delay and retry, neither hero can die; a consistent world; everything tested in the Playground first; one design ethic and a Visual Dictionary; inspired by pixel art, not constrained by it). | Scott's |
+| 2026-12-17 | Barnes IS Moon's father; Moon has no idea how to be a decent son; they learn together. | Scott's |
+| 2026-12-17 | Barnes gains a small collection of powers of his own. | Scott's |
+| 2026-12-17 | The gap: they start in opposite places to where they end (Moon helpless and dependent at the start; Barnes at the end). | Scott's |
+| 2026-12-17 | The final image now reads: father and son have succeeded only by working together (the held-up image no longer named). | Scott's |
+| 2026-12-17 | Enemies in consistent families; everything escalates (level size, level and puzzle difficulty, enemy intelligence). | Scott's |
+| 2026-12-17 | The bible's "Open: the ending itself" line removed. | Scott's |
 | 2026-12-16 | The bible moves to a Claude Doc the owner edits; BIBLE.md becomes its copy in the repo. | The owner's |
 | 2026-12-16 | Kickoff: the heart sentence, the heroes, the starting state, how it plays, no homecoming, the stake, one road, the cautions, HB2's threads closed (bible sections 1, 3 to 8). | The owner's |
