@@ -32,3 +32,18 @@ Claude's notes: options weighed, questions asked, retired ideas. Not rules; the 
 6. "Jelly left Barnes behind": in HB2 Barnes flew away and Jelly stayed on her home world.
 7. The three test questions have no home now that "Pillars" became "The Principles".
 8. Bible Rule #3 answers part of "the rules of failure" (delay and retry, no death); what resets is still open.
+
+## Interview: the final level (2026-12-18)
+
+Scott's answers, round 1:
+1. Opening: Barnes and Moon are in different parts of the same place (how they got there comes in earlier levels).
+   We're with Barnes, alone. Dark, very cold; his breath glints in the blue wintry light. He's injured, limping, a
+   dash of red on his helmet. His greatest moment of fear. He stumbles through a frozen forest; the player guides
+   him by the most efficient path. Sharp dangers, living and environmental. His powers (temporarily given) are
+   all used up.
+2. The player controls Barnes in the final level: it's his game. There will be Moon-specific levels earlier on.
+3. The player's very last action: grab Moon.
+
+Raised with Scott: the level now opens apart, so the carrying must come mid-level; "most efficient path" plus sharp
+dangers while limping risks a frustrating gauntlet in the emotional peak; does the grab save Moon (Barnes carrying
+again) or hold him (both at once)?; YOU ARE ALONE here?; who gives Barnes his temporary powers?
