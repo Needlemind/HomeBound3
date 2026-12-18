@@ -60,3 +60,17 @@ Claude's reading: the kite is the kickoff's final image made playable. Barnes ho
 lifts him (holds Barnes up). A kite flies only because something holds it down, so Barnes's weight is his share:
 equality without symmetry. Flag: the bible's Caution "YOU ARE ALONE is used only on purpose" now contradicts
 Scott's answer; his to change in the doc.
+
+Scott's answers, round 3:
+1. The planet's winds are natural and uncontrollable.
+2. On screen: level cards and player hints only. Nothing story-based: no "Barnes says...", no other voice
+   "floating in from somewhere". (Game-wide.)
+3. The final obstacle: something each can half achieve alone; joined, they win. Answer not yet found.
+   New, game-wide: "the 'villain' of HB3 is the planet itself. Not a creature nor character, the actual world
+   they're on is out to get them." Whatever they overcome together, the planet brings.
+
+Claude's proposal for the final obstacle (Proposed, not agreed): the planet's gale down an ice cliff at the head of
+the frozen forest. Barnes, limping, can climb only the lower half. Moon alone is too light: the gale blows him
+away. A kite rises into the wind only when something holds it down: tethered, Moon climbs the wind and lifts
+Barnes. Shape of the level: alone, found, carried as a kite, torn apart by the planet one last time, the grab,
+rising together.
