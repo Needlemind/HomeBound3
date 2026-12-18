@@ -21,9 +21,10 @@ Claude's notes: options weighed, questions asked, retired ideas. Not rules; the 
 - The bible's sections change only by Scott's hand (Bible Rule #1). Claude copies the doc to BIBLE.md and
   never restructures it.
 
-## Tensions found in the 2026-12-17 bible (raised with Scott, not yet answered)
+## Tensions found in the 2026-12-17 bible (raised with Scott)
 
-1. Section 3 ends with a reversal (Barnes helpless, dependent on Moon); section 7 says the ending is equality.
+1. ~~Section 3's reversal against section 7's equality.~~ Answered by Scott (2026-12-18): both. The final level
+   opens with Moon carrying Barnes; by its end they work equally. Scott will show it in each level's story in the bible.
 2. Section 5's final image no longer names a picture ("succeeded only by working together").
 3. Barnes gains powers, yet ends helpless: what happens to his powers?
 4. "Everything escalates" against the Garden principle and "never again: a pace that eats every spare moment".
