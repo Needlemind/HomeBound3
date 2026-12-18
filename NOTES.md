@@ -47,3 +47,16 @@ Scott's answers, round 1:
 Raised with Scott: the level now opens apart, so the carrying must come mid-level; "most efficient path" plus sharp
 dangers while limping risks a frustrating gauntlet in the emotional peak; does the grab save Moon (Barnes carrying
 again) or hold him (both at once)?; YOU ARE ALONE here?; who gives Barnes his temporary powers?
+
+Scott's answers, round 2:
+3. No YOU ARE ALONE: "We're not putting heavenly text on screen this time. We're not repeating the notes of HB2.
+   Loneliness is shown not told."
+2. The grab "is a necessity. A joint need to combine efforts to overcome the difficulty of this particular level.
+   Only combined can they win."
+1. "Moon isn't a parachute, he's more of a kite. Barnes can choose which way he flies and be taken along for the
+   ride."
+
+Claude's reading: the kite is the kickoff's final image made playable. Barnes holds the string (holds Moon); Moon
+lifts him (holds Barnes up). A kite flies only because something holds it down, so Barnes's weight is his share:
+equality without symmetry. Flag: the bible's Caution "YOU ARE ALONE is used only on purpose" now contradicts
+Scott's answer; his to change in the doc.

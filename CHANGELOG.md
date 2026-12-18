@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-18 | Final level: no on-screen story text (no YOU ARE ALONE); loneliness shown, not told. The last action, grabbing Moon, is a joint necessity. Moon is a kite, not a parachute: Barnes chooses the direction and is taken along. | Scott's |
 | 2026-12-18 | The final level holds both: it opens with Moon carrying Barnes and ends with them working equally. Each level's story will be written in the bible. | Scott's |
 | 2026-12-18 | Typos and punctuation fixed in the bible (no change of meaning). | Scott's, at his request by Claude |
 | 2026-12-17 | The bible restructured: Purpose, Decisions, Sections; Bible Rules #1 to #7 (sections change only by Scott's hand; the moral; no player traps, delay and retry, neither hero can die; a consistent world; everything tested in the Playground first; one design ethic and a Visual Dictionary; inspired by pixel art, not constrained by it). | Scott's |
