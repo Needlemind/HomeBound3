@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-17 (doc rev 2581).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-18 (doc rev 2594).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -16,7 +16,7 @@ Every item is **Decided** (by Scott), **Proposed**, or **Open**. History lives i
 
 # Sections
 
-The main component of this document are the sections below, these contain everything that needs to be standardised about the story. This is not relevant to the Engine of the game, or the Visual Dictionary of the game. Those entities will have their own documentation, kept outside of this one.
+The main components of this document are the sections below. These contain everything that needs to be standardised about the story. This is not relevant to the Engine of the game, or the Visual Dictionary of the game. Those entities will have their own documentation, kept outside of this one.
 
 *This document will only expand these sections (add new, remove existing, rename) when Scott changes it manually. THIS IS BIBLE RULE #1*
 
@@ -24,31 +24,31 @@ The main component of this document are the sections below, these contain everyt
 
 **Decided.** “They carry each other.”
 
-This is the one overriding statement of truth about the whole game. The point the moral behind all decisions. The two main characters (Barnes, the spaceman and Moon, the space jellyfish) will both carry each other throughout the game. How, will vary according to the level and the demands of the plot at the time, but the point is (and the reason it’s here at the top of the bible) is that this must not be forgotten. THIS IS BIBLE RULE #2
+This is the one overriding statement of truth about the whole game. The moral behind all decisions. The two main characters (Barnes, the spaceman, and Moon, the space jellyfish) will both carry each other throughout the game. How will vary according to the level and the demands of the plot at the time, but the point (and the reason it’s here at the top of the bible) is that this must not be forgotten. THIS IS BIBLE RULE #2
 
-The HomeBound morals, game-by-game:
+The HOMEBOUND morals, game-by-game:
 
 - HOMEBOUND: she carried him (Barnes as Jelly’s “child”; she protected him on an alien world and asked for nothing in return).
 - HOMEBOUND 2: he carried her (Barnes and Jelly rely on each other, it’s a marriage; each supporting the other as needed. Barnes carried her in the end, of course he did).
-- HOMEBOUND 3: single parenthood, sole responsibility for an innocent life (Jelly left Barnes behind on the previous planet and now he’s out here raising their “son”, Moon, the orange space jellyfish who has a knack for finding trouble and needs to grow up.
+- HOMEBOUND 3: single parenthood, sole responsibility for an innocent life (Jelly left Barnes behind on the previous planet and now he’s out here raising their “son”, Moon, the orange space jellyfish who has a knack for finding trouble and needs to grow up.)
 
 ## 2. The Principles
 
-**Decided.** “There are no player traps in this game.” You cannot get stuck and be unable to progress. Player punishment comes in the form of delay and retry, not death.” They can (and will) face peril and danger at every corner, but neither Barnes nor Moon can die, THIS IS BIBLE RULE #3
+**Decided.** “There are no player traps in this game.” You cannot get stuck and be unable to progress. Player punishment comes in the form of delay and retry, not death. They can (and will) face peril and danger at every corner, but neither Barnes nor Moon can die. THIS IS BIBLE RULE #3
 
-**Decided.** “This is a consistent game world.” Across the many and varied levels within this game (hereafter **HB3**), there is a clear and consistent design philosophy. This is a singular, living, breathing, world. It will be filled with scifi elements, fantastical situations, and drama - but it will have a feel that remains true, no matter how far we push our two main characters. THIS IS BIBLE RULE #4
+**Decided.** “This is a consistent game world.” Across the many and varied levels within this game (hereafter **HB3**), there is a clear and consistent design philosophy. This is a singular, living, breathing world. It will be filled with sci-fi elements, fantastical situations, and drama - but it will have a feel that remains true, no matter how far we push our two main characters. THIS IS BIBLE RULE #4
 
-**Decided**. “All new elements added to the game will be tested in the Playground first.” The Playground is a single level within the game, designed for testing and development only, all elements of the gaming world will be defined, designed, and delivered here first. From the basic building blocks, through distinct gaming mechanics, and even test versions of the Visual Dictionary. THIS IS BIBLE RULE #5
+**Decided.** “All new elements added to the game will be tested in the Playground first.” The Playground is a single level within the game, designed for testing and development only; all elements of the gaming world will be defined, designed, and delivered here first. From the basic building blocks, through distinct gaming mechanics, and even test versions of the Visual Dictionary. THIS IS BIBLE RULE #5
 
-**Decided**. “A clear, unified design ethic across the whole game.” From starting menus, through level design, background layers, and down to intricate details that players may not notice at first but will certainly feel every time they play. The look of this game is locked in and tight. To do this, there will be a Visual Dictionary that describes in good enough detail exactly what the guiding set design principles are. THIS IS BIBLE RULE #6
+**Decided.** “A clear, unified design ethic across the whole game.” From starting menus, through level design, background layers, and down to intricate details that players may not notice at first but will certainly feel every time they play. The look of this game is locked in and tight. To do this, there will be a Visual Dictionary that describes in good enough detail exactly what the guiding set design principles are. THIS IS BIBLE RULE #6
 
 **Decided.** “Inspired by pixel art, not constrained by it.” The game should retain its Amiga-inspired roots, but HB3 is not constrained to working purely in pixel-style graphics. HB2 already pushed some of this, HB3 goes further. THIS IS BIBLE RULE #7
 
-**Decided**. Barnes IS Moon’s father, and whilst he’s brand new to this role the spaceman learns fast. Moon, on the other hand, has no idea how to be a decent son. This tension will propel the story forward. They will learn together.
+**Decided.** Barnes IS Moon’s father, and whilst he’s brand new to this role, the spaceman learns fast. Moon, on the other hand, has no idea how to be a decent son. This tension will propel the story forward. They will learn together.
 
 ## 3. The Protagonists
 
-**Decided.** Barnes and Moon. Moon is Jelly and Barnes’ son: the orange youngling who rode on the backpack at the end of HB2. He gets his own name and his own powers, and his own personality. Barnes, the spaceman, is also changed from HB2, his glass helmet is now gold, and as he progresses through the plot, he will gain a small collection of powers for himself.
+**Decided.** Barnes and Moon. Moon is Jelly and Barnes’s son: the orange youngling who rode on the backpack at the end of HB2. He gets his own name and his own powers, and his own personality. Barnes, the spaceman, is also changed from HB2: his glass helmet is now gold, and as he progresses through the plot, he will gain a small collection of powers for himself.
 
 **Decided.** They start in the opposite place to where they end. Moon is the child, helpless, dependent on Barnes at the beginning. At the end Barnes is the father, helpless, and dependent on Moon. They carry each other.
 
@@ -64,9 +64,9 @@ The HomeBound morals, game-by-game:
 
 **Decided.** One path through the game, broken down into distinct areas. These areas are in a fixed order; freedom lives inside levels, never between them.
 
-**Decided**. Enemy types are consistent across the game, with family groups of enemies sharing traits and abilities, even if their prowess with those abilities starts low and increases as the overall difficulty increases
+**Decided.** Enemy types are consistent across the game, with family groups of enemies sharing traits and abilities, even if their prowess with those abilities starts low and increases as the overall difficulty increases.
 
-**Decided**. Everything escalates, and never feels like dull repetition: level size, level difficulty, puzzle difficulty, enemy intelligence
+**Decided.** Everything escalates, and never feels like dull repetition: level size, level difficulty, puzzle difficulty, enemy intelligence.
 
 ## 6. The Stakes
 
