@@ -74,3 +74,8 @@ the frozen forest. Barnes, limping, can climb only the lower half. Moon alone is
 away. A kite rises into the wind only when something holds it down: tethered, Moon climbs the wind and lifts
 Barnes. Shape of the level: alone, found, carried as a kite, torn apart by the planet one last time, the grab,
 rising together.
+
+Scott on the ice cliff (2026-12-19): works logically, each contributes uniquely; thematically "a bit of a
+convenience (or at least a convenient obstacle)". He's considering whether it's anticlimactic. Open.
+Claude's diagnosis: the cliff exists only to be the test; nothing in the story made it. A final obstacle feels
+earned when it is the planet's answer to them in particular, which needs the planet's secret first.
