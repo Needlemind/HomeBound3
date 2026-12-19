@@ -103,3 +103,17 @@ a kite flies between two forces.
 
 - Visual Dictionary (phase 2): a visual language for the battle between the planet (pushing away) and the
   trapped jelly (calling closer), seen throughout the game from its opening moments. (Scott, 2026-12-19.)
+
+Scott's answers, round 2:
+1. The giant is new to the story: more ancient than the watchers, lost to the universe for millennia, until
+   Moon's ping.
+2. Yes: Moon is uncontrollably drawn to the ping. "This is the child being drawn away from the parent by
+   something the parent does not truly understand."
+3. The rescue works. The ancient jelly, saved, sends Barnes towards his home ("in the right direction at
+   least"). Ambiguous for Barnes, and for Moon, who sticks with him. They save the ancient one and their family,
+   ending on a new dynamic that works for both: more independence for Moon, a new-found freedom for Barnes. His
+   temporary powers are restored permanently, the ancient jelly's thank-you.
+
+Raised with Scott: a gift from a third party risks an unearned ending, and echoes HB2 (a jelly's gift, the gold
+helmet); should Moon's staying be a visible choice (the call answered, Moon free to go, choosing Barnes)?; keep the
+ancient one unexplained.
