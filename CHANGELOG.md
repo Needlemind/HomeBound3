@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-19 | The planet's secret: it guards its ecosystem against invaders; a giant ancient final-form space jelly is trapped beneath its ice, calling to be rescued, and the planet treats it as an infection. Only space jellies ping (lore). Barnes and Moon arrive unaware and are trapped; at the end they attempt the rescue. The battle (call closer, push away) is shown from the opening, in a visual language for the Visual Dictionary. | Scott's |
 | 2026-12-18 | The villain of HB3 is the planet itself; whatever they overcome, the planet brings. Its winds are natural and uncontrollable. On screen: level cards and player hints only, no story text or voices, game-wide. | Scott's |
 | 2026-12-18 | Final level: no on-screen story text (no YOU ARE ALONE); loneliness shown, not told. The last action, grabbing Moon, is a joint necessity. Moon is a kite, not a parachute: Barnes chooses the direction and is taken along. | Scott's |
 | 2026-12-18 | The final level holds both: it opens with Moon carrying Barnes and ends with them working equally. Each level's story will be written in the bible. | Scott's |

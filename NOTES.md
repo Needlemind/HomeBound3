@@ -79,3 +79,27 @@ Scott on the ice cliff (2026-12-19): works logically, each contributes uniquely;
 convenience (or at least a convenient obstacle)". He's considering whether it's anticlimactic. Open.
 Claude's diagnosis: the cliff exists only to be the test; nothing in the story made it. A final obstacle feels
 earned when it is the planet's answer to them in particular, which needs the planet's secret first.
+
+## Interview: the planet's secret (2026-12-19)
+
+Scott's answers, round 1:
+- The planet acts as planets and living things do: cultivating its own ecosystem and protecting itself from
+  foreign "invaders".
+- Lore: a ping can only come from a space jelly. The answer to Moon's ping came from one of the vast final-form
+  jellies, trapped beneath the ice. It wants to be rescued; the planet is doing its level best to kill it (it
+  treats the giant ancient immortal space jelly as an infection).
+- Barnes and Moon arrive unaware of this and are trapped by a planet well able to kill them both. The father-son
+  motif runs through it to the very end, when they attempt to rescue (Scott wrote "respire": to confirm) the
+  giant space jelly.
+- Clues from the game's opening moments that a battle is going on: the jelly calling them closer, the planet
+  pushing them away.
+
+Raised with Scott: whose story is the ending (the giant's rescue must not displace father and son); HB2 also ended
+on final-form jellies and a jelly brought back (repetition risk); who the giant is (Jelly? what Moon will become?);
+does its call pull Moon from Barnes (the separation stake); does the rescue succeed. Pull and push suit the kite:
+a kite flies between two forces.
+
+## Carried to later phases
+
+- Visual Dictionary (phase 2): a visual language for the battle between the planet (pushing away) and the
+  trapped jelly (calling closer), seen throughout the game from its opening moments. (Scott, 2026-12-19.)
