@@ -129,3 +129,8 @@ Claude's notes: Barnes's powers running out at the final level's start now means
 (a clue in play). Gold and fire against blue ice: Immortal's colours against the planet's, for the Visual
 Dictionary. Order matters: if wings come before the kite, the kite is pointless. Conflict raised: if grabbing Moon
 is the last input, Moon's choice after it is watched, not played.
+
+Settled (Scott, 2026-12-19): two holds. At the climax they hold each other, tethered as a kite, against the planet
+(the joint need). The player's last input comes after Moon's choice: Immortal's call lets him go, he chooses his
+father, Barnes catches him. Barnes's powers return only after the kite has done its work.
+Claude's draft of the ending (Proposed) was given in chat for Scott to rewrite into bible section 7.
