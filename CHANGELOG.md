@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-19 | The planet holding Immortal mirrors a parent holding a child: deliberate, shown quietly, never pointed out. | Scott's |
 | 2026-12-19 | Bible: section 7 renamed The Meaning of Homebound; new section 8, Character List (Barnes linked with the ancient space jelly species; Moon compelled and enticed by Immortal; Immortal crusty, cantankerous, grateful; the Planet not evil, holding Immortal because her presence makes its plants, rocks and waters sentient; no animals on the planet); new section 9, The Three Act Structure, with the ending written in. | Scott's |
 | 2026-12-19 | The grab comes after Moon's choice: the player's last input is Barnes catching Moon once he chooses to stay. The joint hold, tethered as a kite, is the climax before it. | Scott's |
 | 2026-12-19 | The ancient jelly is Immortal. She gives Barnes his powers (golden energy wings, a sword of flame, speed boots): temporary while she is weak, permanent once rescued, reattaching one at a time. Moon chooses, on screen, to leave the planet and Immortal and stay with his father. | Scott's |

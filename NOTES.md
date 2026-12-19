@@ -142,3 +142,6 @@ presence makes the planet's plants, rocks, snow and lakes sentient, and now they
 No animals live there. (Supersedes "treats her as an infection" above.)
 Raised: the planet holding Immortal mirrors a parent holding a child (Barnes and Moon); what happens to the
 planet's mind when she leaves; enemies must come from plants, rocks and weather.
+
+Settled (Scott, 2026-12-19): the mirror is deliberate. The planet holds Immortal as Barnes could hold Moon; never pointed out.
+Open: the planet's fate once she leaves.
