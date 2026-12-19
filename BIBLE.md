@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-18 (doc rev 2594).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-19 (doc rev 3456).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -72,11 +72,34 @@ The HOMEBOUND morals, game-by-game:
 
 **Decided.** Separation, not death. Barnes fears losing Moon and being alone, for love and because he can’t survive this planet without him. His survival needs Moon to stay; his success as a parent needs Moon to grow.
 
-## 7. The Ending
+## 7. The Meaning of Homebound
 
 **Decided.** No homecoming. HOMEBOUND is the state of always heading home: not yet arriving home, not in this series. The arc that closes is the parenting one. The ending is equality, not arrival, and “not yet” must feel like a gift, not a cheat.
 
-## 8. Cautions
+## 8. Character List
+
+| Name | Role | Details |
+|---|---|---|
+| Barnes | Protagonist | The main character for the whole game series, he has become linked with the ancient space jelly species. In this game he is going through the arc of father, learning to give his son the freedom he requires whilst also remaining responsible for him. |
+| Moon | Co-Protagonist | The small, orange coloured space-jelly, son of Jelly (star of HB2), who is compelled to visit this planet, enticed by Immortal, and suffers terrible things. |
+| Immortal | Victim (rescue the princess!) | Many hundreds of thousands of years old, crusty, slightly cantankerous but ultimately very grateful for being rescued. She has been trapped on this weird world for several millennia. Moon is the first jelly to respond (or even hear) her call for help. |
+| The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to get her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. |
+
+## 9. The Three Act Structure
+
+Beginning:
+
+Arriving on the nameless planet, there are hints from the earliest moment that there’s a battle going on here. The planet keeping Immortal down, Immortal trying her hardest to escape.
+
+Middle:
+
+The journey. Barnes and Moon are on their own paths. Barnes is the main player controlled character, but Moon will get a smattering of his own levels. For story purposes, but under player control.
+
+End:
+
+Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite. Barnes steers, and the planet's wind lifts them. The planet throws everything at them; only tethered together do they get through. Immortal is freed. Back at full strength, she gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
+
+## 10. Cautions
 
 **Decided.**
 
@@ -84,6 +107,6 @@ The HOMEBOUND morals, game-by-game:
 - YOU ARE ALONE is used only on purpose.
 - Closed for good: all of HOMEBOUND 2’s loose threads (whose wreck, the makers, the sonar ping, the octopuses).
 
-## 9. Still open
+## 11. Still open
 
 In the order we’ll take them: Moon’s stages and powers, and which of Barnes’s solutions each stage breaks; the blue planet’s secret, when the player learns it, and its areas; Gold Barnes; Jelly; what a player must understand by the end; the rules of failure; what “more fantastical” means.

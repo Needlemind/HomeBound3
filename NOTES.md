@@ -134,3 +134,11 @@ Settled (Scott, 2026-12-19): two holds. At the climax they hold each other, teth
 (the joint need). The player's last input comes after Moon's choice: Immortal's call lets him go, he chooses his
 father, Barnes catches him. Barnes's powers return only after the kite has done its work.
 Claude's draft of the ending (Proposed) was given in chat for Scott to rewrite into bible section 7.
+
+## The planet, revised (bible, 2026-12-19)
+
+Scott's character list changes the planet's motive: it doesn't want to kill Immortal, it won't give her up. Her
+presence makes the planet's plants, rocks, snow and lakes sentient, and now they can think they won't let that go.
+No animals live there. (Supersedes "treats her as an infection" above.)
+Raised: the planet holding Immortal mirrors a parent holding a child (Barnes and Moon); what happens to the
+planet's mind when she leaves; enemies must come from plants, rocks and weather.
