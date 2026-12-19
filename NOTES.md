@@ -117,3 +117,15 @@ Scott's answers, round 2:
 Raised with Scott: a gift from a third party risks an unearned ending, and echoes HB2 (a jelly's gift, the gold
 helmet); should Moon's staying be a visible choice (the call answered, Moon free to go, choosing Barnes)?; keep the
 ancient one unexplained.
+
+Scott's answers, round 3:
+1. The ancient jelly is named **Immortal**. She gives Barnes his powers: temporary at first, all she can manage in
+   her condition; permanent at the end, back to strength. The powers reattach one at a time: golden energy wings,
+   a sword of flame, boots that speed him along. "He is upgraded for the next part of his journey ... He's going
+   to need those gifts in the future. He just doesn't know it yet."
+2. Moon's staying is shown: "Moon must choose to leave the planet. To leave Immortal. To remain with his father."
+
+Claude's notes: Barnes's powers running out at the final level's start now means Immortal is losing to the planet
+(a clue in play). Gold and fire against blue ice: Immortal's colours against the planet's, for the Visual
+Dictionary. Order matters: if wings come before the kite, the kite is pointless. Conflict raised: if grabbing Moon
+is the last input, Moon's choice after it is watched, not played.

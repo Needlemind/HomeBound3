@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-19 | The ancient jelly is Immortal. She gives Barnes his powers (golden energy wings, a sword of flame, speed boots): temporary while she is weak, permanent once rescued, reattaching one at a time. Moon chooses, on screen, to leave the planet and Immortal and stay with his father. | Scott's |
 | 2026-12-19 | The ancient jelly: new, older than the watchers, lost for millennia until Moon's ping. Moon is uncontrollably drawn to it. The rescue works; it sends Barnes in the right direction for home; Moon stays with him; a new dynamic (more independence for Moon, new freedom for Barnes); Barnes's temporary powers made permanent by the ancient jelly. | Scott's |
 | 2026-12-19 | The planet's secret: it guards its ecosystem against invaders; a giant ancient final-form space jelly is trapped beneath its ice, calling to be rescued, and the planet treats it as an infection. Only space jellies ping (lore). Barnes and Moon arrive unaware and are trapped; at the end they attempt the rescue. The battle (call closer, push away) is shown from the opening, in a visual language for the Visual Dictionary. | Scott's |
 | 2026-12-18 | The villain of HB3 is the planet itself; whatever they overcome, the planet brings. Its winds are natural and uncontrollable. On screen: level cards and player hints only, no story text or voices, game-wide. | Scott's |
