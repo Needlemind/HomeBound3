@@ -17,7 +17,7 @@ crouch, Escape to pause, M for music on or off. T on the title opens every level
 - `index.html`: the page; loads the engine, then the game
 - `engine/`: the engine, from HOMEBOUND 2 v1.0.1
 - `game/`: this game: `hb3.js` (the wiring), `playground.js` (the test level), `score.js` (the music), `sound.js`
-- `samples/`: the orchestra's recorded notes; `tools/samples.py` made them
+- `samples/`: the orchestra's recorded notes and percussion; `tools/samples.py` and `tools/drums.py` made them
 - `tests/`: Playwright scripts that drive the game (`node tests/playground.js`)
 
 ## Credits

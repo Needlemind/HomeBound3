@@ -31,6 +31,11 @@ MUSIC.instrument('voices', {synth: 'choir', gain: 0.26, vowel: 'ah', reverb: 0.6
 MUSIC.instrument('voicesOo', {synth: 'choir', gain: 0.26, vowel: 'oo', reverb: 0.6});
 MUSIC.instrument('bass', {synth: 'bass', gain: 0.55, reverb: 0.08});
 MUSIC.instrument('pad', {synth: 'pad', gain: 0.35, reverb: 0.5});
+// the drums: recorded (marching snare, tenor drums, a giant drum, bass drum, cymbals, shaker), and a made kick and hats
+MUSIC.instrument('perc', {sample: 'perc', gain: 0.8, reverb: 0.35});
+MUSIC.instrument('kit', {synth: 'beat', gain: 0.5, reverb: 0.06});
+const DR = {bass: 35, rim: 37, snare: 38, tenorLo: 41, tenorHi: 43, giant: 47, crash: 49, swell: 52, shaker: 54, kick: 36, hat: 42, hatOpen: 46};
+const DR_SWELL = 3.676;   // seconds the cymbal swell takes to reach its loudest (tools/drums.py)
 
 // ── the leitmotifs: in scale degrees, so they can be in any key ──
 // Barnes: climbs and comes home, four bars of 7/8 (28 eighths). Over D, G, Bm, A.
@@ -64,6 +69,11 @@ const scHeld = (chords, up = 0, vel = 0.7, len = 7) => chords.flatMap((c, bar) =
 const scBass = (chords, vel = 0.8) => chords.flatMap((c, bar) => [[bar * 7, SC.root[c], 3.5, vel], [bar * 7 + 4, SC.root[c] + 12, 2.5, vel * 0.75]]);
 // a held melody as a mandolin plays one: each note picked over and over, `per` picks a beat
 const scTremolo = (notes, per = 2) => notes.flatMap(n => Array.from({length: Math.max(1, Math.round(n[2] * per))}, (_, i) => [n[0] + i / per, n[1], 1 / per, (n[3] ?? 0.8) * (i ? 0.75 : 0.9)]));
+// a drum part: one bar's hits [eighth, drum, velocity], on the bars given (counting from 0)
+const scDrum = (hits, bars) => bars.flatMap(b => hits.map(h => [b * 7 + h[0], h[1], 0.5, h[2]]));
+const scBars = (a, b) => Array.from({length: b - a}, (_, i) => a + i);
+// the cymbal swell, timed to be at its loudest on `beat` (at the piece's tempo)
+const scSwellInto = (beat, bpm, v = 0.8) => [[beat - DR_SWELL / (60 / bpm), DR.swell, 0.5, v]];
 const scShift = (notes, by) => notes.map(n => [n[0] + by, ...n.slice(1)]);
 const scTwice = (notes, bars) => [...notes, ...scShift(notes, bars * 7)];
 
@@ -80,6 +90,9 @@ MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'd
     {inst: 'guitar', pan: 0.6, late: 0.014, notes: scTwice(scFigure(PG_CH, 12, 0.5), 4)},           // (the piano's figure, doubled right)
     {inst: 'flute', pan: -0.5, notes: MUSIC.theme('barnes', {key: 62, octave: 1, at: 28})},
     {inst: 'mandolin', pan: 0.55, late: 0.01, notes: scTremolo(MUSIC.theme('barnes', {key: 62, octave: 1, at: 28}), 3)},
+    // a low pulse: the shaker throughout, right; a soft kick once the theme comes
+    {inst: 'perc', pan: 0.5, notes: scDrum([[0, DR.shaker, 0.45], [1, DR.shaker, 0.28], [2, DR.shaker, 0.4], [3, DR.shaker, 0.26], [4, DR.shaker, 0.42], [5, DR.shaker, 0.26], [6, DR.shaker, 0.3]], scBars(0, 8))},
+    {inst: 'kit', notes: scDrum([[0, DR.kick, 0.55], [4, DR.kick, 0.45]], scBars(4, 8))},
   ]},
   under: {bars: 4, key: 59, mode: 'minor', tracks: [
     {inst: 'harp', pan: -0.5, notes: scFigure(['Bm', 'Gr', 'Em', 'Fs'], 12, 0.4)},
@@ -111,6 +124,17 @@ MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'd
     {inst: 'bells', notes: scTwice([[0, 74, 7, 0.9], [7, 74, 7, 0.75], [14, 71, 7, 0.8], [21, 69, 7, 0.85]], 4)},
     {inst: 'timpani', notes: scTwice([[0, 50, 4, 0.9], [14, 47, 4, 0.75], [21, 45, 3, 0.8], [25, 45, 1, 0.6], [26, 45, 1, 0.7]], 4)},
     {inst: 'roll', notes: [[49, 45, 6.5, 0.7]]},
+    // the drums, at full weight. 7/8 grouped 2+2+3: kick on the groups' first two, the snare answering, a fill each four bars
+    {inst: 'kit', notes: scDrum([[0, DR.kick, 0.85], [4, DR.kick, 0.75]], scBars(0, 8))},
+    {inst: 'kit', pan: -0.45, notes: scDrum([[0, DR.hat, 0.45], [1, DR.hat, 0.25], [2, DR.hat, 0.4], [3, DR.hat, 0.25], [4, DR.hat, 0.42], [5, DR.hat, 0.25], [6, DR.hatOpen, 0.32]], scBars(0, 8))},
+    {inst: 'perc', pan: 0.5, notes: scDrum([[0, DR.shaker, 0.42], [1, DR.shaker, 0.26], [2, DR.shaker, 0.38], [3, DR.shaker, 0.26], [4, DR.shaker, 0.4], [5, DR.shaker, 0.26], [6, DR.shaker, 0.3]], scBars(0, 8))},
+    {inst: 'perc', pan: -0.1, notes: [
+      ...scDrum([[2, DR.snare, 0.8], [5, DR.snare, 0.25], [6, DR.snare, 0.7]], [0, 1, 2, 4, 5, 6]),
+      ...scDrum([[2, DR.snare, 0.8], [3, DR.snare, 0.3], [3.5, DR.snare, 0.38], [4, DR.snare, 0.45], [4.5, DR.snare, 0.55], [5, DR.snare, 0.62], [5.5, DR.snare, 0.72], [6, DR.snare, 0.85], [6.5, DR.snare, 0.95]], [3]),   // (a roll up into the guitars)
+      ...scDrum([[2, DR.snare, 0.8], [5, DR.rim, 0.75]], [7])]},
+    {inst: 'perc', pan: 0.3, notes: scDrum([[0, DR.tenorHi, 0.7], [1, DR.tenorHi, 0.6], [2, DR.tenorLo, 0.75], [3, DR.tenorLo, 0.65], [4, DR.tenorHi, 0.8], [5, DR.tenorLo, 0.85], [6, DR.giant, 0.95]], [7])},   // (round the drums, back to the top)
+    {inst: 'perc', notes: [...scDrum([[0, DR.giant, 0.9]], [0, 2, 4, 6]), ...scDrum([[0, DR.bass, 0.85]], [0, 4])]},
+    {inst: 'perc', pan: 0.35, notes: [...scDrum([[0, DR.crash, 0.85]], [0, 4]), ...scSwellInto(28, 216)]},
   ]},
 }});
 

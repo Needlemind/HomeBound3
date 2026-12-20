@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | Music: drums, a hybrid in the spirit of *Tubular Bells II*: recorded marching snare, tenor and giant drums, bass drum, cymbals and shaker, with a made kick and hi-hats as the pulse. | Scott's |
 | 2026-12-20 | Music: a little tight distortion on the electric guitar. | Scott's |
 | 2026-12-20 | Music: no doorbell (the two-note glockenspiel stinger for hiding goes). More stereo: parts in pairs, one in each ear, Oldfield's way. | Scott's |
 | 2026-12-20 | The music: a hybrid sound (recorded orchestra and made instruments), nearest inspiration *Tubular Bells II*; it changes on the beat, with stingers and leitmotifs (no intensity layers). First: the engine and one test piece in the Playground. | Scott's |

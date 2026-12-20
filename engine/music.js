@@ -2,7 +2,9 @@
 // The engine's music, for any game: it knows nothing of HOMEBOUND 3's songs (game/score.js) or its sounds.
 //
 // INSTRUMENTS  MUSIC.instrument(name, def). A def is a recorded one, {sample: 'piano'} (its notes in samples/piano.js,
-//   loaded the first time a piece uses it), or a made one, {synth: 'pluck' | 'lead' | 'choir' | 'bass' | 'pad'}. Either
+//   loaded the first time a piece uses it), or a made one, {synth: 'pluck' | 'lead' | 'choir' | 'bass' | 'beat' | 'pad'}.
+//   A recorded kit (samples/perc.js: its file says {kit: true}) plays a drum for each note number, as recorded: the
+//   take nearest the velocity's strength, a different take each hit. 'beat' is a made kick (36) and hi-hats (42, 46). Either
 //   can have gain, pan (-1 left to 1 right), attack, release (seconds), reverb (how much goes to the hall, 0 to 1), and
 //   a synth its own settings (see SYNTHS). Recorded notes are repitched from the nearest one recorded; held notes loop.
 // PIECES  MUSIC.piece(name, {bpm, beats (a bar's), key (the tonic, a MIDI note), mode, start, sections}). A section:
@@ -79,7 +81,7 @@ const MUSIC = (() => {
     if(SAMPLES[name]) return SAMPLES[name].ready;
     const S = SAMPLES[name] = {notes: null};
     S.ready = new Promise(res => {
-      const go = () => { try { decodeAll(name).then(n => { S.notes = n; res(n); }, () => res(S.notes = [])); } catch(e){ res(S.notes = []); } };   // (a bad file: silent, never stuck)
+      const go = () => { try { S.kit = !!MUSIC_SAMPLES[name].kit; decodeAll(name).then(n => { S.notes = n; res(n); }, () => res(S.notes = [])); } catch(e){ res(S.notes = []); } };   // (a bad file: silent, never stuck)
       if(MUSIC_SAMPLES[name]) return go();
       const el = document.createElement('script'); el.src = M.samplePath + name + '.js'; el.onload = go; el.onerror = () => res(S.notes = []);
       document.head.appendChild(el);
@@ -95,7 +97,7 @@ const MUSIC = (() => {
         const d = buf.getChannelData(0); let pk = 0; for(let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i]));
         let on = 0; while(on < d.length && Math.abs(d[on]) < pk * 0.05) on++;
         const off = Math.max(0, on / buf.sampleRate - 0.005);
-        return {m: n.m, buf, off, ls: n.ls != null ? n.ls + off : null, le: n.le != null ? n.le + off : null};
+        return {m: n.m, lv: n.lv, buf, off, ls: n.ls != null ? n.ls + off : null, le: n.le != null ? n.le + off : null};
       });
     })).then(a => a.sort((x, y) => x.m - y.m));
   }
@@ -129,6 +131,9 @@ const MUSIC = (() => {
   function gritCurve(){ if(GRIT) return GRIT; GRIT = new Float32Array(2048);
     for(let i = 0; i < 2048; i++){ const x = i / 1023.5 - 1, y = x >= 0 ? Math.tanh(3 * x) : Math.tanh(4.5 * x) * 0.85; GRIT[i] = y; }
     return GRIT; }
+  const NOISE = new WeakMap();                       // a second of white noise, per context
+  function noiseBuf(ctx){ let b = NOISE.get(ctx); if(b) return b; let s = 98765; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1;
+    b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = b.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = R(); NOISE.set(ctx, b); return b; }
   const DRIVE = new Map();
   function driveCurve(k){ let c = DRIVE.get(k); if(c) return c; c = new Float32Array(1024);
     for(let i = 0; i < 1024; i++){ const x = i / 511.5 - 1; c[i] = Math.tanh(x * k) / Math.tanh(k); } DRIVE.set(k, c); return c; }
@@ -199,6 +204,25 @@ const MUSIC = (() => {
       s.start(t); s.stop(end + 0.02);
       return {end: Math.max(end, pl.end)};
     },
+    beat(ctx, t, m, dur, v, o, dest){                // a kick (36) and hi-hats, closed (42) and open (46): the pulse under the kit
+      m = Math.round(m);
+      if(m === 36){                                   // a sine falling fast (the thump), and a tick of noise (the beater)
+        const s = ctx.createOscillator(), g = ctx.createGain(); s.type = 'sine';
+        s.frequency.setValueAtTime(o.from ?? 120, t); s.frequency.exponentialRampToValueAtTime(o.to ?? 46, t + 0.11);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.003); g.gain.exponentialRampToValueAtTime(0.001, t + (o.decay ?? 0.42));
+        s.connect(g); g.connect(dest); s.start(t); s.stop(t + (o.decay ?? 0.42) + 0.02);
+        const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), gn = ctx.createGain(); n.buffer = noiseBuf(ctx);
+        hp.type = 'highpass'; hp.frequency.value = 1500; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(v * 0.25, t + 0.001);
+        gn.gain.exponentialRampToValueAtTime(0.001, t + 0.012); n.connect(hp); hp.connect(gn); gn.connect(dest); n.start(t); n.stop(t + 0.02);
+        return {end: t + (o.decay ?? 0.42) + 0.02};
+      }
+      const open = m === 46, d = open ? 0.32 : 0.045;  // a hat: noise, only its top, a shimmer of a ring
+      const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), bp = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noiseBuf(ctx);
+      hp.type = 'highpass'; hp.frequency.value = 6500; bp.type = 'peaking'; bp.frequency.value = 10500; bp.Q.value = 1; bp.gain.value = 6;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 0.5, t + 0.001); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+      n.connect(hp); hp.connect(bp); bp.connect(g); g.connect(dest); n.start(t, (t * 7.919) % 0.5);   // (from a different place in the noise each hit, the same each time it's played) n.stop(t + d + 0.01);
+      return {end: t + d + 0.01};
+    },
     pad(ctx, t, m, dur, v, o, dest){                  // a warm held pad: detuned saws, the filter opening slowly
       const f = 440 * Math.pow(2, (m - 69) / 12), A = o.attack ?? 1.5, Rl = o.release ?? 2;
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
@@ -233,6 +257,7 @@ const MUSIC = (() => {
   function make(ctx, I, t, m, dur, vel, dest){
     if(I.synth) return SYNTHS[I.synth](ctx, t, m, dur, vel, I, dest);
     const S = SAMPLES[I.sample]; if(!S || !S.notes || !S.notes.length) return null;    // (not loaded yet: silent)
+    if(S.kit) return hit(ctx, I, S, t, m, vel, dest);
     const n = nearest(S.notes, m), src = ctx.createBufferSource(); src.buffer = n.buf;
     src.playbackRate.value = Math.pow(2, (m - n.m) / 12);
     const g = ctx.createGain(), A = I.attack ?? 0.005, Rl = I.release ?? 0.4;
@@ -245,6 +270,21 @@ const MUSIC = (() => {
       end = t + Math.min(left, dur + Rl); g.gain.setValueAtTime(vel, t);
       if(I.damp !== false && dur + Rl < left){ g.gain.setValueAtTime(vel, t + dur); g.gain.linearRampToValueAtTime(0, end); } }
     src.start(t, n.off); src.stop(end + 0.02);
+    return {end};
+  }
+
+  // a kit's drum: the recording at the strength nearest the velocity, the next of its takes each time; played as
+  // recorded, ringing out. Softer than its recording: quieter and darker, as a drum is hit softer.
+  const RR = new Map();
+  function hit(ctx, I, S, t, m, vel, dest){
+    m = Math.round(m); const all = S.notes.filter(n => n.m === m); if(!all.length) return null;
+    const lv = all.reduce((b, n) => Math.abs(n.lv - vel) < Math.abs(b - vel) ? n.lv : b, all[0].lv), takes = all.filter(n => n.lv === lv);
+    const k = I.sample + m + '|' + lv, i = RR.get(k) || 0; RR.set(k, i + 1); const n = takes[i % takes.length];
+    const src = ctx.createBufferSource(); src.buffer = n.buf;
+    const r = Math.min(1.4, Math.max(0.3, vel / lv)), g = ctx.createGain(); g.gain.value = r;
+    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = Math.min(20000, Math.max(2500, 18000 * Math.pow(r, 1.5)));
+    src.connect(tone); tone.connect(g); g.connect(dest);
+    const end = t + n.buf.duration - n.off; src.start(t, n.off); src.stop(end + 0.01);
     return {end};
   }
 

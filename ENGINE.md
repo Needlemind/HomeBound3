@@ -98,10 +98,13 @@ His choices: a **hybrid** sound (recorded orchestra and made instruments togethe
 beat**, with **stingers** and **leitmotifs**. Not intensity layers.
 
 **Instruments.** Recorded: piano, harp, violins, cello, horns, flute, glockenspiel, tubular bells, timpani (struck and
-rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (made by `tools/samples.py`). A few notes
+rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (made by `tools/samples.py`). Its
+percussion is a kit, `samples/perc.js` (made by `tools/drums.py`): marching snare and rimshot, tenor drums, a giant
+drum, bass drum, crash cymbals, a cymbal swell, shaker. A kit's drums are note numbers, played as recorded: the take
+nearest the velocity's strength, a different take each hit, and softer than its recording a little darker. A few notes
 of each are recorded; the rest are repitched from the nearest, and held notes loop. Made in code: a plucked string
 (acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain (and `grit`, a tight distortion beside its smooth one), voices on *ah* or *oo*, a
-bass, a pad. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
+bass, a pad, and the pulse under the kit: a kick and hi-hats. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
 
 **Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
 velocity]`. A track can set its own `pan`, `late` (seconds) and `detune` (cents): Oldfield's two players, one
@@ -116,11 +119,12 @@ stumble, and the frame never waits for the music (scheduling takes about 0.05ms 
 at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
 
 **The Playground test piece** (`game/score.js`): D major, 7/8, one piano figure throughout. *dawn* (the piano alone)
-grows into *walk* (bass, harp, a guitar doubling the piano in the other ear, then Barnes's theme on flute, left, and
+grows into *walk* (bass, harp, a shaker, a guitar doubling the piano in the other ear, a soft kick with the theme, then Barnes's theme on flute, left, and
 mandolin, right) on the ground and ledges; *under* (B minor, hushed) in the crawlway and the hollow, a low harp chord
 when he hides; *water* (strings, voices, Moon's theme on two flutes a third apart, one each side) in the pool, a harp
 ripple when he goes in; *view* (Barnes's theme on horns left and cellos right, bells, timpani, voices, then two
-electric guitars, double-tracked) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
+electric guitars, double-tracked; the drums at full weight, a snare roll and a cymbal swell landing as the guitars
+come in) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
 engine, not the game's music.
 
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
@@ -210,7 +214,8 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   Run it after any change to `engine/terrain.js`. Passing: every line `PASS`.
 
 - `music.js`: the music. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
-  changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; wide in stereo; the piece builds. In the game:
+  changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; wide in stereo; the drums play where they're written
+  (none underground), every hit on the beat; the piece builds. In the game:
   the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
   listen to. Run it after any change to the music or the score. Passing: every line `PASS`, the last `[]`.
 

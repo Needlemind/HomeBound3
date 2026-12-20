@@ -1,7 +1,8 @@
 // The music test: loads the game in headless Chromium and checks the music engine (engine/music.js) and the score
 // (game/score.js). Offline, it plays the Playground piece through every section with stingers, and checks: every
 // recorded instrument loads; changes of section land on bar lines; stingers start on a beat, in the key of what's
-// playing; a leitmotif comes out right in any key; nothing clips or clicks; it's wide in stereo; the piece builds. In the game, it walks
+// playing; a leitmotif comes out right in any key; nothing clips or clicks; it's wide in stereo; the drums play where
+// they're written to, on the beat; the piece builds. In the game, it walks
 // him through the Playground and checks the music follows: the section for each stretch, a stinger for hiding.
 // Writes tests/out/music.wav (the offline render) to listen to.
 //   node tests/music.js       Passing: every line PASS, last line [] (no page errors).
@@ -61,7 +62,10 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     const notes = log.filter(e => e.m != null && !e.sting), start = notes[0].t;
     const stings = log.filter(e => e.sting).map(e => { const at = notes.filter(q => q.t <= e.beatT + 1e-6).pop(), S = P.sections[at.sec];
       return { sting: e.sting, m: e.m, sec: at.sec, inKey: sc(S.key ?? P.key, S.mode || P.mode).includes(e.m % 12), onBeat: Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1) < 1e-3 || Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1 - 1) < 1e-3 }; });
-    return { wav: btoa(str), pk, clicks, width, rms: rms.map(x => +x.toFixed(1)), start, bar: B,
+    const drums = log.filter(e => e.inst === 'perc' || e.inst === 'kit'), eighth = 60 / P.bpm / 2, bySec = {};   // (a sixteenth: rolls are in them)
+    for (const e of drums) bySec[e.sec] = (bySec[e.sec] || 0) + 1;
+    const offGrid = drums.filter(e => e.m !== 52 && Math.abs(((e.t - start) / eighth) - Math.round((e.t - start) / eighth)) > 1e-3).length;
+    return { wav: btoa(str), pk, clicks, width, drums: { bySection: bySec, offGrid }, rms: rms.map(x => +x.toFixed(1)), start, bar: B,
       changes: log.filter(e => e.change).map(e => ({ sec: e.sec, bars: +((e.t - start) / B).toFixed(4) })), stings };
   });
   fs.writeFileSync(path.join(OUT, 'music.wav'), Buffer.from(R.wav, 'base64'));
@@ -72,6 +76,8 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
   const dawn = avg(1, 7), view = avg(46, 58);
   check('noClipsOrClicks', R.pk < 1 && R.clicks === 0, { peak: +R.pk.toFixed(3), clicks: R.clicks });
   check('stereo', Object.values(R.width).every(w => w > -14), { sideVsMiddleDb: R.width });   // (parts in pairs, left and right)
+  check('drums', R.drums.bySection.walk > 0 && R.drums.bySection.view > 0 && !R.drums.bySection.under && !R.drums.bySection.water && R.drums.offGrid === 0
+    && S.perc && S.perc.notes >= 30, R.drums);   // (a pulse walking, the full kit at the view, none underground; every hit on a sixteenth)
   check('builds', view > dawn + 6, { dawnDb: +dawn.toFixed(1), viewDb: +view.toFixed(1) });
 
   // ── in the game: the music follows him through the Playground ──
