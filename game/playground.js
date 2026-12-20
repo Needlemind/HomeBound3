@@ -46,9 +46,18 @@ function pgTerrain(L){
     T.set(x, p.y, '#e0f0ff'); T.set(x, p.y + 1, '#4a6e9a'); T.set(x, p.y + 2, x & 1 ? '#14223a' : '#203456'); }
   return T.done();
 }
+// the sky: painted once, a screen wide and as tall as the camera's slow climb needs, then copied each frame
+// (painted fresh every frame it cost 94% of the Playground's frame: 16,000 strips)
+let PG_SKYCV = null;
+function pgSky(){
+  if(PG_SKYCV) return PG_SKYCV;
+  const h = VH + Math.ceil((PG.h - VH) * 0.3) + 1, cv = document.createElement('canvas'); cv.width = VW; cv.height = h;
+  const g = cv.getContext('2d');
+  for(let r = 0; r < h; r++) for(let x = 0; x < VW; x += 4){ g.fillStyle = ramp(PG_SKY, r / 240, x >> 2, r); g.fillRect(x, r, 4, 1); }
+  return PG_SKYCV = cv;
+}
 function pgBackground(cx, cy){
-  for(let y = 0; y < VH; y++){ const t = (y + cy * 0.3) / 240;
-    for(let x = 0; x < VW; x += 4){ ctx.fillStyle = ramp(PG_SKY, t, x >> 2, y); ctx.fillRect(x, y, 4, 1); } }
+  ctx.drawImage(pgSky(), 0, -Math.round(cy * 0.3));
   for(let i = 0; i < 40; i++){ const sx = ((i * 97 - cx * 0.1) % VW + VW) % VW, sy = (i * 53) % 120;   // far stars
     ctx.fillStyle = (frame + i * 13) % 90 < 4 ? '#ffffff' : '#6a80b0'; ctx.fillRect(sx | 0, sy, 1, 1); }
 }
