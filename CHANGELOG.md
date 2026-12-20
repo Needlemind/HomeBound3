@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | The rules of failure added to the bible under Rule #3. | Scott's, written in by Claude at his request |
 | 2026-12-20 | Falls: put back in-game, never a fade to black (e.g. Immortal helping him help her: a root lifts him back to the high platform). Knockback can't push him back forever; level design caps it. Checkpoints: where a restarted game resumes (the nearest cleared), and test jumps into key areas; levels will be bigger. | Scott's |
 | 2026-12-20 | Rules of failure: a hit knocks Barnes back, never death (ways it plays out can vary; he never "dies"). Together, Moon always comes back to Barnes. Moon alone: a hit slows him for a while. No resets. No air-loss levels in HB3. | Scott's |
 | 2026-12-20 | Jelly added to the bible's Character List, after Moon. | Scott's, written in by Claude at his request |

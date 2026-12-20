@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-20 (doc rev 3460).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-20 (doc rev 3461).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -35,6 +35,18 @@ The HOMEBOUND morals, game-by-game:
 ## 2. The Principles
 
 **Decided.** “There are no player traps in this game.” You cannot get stuck and be unable to progress. Player punishment comes in the form of delay and retry, not death. They can (and will) face peril and danger at every corner, but neither Barnes nor Moon can die. THIS IS BIBLE RULE #3
+
+**Decided.** The rules of failure, the same for the whole game:
+
+- **A hit knocks Barnes back.** He never dies. The ways it plays out can vary, but it is always a knockback.
+- **Falls are put right inside the game,** never with a fade to black: Immortal helping him to help her, a root that lifts him back onto the high platform.
+- **Lost ground is capped.** He can't be pushed back forever; level design makes sure of it.
+- **Moon:** when they're together, he always comes back to Barnes. On his own, a hit slows him for a while.
+- **No resets.** Nothing solved is undone.
+- **No air-loss levels.**
+- **Checkpoints** are where a restarted game resumes (the nearest one cleared), and where key areas can be play-tested without rerunning the whole level. They are never respawn points.
+
+**Proposed.** Immortal's helping roots look nothing like the planet's dark tendrils (her gold and warmth). As she weakens, her catches come slower and fainter, but never fail.
 
 **Decided.** “This is a consistent game world.” Across the many and varied levels within this game (hereafter **HB3**), there is a clear and consistent design philosophy. This is a singular, living, breathing world. It will be filled with sci-fi elements, fantastical situations, and drama - but it will have a feel that remains true, no matter how far we push our two main characters. THIS IS BIBLE RULE #4
 
