@@ -117,6 +117,7 @@ const levelPlay=()=>LEVEL.play||NOPLAY;
 
 let lv=0, CUR=null;
 function loadLevel(n){
+  if(CUR&&CUR!==LEVELS[n]) terrainFree(CUR.terrain);   // (another level: its tiles let go, engine/terrain.js)
   lv=n; CUR=LEVELS[n]; if(!CUR.terrain) CUR.build();
   LEVEL=CUR.L; WW=LEVEL.w; WH=LEVEL.h; CAM_MAXY=WH-VH; SPAWN=LEVEL.spawn;
 }
@@ -239,7 +240,7 @@ function draw(){
   // level pulls focus elsewhere. He and what he carries stay sharp, between the world behind and in front of him
   depthLayer(0,()=>{
     if(vh<VH){ ctx.fillStyle='#010308'; ctx.fillRect(0,vh,VW,VH-vh); }
-    if(B.drawTerrain) B.drawTerrain(cx,cy,vh); else ctx.drawImage(CUR.terrain,cx,cy,VW,vh,0,0,VW,vh);
+    if(B.drawTerrain) B.drawTerrain(cx,cy,vh); else if(CUR.terrain.tiled) drawTerrainTiles(CUR.terrain,cx,cy,vh); else ctx.drawImage(CUR.terrain,cx,cy,VW,vh,0,0,VW,vh);
     ctx.save();
     ctx.translate(-cx,-cy);                          // world space from here
     if(GAME.drawPickups) GAME.drawPickups();

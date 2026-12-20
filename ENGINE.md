@@ -32,6 +32,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | File | What it does |
 |---|---|
 | `paint.js` | Painting helpers: ordered dithering (`BAYER`, `ramp`), seeded randomness (`rng`, `hash2`, `noise2`), the `Pix` pixel buffer |
+| `terrain.js` | **Terrain in tiles**: `tiledTerrain(L, paint)` paints a level's terrain 256px at a time as the camera comes near, ahead of it a tile a frame, and lets far tiles go (40 at most, 10MB). `paint(T, x0, y0, x1, y1)` must paint from the place alone (`hash2`, not `rng`). A plain canvas still works |
 | `level.js` | `newLevel()` and the builders `solid`, `plat`, `wall`, `orbRow`; `WW`, `WH`, `LEVEL`; `TL()`, the safe hook into a play log (does nothing without one) |
 | `hero.js` | The spaceman, drawn in code: 26×31 frames, poses for standing, running, jumping, falling, hanging, diving, sinking, crouching, crawling and carrying (`c_`). A pose's `head: [dx, dy]` shifts the helmet. `buildHeroSprites(pack)` dresses him |
 | `core.js` | Screen and font, `plot`/`line`, the state (`P`, `frame`, `camX`…), `LEVELS`/`GAME`/`MODES`, `loadLevel`, `reset`, `beginLevel`, `startAt`, `advance`, toasts, particles, rain, `update()`, `draw()`, the loop |
@@ -50,7 +51,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | File | What it is |
 |---|---|
 | `sound.js` | `SND`, **silent for now**: every call the engine makes is answered and nothing plays (see Still open) |
-| `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Placeholder colours until the Visual Dictionary |
+| `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Painted in tiles (`pgPaint`). Placeholder colours until the Visual Dictionary |
 | `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
 
 ## How a frame runs, and where the game plugs in
@@ -90,6 +91,10 @@ Key globals: `P` (the player), `K` (keys held), `LEVEL`, `CUR` (its `LEVELS` ent
 
 - **HOMEBOUND 2's story taken out** (2026-12-20): the heavenly voice and the old voice (`vistas.js`), since HB3
   puts no story voice on screen; the Garden's carrying poses (`hero.js`).
+- **Terrain in tiles** (2026-12-20, Scott's go-ahead): `engine/terrain.js`, above. A level larger than HB2's Lost City
+  (16000×4800, 293MB as one canvas) runs in 10MB at most, its worst frame 6ms while the camera climbs fast. The
+  Playground is painted in tiles, the same picture as painted whole, pixel for pixel. `paint.js`'s `hex()` now reads
+  each colour once (painting reads the same few thousands of times).
 - **Optimised** (2026-12-20, Scott's: the base engine smooth before it's changed). Measured first, on HB2's twelve
   levels and the Playground (headless Chromium, the canvas flushed every frame so each frame pays its own cost):
   `update()` costs under 0.2ms a frame, and the engine's own drawing little. The heavy frames (16 to 20ms) were HB2's
@@ -134,16 +139,12 @@ The order of work after this (from the engine breakdown, 2026-12-20):
    second character: his own sprite, size, physics and abilities. Today everything assumes one player, `P`, drawn
    as the spaceman. The biggest change, and the one the story leans on. Prove it in the Playground first.
 2. **The tether**: the kite, Barnes steering and Moon flying. Then **enemy families**. Each in the Playground first.
-3. **Terrain in tiles.** Each level's terrain is one canvas: HB2's Wreck was 23MB, and its Lost City (14400×4480)
-   would have been 245MB, over the 16.7 million pixels iPhones allow a canvas, so it painted itself its own way.
-   HB3's levels grow (bible section 5), so the engine should paint and keep terrain in tiles (say 1024px square),
-   only those near the camera alive. It changes how a level's `build()` paints, so it waits for Scott's go-ahead.
-4. **The screen: keep 320×200 or grow it.** Open (Scott's: HB3 should feel like an evolution while the code stays
+3. **The screen: keep 320×200 or grow it.** Open (Scott's: HB3 should feel like an evolution while the code stays
    efficient). A larger canvas touches every piece of art and the menus; depth already reaches past pixel art
    (Bible Rule #7) without it.
-5. **The sound.** Open (Scott's: sweeping and cinematic). A new `SND` replaces `game/sound.js` with the same names.
-6. **The gold helmet** (bible section 3): the helmet's colours in `hero.js`'s palette.
-7. **Pickups and score**: the engine still keeps `orbs`, `score`, `unlocked` and `nagAt`, HOMEBOUND 1's. Take them out
+4. **The sound.** Open (Scott's: sweeping and cinematic). A new `SND` replaces `game/sound.js` with the same names.
+5. **The gold helmet** (bible section 3): the helmet's colours in `hero.js`'s palette.
+6. **Pickups and score**: the engine still keeps `orbs`, `score`, `unlocked` and `nagAt`, HOMEBOUND 1's. Take them out
    once nothing needs them.
 
 ## Testing
@@ -161,5 +162,9 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   end, and keeps a trace of the state and a hash of the screen. Add scenarios as levels and mechanics arrive.
 - `loop.js`: the frame loop against displays at 60 Hz, a little off it, with a jittery clock, 120, 144, 75, 50 and
   30 Hz. Run it after any change to `loop()`. Passing: every line `PASS`.
+
+- `terrain.js`: tiled terrain: the Playground in tiles the same picture as painted whole at 300 camera places; a level
+  bigger than the Lost City walked and climbed through, its tiles under the limit and every frame under 16.7ms.
+  Run it after any change to `engine/terrain.js`. Passing: every line `PASS`.
 
 Screenshots and traces go to `tests/out/`, which git ignores.

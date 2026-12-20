@@ -35,17 +35,25 @@ const PG_VISTAS = [{x: 1340, y: 300, face: 1, look: [80, -30], lines: []}];
 // ── painting it (placeholder colours) ──
 const PG_ROCK = ['#0a1220', '#14223a', '#203456', '#2e4c74', '#4a6e9a'];
 const PG_SKY = ['#02040c', '#060c20', '#0c1834', '#16264c', '#223866'];
-function pgTerrain(L){
-  const T = new Pix(L.w, L.h), R = rng(3), N = noise2(5, 64);
-  for(const s of L.solids){
-    for(let y = s.y; y < s.y + s.h; y++) for(let x = s.x; x < s.x + s.w; x++)
+// the terrain, painted for any rectangle of the level (x0, y0 to x1, y1): what's painted at a place depends on the place
+// alone (hash2, not a running rng), so it comes out the same painted whole or a tile at a time (engine/terrain.js)
+const PG_NOISE = noise2(5, 64);
+function pgPaint(T, x0, y0, x1, y1){
+  const N = PG_NOISE;
+  for(const s of PG.solids){
+    const ax = Math.max(s.x, x0), bx = Math.min(s.x + s.w, x1), ay = Math.max(s.y, y0), by = Math.min(s.y + s.h, y1);
+    for(let y = ay; y < by; y++) for(let x = ax; x < bx; x++)
       T.set(x, y, ramp(PG_ROCK, 0.85 - (y - s.y) / 40 + N(x * 0.05, y * 0.05) * 0.25, x, y));
-    for(let x = s.x; x < s.x + s.w; x++){ T.set(x, s.y, '#cfe4ff'); if(R() < 0.25) T.set(x, s.y - 1, '#8aa8d0'); }   // a frosted edge
+    if(s.y >= y0 && s.y < y1) for(let x = ax; x < bx; x++) T.set(x, s.y, '#cfe4ff');                    // a frosted edge
+    if(s.y - 1 >= y0 && s.y - 1 < y1) for(let x = ax; x < bx; x++) if(hash2(x, s.y) < 0.25) T.set(x, s.y - 1, '#8aa8d0');
   }
-  for(const p of L.plats) for(let x = p.x; x < p.x + p.w; x++){
-    T.set(x, p.y, '#e0f0ff'); T.set(x, p.y + 1, '#4a6e9a'); T.set(x, p.y + 2, x & 1 ? '#14223a' : '#203456'); }
-  return T.done();
+  for(const p of PG.plats){ const ax = Math.max(p.x, x0), bx = Math.min(p.x + p.w, x1);
+    for(let x = ax; x < bx; x++){
+      if(p.y >= y0 && p.y < y1) T.set(x, p.y, '#e0f0ff');
+      if(p.y + 1 >= y0 && p.y + 1 < y1) T.set(x, p.y + 1, '#4a6e9a');
+      if(p.y + 2 >= y0 && p.y + 2 < y1) T.set(x, p.y + 2, x & 1 ? '#14223a' : '#203456'); } }
 }
+function pgTerrain(L){ const T = new Pix(L.w, L.h); pgPaint(T, 0, 0, L.w, L.h); return T.done(); }   // (whole: one canvas)
 // the sky: painted once, a screen wide and as tall as the camera's slow climb needs, then copied each frame
 // (painted fresh every frame it cost 94% of the Playground's frame: 16,000 strips)
 let PG_SKYCV = null;

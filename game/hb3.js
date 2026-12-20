@@ -4,7 +4,7 @@
 
 LEVELS.push(
   {L: PG, num: 1, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
-   vistas: PG_VISTAS, build(){ this.terrain = pgTerrain(PG); }},
+   vistas: PG_VISTAS, build(){ this.terrain = tiledTerrain(PG, pgPaint); }},   // (in tiles: engine/terrain.js)
 );
 
 Object.assign(GAME, {
