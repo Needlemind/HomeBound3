@@ -150,3 +150,9 @@ Settled (Scott, 2026-12-20): triumph, not sadness. The planet keeps its intellig
 learned to let the parent go and stand on its own." Claude's reading: Immortal is a parent-figure to two children,
 Moon and the planet; both let her go. Proposed: the planet's letting go is shown in its wind, which pushed them all
 game and at the end lifts them.
+
+Settled (Scott, 2026-12-20): not the wind (retired). Dark tendrils bind Immortal to the planet. Seeing Barnes be a
+good parent to Moon, letting him grow independently, the planet learns it's OK to let go: a visual, visceral
+release. Told without dialogue, broad brush ("I'm not creating Shakespeare here").
+Raised: order. The planet must see Barnes let Moon go before it releases Immortal. Proposed: the kite is that
+moment (Barnes lets out the string, Moon flies higher, the tendrils loosen in step).
