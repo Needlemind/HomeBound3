@@ -213,3 +213,10 @@ Moon always comes back to Barnes. Moon on his own: his speed temporarily reduced
 Raised: falls (every fall must land somewhere he can climb back from; no bottomless pits); a cap on ground lost to
 one knockback or fall; checkpoints become save points and test jumps only, never respawns; every knockback as the
 planet shoving the invader away (push and pull).
+
+Scott's answers, round 2: falls are put right in-game (Immortal helping him to help her: a tangled root or tendril
+lifts him back to the high platform), "a kind of reset, but it's in game and not a fade to black". Knockback can't
+push him back forever: level design's job. Checkpoints: restart resumes at the nearest cleared one; test jumps into
+key areas; levels bigger now ("the tiled background thing" sorted).
+Raised: Immortal's helping roots must look unlike the planet's dark tendrils (her gold and warmth); her help could
+grow fainter as she weakens (a clue), never failing (Rule #3); the cap figure to tune in the Playground.
