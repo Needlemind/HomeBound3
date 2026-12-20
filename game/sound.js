@@ -1,14 +1,30 @@
-// ═══ Sound: silent for now ═══
-// The engine calls SND for music, sound effects, rain and the vista's duck. HOMEBOUND 2's synthesiser and sequencer
-// (its game/audio.js and game/score.js) were left behind on purpose: HOMEBOUND 3 wants a sweeping, cinematic sound,
-// not the Amiga's, and that choice is still open (ENGINE.md, "Still open"). Until it's made, every call is answered
-// and nothing plays. A real SND replaces this file and keeps these names.
+// ═══ Sound: what the engine asks for, answered by the music (engine/music.js, game/score.js) ═══
+// The engine calls SND for music, sound effects, rain and the vista's duck. Music: a level's song is a piece in the
+// score; its sections follow him through the level (LEVEL.music: [from x, section, sections that may go on there]),
+// changing on the bar line. Sound effects: those the score gives a stinger (SCORE_STINGS) play it, in key and on the
+// beat; the rest, and rain, are still silent (sound effects are the next piece of work).
 const SND = {
   music: true,
-  start(){},                                   // unlock audio on the first gesture (browsers need one)
-  sfx(name){},                                 // a sound effect by name: 'jump', 'land', 'orb', 'win', the menus' ticks…
-  setSong(name){},                             // a level's song, the title's
-  rain(level, muffled){},                      // rain's loudness 0..1, muffled indoors
-  duck(amount){},                              // the music lowered while he takes in a view
-  toggleMusic(){ return SND.music = !SND.music; },
+  start(){ MUSIC.start(); if(SND.want && !MUSIC.state.piece) SND.setSong(SND.want); },   // (the first gesture unlocks audio)
+  sfx(name){ for(const s of SCORE_STINGS[name] || []) MUSIC.sting(s); },
+  setSong(name){
+    SND.want = name; if(!MUSIC.context) return;      // (before the first gesture: played once it comes)
+    if(!MUSIC.pieces[name]) return MUSIC.stop(1.5);
+    MUSIC.play(name, {at: MUSIC.state.piece ? 'bar' : 'now', fade: 1.2});
+  },
+  rain(level, muffled){},
+  duck(amount){ MUSIC.duck(amount * 0.35); if(amount > 0 && !SND.viewed){ SND.viewed = true; SND.sfx('view'); } },   // (a view: Moon's theme, once a level)
+  toggleMusic(){ SND.music = !SND.music; MUSIC.setOn(SND.music); return SND.music; },
+  // every frame: the section for where he is, and stingers for what he's just done
+  cue(){
+    if(mode !== 'play'){ SND.hid = false; return; }
+    if(LEVEL !== SND.lev){ SND.lev = LEVEL; SND.viewed = false; SND.hid = false; }
+    const Z = LEVEL.music, M = MUSIC.state;
+    if(Z && M.piece && M.piece.name === SND.want){
+      let z = Z[0]; for(const c of Z) if(P.x >= c[0]) z = c;
+      const to = z[2] && z[2].includes(M.sec) ? M.sec : z[1], waiting = M.pending && M.pending.section;
+      if(waiting ? waiting !== to : M.sec !== to) MUSIC.section(to, {at: 'bar', fade: 1.5});
+    }
+    const h = isHidden(); if(h && !SND.hid) SND.sfx('hide'); SND.hid = h;
+  },
 };

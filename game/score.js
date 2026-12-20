@@ -1,0 +1,121 @@
+// ═══ HOMEBOUND 3's music: the instruments, the themes, the pieces ═══
+// Written for the engine's music (engine/music.js, which explains the notation). For now: the two leitmotifs, a few
+// stingers, a title piece, and the Playground's test piece, which builds the way a long instrumental does: one
+// figure going round, instruments joining it, a quiet turn underground, and everything at the view.
+//
+// THE PLAYGROUND PIECE: D major, 7/8 (2+2+3: the beat is an eighth). One piano figure throughout; four bars to a turn
+// of its chords, D, G, Bm, A.
+//   dawn   the piano alone, a pad under it. Goes on by itself to:
+//   walk   + bass, harp; then Barnes's theme on the flute             (ground, ledges)
+//   under  B minor, hushed: harp, cello, glockenspiel                (crawl, hide)
+//   water  + strings, voices on 'oo', Moon's theme on the flute       (pool)
+//   view   everything: horns with Barnes's theme, bells, timpani, voices, then the electric guitar   (the view on)
+
+// ── the instruments ──
+MUSIC.instrument('piano', {sample: 'piano', gain: 0.55, pan: -0.15, release: 0.6, reverb: 0.3});
+MUSIC.instrument('harp', {sample: 'harp', gain: 0.5, pan: 0.35, release: 0.8, reverb: 0.4});
+MUSIC.instrument('strings', {sample: 'strings', gain: 0.32, pan: 0.1, attack: 0.35, release: 1.2, reverb: 0.45});
+MUSIC.instrument('cello', {sample: 'cello', gain: 0.42, pan: -0.25, attack: 0.15, release: 0.8, reverb: 0.35});
+MUSIC.instrument('horn', {sample: 'horn', gain: 0.38, pan: -0.3, attack: 0.06, release: 0.7, reverb: 0.5});
+MUSIC.instrument('flute', {sample: 'flute', gain: 0.36, pan: -0.4, attack: 0.05, release: 0.5, reverb: 0.45});
+MUSIC.instrument('glock', {sample: 'glock', gain: 0.25, pan: 0.45, reverb: 0.5});
+MUSIC.instrument('bells', {sample: 'bells', gain: 0.4, pan: 0.2, reverb: 0.55, damp: false});
+MUSIC.instrument('timpani', {sample: 'timpani', gain: 0.55, reverb: 0.4, damp: false});
+MUSIC.instrument('roll', {sample: 'timpaniroll', gain: 0.4, attack: 1.2, release: 0.3, reverb: 0.4});
+MUSIC.instrument('guitar', {synth: 'pluck', gain: 0.32, pan: 0.3, bright: 0.55, decay: 4, reverb: 0.3});
+MUSIC.instrument('electric', {synth: 'lead', gain: 0.3, pan: 0.25, drive: 5, tone: 3000, vibrato: 16, release: 0.6, reverb: 0.5});
+MUSIC.instrument('voices', {synth: 'choir', gain: 0.26, vowel: 'ah', reverb: 0.6});
+MUSIC.instrument('voicesOo', {synth: 'choir', gain: 0.26, vowel: 'oo', reverb: 0.6});
+MUSIC.instrument('bass', {synth: 'bass', gain: 0.55, reverb: 0.08});
+MUSIC.instrument('pad', {synth: 'pad', gain: 0.35, reverb: 0.5});
+
+// ── the leitmotifs: in scale degrees, so they can be in any key ──
+// Barnes: climbs and comes home, four bars of 7/8 (28 eighths). Over D, G, Bm, A.
+MUSIC.motif('barnes', [[0, 5, 4], [4, 6, 1], [5, 8, 2], [7, 9, 6], [14, 8, 2], [16, 7, 2], [18, 6, 3], [21, 5, 7]]);
+// Moon: lighter, quicker, and left asking (it ends on the second, not the home note). Two bars.
+MUSIC.motif('moon', [[0, 3, 1], [1, 5, 1], [2, 10, 3], [5, 9, 2], [7, 8, 4], [11, 9, 3]]);
+
+// ── stingers: short phrases, played in the key of whatever's playing ──
+MUSIC.stinger('win', {inst: 'bells', notes: [[0, 8, 2], [1, 5, 2], [2, 8, 2], [3, 10, 6, 1]], duck: 0.5});
+MUSIC.stinger('winHorn', {inst: 'horn', notes: [[0, 1, 2, 0.7], [1, 5, 2, 0.75], [2, 8, 6, 0.85]]});
+MUSIC.stinger('hush', {inst: 'glock', notes: [[0, 5, 1, 0.5], [1, 3, 3, 0.4]], octave: 1, duck: 0.3});
+MUSIC.stinger('ripple', {inst: 'harp', notes: [[0, 1, 0.5, 0.6], [0.5, 3, 0.5, 0.6], [1, 5, 0.5, 0.65], [1.5, 8, 3, 0.7]], octave: 1});
+MUSIC.stinger('moon', {inst: 'flute', motif: 'moon', octave: 1, duck: 0.25});
+
+// ── writing helpers ──
+const SC = {
+  // chords as five tones, low to high, for the piano figure to run through
+  D: [50, 57, 62, 64, 66], G: [50, 57, 62, 67, 71], Bm: [47, 54, 59, 61, 62], A: [45, 52, 57, 62, 64],
+  Gr: [43, 50, 55, 57, 59], Em: [40, 47, 52, 54, 55], Fs: [42, 49, 54, 59, 61],
+  // held voicings, for strings and voices
+  V: {D: [66, 69, 74], G: [67, 71, 74], Bm: [66, 71, 74], A: [64, 69, 73], Gr: [67, 71, 74], Em: [67, 71, 76], Fs: [66, 70, 73]},
+  root: {D: 38, G: 43, Bm: 47, A: 45, Gr: 43, Em: 40, Fs: 42},
+};
+// the figure: 2+2+3, up and back; accents on the groups' starts
+function scFigure(chords, up = 12, vel = 0.7, pat = [0, 1, 2, 3, 4, 3, 2]){
+  const n = [];
+  chords.forEach((c, bar) => pat.forEach((i, k) => n.push([bar * 7 + k, SC[c][i] + up, k === 6 ? 2 : 3, (k === 0 || k === 2 || k === 4) ? vel : vel * 0.78])));
+  return n;
+}
+const scHeld = (chords, up = 0, vel = 0.7, len = 7) => chords.flatMap((c, bar) => SC.V[c].map(m => [bar * 7, m + up, len, vel]));
+const scBass = (chords, vel = 0.8) => chords.flatMap((c, bar) => [[bar * 7, SC.root[c], 3.5, vel], [bar * 7 + 4, SC.root[c] + 12, 2.5, vel * 0.75]]);
+const scShift = (notes, by) => notes.map(n => [n[0] + by, ...n.slice(1)]);
+const scTwice = (notes, bars) => [...notes, ...scShift(notes, bars * 7)];
+
+const PG_CH = ['D', 'G', 'Bm', 'A'];
+MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
+  dawn: {bars: 4, next: 'walk', tracks: [
+    {inst: 'piano', notes: scFigure(PG_CH, 12, 0.55)},
+    {inst: 'pad', notes: scHeld(PG_CH, -12, 0.5)},
+  ]},
+  walk: {bars: 8, tracks: [
+    {inst: 'piano', notes: scTwice(scFigure(PG_CH, 12, 0.6), 4)},
+    {inst: 'bass', notes: scTwice(scBass(PG_CH), 4)},
+    {inst: 'harp', notes: scTwice(scFigure(PG_CH, 24, 0.35, [4, 2, 3, 1, 2, 0, 1]), 4)},
+    {inst: 'guitar', notes: scTwice(PG_CH.flatMap((c, b) => [[b * 7 + 2, SC.V[c][0] - 12, 2, 0.5], [b * 7 + 4, SC.V[c][1] - 12, 3, 0.45]]), 4)},
+    {inst: 'flute', notes: MUSIC.theme('barnes', {key: 62, octave: 1, at: 28})},
+  ]},
+  under: {bars: 4, key: 59, mode: 'minor', tracks: [
+    {inst: 'harp', notes: scFigure(['Bm', 'Gr', 'Em', 'Fs'], 12, 0.4)},
+    {inst: 'cello', notes: [[0, 47, 14, 0.6], [14, 40, 7, 0.55], [21, 42, 7, 0.6]]},
+    {inst: 'pad', notes: scHeld(['Bm', 'Gr', 'Em', 'Fs'], -12, 0.35)},
+    {inst: 'glock', notes: [[4, 78, 2, 0.35], [18, 76, 2, 0.3], [25, 73, 3, 0.3]]},
+  ]},
+  water: {bars: 4, tracks: [
+    {inst: 'piano', notes: scFigure(['Gr', 'D', 'Em', 'A'], 12, 0.5)},
+    {inst: 'harp', notes: scFigure(['Gr', 'D', 'Em', 'A'], 24, 0.35, [4, 3, 2, 3, 4, 3, 2])},
+    {inst: 'bass', notes: scBass(['Gr', 'D', 'Em', 'A'], 0.65)},
+    {inst: 'strings', notes: scHeld(['Gr', 'D', 'Em', 'A'], 0, 0.6)},
+    {inst: 'voicesOo', notes: scHeld(['Gr', 'D', 'Em', 'A'], -12, 0.55)},
+    {inst: 'flute', notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7})},
+  ]},
+  view: {bars: 8, tracks: [
+    {inst: 'piano', notes: scTwice(scFigure(PG_CH, 12, 0.65), 4)},
+    {inst: 'harp', notes: scTwice(scFigure(PG_CH, 24, 0.4, [4, 2, 3, 1, 2, 0, 1]), 4)},
+    {inst: 'bass', notes: scTwice(scBass(PG_CH, 0.9), 4)},
+    {inst: 'strings', notes: scTwice(scHeld(PG_CH, 0, 0.75), 4)},
+    {inst: 'voices', notes: scTwice(scHeld(PG_CH, -12, 0.7), 4)},
+    {inst: 'horn', notes: scTwice(MUSIC.theme('barnes', {key: 62, octave: 0}), 4)},
+    {inst: 'electric', notes: MUSIC.theme('barnes', {key: 62, octave: 1, at: 28}).map(n => [n[0], n[1], n[2], 0.75])},
+    {inst: 'bells', notes: scTwice([[0, 74, 7, 0.9], [7, 74, 7, 0.75], [14, 71, 7, 0.8], [21, 69, 7, 0.85]], 4)},
+    {inst: 'timpani', notes: scTwice([[0, 50, 4, 0.9], [14, 47, 4, 0.75], [21, 45, 3, 0.8], [25, 45, 1, 0.6], [26, 45, 1, 0.7]], 4)},
+    {inst: 'roll', notes: [[49, 45, 6.5, 0.7]]},
+  ]},
+}});
+
+// the title: slow, and Moon's theme before anything else (it's his story too)
+MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
+  open: {bars: 8, tracks: [
+    {inst: 'strings', notes: ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A'].flatMap((c, b) => SC.V[c].map(m => [b * 4, m - 12, 4, 0.55]))},
+    {inst: 'cello', notes: ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A'].map((c, b) => [b * 4, SC.root[c] + 12, 4, 0.5])},
+    {inst: 'bells', notes: [[0, 74, 4, 0.7], [8, 71, 4, 0.55], [16, 74, 4, 0.7], [24, 69, 4, 0.6]]},
+    {inst: 'piano', notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 16, speed: 2})},
+    {inst: 'voicesOo', notes: [[16, 62, 16, 0.4], [16, 66, 16, 0.35]]},
+  ]},
+}});
+
+// ── the levels' cues: where in a level each section belongs (game/sound.js follows them) ──
+// [from x, section, sections that may go on playing there]
+PG.music = [[0, 'walk', ['dawn']], [440, 'under'], [790, 'water'], [1220, 'view']];
+// sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
+const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon']};

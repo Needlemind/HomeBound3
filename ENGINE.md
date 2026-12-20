@@ -18,8 +18,10 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 
 - **No build step and no libraries.** `index.html` loads plain `<script>` files in a fixed order: `engine/` first,
   then `game/`. They share globals, so the order matters.
-- **No asset files.** Every sprite, background and sound is made in code. Backgrounds and terrain are painted once
-  per level into offscreen canvases (`build()` in a level's `LEVELS` entry), then copied to the screen.
+- **No asset files, but the orchestra.** Every sprite, background and sound effect is made in code. Backgrounds and
+  terrain are painted once per level into offscreen canvases (`build()` in a level's `LEVELS` entry), then copied to
+  the screen. The one exception is the music's recorded instruments (`samples/`, about 3MB), which are packed as
+  `.js` files so the game still runs straight from the files on disk, with no server.
 - **320×200, scaled up with crisp pixels** (`VW`, `VH`, `SCALE` in `engine/core.js`). Text is a built-in pixel font
   (`px`, `pxc`, `pxs`, `textW`).
 - **60 frames a second, one loop**: `loop()` → `update()` → `draw()`. Time is counted in frames (`frame`).
@@ -46,11 +48,13 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `vistas.js` | Views: stand still on a spot and the camera drifts out, bars close in, the music ducks. Each spot can carry `lines`; HB3 shows no story text, so its spots carry none (`lines: []`) |
 | `menus.js` | Password screen and list, pause menu, the level select (with test starts), menu headings |
 | `bridges.js` | Scenes between levels |
+| `music.js` | **The music** (`MUSIC`): instruments, recorded and made, pieces in sections, changes on the beat or bar, stingers, leitmotifs. See The music, below |
 
 ### `game/`
 | File | What it is |
 |---|---|
-| `sound.js` | `SND`, **silent for now**: every call the engine makes is answered and nothing plays (see Still open) |
+| `sound.js` | `SND`, answered by the music: a level's song, its sections following him through the level (`LEVEL.music`), stingers for effects the score names. Other sound effects and rain are still silent |
+| `score.js` | **The score**: the instruments, Barnes's and Moon's themes, the stingers, the title piece and the Playground's test piece, and where in the Playground each section plays |
 | `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Painted in tiles (`pgPaint`). Placeholder colours until the Visual Dictionary |
 | `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
 
@@ -86,6 +90,40 @@ What the engine needs from the game: `LEVELS` with one level or more, `GAME.draw
 
 Key globals: `P` (the player), `K` (keys held), `LEVEL`, `CUR` (its `LEVELS` entry), `lv`, `mode`, `paused`,
 `gameover`, `win`, `frame`, `camX`/`camY`.
+
+## The music
+
+Scott's brief (2026-12-20): sweeping and cinematic, leaving the Amiga behind; nearest inspiration *Tubular Bells II*.
+His choices: a **hybrid** sound (recorded orchestra and made instruments together), and music that **changes on the
+beat**, with **stingers** and **leitmotifs**. Not intensity layers.
+
+**Instruments.** Recorded: piano, harp, violins, cello, horns, flute, glockenspiel, tubular bells, timpani (struck and
+rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (made by `tools/samples.py`). A few notes
+of each are recorded; the rest are repitched from the nearest, and held notes loop. Made in code: a plucked string
+(acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain, voices on *ah* or *oo*, a
+bass, a pad. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
+
+**Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
+velocity]`. The game asks for a section; it changes **on the next bar line** (or beat, or the section's end) and the
+notes still sounding fade, not cut. **Stingers** are short phrases written in scale degrees, so they play in the key
+of whatever's playing, on its next beat. **Leitmotifs** are themes in degrees too: `MUSIC.theme('barnes', {key,
+mode})` gives the notes in any key, for any track; a stinger can quote one. The header of `engine/music.js` has the
+full notation.
+
+**Time** is the audio clock's, not the frames': notes are queued 0.2s ahead, so a slow frame never makes the music
+stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
+at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
+
+**The Playground test piece** (`game/score.js`): D major, 7/8, one piano figure throughout. *dawn* (the piano alone)
+grows into *walk* (bass, harp, guitar, then Barnes's theme on the flute) on the ground and ledges; *under* (B minor,
+hushed) in the crawlway and the hollow, a glockenspiel stinger when he hides; *water* (strings, voices, Moon's
+theme) in the pool, a harp ripple when he goes in; *view* (horns with Barnes's theme, bells, timpani, voices, then the
+electric guitar) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
+engine, not the game's music.
+
+**Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
+Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but
+they ask to be credited, and the game's credits should name them.
 
 ## Changed since the copy
 
@@ -123,7 +161,8 @@ is where HB2's slow levels spent their time (the Lost City's glow, the Garden's 
 
 Borrow from there when a level needs it; never copy HB2's `game/` whole.
 - **The sound**: the synthesiser and sequencer (`game/audio.js`), the songs (`game/score.js`). HB3 wants a
-  sweeping, cinematic sound, not the Amiga's.
+  sweeping, cinematic sound, not the Amiga's, and has its own (`engine/music.js`). HB2's sound effects are the
+  place to start when HB3's are made.
 - **The level kit** (`game/kit.js`): shoals, weed to hide in, footsteps by ground, spouts, stones and sockets, the
   seal and seesaw puzzles. Patterns worth taking one at a time, when a level needs one.
 - **The play log** (`game/telemetry.js`, `tools/sheet-logger.gs`): anonymous play times to a Google Sheet. Bring it
@@ -142,7 +181,8 @@ The order of work after this (from the engine breakdown, 2026-12-20):
 3. **The screen: keep 320×200 or grow it.** Open (Scott's: HB3 should feel like an evolution while the code stays
    efficient). A larger canvas touches every piece of art and the menus; depth already reaches past pixel art
    (Bible Rule #7) without it.
-4. **The sound.** Open (Scott's: sweeping and cinematic). A new `SND` replaces `game/sound.js` with the same names.
+4. **The sound.** The music engine is in (The music, below). Still to do: the real themes and each level's music,
+   sound effects (silent but for the stingers), rain.
 5. **The gold helmet** (bible section 3): the helmet's colours in `hero.js`'s palette.
 6. **Pickups and score**: the engine still keeps `orbs`, `score`, `unlocked` and `nagAt`, HOMEBOUND 1's. Take them out
    once nothing needs them.
@@ -166,5 +206,10 @@ The order of work after this (from the engine breakdown, 2026-12-20):
 - `terrain.js`: tiled terrain: the Playground in tiles the same picture as painted whole at 300 camera places; a level
   bigger than the Lost City walked and climbed through, its tiles under the limit and every frame under 16.7ms.
   Run it after any change to `engine/terrain.js`. Passing: every line `PASS`.
+
+- `music.js`: the music. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
+  changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; the piece builds. In the game:
+  the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
+  listen to. Run it after any change to the music or the score. Passing: every line `PASS`, the last `[]`.
 
 Screenshots and traces go to `tests/out/`, which git ignores.

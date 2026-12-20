@@ -1,0 +1,90 @@
+// The music test: loads the game in headless Chromium and checks the music engine (engine/music.js) and the score
+// (game/score.js). Offline, it plays the Playground piece through every section with stingers, and checks: every
+// recorded instrument loads; changes of section land on bar lines; stingers start on a beat, in the key of what's
+// playing; a leitmotif comes out right in any key; nothing clips or clicks; the piece builds. In the game, it walks
+// him through the Playground and checks the music follows: the section for each stretch, a stinger for hiding.
+// Writes tests/out/music.wav (the offline render) to listen to.
+//   node tests/music.js       Passing: every line PASS, last line [] (no page errors).
+const path = require('path'), fs = require('fs');
+const { chromium } = require('playwright');
+const PAGE = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
+const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PASS' : 'FAIL', ...info }));
+
+(async () => {
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const p = await b.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e.message)));
+  await p.addInitScript(() => { window.requestAnimationFrame = () => 0; });
+  await p.goto(PAGE); await p.waitForTimeout(300);
+
+  // ── the samples ──
+  const S = await p.evaluate(async () => {
+    const names = [...new Set(Object.values(MUSIC.instruments).filter(I => I.sample).map(I => I.sample))], r = {};
+    for (const n of names){ const notes = await MUSIC.loadSample(n);
+      r[n] = { notes: notes.length, loopsOk: notes.every(q => q.ls == null || (q.ls < q.le && q.le <= q.buf.duration)) }; }
+    return r;
+  });
+  check('samples', Object.values(S).every(s => s.notes > 0 && s.loopsOk), S);
+
+  // ── leitmotifs in any key: Barnes's theme in D major, and in A minor ──
+  const T = await p.evaluate(() => ({ D: MUSIC.theme('barnes', { key: 62 }).map(n => n[1]), Am: MUSIC.theme('barnes', { key: 57, mode: 'minor' }).map(n => n[1]) }));
+  check('motifs', T.D.join() === '69,71,74,76,74,73,71,69' && T.Am.join() === '64,65,69,71,69,67,65,64', T);
+
+  // ── the piece, offline: every section, a stinger in each ──
+  const R = await p.evaluate(async () => {
+    MUSIC.state.log = []; const B = 7 * 60 / 216, SEC = 66;
+    const buf = await MUSIC.render(SEC, [[0, () => MUSIC.play('playground', { at: 'now' })],
+      [B * 12 + 0.3, () => MUSIC.section('under')], [B * 14.5, () => MUSIC.sting('hush')],
+      [B * 17 + 0.5, () => MUSIC.section('water')], [B * 19.2, () => MUSIC.sting('ripple')],
+      [B * 22 + 0.1, () => MUSIC.section('view')], [B * 24.3, () => MUSIC.sting('moon')],
+      [B * 30.6, () => { MUSIC.sting('win'); MUSIC.sting('winHorn'); }]]);
+    const L = buf.getChannelData(0), Rr = buf.getChannelData(1), sr = buf.sampleRate, log = MUSIC.state.log;
+    MUSIC.state.log = null;
+    // loudness a second at a time; clicks: a sample far off the line its neighbours make
+    let pk = 0, clicks = 0; const rms = [];
+    for (let s = 0; s < SEC; s++){ let a = 0; for (let i = s * sr; i < (s + 1) * sr && i < L.length; i++){ a += L[i] * L[i] + Rr[i] * Rr[i]; pk = Math.max(pk, Math.abs(L[i]), Math.abs(Rr[i])); } rms.push(10 * Math.log10(a / (2 * sr) + 1e-12)); }
+    for (const d of [L, Rr]){ let loc = 0; const w = 441, dd = i => Math.abs(d[i + 1] - 2 * d[i] + d[i - 1]);
+      for (let i = 1; i <= w; i++) loc += dd(i);
+      for (let i = w + 1; i < d.length - w - 1; i++){ loc += dd(i + w) - dd(i - w); if (dd(i) > 25 * (loc / (2 * w + 1) + 1e-4)) clicks++; } }
+    // a WAV, to listen to
+    const n = L.length, ab = new ArrayBuffer(44 + n * 4), dv = new DataView(ab), W = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    W(0, 'RIFF'); dv.setUint32(4, 36 + n * 4, true); W(8, 'WAVE'); W(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); W(36, 'data'); dv.setUint32(40, n * 4, true);
+    for (let i = 0; i < n; i++){ dv.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true); dv.setInt16(46 + i * 4, Math.max(-1, Math.min(1, Rr[i])) * 32767, true); }
+    const u = new Uint8Array(ab); let str = ''; for (let i = 0; i < u.length; i += 32768) str += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+    const P = MUSIC.pieces.playground, sc = (k, mode) => MUSIC.MODES[mode].map(x => (k + x) % 12);
+    const notes = log.filter(e => e.m != null && !e.sting), start = notes[0].t;
+    const stings = log.filter(e => e.sting).map(e => { const at = notes.filter(q => q.t <= e.beatT + 1e-6).pop(), S = P.sections[at.sec];
+      return { sting: e.sting, m: e.m, sec: at.sec, inKey: sc(S.key ?? P.key, S.mode || P.mode).includes(e.m % 12), onBeat: Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1) < 1e-3 || Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1 - 1) < 1e-3 }; });
+    return { wav: btoa(str), pk, clicks, rms: rms.map(x => +x.toFixed(1)), start, bar: B,
+      changes: log.filter(e => e.change).map(e => ({ sec: e.sec, bars: +((e.t - start) / B).toFixed(4) })), stings };
+  });
+  fs.writeFileSync(path.join(OUT, 'music.wav'), Buffer.from(R.wav, 'base64'));
+  check('transitionsOnBars', R.changes.length === 3 && R.changes.every(c => Math.abs(c.bars - Math.round(c.bars)) < 1e-3), { changes: R.changes });
+  check('stingersInKeyOnBeat', R.stings.length > 0 && R.stings.every(s => s.inKey && s.onBeat),
+    { stingers: [...new Set(R.stings.map(s => s.sting + ' in ' + s.sec))], wrong: R.stings.filter(s => !s.inKey || !s.onBeat) });
+  const avg = (a, b) => R.rms.slice(a, b).reduce((x, y) => x + y, 0) / (b - a);
+  const dawn = avg(1, 7), view = avg(46, 58);
+  check('noClipsOrClicks', R.pk < 1 && R.clicks === 0, { peak: +R.pk.toFixed(3), clicks: R.clicks });
+  check('builds', view > dawn + 6, { dawnDb: +dawn.toFixed(1), viewDb: +view.toFixed(1) });
+
+  // ── in the game: the music follows him through the Playground ──
+  const G = await p.evaluate(async () => {
+    localStorage.clear(); SND.start(); beginLevel(0);
+    await new Promise(r => setTimeout(r, 300));          // (the audio clock running)
+    const run = (keys, n) => { for (let t = 0; t < n; t++){ for (const k in K) K[k] = false; for (const k of keys) K[k] = true; update(); } };
+    const want = () => { const M = MUSIC.state; return M.pending && M.pending.section || M.sec; };
+    const at = (x, y) => { P.x = x; P.y = y; P.vx = P.vy = 0; run([], 5); return want(); };
+    const out = { song: MUSIC.state.piece && MUSIC.state.piece.name, running: MUSIC.context.state };
+    out.ground = at(40, 270); out.crawl = at(500, 280); out.hollow = at(722, 270);
+    const before = MUSIC.state.stings.length; run(['ArrowDown'], 10); out.hushQueued = MUSIC.state.stings.some(s => s.name === 'hush') || MUSIC.state.stings.length > before;
+    run([], 5); out.pool = at(900, 300); out.view = at(1300, 270); out.back = at(100, 270);
+    return out;
+  });
+  check('followsHim', G.song === 'playground' && G.ground !== 'under' && G.crawl === 'under' && G.hollow === 'under' && G.hushQueued
+    && G.pool === 'water' && G.view === 'view' && (G.back === 'walk' || G.back === 'dawn'), G);
+
+  console.log(JSON.stringify(errs));
+  await b.close();
+})();

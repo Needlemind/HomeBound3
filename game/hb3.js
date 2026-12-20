@@ -12,6 +12,7 @@ Object.assign(GAME, {
   titleSong: 'title',
   testPlay: true,                          // while the game is being made: T on the title opens every level
   vistaHint: 'STAND STILL A MOMENT TO TAKE IN THE VIEW',
+  tick(){ SND.cue(); },                    // the music follows him (game/sound.js)
   goal(){
     const ex = LEVEL.exit;
     if(ov(P.x, P.y, P.w, P.h, ex.x - 9, ex.y - 16, 18, 16)){
