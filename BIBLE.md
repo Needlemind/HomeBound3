@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-19 (doc rev 3456).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-19 (doc rev 3457).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -83,7 +83,7 @@ The HOMEBOUND morals, game-by-game:
 | Barnes | Protagonist | The main character for the whole game series, he has become linked with the ancient space jelly species. In this game he is going through the arc of father, learning to give his son the freedom he requires whilst also remaining responsible for him. |
 | Moon | Co-Protagonist | The small, orange coloured space-jelly, son of Jelly (star of HB2), who is compelled to visit this planet, enticed by Immortal, and suffers terrible things. |
 | Immortal | Victim (rescue the princess!) | Many hundreds of thousands of years old, crusty, slightly cantankerous but ultimately very grateful for being rescued. She has been trapped on this weird world for several millennia. Moon is the first jelly to respond (or even hear) her call for help. |
-| The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to get her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. |
+| The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to give her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. |
 
 ## 9. The Three Act Structure
 

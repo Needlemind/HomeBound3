@@ -145,3 +145,8 @@ planet's mind when she leaves; enemies must come from plants, rocks and weather.
 
 Settled (Scott, 2026-12-19): the mirror is deliberate. The planet holds Immortal as Barnes could hold Moon; never pointed out.
 Open: the planet's fate once she leaves.
+
+Settled (Scott, 2026-12-20): triumph, not sadness. The planet keeps its intelligence; "the planet (as child) has
+learned to let the parent go and stand on its own." Claude's reading: Immortal is a parent-figure to two children,
+Moon and the planet; both let her go. Proposed: the planet's letting go is shown in its wind, which pushed them all
+game and at the end lifts them.
