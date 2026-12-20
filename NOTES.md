@@ -188,3 +188,13 @@ act 3, firing on all cylinders, so the player thinks this is it; then the confro
 planet, Moon pulled away (his final temptation); then the ending. Child to teen: size is the key break.
 Raised: Moon comes to Barnes in the frozen forest while still under the call, and later chooses him freely. Make the
 two different: the first from need (Barnes hurt), the second from freedom (no pull, no danger).
+
+## Interview: Jelly (2026-12-20)
+
+Scott's answers, round 1: Jelly appears as a vision (Obi-Wan Kenobi-style ghost-visitor), just visible for a moment
+or two, then gone. To Barnes in his hour of need, in darkness, utterly alone; to Moon in his first independent
+level. Played visually the same (or obviously meant to be). New players see a jelly; returning players may see who.
+"It's a cut scene, brief, sad, music selling the emotion." "Nothing sad between her and Barnes."
+Raised: "sad" against "nothing sad between them"; a cut scene against played-not-watched (could the player keep
+control?); does she do anything (help, point) or only appear?; Barnes's vision placed in the frozen forest just
+before Moon finds him; still open: why she stayed behind, and whether Immortal's call echoes her.
