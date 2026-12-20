@@ -57,22 +57,36 @@ const F={
   '-':'000,000,111,000,000',    '!':'010,010,010,000,010', '?':'0110,1001,0010,0000,0010', "'":'1,1,0,0,0',
   '.':'000,000,000,000,010',    ':':'0,1,0,1,0',  ',':'00,00,00,01,10',
 };
+// each letter parsed once: its width, and its lit pixels as runs [x, y, length] along each row
+const GLYPH={};
+function glyph(ch){
+  const g=GLYPH[ch]; if(g) return g;
+  const rows=(F[ch]||F[' ']).split(','), runs=[], cells=[];
+  rows.forEach((r,ry)=>{ for(let rx=0;rx<r.length;rx++) if(r[rx]==='1'){ cells.push([rx,ry]);
+    if(rx>0&&r[rx-1]==='1') runs[runs.length-1][2]++; else runs.push([rx,ry,1]); } });
+  return GLYPH[ch]={w:rows[0].length, rows, runs, cells};
+}
+// on whole pixels a run is one rectangle; off them (a letter sliding in), pixel by pixel as ever, so the edges blend the same
 function px(text, x, y, col) {
   ctx.fillStyle = col||'#fff';
+  const whole=Number.isInteger(x)&&Number.isInteger(y);
   for (const ch of text.toUpperCase()) {
-    const rows = (F[ch]||F[' ']).split(',');
-    rows.forEach((r,ry)=>{ for(let rx=0;rx<r.length;rx++) if(r[rx]==='1') ctx.fillRect(x+rx,y+ry,1,1); });
-    x += rows[0].length+1;
+    const g=glyph(ch);
+    if(whole) for(const [rx,ry,n] of g.runs) ctx.fillRect(x+rx,y+ry,n,1);
+    else for(const [rx,ry] of g.cells) ctx.fillRect(x+rx,y+ry,1,1);
+    x += g.w+1;
   }
 }
-const textW = t => [...t.toUpperCase()].reduce((w,ch)=>w+(F[ch]||F[' ']).split(',')[0].length+1,0)-1;
+const textW = t => [...t.toUpperCase()].reduce((w,ch)=>w+glyph(ch).w+1,0)-1;
 const pxc = (t,y,col) => px(t, (VW-textW(t))>>1, y, col);
 // scaled pixel text with a per-row colour gradient
 function pxs(text,x,y,s,cols){
+  const whole=Number.isInteger(x)&&Number.isInteger(y)&&Number.isInteger(s);
   for(const ch of text.toUpperCase()){
-    const rows=(F[ch]||F[' ']).split(',');
-    rows.forEach((r,ry)=>{ ctx.fillStyle=cols[ry]; for(let rx=0;rx<r.length;rx++) if(r[rx]==='1') ctx.fillRect(x+rx*s,y+ry*s,s,s); });
-    x+=(rows[0].length+1)*s;
+    const g=glyph(ch);
+    if(whole) for(const [rx,ry,n] of g.runs){ ctx.fillStyle=cols[ry]; ctx.fillRect(x+rx*s,y+ry*s,n*s,s); }
+    else for(const [rx,ry] of g.cells){ ctx.fillStyle=cols[ry]; ctx.fillRect(x+rx*s,y+ry*s,s,s); }
+    x+=(g.w+1)*s;
   }
 }
 
@@ -266,13 +280,26 @@ function draw(){
 }
 
 // ── Main loop ─────────────────────────────
-let acc=0, prevT=0;
+// A display never hands over exactly 16.667ms: its clock is rounded (to 1ms in some browsers, 0.1ms in others), it
+// jitters, and it runs a hair off 60 (59.94, 60.05). Counted as given, a quarter of refreshes brought no update (the
+// picture held: a stutter) and the next brought two (a jump). So a refresh within FRAME_SNAP of a 60th of a second
+// counts as exactly one, and within 1ms of a 120th as exactly half: on those displays every update gets its own refresh, and
+// the game runs at the display's pace (a 59.94 Hz screen plays a thousandth slower, unseen). Anything else (144 Hz,
+// 50, 30) is counted as it comes. Nothing is drawn unless something was updated since the last draw.
+const FRAME_SNAP=3;                                 // (ms: wide enough for a jittery clock, short of 50 Hz and 75 Hz, 3.3ms off)
+let acc=0, prevT=0, drewAt=-1, steps=0;
 function loop(now){
   requestAnimationFrame(loop);
   if(!prevT){prevT=now;return;}
-  acc+=now-prevT; prevT=now;
-  if(acc>FRAME_MS*4) acc=FRAME_MS;
-  while(acc>=FRAME_MS){update();acc-=FRAME_MS;}
+  let dt=now-prevT; prevT=now;
+  if(Math.abs(dt-FRAME_MS)<FRAME_SNAP) dt=FRAME_MS;
+  else if(Math.abs(dt-FRAME_MS/2)<1) dt=FRAME_MS/2;   // (1ms: short of 144 Hz, 1.4ms off)
+  acc+=dt;
+  if(acc>FRAME_MS*4) acc=FRAME_MS;                 // (back from a hidden tab, or a long stall: no catching up)
+  while(acc>=FRAME_MS-1e-6){update();steps++;acc-=FRAME_MS;}
+  if(acc<0) acc=0;
+  if(steps===drewAt) return;                        // nothing new to show
+  drewAt=steps;
   // start every frame from a clean slate, so one drawing error can never leave the screen shifted or smeared
   ctx.setTransform(SCALE,0,0,SCALE,0,0); ctx.globalAlpha=1; ctx.setLineDash([]);
   try{ draw(); } catch(err){ console.error(err); }

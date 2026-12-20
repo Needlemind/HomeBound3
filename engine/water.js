@@ -32,9 +32,14 @@ function drawWaterFront(cx,cy){
       ctx.fillStyle=`rgba(${r},${g},${b},${(f*0.55).toFixed(2)})`; ctx.fillRect(Math.round(sx-w/2+ox),wy+y,w,1); } }
   if(W.front) W.front(cx,cy,x0,x1,wy);              // light and life in the water
   const SX=LEVEL.surfX;                              // (spans where the surface is open: a cave's air pockets; unset, everywhere)
-  for(let x=0;x<VW;x++){ if(SX&&!SX.some(([a,b])=>x+cx>=a&&x+cx<b)) continue;
+  // (pixels of one colour and height side by side go as one rectangle: the same picture, a tenth of the calls)
+  let rx=-1, rn=0, rc='', ry=0;
+  const flush=()=>{ if(rn){ ctx.fillStyle=rc; ctx.fillRect(rx,ry,rn,1); rn=0; } };
+  for(let x=0;x<VW;x++){ if(SX&&!SX.some(([a,b])=>x+cx>=a&&x+cx<b)){ flush(); continue; }
     const s=Math.sin((x+cx)*0.15+frame*0.05)+Math.sin((x+cx)*0.07-frame*0.03);
-    ctx.fillStyle=s>1.2?W.surf[0]:s>0.2?W.surf[1]:W.surf[2]; ctx.fillRect(x,wy+(s>1.4?-1:0),1,1); }
+    const col=s>1.2?W.surf[0]:s>0.2?W.surf[1]:W.surf[2], y=wy+(s>1.4?-1:0);
+    if(rn&&col===rc&&y===ry&&x===rx+rn) rn++; else { flush(); rx=x; rn=1; rc=col; ry=y; } }
+  flush();
   if(LEVEL.waterBubbles) for(let k=0;k<10;k++){ const bx=LEVEL.waterX[0]+20+((k*53)%180)-cx, by=wy+VH-((frame*0.4+k*37)%(VH));   // bubbles rising from the deep
     if(by>wy+2){ ctx.fillStyle=k&1?'#8adfff':'#4a8ab8'; ctx.fillRect(Math.round(bx+Math.sin(frame*0.05+k)*2),Math.round(by),1,1); } }
   ctx.restore();
