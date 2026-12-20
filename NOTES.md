@@ -158,3 +158,11 @@ Raised: order. The planet must see Barnes let Moon go before it releases Immorta
 moment (Barnes lets out the string, Moon flies higher, the tendrils loosen in step).
 
 Settled (Scott, 2026-12-20): the kite is the moment the planet witnesses. Three releases in order.
+
+## Interview: Moon's growth arc (2026-12-20)
+
+Scott's answers, round 1: three stages (baby, child, teenager); Immortal's call accelerates his ageing; the first
+break: "Frustration and the pull of Immortal cause him to run away."
+Raised: running away suits a child or teen more than a baby; it could be the turn into act 2 (their own paths,
+Moon's levels, Barnes and Moon apart at the final level's start); what frustrates him (Barnes holding him back?);
+the chase must not become an escort or rescue mission.

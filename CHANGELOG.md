@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | Moon grows in three stages (baby, child, teenager). Immortal's call drives it: his ageing is accelerated. The first break: frustration and Immortal's pull make him run away. | Scott's |
 | 2026-12-20 | Bible section 9, End: rewritten with the tendrils, the kite as the moment the planet lets go, and the planet keeping its mind. | Scott's, written in by Claude at his request |
 | 2026-12-20 | The kite is the moment the planet witnesses: as Barnes lets out the string and Moon climbs, the tendrils loosen. Three releases in order: Barnes lets Moon fly; the planet lets Immortal go; Immortal lets Moon go and he chooses Barnes. | Scott's |
 | 2026-12-20 | Not the wind. Immortal is bound to the planet by dark tendrils. Witnessing Barnes be a good parent to Moon (letting him grow independently), the planet learns it's OK to let go: a visual, visceral release. All told without dialogue; broad brush. | Scott's |
