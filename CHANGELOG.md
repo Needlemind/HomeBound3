@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | Jelly: nothing said between them ("sad" was a typo). A brief scene, little for the player to do, so the emotion lands. She only floats there, a vision of love: a comfort, not a confidant. The final level opens entirely black, Barnes and the vision; as he comes round, light fills the gaps and she fades. Lore, never shown: she stayed behind because it is her time to breed and ascend; she will become a Watcher. Immortal's call is completely distinct from Jelly. | Scott's |
 | 2026-12-20 | Jelly is a presence: a ghost-visitor (Obi-Wan Kenobi style), seen for a moment or two, then gone. To Barnes in his hour of need, in darkness, utterly alone; to Moon in his first independent level. The two visions look the same, or obviously meant to. To new players just a jelly; to returning players, her. A brief cut scene, music selling the emotion; nothing sad between her and Barnes; subtle, not heavy-handed. | Scott's |
 | 2026-12-20 | Moon's arc added to the bible under Moon in the Character List: his answers as Decided, Claude's two ideas as Proposed. | Scott's, written in by Claude at his request |
 | 2026-12-20 | Moon defends Barnes his own way, not Jelly's. Act 3 opens with their reunion; together for the rest of act 3, firing on all cylinders, until the confrontation with Immortal and the planet pulls Moon away (his final temptation); then the ending. Child to teenager breaks on size. | Scott's |

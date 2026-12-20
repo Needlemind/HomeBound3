@@ -198,3 +198,10 @@ level. Played visually the same (or obviously meant to be). New players see a je
 Raised: "sad" against "nothing sad between them"; a cut scene against played-not-watched (could the player keep
 control?); does she do anything (help, point) or only appear?; Barnes's vision placed in the frozen forest just
 before Moon finds him; still open: why she stayed behind, and whether Immortal's call echoes her.
+
+Scott's answers, round 2: "nothing said between them" (typo for "sad"). A brief scene with little to do, so the
+emotion lands. She floats: "a comfort, not a confidant." The frozen forest opens entirely black, Barnes and the
+vision; as he comes round, light fills the gaps as she fades. Lore, unseen: she stayed to breed and ascend; she
+will become a Watcher. Immortal's call is completely distinct from Jelly ("there's more to them than being
+intergalactic mothers"). Retired: Claude's idea that Immortal's call echoes Jelly.
+Raised: Moon's vision should open the same way (black, light filling as she fades) to make the two visibly one.
