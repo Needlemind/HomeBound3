@@ -166,3 +166,11 @@ break: "Frustration and the pull of Immortal cause him to run away."
 Raised: running away suits a child or teen more than a baby; it could be the turn into act 2 (their own paths,
 Moon's levels, Barnes and Moon apart at the final level's start); what frustrates him (Barnes holding him back?);
 the chase must not become an escort or rescue mission.
+
+Scott's answers, round 2: level 1 opens with a little runaway, easily found; the end of act 1 runaway takes him
+beyond Barnes's reach, "oh it's just Moon being Moon again" but far worse; Barnes panics. Moon's frustration: not
+big or experienced enough to really help Barnes, hating being "just along for the ride"; this feeds Immortal's
+call. Early Moon can't chute; he prods the native plants and they snap at him and Barnes.
+Claude's reading: Moon wants to carry Barnes; the kite is his wish come true. Proposed: small runaways repeat
+through act 1, each a little further, so the player learns to shrug; prodding stops working because the plants
+learn (the planet is learning too).

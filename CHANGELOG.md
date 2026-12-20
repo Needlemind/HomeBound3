@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | Moon's running away: the first level opens with a little runaway (briefly out of view, easily found); at the end of act 1 he goes beyond Barnes's reach, feeling like "Moon being Moon again" but far worse, and Barnes panics. Moon's frustration: not big or experienced enough to really help Barnes, hating being along for the ride (feeding Immortal's call). Early Moon can't chute; he prods the native plants, which snap at him and Barnes. | Scott's |
 | 2026-12-20 | Moon grows in three stages (baby, child, teenager). Immortal's call drives it: his ageing is accelerated. The first break: frustration and Immortal's pull make him run away. | Scott's |
 | 2026-12-20 | Bible section 9, End: rewritten with the tendrils, the kite as the moment the planet lets go, and the planet keeping its mind. | Scott's, written in by Claude at his request |
 | 2026-12-20 | The kite is the moment the planet witnesses: as Barnes lets out the string and Moon climbs, the tendrils loosen. Three releases in order: Barnes lets Moon fly; the planet lets Immortal go; Immortal lets Moon go and he chooses Barnes. | Scott's |
