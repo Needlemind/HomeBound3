@@ -174,3 +174,11 @@ call. Early Moon can't chute; he prods the native plants and they snap at him an
 Claude's reading: Moon wants to carry Barnes; the kite is his wish come true. Proposed: small runaways repeat
 through act 1, each a little further, so the player learns to shrug; prodding stops working because the plants
 learn (the planet is learning too).
+
+Scott's answers, round 3: three runaways, the third the one he doesn't come back from. Child Moon: hops first;
+climbing and glowing are good skills too; different from Jelly matters. Teenage Moon: too big for the backpack;
+follows Barnes and defends him, as Jelly did.
+Moon's stages so far: baby (rides the pack; prods plants, they snap; can't chute) / child (hops, then climbing and
+glow) / teenager (off the pack; follows and defends; flight, up to the kite).
+Raised: defending "as his mother used to" against "different to Jelly"; the act 3 reunion and the split before
+the final level; the order of the child's three skills.
