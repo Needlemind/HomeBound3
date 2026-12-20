@@ -156,3 +156,5 @@ good parent to Moon, letting him grow independently, the planet learns it's OK t
 release. Told without dialogue, broad brush ("I'm not creating Shakespeare here").
 Raised: order. The planet must see Barnes let Moon go before it releases Immortal. Proposed: the kite is that
 moment (Barnes lets out the string, Moon flies higher, the tendrils loosen in step).
+
+Settled (Scott, 2026-12-20): the kite is the moment the planet witnesses. Three releases in order.

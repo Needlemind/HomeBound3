@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | The kite is the moment the planet witnesses: as Barnes lets out the string and Moon climbs, the tendrils loosen. Three releases in order: Barnes lets Moon fly; the planet lets Immortal go; Immortal lets Moon go and he chooses Barnes. | Scott's |
 | 2026-12-20 | Not the wind. Immortal is bound to the planet by dark tendrils. Witnessing Barnes be a good parent to Moon (letting him grow independently), the planet learns it's OK to let go: a visual, visceral release. All told without dialogue; broad brush. | Scott's |
 | 2026-12-20 | The ending is triumph, not sadness. The planet keeps its intelligence: as a child, it learns to let its parent (Immortal) go and stand on its own. Bible typo: "give her up". | Scott's |
 | 2026-12-19 | The planet holding Immortal mirrors a parent holding a child: deliberate, shown quietly, never pointed out. | Scott's |
