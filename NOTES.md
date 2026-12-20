@@ -205,3 +205,11 @@ vision; as he comes round, light fills the gaps as she fades. Lore, unseen: she 
 will become a Watcher. Immortal's call is completely distinct from Jelly ("there's more to them than being
 intergalactic mothers"). Retired: Claude's idea that Immortal's call echoes Jelly.
 Raised: Moon's vision should open the same way (black, light filling as she fades) to make the two visibly one.
+
+## Interview: the rules of failure (2026-12-20)
+
+Scott's answers, round 1: knockback, not death; inventive ways it plays out, but Barnes never "dies". Together,
+Moon always comes back to Barnes. Moon on his own: his speed temporarily reduced. No resets. No air-loss levels.
+Raised: falls (every fall must land somewhere he can climb back from; no bottomless pits); a cap on ground lost to
+one knockback or fall; checkpoints become save points and test jumps only, never respawns; every knockback as the
+planet shoving the invader away (push and pull).
