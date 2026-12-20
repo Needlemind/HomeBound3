@@ -12,8 +12,10 @@ MEASURING.md.
   and typing before it. Scott's thinking between messages counts; a session left open overnight doesn't.
 - **Area**: `story`, `engine`, `music`, `art`, `levels`, `testing`, `measuring`, `release`, `planning` (MEASURING.md).
   A sitting that mixed two goes under the one that took most of it.
-- **Not counted**: time spent outside a session, such as Scott writing in the bible's Claude Doc by hand or playing
-  the game on his own. Add it as a row with Session `Scott` and your own estimate, if you want it in the totals.
+- **Scott's own time** (outside any session: writing in the bible's Claude Doc by hand, playing the game, thinking it
+  through on paper) goes in as rows with Session `Scott`, from his own estimate (Scott's, 2026-12-20). Worked is
+  left as `-` if he doesn't give times. He tells Claude at the start or end of a session ("45 minutes in the doc
+  last night") and Claude adds the row. The report shows measured time and Scott's estimates apart, then the total.
 - Two sessions running at once are each counted: this is the project's work, not anyone's clock.
 
 ## The log

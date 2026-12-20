@@ -8,7 +8,7 @@ levels and code), and **the play** (what players do). One report brings them tog
 
 | Measure | Kept in | Written by | When |
 |---|---|---|---|
-| Time spent | `TIMELOG.md` | Claude, from the session's own record | Each session's last commit of the day |
+| Time spent | `TIMELOG.md` | Claude, from the session's own record; Scott's own time from his estimate | Each session's last commit of the day |
 | Decisions | `CHANGELOG.md` | Claude, in Scott's words | As each is made |
 | Bugs | `BUGS.md` | Claude | In the same commit as the fix |
 | What players do | The play log (`game/telemetry.js`), to HB3's Google Sheet | The game itself | As they play |

@@ -100,7 +100,9 @@ const out = [];
 out.push(`# HOMEBOUND 3: the report (${new Date().toISOString().slice(0, 10)})`, '');
 out.push('## Time spent', '');
 if (tl.length) {
-  out.push(`**${hm(tlTotal)}** of work logged in TIMELOG.md, over ${new Set(tl.map(r => r.date)).size} days and ${new Set(tl.map(r => r.sess)).size} sessions.`, '');
+  const own = tl.filter(r => /^scott$/i.test(r.sess)), ownM = own.reduce((t, r) => t + r.mins, 0), sess = tl.filter(r => !/^scott$/i.test(r.sess));
+  out.push(`**${hm(tlTotal)}** of work logged in TIMELOG.md, over ${new Set(tl.map(r => r.date)).size} days: ` +
+    `${hm(tlTotal - ownM)} measured in ${new Set(sess.map(r => r.sess)).size} sessions, and ${hm(ownM)} of Scott's own time outside them (his estimate).`, '');
   out.push('| Area | Time | Share |', '|---|---|---|');
   Object.entries(sum(tl, r => r.area, r => r.mins)).sort((a, b) => b[1] - a[1])
     .forEach(([a, m]) => out.push(`| ${a} | ${hm(m)} | ${Math.round(100 * m / tlTotal)}% |`));
