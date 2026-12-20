@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | HB3 is measured from the ground up: time spent logged per session (TIMELOG.md), bugs from day one (BUGS.md, HB2's practice), the play log ready but off until HB3's own sheet exists, and one report (tools/stats.js) kept at each milestone. How: MEASURING.md. | Scott's |
 | 2026-12-20 | The music engine is proven: the Playground test piece (v4, with drums) shows HB3 can have a cinematic soundtrack. | Scott's |
 | 2026-12-20 | Music: drums, a hybrid in the spirit of *Tubular Bells II*: recorded marching snare, tenor and giant drums, bass drum, cymbals and shaker, with a made kick and hi-hats as the pulse. | Scott's |
 | 2026-12-20 | Music: a little tight distortion on the electric guitar. | Scott's |

@@ -56,6 +56,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `sound.js` | `SND`, answered by the music: a level's song, its sections following him through the level (`LEVEL.music`), stingers for effects the score names. Other sound effects and rain are still silent |
 | `score.js` | **The score**: the instruments, Barnes's and Moon's themes, the stingers, the title piece and the Playground's test piece, and where in the Playground each section plays |
 | `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Painted in tiles (`pgPaint`). Placeholder colours until the Visual Dictionary |
+| `telemetry.js` | **The play log** (MEASURING.md): `TELE`, anonymous rows to HB3's Google Sheet, fed by `TL()`; off until `LOG_URL` is set, in tests, and with `?nolog`. Loaded before `hb3.js`. `GAME.hero()` and `GAME.logState()`, if the game sets them, say who's played and the game's state |
 | `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
 
 ## How a frame runs, and where the game plugs in
@@ -171,8 +172,7 @@ Borrow from there when a level needs it; never copy HB2's `game/` whole.
   place to start when HB3's are made.
 - **The level kit** (`game/kit.js`): shoals, weed to hide in, footsteps by ground, spouts, stones and sockets, the
   seal and seesaw puzzles. Patterns worth taking one at a time, when a level needs one.
-- **The play log** (`game/telemetry.js`, `tools/sheet-logger.gs`): anonymous play times to a Google Sheet. Bring it
-  back when HB3 has players to log; `TL()` is already in the engine, waiting.
+
 - **The tests' tools**: `parity.js` (before and after a change that should alter nothing, frame for frame) and
   `reach.js` (every move from every spot: where a player can get stuck). Both are the next tests to bring across.
 - Jelly, her chute (the worked example of an ability: `game/jelly.js`), the title, the jukebox, the cards.
@@ -218,5 +218,10 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   (none underground), every hit on the beat; the piece builds. In the game:
   the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
   listen to. Run it after any change to the music or the score. Passing: every line `PASS`, the last `[]`.
+
+- `log.js`: the play log (`game/telemetry.js`, MEASURING.md): off in tests, with `?nolog` and with no address; its
+  rows, posted to a stand-in (nothing reaches a sheet), checked one by one, and nothing personal in them. Run it after
+  any change to the play log or to what it reads (`mode`, `CUR`, `P`, `frame`, `gameover`, `paused`, `testRun`,
+  `VIS`, `K`). Passing: every line `PASS`, the last `[]`.
 
 Screenshots and traces go to `tests/out/`, which git ignores.
