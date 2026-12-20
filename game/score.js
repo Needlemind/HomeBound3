@@ -138,6 +138,61 @@ MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'd
   ]},
 }});
 
+// ── the synth-led variation: the same piece, the same sections, mostly synths (V in the Playground switches) ──
+// Shows the synth set, and the range the music needs: walk and the view drive; under is almost silence.
+MUSIC.instrument('epiano', {synth: 'fm', ratio: 1, index: 1.4, mdecay: 0.9, decay: 2.4, tine: 0.35, release: 0.3, gain: 1, pan: -0.55, reverb: 0.3});
+MUSIC.instrument('fmbell', {synth: 'fm', ratio: 3.5, index: 2.6, mdecay: 1.4, decay: 4, ring: true, gain: 0.4, pan: 0.5, reverb: 0.6});
+MUSIC.instrument('polybrass', {synth: 'poly', cutoff: 650, env: 3.5, fattack: 0.07, fdecay: 0.6, attack: 0.04, decay: 0.5, sustain: 0.75, release: 0.35, res: 1.4, gain: 0.9, pan: -0.45, reverb: 0.45});
+MUSIC.instrument('polystrings', {synth: 'poly', cutoff: 1300, env: 0.6, fattack: 1.2, fdecay: 2, attack: 1.1, sustain: 1, release: 1.8, res: 0.7, sub: 0, gain: 0.6, reverb: 0.55});
+MUSIC.instrument('arpL', {synth: 'poly', lite: true, cutoff: 1000, env: 4, fattack: 0.003, fdecay: 0.14, attack: 0.003, decay: 0.15, sustain: 0.25, release: 0.12, res: 4, sub: 0, gain: 0.5, pan: -0.6, reverb: 0.35});
+MUSIC.instrument('arpR', {synth: 'poly', lite: true, cutoff: 1300, env: 3.5, fattack: 0.003, fdecay: 0.12, attack: 0.003, decay: 0.13, sustain: 0.2, release: 0.1, res: 3, sub: 0, gain: 0.5, pan: 0.6, reverb: 0.35});
+MUSIC.instrument('organ', {synth: 'organ', bars: [6, 0, 8, 6, 0, 4, 0, 0, 2], leslie: 0.8, click: 0.25, gain: 0.5, pan: 0.45, reverb: 0.4});
+MUSIC.instrument('organFast', {synth: 'organ', bars: [8, 0, 8, 8, 4, 6, 0, 0, 4], leslie: 6.5, click: 0.3, gain: 0.55, pan: 0.5, reverb: 0.4});
+MUSIC.instrument('monobass', {synth: 'mono', cutoff: 200, env: 4, fdecay: 0.22, glide: 0.07, gain: 0.95, reverb: 0.05});
+MUSIC.instrument('drone', {synth: 'drone', lo: 180, hi: 900, sweep: 0.06, air: 0.1, gain: 0.3, reverb: 0.7});
+
+// a bass that runs note into note, so the monosynth slides between them
+const scBassLegato = (chords, vel = 0.8) => chords.flatMap((c, b) => [[b * 7, SC.root[c], 4, vel], [b * 7 + 4, SC.root[c] + 12, 3, vel * 0.8]]);
+const scFrom = (piece, sec, insts) => MUSIC.pieces[piece].sections[sec].tracks.filter(t => insts.includes(t.inst));   // (borrowed parts)
+const PG_W = ['Gr', 'D', 'Em', 'A'], PG_U = ['Bm', 'Gr', 'Em', 'Fs'];
+MUSIC.piece('playgroundSynth', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
+  dawn: {bars: 4, next: 'walk', tracks: [
+    {inst: 'epiano', notes: scFigure(PG_CH, 12, 0.55)},
+    {inst: 'fmbell', late: 0.012, notes: scFigure(PG_CH, 24, 0.3).filter((n, i) => i % 7 === 0 || i % 7 === 4)},   // (the figure's peaks, an octave up, right)
+    {inst: 'polystrings', notes: scHeld(PG_CH, -12, 0.5)},
+  ]},
+  walk: {bars: 8, tracks: [
+    {inst: 'epiano', notes: scTwice(scFigure(PG_CH, 12, 0.6), 4)},
+    {inst: 'arpR', notes: scTwice(MUSIC.arp(scHeld(PG_CH, 0, 0.6), {rate: 2, pattern: 'updown', octaves: 2, vel: 0.6}), 4)},
+    {inst: 'monobass', notes: scTwice(scBassLegato(PG_CH), 4)},
+    {inst: 'polystrings', notes: scTwice(scHeld(PG_CH, -12, 0.45), 4)},
+    {inst: 'polybrass', notes: MUSIC.theme('barnes', {key: 62, octave: 0, at: 28})},
+    {inst: 'fmbell', late: 0.01, notes: MUSIC.theme('barnes', {key: 62, octave: 1, at: 28}).map(n => [n[0], n[1], n[2], 0.55])},
+    ...scFrom('playground', 'walk', ['perc', 'kit']),
+  ]},
+  under: {bars: 4, key: 59, mode: 'minor', sting: 0.35, tracks: [    // almost silence: a drone, a bell now and then (and quiet stingers)
+    {inst: 'drone', notes: [[0, 35, 28, 0.55]]},
+    {inst: 'fmbell', notes: [[3, 78, 4, 0.3], [17, 74, 4, 0.22]]},
+  ]},
+  water: {bars: 4, tracks: [
+    {inst: 'organ', notes: scHeld(PG_W, -12, 0.5)},
+    {inst: 'arpL', notes: MUSIC.arp(scHeld(PG_W, -12, 0.55), {rate: 2, pattern: 'up', octaves: 2, vel: 0.5})},
+    {inst: 'polystrings', notes: scHeld(PG_W, 0, 0.45)},
+    {inst: 'monobass', notes: scBassLegato(PG_W, 0.65)},
+    {inst: 'fmbell', notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7})},
+    {inst: 'flute', pan: -0.5, late: 0.012, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7, shift: -2}).map(n => [n[0], n[1], n[2], 0.6])},
+  ]},
+  view: {bars: 8, tracks: [
+    {inst: 'arpL', notes: scTwice(MUSIC.arp(scHeld(PG_CH, -12, 0.6), {rate: 2, pattern: 'up', octaves: 2, vel: 0.6}), 4)},
+    {inst: 'arpR', late: 0.01, notes: scTwice(MUSIC.arp(scHeld(PG_CH, 0, 0.6), {rate: 2, pattern: 'down', octaves: 2, vel: 0.6}), 4)},
+    {inst: 'polybrass', notes: scTwice(MUSIC.theme('barnes', {key: 62, octave: 0}), 4)},
+    {inst: 'organFast', notes: scTwice(scHeld(PG_CH, -12, 0.6), 4)},
+    {inst: 'polystrings', notes: scTwice(scHeld(PG_CH, 0, 0.55), 4)},
+    {inst: 'monobass', notes: scTwice(scBassLegato(PG_CH, 0.9), 4)},
+    ...scFrom('playground', 'view', ['electric', 'electric2', 'bells', 'timpani', 'roll', 'perc', 'kit']),
+  ]},
+}});
+
 // the title: slow, and Moon's theme before anything else (it's his story too)
 MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
   open: {bars: 8, tracks: [

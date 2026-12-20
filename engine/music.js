@@ -3,6 +3,8 @@
 //
 // INSTRUMENTS  MUSIC.instrument(name, def). A def is a recorded one, {sample: 'piano'} (its notes in samples/piano.js,
 //   loaded the first time a piece uses it), or a made one, {synth: 'pluck' | 'lead' | 'choir' | 'bass' | 'beat' | 'pad'}.
+//   The synth set: 'poly' (an analogue polysynth: brass, strings, a pluck, by its envelopes), 'fm' (electric piano;
+//   bells with ratio 3.5 and ring), 'organ' (drawbars, a rotating speaker), 'mono' (a bass that glides), 'drone'.
 //   A recorded kit (samples/perc.js: its file says {kit: true}) plays a drum for each note number, as recorded: the
 //   take nearest the velocity's strength, a different take each hit. 'beat' is a made kick (36) and hi-hats (42, 46). Either
 //   can have gain, pan (-1 left to 1 right), attack, release (seconds), reverb (how much goes to the hall, 0 to 1), and
@@ -15,7 +17,8 @@
 //   velocity 0 to 1 (0.8 if not given); pitch a MIDI number. Sections loop, so a piece plays until it's changed.
 // TRANSITIONS  MUSIC.play(name, {at, section, fade}): change piece, or MUSIC.section(name, {at, fade}): change section.
 //   at: 'now', 'beat' (the next beat), 'bar' (the next bar line, the default) or 'end' (when the section ends).
-//   Asking for the section already playing calls off a change still waiting.
+//   Asking for the section already playing calls off a change still waiting. A section's sting (0..1, 1 if not given)
+//   is how loud stingers play in it: a near-silent section wants them near-silent too.
 //   Notes still sounding from before fade over `fade` seconds (0.6 if not given): tails, not cuts.
 // STINGERS  MUSIC.stinger(name, {inst, notes: [[beat, degree, length, velocity]], octave, duck}): a short phrase
 //   written in scale degrees (1 the tonic, 8 the tonic an octave up; 1.5 a sharpened 1, 2.5 a sharpened 2...). It's
@@ -131,6 +134,20 @@ const MUSIC = (() => {
   function gritCurve(){ if(GRIT) return GRIT; GRIT = new Float32Array(2048);
     for(let i = 0; i < 2048; i++){ const x = i / 1023.5 - 1, y = x >= 0 ? Math.tanh(3 * x) : Math.tanh(4.5 * x) * 0.85; GRIT[i] = y; }
     return GRIT; }
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  // an envelope: up to peak over A, down to peak × S over D, held, let go over R once the note's length is played
+  function adsr(p, t, dur, peak, A, D, S, R){
+    p.setValueAtTime(0, t); p.linearRampToValueAtTime(peak, t + A); p.setTargetAtTime(peak * S, t + A, D / 3);
+    const at = t + Math.max(dur, A), held = peak * S + (peak - peak * S) * Math.exp(-(at - t - A) / (D / 3));
+    p.setValueAtTime(held, at); p.linearRampToValueAtTime(0, at + R); return at + R;
+  }
+  const WAVES = new WeakMap();                       // (an organ's wave, per context and drawbars)
+  function organWave(ctx, bars, H){
+    let W = WAVES.get(ctx); if(!W) WAVES.set(ctx, W = {}); const k = bars.join(); if(W[k]) return W[k];
+    const re = new Float32Array(17), im = new Float32Array(17), sum = bars.reduce((a, b) => a + b, 0) || 1;
+    bars.forEach((b, i) => { im[Math.round(H[i] * 2)] += b / sum; });
+    return W[k] = ctx.createPeriodicWave(re, im, {disableNormalization: true});
+  }
   const NOISE = new WeakMap();                       // a second of white noise, per context
   function noiseBuf(ctx){ let b = NOISE.get(ctx); if(b) return b; let s = 98765; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1;
     b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = b.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = R(); NOISE.set(ctx, b); return b; }
@@ -167,7 +184,7 @@ const MUSIC = (() => {
       if(o.grit){                                     // grit (0..1): a tight distortion beside the smooth one. Tight: the lows
         const lo = ctx.createBiquadFilter(); lo.type = 'highpass'; lo.frequency.value = 420; lo.Q.value = 0.7;   // cut before it, so it never gets woolly
         const hot = ctx.createGain(); hot.gain.value = 2 + 6 * o.grit;
-        const cl = ctx.createWaveShaper(); cl.curve = gritCurve(); cl.oversample = '4x';                         // (a hard, lopsided clip: an amp's)
+        const cl = ctx.createWaveShaper(); cl.curve = gritCurve(); cl.oversample = '2x';                         // (a hard, lopsided clip: an amp's)
         const bite = ctx.createBiquadFilter(); bite.type = 'peaking'; bite.frequency.value = 1900; bite.Q.value = 1.1; bite.gain.value = 4;
         const c1 = ctx.createBiquadFilter(), c2 = ctx.createBiquadFilter(); c1.type = c2.type = 'lowpass';    // a speaker cabinet: no fizz above it
         c1.frequency.value = 4200; c2.frequency.value = 5200; c1.Q.value = 0.8; c2.Q.value = 0.6;
@@ -223,6 +240,84 @@ const MUSIC = (() => {
       n.connect(hp); hp.connect(bp); bp.connect(g); g.connect(dest); n.start(t, (t * 7.919) % 0.5);   // (from a different place in the noise each hit, the same each time it's played) n.stop(t + d + 0.01);
       return {end: t + d + 0.01};
     },
+    // ── the synth set ──
+    poly(ctx, t, m, dur, v, o, dest){                 // an analogue polysynth: two saws a hair apart and a square below, through a
+      const f = hz(m), osc = [], mix = ctx.createGain(); mix.gain.value = o.lite ? 0.8 : 0.33;   // resonant filter that opens and closes with each note
+      const parts = o.lite ? [['sawtooth', 1, 0], ...(o.sub ? [['square', 0.5, 0]] : [])] : [['sawtooth', 1, -7], ['sawtooth', 1, 7], ['square', 0.5, 0]];
+      for(const [type, mul, dt] of parts){                   // (lite: one saw, for quick notes, arpeggios: a third of the cost)
+        const os = ctx.createOscillator(); os.type = type; os.frequency.value = f * mul; os.detune.value = dt;
+        const g = ctx.createGain(); g.gain.value = type === 'square' ? (o.sub ?? 0.3) : 1; os.connect(g); g.connect(mix); osc.push(os); }
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = o.res ?? 1.5;
+      const base = (o.cutoff ?? 900) * Math.pow(2, (m - 60) / 24), peak = base * (1 + (o.env ?? 3) * v), fA = o.fattack ?? 0.02;
+      lp.frequency.setValueAtTime(base, t); lp.frequency.linearRampToValueAtTime(Math.min(16000, peak), t + fA);
+      lp.frequency.setTargetAtTime(base, t + fA, (o.fdecay ?? 0.4) / 3);
+      const g = ctx.createGain(); mix.connect(lp); lp.connect(g); g.connect(dest);
+      const end = adsr(g.gain, t, dur, v * 0.3, o.attack ?? 0.01, o.decay ?? 0.3, o.sustain ?? 0.7, o.release ?? 0.4);
+      for(const n of osc){ n.start(t); n.stop(end + 0.02); }
+      return {end};
+    },
+    fm(ctx, t, m, dur, v, o, dest){                   // FM: a sine bent by another sine. ratio 1, a soft index: an electric piano;
+      const f = hz(m), c = ctx.createOscillator(), md = ctx.createOscillator(), mg = ctx.createGain();   // ratio 3.5, more: bells
+      md.frequency.value = f * (o.ratio ?? 1); md.connect(mg); mg.connect(c.frequency); c.frequency.value = f;
+      const I = (o.index ?? 1.6) * f * (0.5 + v);
+      mg.gain.setValueAtTime(I, t); mg.gain.setTargetAtTime(I * 0.15, t, (o.mdecay ?? 0.8) / 3);       // (bright at the strike, mellowing)
+      const osc = [c, md];
+      if(o.tine){ const tn = ctx.createOscillator(), tg = ctx.createGain(); tn.frequency.value = f * 14; tn.connect(tg); tg.connect(c.frequency);   // (the tine's ping)
+        tg.gain.setValueAtTime(f * o.tine * 3, t); tg.gain.setTargetAtTime(0, t, 0.015); osc.push(tn); }
+      const g = ctx.createGain(), dk = (o.decay ?? 2) / 4, peak = v * 0.32; c.connect(g); g.connect(dest);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 0.002); g.gain.setTargetAtTime(0, t + 0.002, dk);
+      let end;
+      if(o.ring) end = t + (o.decay ?? 2) * 1.2;      // (a bell rings out)
+      else { const at = t + Math.max(0.01, dur), rl = o.release ?? 0.3; g.gain.setValueAtTime(peak * Math.exp(-(at - t) / dk), at);
+        g.gain.linearRampToValueAtTime(0, at + rl); end = at + rl; }
+      for(const n of osc){ n.start(t); n.stop(end + 0.02); }
+      return {end};
+    },
+    organ(ctx, t, m, dur, v, o, dest){                // a drawbar organ: sines at the drawbars' harmonics, a key click, a rotating
+      const f = hz(m), H = [0.5, 1.5, 1, 2, 3, 4, 5, 6, 8], bars = o.bars || [8, 8, 6, 0, 0, 0, 0, 0, 0];   // speaker (leslie: its speed)
+      const mix = ctx.createGain(); mix.gain.value = 0;
+      const osc = [], lfo = ctx.createOscillator(), vd = ctx.createGain();
+      lfo.frequency.value = o.leslie ?? 0.8; vd.gain.value = 5; lfo.connect(vd); osc.push(lfo);
+      // the drawbars are all harmonics of half the note, so one oscillator with that wave plays them all
+      const os = ctx.createOscillator(); os.setPeriodicWave(organWave(ctx, bars, H)); os.frequency.value = f / 2; vd.connect(os.detune); os.connect(mix); osc.push(os);
+      const trem = ctx.createGain(); trem.gain.value = 1; const tg = ctx.createGain(); tg.gain.value = 0.15; lfo.connect(tg); tg.connect(trem.gain);
+      mix.connect(trem); trem.connect(dest);
+      const peak = v * 0.3, end = t + dur + (o.release ?? 0.08);
+      mix.gain.setValueAtTime(0, t); mix.gain.linearRampToValueAtTime(peak, t + 0.008); mix.gain.setValueAtTime(peak, t + dur); mix.gain.linearRampToValueAtTime(0, end);
+      if(o.click){ const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), gn = ctx.createGain(); n.buffer = noiseBuf(ctx);
+        bp.type = 'bandpass'; bp.frequency.value = 2500; bp.Q.value = 0.8; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(v * o.click * 0.3, t + 0.001);
+        gn.gain.exponentialRampToValueAtTime(0.0005, t + 0.01); n.connect(bp); bp.connect(gn); gn.connect(dest); n.start(t, (t * 3.1) % 0.5); n.stop(t + 0.015); }
+      for(const n of osc){ n.start(t); n.stop(end + 0.02); }
+      return {end};
+    },
+    mono(ctx, t, m, dur, v, o, dest){                 // a monosynth bass: a saw and a square an octave down through two filters; a note
+      const f = hz(m), L = o._last;                   // that starts as the last ends slides up or down from it (glide)
+      const s1 = ctx.createOscillator(), s2 = ctx.createOscillator(); s1.type = 'sawtooth'; s2.type = 'square';
+      if(L && Math.abs(L.end - t) < 0.06 && o.glide){ const p = hz(L.m); s1.frequency.setValueAtTime(p, t); s2.frequency.setValueAtTime(p / 2, t);
+        s1.frequency.exponentialRampToValueAtTime(f, t + o.glide); s2.frequency.exponentialRampToValueAtTime(f / 2, t + o.glide); }
+      else { s1.frequency.value = f; s2.frequency.value = f / 2; }
+      o._last = {m, end: t + dur};
+      const mx = ctx.createGain(); mx.gain.value = 0.5; s1.connect(mx); const sg = ctx.createGain(); sg.gain.value = 0.6; s2.connect(sg); sg.connect(mx);
+      const l1 = ctx.createBiquadFilter(), l2 = ctx.createBiquadFilter(); l1.type = l2.type = 'lowpass'; l1.Q.value = o.res ?? 2; l2.Q.value = 0.7;
+      const base = o.cutoff ?? 220; for(const l of [l1, l2]){ l.frequency.setValueAtTime(base * (1 + (o.env ?? 4) * v), t); l.frequency.setTargetAtTime(base, t, (o.fdecay ?? 0.25) / 3); }
+      const g = ctx.createGain(); mx.connect(l1); l1.connect(l2); l2.connect(g); g.connect(dest);
+      const end = adsr(g.gain, t, dur, v * 0.45, 0.004, 0.2, o.sustain ?? 0.8, o.release ?? 0.1);
+      s1.start(t); s2.start(t); s1.stop(end + 0.02); s2.stop(end + 0.02);
+      return {end};
+    },
+    drone(ctx, t, m, dur, v, o, dest){                // a drone: saws on the note, its fifth and octave, a filter sweeping slowly
+      const f = hz(m), osc = [], mix = ctx.createGain(); mix.gain.value = 0.3;   // back and forth, and a breath of air above
+      for(const [mul, dt] of [[1, -5], [1.5, 4], [2, 9]]){ const os = ctx.createOscillator(); os.type = 'sawtooth'; os.frequency.value = f * mul; os.detune.value = dt; os.connect(mix); osc.push(os); }
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = o.res ?? 3; lp.frequency.value = ((o.lo ?? 250) + (o.hi ?? 1400)) / 2;
+      const sw = ctx.createOscillator(), sd = ctx.createGain(); sw.frequency.value = o.sweep ?? 0.08; sd.gain.value = ((o.hi ?? 1400) - (o.lo ?? 250)) / 2;
+      sw.connect(sd); sd.connect(lp.frequency); osc.push(sw);
+      const n = ctx.createBufferSource(); n.buffer = noiseBuf(ctx); n.loop = true; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 6; bp.Q.value = 4;
+      const ng = ctx.createGain(); ng.gain.value = o.air ?? 0.12; n.connect(bp); bp.connect(ng);
+      const g = ctx.createGain(); mix.connect(lp); lp.connect(g); ng.connect(g); g.connect(dest);
+      const end = adsr(g.gain, t, dur, v * 0.3, o.attack ?? 2, 0.1, 1, o.release ?? 3);
+      for(const x of osc){ x.start(t); x.stop(end + 0.02); } n.start(t, (t * 1.7) % 0.5); n.stop(end + 0.02);
+      return {end};
+    },
     pad(ctx, t, m, dur, v, o, dest){                  // a warm held pad: detuned saws, the filter opening slowly
       const f = 440 * Math.pow(2, (m - 69) / 12), A = o.attack ?? 1.5, Rl = o.release ?? 2;
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
@@ -238,11 +333,11 @@ const MUSIC = (() => {
 
   // ── a voice: one note of one instrument, at time t ──
   const chans = new WeakMap();                      // (each context's channel per instrument and pan: gain, pan, hall send)
-  function chan(O, name, pan){
+  function chan(O, name, pan, sting){              // (sting: a stinger's, to the bus the music's duck doesn't touch)
     let C = chans.get(O); if(!C) chans.set(O, C = {});
-    const I = INST[name], k = name + '|' + (pan ?? I.pan ?? 0); if(C[k]) return C[k];
+    const I = INST[name], k = name + '|' + (pan ?? I.pan ?? 0) + (sting ? '|s' : ''); if(C[k]) return C[k];
     const ctx = O.ctx, g = ctx.createGain(); g.gain.value = I.gain ?? 1;
-    const p = ctx.createStereoPanner(); p.pan.value = pan ?? I.pan ?? 0; g.connect(p); p.connect(O.music);
+    const p = ctx.createStereoPanner(); p.pan.value = pan ?? I.pan ?? 0; g.connect(p); p.connect(sting ? O.sting : O.music);
     const r = ctx.createGain(); r.gain.value = I.reverb ?? 0.25; p.connect(r); r.connect(O.hall);
     return C[k] = g;
   }
@@ -335,10 +430,11 @@ const MUSIC = (() => {
   // ── stingers: in the key of what's playing, on its beat ──
   function playSting(O, s, t){
     const Sg = STINGERS[s.name], {key, mode} = keyOf(), sp = M.piece ? spb() : 0.5;
+    const lvl = (M.piece && M.piece.sections[M.sec] && M.piece.sections[M.sec].sting) ?? 1;   // (a quiet section plays its stingers quietly)
     const notes = Sg.motif ? MOTIFS[Sg.motif] : Sg.notes, base = key + 12 * (Sg.octave || 0);
     let last = t;
     for(const n of notes){ const at = t + n[0] * sp * (Sg.speed ? 1 / Sg.speed : 1), m = degree(n[1], base, mode), dur = n[2] * sp / (Sg.speed || 1);
-      voice(O, Sg.inst, at, m, dur, n[3] ?? 0.9, O.sting);
+      voice(O, Sg.inst, at, m, dur, (n[3] ?? 0.9) * lvl, chan(O, Sg.inst, null, true));   // (through its instrument's level, place and hall)
       last = Math.max(last, at + dur);
       if(M.log) M.log.push({t: +at.toFixed(4), sting: s.name, inst: Sg.inst, m, beatT: +t.toFixed(4)}); }
     if(Sg.duck){ const g = O.duck.gain; g.cancelScheduledValues(t); g.setTargetAtTime(1 - Sg.duck, t, 0.08); g.setTargetAtTime(1, last, 0.6); }
@@ -407,7 +503,23 @@ const MUSIC = (() => {
     return MOTIFS[name].map(n => [at + n[0] / sp, degree(n[1] + (o.shift || 0), base, mode), n[2] / sp, n[3] ?? 0.8]);
   }
 
-  const api = {start, play, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
+  // ARPEGGIOS  MUSIC.arp(notes, {rate, pattern, octaves, gate, vel}): held chords (notes starting together) become a
+  // run of single notes through them: rate a beat ('2': twice a beat), pattern 'up', 'down', 'updown' or 'outside' (low,
+  // high, next low...), over octaves, each note gate of its step long. Ready for a track, like theme().
+  function arp(notes, o = {}){
+    const rate = o.rate || 2, oct = o.octaves || 1, gate = o.gate ?? 0.7, out = [], by = new Map();
+    for(const n of notes){ if(!by.has(n[0])) by.set(n[0], []); by.get(n[0]).push(n); }
+    for(const [at, ch] of by){ const ps = [...new Set(ch.map(n => n[1]))].sort((a, b) => a - b), len = Math.max(...ch.map(n => n[2]));
+      let seq = []; for(let k = 0; k < oct; k++) seq.push(...ps.map(p => p + 12 * k));
+      if(o.pattern === 'down') seq.reverse();
+      else if(o.pattern === 'updown') seq = [...seq, ...seq.slice(1, -1).reverse()];
+      else if(o.pattern === 'outside'){ const s2 = []; for(let i = 0, j = seq.length - 1; i <= j; i++, j--){ s2.push(seq[i]); if(i !== j) s2.push(seq[j]); } seq = s2; }
+      const steps = Math.round(len * rate);
+      for(let i = 0; i < steps; i++) out.push([at + i / rate, seq[i % seq.length], gate / rate, (o.vel ?? 0.7) * (i % 2 ? 0.82 : 1)]); }
+    return out;
+  }
+
+  const api = {start, play, arp, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
     loadSample, state: M, MODES, get context(){ return ac; }, get pieces(){ return PIECES; }, get instruments(){ return INST; }};
   return api;
 })();

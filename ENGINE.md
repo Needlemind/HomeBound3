@@ -97,6 +97,13 @@ Scott's brief (2026-12-20): sweeping and cinematic, leaving the Amiga behind; ne
 His choices: a **hybrid** sound (recorded orchestra and made instruments together), and music that **changes on the
 beat**, with **stingers** and **leitmotifs**. Not intensity layers.
 
+What the score is for (Scott's, 2026-12-20): **each character is a theme that evolves as they do** through the story.
+Barnes, Moon, Immortal and the planet each sound distinct, even where their stories rhyme; the planet's sound is its
+own, as far from Moon's as Barnes's is from Immortal's. The music **ebbs and flows**: moments of pure adrenaline and
+moments of pure, almost silent calm. A way to get there, offered by Claude and agreed: each character an instrumental
+world as well as a theme (Barnes the orchestra and the electric guitar; Moon lighter, younger sounds; the planet the
+least human ones), and the finale the first time everything plays together.
+
 **Instruments.** Recorded: piano, harp, violins, cello, horns, flute, glockenspiel, tubular bells, timpani (struck and
 rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (made by `tools/samples.py`). Its
 percussion is a kit, `samples/perc.js` (made by `tools/drums.py`): marching snare and rimshot, tenor drums, a giant
@@ -104,7 +111,9 @@ drum, bass drum, crash cymbals, a cymbal swell, shaker. A kit's drums are note n
 nearest the velocity's strength, a different take each hit, and softer than its recording a little darker. A few notes
 of each are recorded; the rest are repitched from the nearest, and held notes loop. Made in code: a plucked string
 (acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain (and `grit`, a tight distortion beside its smooth one), voices on *ah* or *oo*, a
-bass, a pad, and the pulse under the kit: a kick and hi-hats. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
+bass, a pad, and the pulse under the kit: a kick and hi-hats. And **the synth set**: an analogue polysynth (brass,
+strings, quick plucks, by its envelopes; `lite` for one oscillator), FM (an electric piano; bells), a drawbar organ
+with a rotating speaker, a mono bass that glides between notes that touch, and a drone. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
 
 **Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
 velocity]`. A track can set its own `pan`, `late` (seconds) and `detune` (cents): Oldfield's two players, one
@@ -113,6 +122,10 @@ notes still sounding fade, not cut. **Stingers** are short phrases written in sc
 of whatever's playing, on its next beat. **Leitmotifs** are themes in degrees too: `MUSIC.theme('barnes', {key,
 mode})` gives the notes in any key, for any track; a stinger can quote one. The header of `engine/music.js` has the
 full notation.
+
+**Arpeggios**: `MUSIC.arp(notes, {rate, pattern, octaves})` turns held chords into running notes, for any
+instrument. **Calm**: a section's `sting` (0..1) sets how loud stingers play in it, so a near-silent section keeps its
+stingers near-silent.
 
 **Time** is the audio clock's, not the frames': notes are queued 0.2s ahead, so a slow frame never makes the music
 stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
@@ -126,6 +139,13 @@ ripple when he goes in; *view* (Barnes's theme on horns left and cellos right, b
 electric guitars, double-tracked; the drums at full weight, a snare roll and a cymbal swell landing as the guitars
 come in) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
 engine, not the game's music.
+
+**The synth-led version** (`playgroundSynth`, V in the Playground switches between the two at the next bar, from the
+same section): FM electric piano for the figure, an arpeggiator and the mono bass in *walk*, Barnes's theme on
+polysynth brass; *under* is near-silence (a drone, a bell now and then, 20dB and more below the view); organ, a
+climbing arpeggio and Moon's theme on FM bells in *water*; two arpeggios, brass, fast organ, the drums and guitars at
+the view. Cost: the busiest moment renders at 1.7 times real time on the test machine's slow CPU (the orchestral
+version 1.9); the organ is one oscillator a note (its drawbars as one wave), the arpeggios one each.
 
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
 Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but

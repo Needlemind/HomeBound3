@@ -77,4 +77,9 @@ PG.play = {
     for(const H of PG.hides){ ctx.fillStyle = 'rgba(10,20,40,0.6)'; ctx.fillRect(H.x, H.y, H.w, H.h); }
   },
   drawHUD(){ if(isHidden()) pxc('HIDDEN', 8, '#8aa8d0'); },
+  // V: the music's other version (orchestral or synth-led), from the same place in the same section
+  key(e){ if(e.code !== 'KeyV' || e.repeat) return;
+    const to = SND.want === 'playgroundSynth' ? 'playground' : 'playgroundSynth'; LEVELS[lv].song = to;
+    SND.want = to; if(MUSIC.context) MUSIC.play(to, {at: 'bar', section: MUSIC.state.sec, fade: 1});
+    showToast(to === 'playground' ? 'ORCHESTRA' : 'SYNTHS', 90); },
 };

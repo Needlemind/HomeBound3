@@ -2,7 +2,8 @@
 // (game/score.js). Offline, it plays the Playground piece through every section with stingers, and checks: every
 // recorded instrument loads; changes of section land on bar lines; stingers start on a beat, in the key of what's
 // playing; a leitmotif comes out right in any key; nothing clips or clicks; it's wide in stereo; the drums play where
-// they're written to, on the beat; the piece builds. In the game, it walks
+// they're written to, on the beat; the piece builds. The synth-led version: every synth sounds, cleanly, and its
+// underground is near-silence. In the game, it walks
 // him through the Playground and checks the music follows: the section for each stretch, a stinger for hiding.
 // Writes tests/out/music.wav (the offline render) to listen to.
 //   node tests/music.js       Passing: every line PASS, last line [] (no page errors).
@@ -80,6 +81,25 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     && S.perc && S.perc.notes >= 30, R.drums);   // (a pulse walking, the full kit at the view, none underground; every hit on a sixteenth)
   check('builds', view > dawn + 6, { dawnDb: +dawn.toFixed(1), viewDb: +view.toFixed(1) });
 
+  // ── the synth-led version: every synth sounding, clean, and the range from near-silence to full ──
+  const Y = await p.evaluate(async () => {
+    const B = 7 * 60 / 216, SEC = 62; MUSIC.state.log = [];
+    const buf = await MUSIC.render(SEC, [[0, () => MUSIC.play('playgroundSynth', { at: 'now' })],
+      [B * 12 + 0.3, () => MUSIC.section('under')], [B * 14.5, () => MUSIC.sting('hush')],
+      [B * 17 + 0.5, () => MUSIC.section('water')], [B * 22 + 0.1, () => MUSIC.section('view')]]);
+    const log = MUSIC.state.log; MUSIC.state.log = null;
+    const L = buf.getChannelData(0), R = buf.getChannelData(1), sr = buf.sampleRate; let pk = 0, clicks = 0;
+    for (let i = 0; i < L.length; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+    for (const d of [L, R]){ let loc = 0; const w = 441, dd = i => Math.abs(d[i + 1] - 2 * d[i] + d[i - 1]);
+      for (let i = 1; i <= w; i++) loc += dd(i);
+      for (let i = w + 1; i < d.length - w - 1; i++){ loc += dd(i + w) - dd(i - w); if (dd(i) > 25 * (loc / (2 * w + 1) + 1e-4)) clicks++; } }
+    const db = (a, b) => { let e = 0; for (let i = a * sr; i < b * sr; i++) e += L[i] * L[i] + R[i] * R[i]; return 10 * Math.log10(e / ((b - a) * sr * 2) + 1e-12); };
+    const synths = {}; for (const e of log) if (e.inst){ const I = MUSIC.instruments[e.inst]; if (I.synth) synths[I.synth] = (synths[I.synth] || 0) + 1; }
+    return { pk, clicks, underDb: +db(30, 35).toFixed(1), viewDb: +db(47, 58).toFixed(1), synths };
+  });
+  check('synthVersion', Y.pk < 1 && Y.clicks === 0 && ['poly', 'fm', 'organ', 'mono', 'drone', 'lead', 'beat'].every(k => Y.synths[k] > 0)
+    && Y.viewDb - Y.underDb > 20, Y);   // (every synth plays; underground is near-silence, 20dB and more under the view)
+
   // ── in the game: the music follows him through the Playground ──
   const G = await p.evaluate(async () => {
     localStorage.clear(); SND.start(); beginLevel(0);
@@ -91,10 +111,13 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     out.ground = at(40, 270); out.crawl = at(500, 280); out.hollow = at(722, 270);
     const before = MUSIC.state.stings.length; run(['ArrowDown'], 10); out.hushQueued = MUSIC.state.stings.some(s => s.name === 'hush') || MUSIC.state.stings.length > before;
     run([], 5); out.pool = at(900, 300); out.view = at(1300, 270); out.back = at(100, 270);
+    document.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyV' })); document.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyV' }));
+    out.switchedTo = SND.want; out.switchWaits = MUSIC.state.pending && MUSIC.state.pending.piece && MUSIC.state.pending.piece.name;
     return out;
   });
   check('followsHim', G.song === 'playground' && G.ground !== 'under' && G.crawl === 'under' && G.hollow === 'under' && G.hushQueued
-    && G.pool === 'water' && G.view === 'view' && (G.back === 'walk' || G.back === 'dawn'), G);
+    && G.pool === 'water' && G.view === 'view' && (G.back === 'walk' || G.back === 'dawn')
+    && G.switchedTo === 'playgroundSynth' && G.switchWaits === 'playgroundSynth', G);   // (V: the synth version, from the next bar)
 
   console.log(JSON.stringify(errs));
   await b.close();
