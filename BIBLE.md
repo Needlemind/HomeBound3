@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-19 (doc rev 3457).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-20 (doc rev 3458).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -97,7 +97,7 @@ The journey. Barnes and Moon are on their own paths. Barnes is the main player c
 
 End:
 
-Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite. Barnes steers, and the planet's wind lifts them. The planet throws everything at them; only tethered together do they get through. Immortal is freed. Back at full strength, she gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
+Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
 
 ## 10. Cautions
 
