@@ -182,3 +182,9 @@ Moon's stages so far: baby (rides the pack; prods plants, they snap; can't chute
 glow) / teenager (off the pack; follows and defends; flight, up to the kite).
 Raised: defending "as his mother used to" against "different to Jelly"; the act 3 reunion and the split before
 the final level; the order of the child's three skills.
+
+Scott's answers, round 4: Moon defends by his own method. Act 3 opens with the reunion; they stay together through
+act 3, firing on all cylinders, so the player thinks this is it; then the confrontation with Immortal and the
+planet, Moon pulled away (his final temptation); then the ending. Child to teen: size is the key break.
+Raised: Moon comes to Barnes in the frozen forest while still under the call, and later chooses him freely. Make the
+two different: the first from need (Barnes hurt), the second from freedom (no pull, no danger).
