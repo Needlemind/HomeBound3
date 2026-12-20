@@ -25,8 +25,8 @@ MUSIC.instrument('timpani', {sample: 'timpani', gain: 0.55, reverb: 0.4, damp: f
 MUSIC.instrument('roll', {sample: 'timpaniroll', gain: 0.4, attack: 1.2, release: 0.3, reverb: 0.4});
 MUSIC.instrument('guitar', {synth: 'pluck', gain: 0.3, pan: 0.3, bright: 0.55, decay: 4, reverb: 0.3});
 MUSIC.instrument('mandolin', {synth: 'pluck', gain: 0.2, pan: 0.5, bright: 0.8, decay: 1, pick: 0.2, body: 500, ring: 0.05, reverb: 0.4});
-MUSIC.instrument('electric', {synth: 'lead', gain: 0.26, pan: -0.7, drive: 5, tone: 3000, vibrato: 16, release: 0.6, reverb: 0.5});
-MUSIC.instrument('electric2', {synth: 'lead', gain: 0.26, pan: 0.7, drive: 4.5, tone: 2700, vibrato: 12, rate: 4.7, release: 0.6, reverb: 0.5});   // (the second take: a touch darker, its vibrato slower)
+MUSIC.instrument('electric', {synth: 'lead', gain: 0.26, pan: -0.7, drive: 5, tone: 3000, vibrato: 16, grit: 0.4, release: 0.6, reverb: 0.5});
+MUSIC.instrument('electric2', {synth: 'lead', gain: 0.26, pan: 0.7, drive: 4.5, tone: 2700, vibrato: 12, rate: 4.7, grit: 0.4, release: 0.6, reverb: 0.5});   // (the second take: a touch darker, its vibrato slower)
 MUSIC.instrument('voices', {synth: 'choir', gain: 0.26, vowel: 'ah', reverb: 0.6});
 MUSIC.instrument('voicesOo', {synth: 'choir', gain: 0.26, vowel: 'oo', reverb: 0.6});
 MUSIC.instrument('bass', {synth: 'bass', gain: 0.55, reverb: 0.08});

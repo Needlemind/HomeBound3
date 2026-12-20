@@ -125,6 +125,10 @@ const MUSIC = (() => {
     for(let i = 0; i < len; i++) y[i] /= pkv || 1;
     b = new AudioBuffer({length: len, sampleRate: sr, numberOfChannels: 1}); b.copyToChannel(y, 0); PLUCK.set(k, b); return b;
   }
+  let GRIT = null;                                  // the grit's clip: harder one way than the other (even harmonics, warmth)
+  function gritCurve(){ if(GRIT) return GRIT; GRIT = new Float32Array(2048);
+    for(let i = 0; i < 2048; i++){ const x = i / 1023.5 - 1, y = x >= 0 ? Math.tanh(3 * x) : Math.tanh(4.5 * x) * 0.85; GRIT[i] = y; }
+    return GRIT; }
   const DRIVE = new Map();
   function driveCurve(k){ let c = DRIVE.get(k); if(c) return c; c = new Float32Array(1024);
     for(let i = 0; i < 1024; i++){ const x = i / 511.5 - 1; c[i] = Math.tanh(x * k) / Math.tanh(k); } DRIVE.set(k, c); return c; }
@@ -155,6 +159,16 @@ const MUSIC = (() => {
       const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 140;
       const g = ctx.createGain(); g.gain.value = 0;
       mix.connect(pre); pre.connect(sh); sh.connect(cab); cab.connect(hp); hp.connect(g); g.connect(dest);
+      if(o.grit){                                     // grit (0..1): a tight distortion beside the smooth one. Tight: the lows
+        const lo = ctx.createBiquadFilter(); lo.type = 'highpass'; lo.frequency.value = 420; lo.Q.value = 0.7;   // cut before it, so it never gets woolly
+        const hot = ctx.createGain(); hot.gain.value = 2 + 6 * o.grit;
+        const cl = ctx.createWaveShaper(); cl.curve = gritCurve(); cl.oversample = '4x';                         // (a hard, lopsided clip: an amp's)
+        const bite = ctx.createBiquadFilter(); bite.type = 'peaking'; bite.frequency.value = 1900; bite.Q.value = 1.1; bite.gain.value = 4;
+        const c1 = ctx.createBiquadFilter(), c2 = ctx.createBiquadFilter(); c1.type = c2.type = 'lowpass';    // a speaker cabinet: no fizz above it
+        c1.frequency.value = 4200; c2.frequency.value = 5200; c1.Q.value = 0.8; c2.Q.value = 0.6;
+        const gg = ctx.createGain(); gg.gain.value = 0.55 * o.grit;
+        mix.connect(lo); lo.connect(hot); hot.connect(cl); cl.connect(bite); bite.connect(c1); c1.connect(c2); c2.connect(gg); gg.connect(hp);
+      }
       const pl = SYNTHS.pluck(ctx, t, m, 0.2, v * 0.5, {...PLUCKS.lead(), ring: 0.3}, dest);
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 0.32, t + A + 0.04);
       const end = t + dur + Rl; g.gain.setValueAtTime(v * 0.32, t + dur); g.gain.exponentialRampToValueAtTime(0.0005, end);

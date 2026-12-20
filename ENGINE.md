@@ -100,7 +100,7 @@ beat**, with **stingers** and **leitmotifs**. Not intensity layers.
 **Instruments.** Recorded: piano, harp, violins, cello, horns, flute, glockenspiel, tubular bells, timpani (struck and
 rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (made by `tools/samples.py`). A few notes
 of each are recorded; the rest are repitched from the nearest, and held notes loop. Made in code: a plucked string
-(acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain, voices on *ah* or *oo*, a
+(acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain (and `grit`, a tight distortion beside its smooth one), voices on *ah* or *oo*, a
 bass, a pad. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
 
 **Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
