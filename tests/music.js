@@ -156,6 +156,33 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
   check('immortalKeys', K2.want === 'immortal' && K2.waits === 'immortal' && Math.abs(K2.drift - 0.5) < 0.05 && Math.abs(K2.driftDown - 0.25) < 0.05
     && K2.back === 'playgroundSynth', K2);   // (I: in and out; ] and [: the drift up and down)
 
+  // ── the planet, act 1: its cycles land together once (the thought), the loudest moment; clean; left alone by the zones ──
+  const Pl = await p.evaluate(async () => {
+    MUSIC.state.log = []; const buf = await MUSIC.render(47, [[0, () => MUSIC.play('planet', { at: 'now' })]]);
+    const log = MUSIC.state.log.filter(e => e.inst && e.piece === 'planet'); MUSIC.state.log = null;
+    const L = buf.getChannelData(0), R = buf.getChannelData(1), sr = buf.sampleRate; let pk = 0, clicks = 0;
+    for (let i = 0; i < L.length; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+    for (const d of [L, R]){ let loc = 0; const w = 441, dd = i => Math.abs(d[i + 1] - 2 * d[i] + d[i - 1]);
+      for (let i = 1; i <= w; i++) loc += dd(i);
+      for (let i = w + 1; i < d.length - w - 1; i++){ loc += dd(i + w) - dd(i - w); if (dd(i) > 25 * (loc / (2 * w + 1) + 1e-4)) clicks++; } }
+    const db = (a, b) => { let e = 0; for (let i = Math.round(a * sr); i < b * sr; i++) e += L[i] * L[i] + R[i] * R[i]; return +(10 * Math.log10(e / ((b - a) * sr * 2) + 1e-12)).toFixed(1); };
+    const cyc = ['harpL', 'iceStruck', 'glockC', 'bellsFar'], at = {};
+    for (const e of log) if (cyc.includes(e.inst)) (at[e.t] = at[e.t] || new Set()).add(e.inst);
+    const together = Object.keys(at).filter(t => at[t].size === cyc.length).map(Number), sp = 60 / 168;
+    return { pk, clicks, together: together.map(t => +((t - log[0].t) / sp).toFixed(2)), beforeDb: db(10, 19), thoughtDb: db(21.4, 26.4), afterDb: db(30, 39) };
+  });
+  check('planetThinks', Pl.together.length === 1 && Math.abs(Pl.together[0] - 60) < 0.01 && Pl.thoughtDb > Pl.beforeDb + 3 && Pl.thoughtDb > Pl.afterDb + 3
+    && Pl.pk < 1 && Pl.clicks === 0, Pl);   // (once, at its eighth 60; the peak of it)
+  const K3 = await p.evaluate(async () => {
+    const key = code => { document.dispatchEvent(new KeyboardEvent('keydown', { code })); document.dispatchEvent(new KeyboardEvent('keyup', { code })); };
+    const run = n => { for (let t = 0; t < n; t++){ for (const k in K) K[k] = false; update(); } };
+    key('KeyL'); const out = { want: SND.want };
+    for (let i = 0; i < 60 && !(MUSIC.state.piece && MUSIC.state.piece.name === 'planet'); i++) await new Promise(r => setTimeout(r, 100));
+    P.x = 900; P.y = 300; run(10); out.sec = MUSIC.state.sec; out.pending = MUSIC.state.pending && MUSIC.state.pending.section;   // (in the pool's zone)
+    key('KeyL'); out.back = SND.want; return out;
+  });
+  check('planetKey', K3.want === 'planet' && K3.sec === 'act1' && !K3.pending && K3.back === 'playgroundSynth', K3);   // (L: in and out; the zones leave it be)
+
   console.log(JSON.stringify(errs));
   await b.close();
 })();

@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | The planet's theme: what does a planet think? A million things kept in balance, so cycles drifting in and out of step, aligning into a thought. Clear blue ice; never far from nature. It lusts after Immortal (the music should make you wince); it wants to stay sentient. The psychedelic palette is the planet's; the lure's melody stays Immortal's. | Scott's |
 | 2026-12-20 | The musical palette is complete: orchestra, drums, synths and the psychedelic set. Next, mixing them across the game; the Visual Dictionary to match the audio. | Scott's |
 | 2026-12-20 | Music: a psychedelic episode near the middle of the story (Moon goes through something bad that presents as bright, drug-like colour), tied to Immortal. Prog rock leading, 1960s psychedelia woven through. First: a test piece in five movements, with a first sketch of Immortal's theme in its lure form. | Scott's |
 | 2026-12-20 | The score's aims: each character is a theme that evolves as they evolve through the story; Barnes, Moon, Immortal and the planet each distinct (the planet's sound as far from Moon's as Barnes's from Immortal's). It ebbs and flows: moments of pure adrenaline and of pure, almost silent calm. | Scott's |

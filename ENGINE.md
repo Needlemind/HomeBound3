@@ -168,6 +168,18 @@ plays it (and I again goes back), `[` and `]` move the drift down or up a quarte
 next bar. Each movement sets its own drift as it starts, so the keys are for exploring it. Cost: the *rush* renders at
 1.5 times real time, about the synth version's view.
 
+**The planet's theme** (`planet`; Scott's, 2026-12-20; act 1 sketched). Clear blue ice, awakened, not by choice.
+What does a planet think? A million things kept in balance. So its music is cycles: short figures 3, 4, 5 and 7
+beats long, each going round on its own, drifting in and out of step; when all of them land together, that's a
+thought, and the notes they land on spell its theme. Its sounds stay near nature: struck and sung ice, wind, water
+drops, a frozen lake singing (all made in code from how the real things work), with harp, glockenspiel and bells. F
+lydian: bright and unearthly; its raised fourth, B, is the note Immortal's theme hangs on. Its arc: indifference (act
+1), obsession (act 2: one cycle fixed on Immortal, butting at her note; it should make you wince, not laugh; and
+under it the fear of losing the mind she gives it), letting go (act 3: the cycles land together and stay; the theme
+whole, resolved on F). The psychedelic palette belongs to the planet (its senses, flooding Moon); the lure's melody
+stays Immortal's. L in the Playground plays the sketch. A piece can say where its cycles land together (see
+`plCycle` in `game/score.js`).
+
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
 Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but
 they ask to be credited, and the game's credits should name them.

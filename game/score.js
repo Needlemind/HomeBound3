@@ -286,6 +286,61 @@ MUSIC.piece('immortal', {bpm: 132, beats: 5, key: 52, mode: 'minor', start: 'lur
   ]},
 }});
 
+// ── THE PLANET (Scott's, 2026-12-20) ──
+// Clear blue ice, awakened, not by choice: what does a planet think? A million things kept in balance. Its music is
+// cycles, short figures of different lengths each going round on its own, drifting in and out of step; when they all
+// land together, that's a thought, and the notes they land on spell its theme. Its sound stays near nature: ice
+// struck and sung, wind, water, harp, glockenspiel, bells. F lydian, bright and unearthly; its raised fourth, B, is
+// the note Immortal's theme hangs on. Its arc: indifference (act 1, sketched here), obsession (act 2: one cycle
+// fixed on Immortal, butting at her note: a wince, not a laugh), letting go (act 3: the cycles align and stay; the
+// theme whole and resolved). The psychedelic palette is its own: its senses, flooding Moon.
+MUSIC.motif('planet', [[0, 0, 2], [2, 4, 2], [4, 8, 2], [6, 10, 3], [9, 9, 1], [10, 11, 4]]);   // (in eighths: F C G, B held, A, high C: open, not home)
+MUSIC.instrument('iceStruck', {synth: 'ice', ring: 4, gain: 0.5, pan: 0.6, reverb: 0.6});
+MUSIC.instrument('iceSung', {synth: 'ice', bow: true, attack: 1.5, ring: 3, gain: 0.25, reverb: 0.7});
+MUSIC.instrument('wind', {synth: 'wind', q: 4, gust: 0.09, gain: 0.9, reverb: 0.3});
+MUSIC.instrument('wind2', {synth: 'wind', q: 6, gust: 0.13, gain: 0.6, pan: 0.5, reverb: 0.3});
+MUSIC.instrument('drops', {synth: 'drop', gain: 0.5, reverb: 0.5});
+MUSIC.instrument('sing', {synth: 'sing', len: 0.5, gain: 0.45, reverb: 0.7});
+MUSIC.instrument('harpL', {sample: 'harp', gain: 0.42, pan: -0.6, release: 0.8, reverb: 0.5});
+MUSIC.instrument('glockC', {sample: 'glock', gain: 0.5, pan: -0.2, reverb: 0.6});
+MUSIC.instrument('bellsFar', {sample: 'bells', gain: 0.4, pan: 0.25, reverb: 0.7, damp: false});
+MUSIC.instrument('stringsLow', {sample: 'strings', gain: 0.2, attack: 3, release: 3, reverb: 0.6});
+
+// a cycle: its figure, going round from `anchor` (where every cycle lands together) in both directions, heard from..to
+const plCycle = (fig, len, anchor, from, to) => { const out = []; let k = Math.ceil((from - anchor) / len);
+  for(let at = anchor + k * len; at < to; at += len) for(const [o, m, l, v] of fig) if(at + o >= from && at + o < to) out.push([at + o, m, l, v]);
+  return out; };
+const PL_A = 60, PL_THOUGHT = 14, PL_END = 128;          // (in eighths: the thought at 60, its theme 14 long)
+const PL_DROPS = Array.from({length: 22}, (_, i) => { const h = Math.sin(i * 91.7) * 43758.5; const u = h - Math.floor(h);
+  return [Math.floor(u * PL_END), [89, 91, 93, 95, 96, 98][Math.floor(u * 997) % 6], 0.2, 0.3 + 0.3 * ((u * 13) % 1)]; }).filter(n => n[0] < PL_A - 4 || n[0] > PL_A + PL_THOUGHT + 4);
+const PL_FIGS = {        // [figure, length], all from F lydian (F G A B C D E)
+  harpL: [[[0, 65, 1, 0.55], [1, 72, 1, 0.35], [2, 79, 1, 0.35]], 3],     // 3: rising fifths, left
+  iceStruck: [[[0, 88, 1, 0.5], [2, 83, 1, 0.3]], 4],                     // 4: E, B: the raised fourth glinting, right
+  glockC: [[[0, 81, 1, 0.45], [3, 86, 1, 0.3]], 5],                       // 5: A, D
+  bellsFar: [[[0, 72, 4, 0.35]], 7],                                     // 7: a low C, slow
+};
+const PL_IN = {bellsFar: 4, harpL: 8, iceStruck: 18, glockC: 28};          // (each joins in turn; none lands with another until the thought)
+const PL_AFTER = {harpL: 0, iceStruck: 1, glockC: 3, bellsFar: 5};          // (after it, each a little out of step: the balance kept, not held)
+
+MUSIC.piece('planet', {bpm: 168, beats: 4, key: 65, mode: 'lydian', start: 'act1', sections: {
+  act1: {bars: PL_END / 4, tracks: [
+    {inst: 'wind', notes: [[0, 77, PL_END - 8, 0.5]]},
+    {inst: 'wind2', notes: [[16, 84, 40, 0.35], [80, 81, 40, 0.3]]},
+    {inst: 'stringsLow', notes: [[8, 53, 48, 0.4], [8, 60, 48, 0.35], [PL_A, 53, 40, 0.5], [PL_A, 60, 40, 0.45], [PL_A, 67, 40, 0.35]]},
+    ...Object.entries(PL_FIGS).flatMap(([inst, [fig, len]]) => [
+      {inst, notes: plCycle(fig, len, PL_A, PL_IN[inst], PL_A + 1).map(n => [n[0], n[1], n[2], n[3] * (n[0] === PL_A ? 1.2 : Math.min(0.8, 0.25 + (n[0] - PL_IN[inst]) / 30))])},   // (growing in; the thought's downbeat together)
+      {inst, notes: plCycle(fig, len, PL_A + PL_THOUGHT + PL_AFTER[inst], PL_A + PL_THOUGHT, PL_END - 12 - PL_AFTER[inst] * 2).map(n => [n[0], n[1], n[2], n[3] * Math.max(0.2, 0.65 - (n[0] - PL_A - PL_THOUGHT) / 90)])}]),   // (then back, and away)
+    // the thought: they land together, the lake sings, and the theme is spelled out in octaves
+    {inst: 'sing', notes: [[PL_A, 77, 1, 0.6], [PL_A + 9, 84, 1, 0.35]]},
+    {inst: 'iceSung', notes: MUSIC.theme('planet', {key: 65, mode: 'lydian', octave: 1, at: PL_A + 1}).map(n => [n[0], n[1], n[2], 0.75])},
+    {inst: 'harpL', notes: MUSIC.theme('planet', {key: 65, mode: 'lydian', at: PL_A + 1}).map(n => [n[0], n[1], n[2], 0.65])},
+    {inst: 'glockC', notes: MUSIC.theme('planet', {key: 65, mode: 'lydian', octave: 1, at: PL_A + 1}).map(n => [n[0], n[1], n[2], 0.35])},
+    {inst: 'bellsFar', notes: [[PL_A + 11, 72, 6, 0.4]]},
+    {inst: 'drops', notes: PL_DROPS},
+    {inst: 'sing', notes: [[100, 72, 1, 0.3]]},
+  ]},
+}});
+
 // the title: slow, and Moon's theme before anything else (it's his story too)
 MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
   open: {bars: 8, tracks: [

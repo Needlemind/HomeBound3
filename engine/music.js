@@ -345,6 +345,45 @@ const MUSIC = (() => {
         s2.connect(g2); g2.connect(dest); s2.start(t + 0.02); s2.stop(end + 0.01); }
       return {end};
     },
+    // ── the planet's sounds, nature's: ice, wind, water ──
+    ice(ctx, t, m, dur, v, o, dest){                  // clear ice, struck (or, bow: true, sung like a glass's rim): a thin plate's
+      const f = hz(m), bow = !!o.bow, out = ctx.createGain(); out.connect(dest); const os = [];   // partials, inharmonic, each a
+      for(const [p, k, d] of [[1, 1, 1], [2.32, 0.32, 0.45], [4.25, 0.12, 0.22], [6.63, 0.05, 0.12]]){   // pair a breath apart
+        for(const dt of [-0.35, 0.35]){ const s = ctx.createOscillator(), g = ctx.createGain(); s.frequency.value = f * p + dt * p;   // (shimmering)
+          const len = (o.ring ?? 4) * d, pk = v * k * 0.5;
+          if(bow){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + (o.attack ?? 1.2)); g.gain.setValueAtTime(pk, t + Math.max(o.attack ?? 1.2, dur)); g.gain.linearRampToValueAtTime(0, t + Math.max(o.attack ?? 1.2, dur) + len); }
+          else { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0003, t + len); }
+          s.connect(g); g.connect(out); os.push([s, bow ? t + Math.max(o.attack ?? 1.2, dur) + len : t + len]); } }
+      if(!bow){ const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noiseBuf(ctx);   // the tap
+        hp.type = 'highpass'; hp.frequency.value = 5000; g.gain.setValueAtTime(v * 0.12, t); g.gain.exponentialRampToValueAtTime(0.0003, t + 0.02);
+        n.connect(hp); hp.connect(g); g.connect(out); n.start(t, (t * 3.1) % 0.5); n.stop(t + 0.03); }
+      let end = t; for(const [x, e] of os){ x.start(t); x.stop(e + 0.01); end = Math.max(end, e); }
+      return {end};
+    },
+    wind(ctx, t, m, dur, v, o, dest){                 // wind: air through a resonance near the note, gusting (two slow swells that
+      const n = ctx.createBufferSource(); n.buffer = noiseBuf(ctx); n.loop = true;   // never quite repeat together)
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = hz(m); bp.Q.value = o.q ?? 5;
+      const g = ctx.createGain(), gust = ctx.createGain(); gust.gain.value = 0.6; const os = [];
+      for(const [r, dep, fd] of [[o.gust ?? 0.11, 0.35, 0.3], [(o.gust ?? 0.11) * 2.71, 0.2, 0.15]]){
+        const l = ctx.createOscillator(), lg = ctx.createGain(), lf = ctx.createGain(); l.frequency.value = r; lg.gain.value = dep; lf.gain.value = hz(m) * fd;
+        l.connect(lg); lg.connect(gust.gain); l.connect(lf); lf.connect(bp.frequency); os.push(l); }
+      n.connect(bp); bp.connect(gust); gust.connect(g); g.connect(dest);
+      const end = adsr(g.gain, t, dur, v, o.attack ?? 3, 0.1, 1, o.release ?? 4);
+      n.start(t, (t * 1.3) % 0.5); n.stop(end + 0.02); for(const l of os){ l.start(t); l.stop(end + 0.02); }
+      return {end};
+    },
+    drop(ctx, t, m, dur, v, o, dest){                 // a water drop: a bubble's ring, its pitch rising as it closes
+      const s = ctx.createOscillator(), g = ctx.createGain(), f = hz(m);
+      s.frequency.setValueAtTime(f, t); s.frequency.exponentialRampToValueAtTime(f * 1.7, t + 0.05);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 0.5, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0003, t + 0.14);
+      s.connect(g); g.connect(dest); s.start(t); s.stop(t + 0.15); return {end: t + 0.15};
+    },
+    sing(ctx, t, m, dur, v, o, dest){                 // a frozen lake singing: a crack's sound runs through the ice and arrives
+      const s = ctx.createOscillator(), g = ctx.createGain(), f = hz(m), len = o.len ?? 0.45;   // highs first: a falling whistle
+      s.frequency.setValueAtTime(f * 12, t); s.frequency.exponentialRampToValueAtTime(f, t + len);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 0.35, t + 0.01); g.gain.setValueAtTime(v * 0.35, t + len * 0.6); g.gain.exponentialRampToValueAtTime(0.0003, t + len * 1.6);
+      s.connect(g); g.connect(dest); s.start(t); s.stop(t + len * 1.6 + 0.01); return {end: t + len * 1.6};
+    },
     tabla(ctx, t, m, dur, v, o, dest){                // a tabla, made: 50 'ka' (a dry slap), below it the bayan (a deep drum whose
       m = Math.round(m); const nz = (lo, hi, d, k) => {   // pitch rises as the palm presses: 'ge'), above it the dayan (tuned, ringing)
         const n = ctx.createBufferSource(), f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noiseBuf(ctx);
