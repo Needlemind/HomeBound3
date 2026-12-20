@@ -31,4 +31,9 @@ MEASURING.md.
 | 2026-12-20 | Engine and music | 12:01–12:04, 12:50–13:13 | 36 | engine | The engine copied from HB2 and its story taken out; the Playground; a smooth frame loop, measured |
 | 2026-12-20 | Engine and music | 14:22–15:29 | 72 | music | Terrain in tiles; the music engine, the orchestra's samples, a Playground test piece |
 | 2026-12-20 | Engine and music | 18:10–19:01 | 56 | music | Stereo pairs, guitar grit, hybrid drums: the music engine proven (session still running) |
-| 2026-12-20 | Measuring | 18:58–19:10 | 17 | measuring | This log, BUGS.md, the play log, the report, MEASURING.md |
+| 2026-12-20 | Measuring | 18:58–19:22 | 29 | measuring | This log, BUGS.md, the play log, the report, MEASURING.md; Scott's own time added |
+| 2026-12-16 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
+| 2026-12-17 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
+| 2026-12-18 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
+| 2026-12-19 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
+| 2026-12-20 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
