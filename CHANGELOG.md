@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | The music engine is proven: the Playground test piece (v4, with drums) shows HB3 can have a cinematic soundtrack. | Scott's |
 | 2026-12-20 | Music: drums, a hybrid in the spirit of *Tubular Bells II*: recorded marching snare, tenor and giant drums, bass drum, cymbals and shaker, with a made kick and hi-hats as the pulse. | Scott's |
 | 2026-12-20 | Music: a little tight distortion on the electric guitar. | Scott's |
 | 2026-12-20 | Music: no doorbell (the two-note glockenspiel stinger for hiding goes). More stereo: parts in pairs, one in each ear, Oldfield's way. | Scott's |
