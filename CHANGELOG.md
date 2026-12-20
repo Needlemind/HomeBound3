@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | The musical palette is complete: orchestra, drums, synths and the psychedelic set. Next, mixing them across the game; the Visual Dictionary to match the audio. | Scott's |
 | 2026-12-20 | Music: a psychedelic episode near the middle of the story (Moon goes through something bad that presents as bright, drug-like colour), tied to Immortal. Prog rock leading, 1960s psychedelia woven through. First: a test piece in five movements, with a first sketch of Immortal's theme in its lure form. | Scott's |
 | 2026-12-20 | The score's aims: each character is a theme that evolves as they evolve through the story; Barnes, Moon, Immortal and the planet each distinct (the planet's sound as far from Moon's as Barnes's from Immortal's). It ebbs and flows: moments of pure adrenaline and of pure, almost silent calm. | Scott's |
 | 2026-12-20 | Music: the synth set (polysynth, arpeggiator, FM keys and bells, organ, mono bass, drone), proven in a synth-led version of the Playground piece. | Scott's |
