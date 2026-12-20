@@ -1,0 +1,133 @@
+# The engine
+
+How HOMEBOUND 3 is built, for whoever works on the code next. The bible (BIBLE.md) is the story's authority and
+says nothing about code; this is the code's. Where the two disagree, the bible wins and this changes.
+
+## Where it came from
+
+- `engine/` was copied whole from **HOMEBOUND 2 v1.0.1** (repository `Needlemind/HomeBound2`, commit `24d017d`),
+  which had it from **HOMEBOUND v1.0.6** (`Needlemind/Homebound`, commit `183eb24`). Its first commit here is that
+  copy, unchanged, so every change since can be read against it.
+- **The games don't share code** (Scott's, 2026-12-20, as HB2 chose before). HOMEBOUND 2 is finished and stays as it
+  is; this copy is free to change in any way HOMEBOUND 3 needs, with no duty to keep HB2 playing. The cost: a bug in
+  code both copied gets fixed in both, if HB2 is still being fixed.
+- HB2's `ARCHITECTURE.md` describes every part in full, with the worked examples of its levels. It is the reference
+  for anything this note leaves short.
+
+## The shape of it
+
+- **No build step and no libraries.** `index.html` loads plain `<script>` files in a fixed order: `engine/` first,
+  then `game/`. They share globals, so the order matters.
+- **No asset files.** Every sprite, background and sound is made in code. Backgrounds and terrain are painted once
+  per level into offscreen canvases (`build()` in a level's `LEVELS` entry), then copied to the screen.
+- **320×200, scaled up with crisp pixels** (`VW`, `VH`, `SCALE` in `engine/core.js`). Text is a built-in pixel font
+  (`px`, `pxc`, `pxs`, `textW`).
+- **60 frames a second, one loop**: `loop()` → `update()` → `draw()`. Time is counted in frames (`frame`).
+- **The engine never asks which level it is in.** Each level carries a behaviour, `L.play`, a set of optional hooks
+  the frame calls at fixed points; game-wide hooks live on `GAME`; powers plug in through `defineAbility()`.
+
+## Files
+
+### `engine/`
+| File | What it does |
+|---|---|
+| `paint.js` | Painting helpers: ordered dithering (`BAYER`, `ramp`), seeded randomness (`rng`, `hash2`, `noise2`), the `Pix` pixel buffer |
+| `level.js` | `newLevel()` and the builders `solid`, `plat`, `wall`, `orbRow`; `WW`, `WH`, `LEVEL`; `TL()`, the safe hook into a play log (does nothing without one) |
+| `hero.js` | The spaceman, drawn in code: 26×31 frames, poses for standing, running, jumping, falling, hanging, diving, sinking, crouching, crawling and carrying (`c_`). A pose's `head: [dx, dy]` shifts the helmet. `buildHeroSprites(pack)` dresses him |
+| `core.js` | Screen and font, `plot`/`line`, the state (`P`, `frame`, `camX`…), `LEVELS`/`GAME`/`MODES`, `loadLevel`, `reset`, `beginLevel`, `startAt`, `advance`, toasts, particles, rain, `update()`, `draw()`, the loop |
+| `abilities.js` | `defineAbility()` and the hooks a power can answer (listed at its top) |
+| `save.js` | `SAVE` (localStorage under `GAME.id`), the furthest level reached, and `PROGRESS`: `gainPower`, `hasPower`, `areaState` |
+| `player.js` | Collisions (`step`), walking, running, jumping, crouching and hiding (`L.hides`, `isHidden()`), slopes, wading (`movePlayer`), `drawPlayer`, `playerFrame` |
+| `input.js` | Keys (`K`), the touch pads, the wheel, locking a phone's page to the game, tap-to-crouch |
+| `water.js` | A level's water (`L.water`): the dark below, the surface line, air pockets, reflections, bubbles, its colours (`L.waterLook`) |
+| `lighting.js` | Darkness and the head torch |
+| `depth.js` | Depth: `depthLayer(z, fn)` softens, hazes and paces a layer for its distance; focus pulls; baked blurs. Costs nothing in a level without `LEVEL.depth` |
+| `vistas.js` | Views: stand still on a spot and the camera drifts out, bars close in, the music ducks. Each spot can carry `lines`; HB3 shows no story text, so its spots carry none (`lines: []`) |
+| `menus.js` | Password screen and list, pause menu, the level select (with test starts), menu headings |
+| `bridges.js` | Scenes between levels |
+
+### `game/`
+| File | What it is |
+|---|---|
+| `sound.js` | `SND`, **silent for now**: every call the engine makes is answered and nothing plays (see Still open) |
+| `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Placeholder colours until the Visual Dictionary |
+| `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
+
+## How a frame runs, and where the game plugs in
+
+`update()`, in order (bold: where the level or the game gets a say):
+1. The play log ticks; rain is set.
+2. Full-screen modes (`MODES`: scenes, bridges), then title, password and level select, run instead and return.
+3. Particles and toasts, then the level's **`tick()`** (runs after the level ends too: endings play out here), then **`GAME.tick()`**.
+4. Level over: stop. **`hold()`** true also stops the frame (scenes, respawns).
+5. He moves: the level's **`move()`**, or the engine's `movePlayer()`, which asks the level for **`speed`**,
+   **`onIce`**, **`wind`**, **`downTaken`**, **`beforeStep`**, and every ability in turn.
+6. The camera follows (**`camX()`**, **`camY()`**; views pull it out), then **`camera()`** has the last word.
+7. The level's own world: **`update()`**; true stops the frame.
+8. **`GAME.goal()`**: reaching the way on.
+
+`draw()`, back to front: `preDraw` → `drawBackground` → water (back) → terrain (or `drawTerrain`) → in world space
+`GAME.drawPickups`, particles, `drawWorld`, abilities' `drawBack`, the player, `drawFront`, view marks,
+`drawWorldFront` → in screen space `drawFG`, `drawLight`, `drawGlow`, water (front), `drawWeather`,
+`GAME.drawBanners`, the guide arrow (`GAME.guide()`), `GAME.drawHUD`, the level's `drawHUD`, the toast,
+`drawCaption`, the view's bars, the pause button, `drawOverlay`, the pause menu, `drawTop`, `GAME.drawTop`, and once
+the level is over, `GAME.drawEnd(t)`.
+
+Other level hooks: `start(L)`, `key(e)`, `restart()`, `final`, `hideHUD()`, `hidePlayer()`, `hideToast()`,
+`hidePauseBtn()`, `endDelay()`, `jumpLabel()`. Game hooks: `id`, `titleSong`, `plannedLevels`, `testPlay`,
+`opening()`, `newRun(n)`, `onBeginLevel(n)`, `onReset()`, `onPlayerReset()`, `drawTitle(t)` (**required**),
+`menuBackdrop(t)`, `menuBars(t)`, `titleKey(e)`, `titleTap(p)`, `password(word)`, `morePasswords(i, rows)`,
+`heroSprites()`, `vistaHint`. A `LEVELS` entry: `L`, `num`, `name`, `hint`, `password`, `song`, `bridge`, `vistas`,
+`build()`, `noJukebox`, `testStarts`.
+
+What the engine needs from the game: `LEVELS` with one level or more, `GAME.drawTitle`, and an `SND` with `start`,
+`sfx`, `setSong`, `rain`, `duck` and `toggleMusic`.
+
+Key globals: `P` (the player), `K` (keys held), `LEVEL`, `CUR` (its `LEVELS` entry), `lv`, `mode`, `paused`,
+`gameover`, `win`, `frame`, `camX`/`camY`.
+
+## Changed since the copy
+
+- **HOMEBOUND 2's story taken out** (2026-12-20): the heavenly voice and the old voice (`vistas.js`), since HB3
+  puts no story voice on screen; the Garden's carrying poses (`hero.js`).
+
+## Left behind in HOMEBOUND 2, on purpose
+
+Borrow from there when a level needs it; never copy HB2's `game/` whole.
+- **The sound**: the synthesiser and sequencer (`game/audio.js`), the songs (`game/score.js`). HB3 wants a
+  sweeping, cinematic sound, not the Amiga's.
+- **The level kit** (`game/kit.js`): shoals, weed to hide in, footsteps by ground, spouts, stones and sockets, the
+  seal and seesaw puzzles. Patterns worth taking one at a time, when a level needs one.
+- **The play log** (`game/telemetry.js`, `tools/sheet-logger.gs`): anonymous play times to a Google Sheet. Bring it
+  back when HB3 has players to log; `TL()` is already in the engine, waiting.
+- **The tests' tools**: `parity.js` (before and after a change that should alter nothing, frame for frame) and
+  `reach.js` (every move from every spot: where a player can get stuck). Both are the next tests to bring across.
+- Jelly, her chute (the worked example of an ability: `game/jelly.js`), the title, the jukebox, the cards.
+
+## Still open
+
+The order of work after this (from the engine breakdown, 2026-12-20):
+1. **Two playable bodies.** Moon is playable in a couple of levels (Scott's, 2026-12-20), so the engine must carry a
+   second character: his own sprite, size, physics and abilities. Today everything assumes one player, `P`, drawn
+   as the spaceman. The biggest change, and the one the story leans on. Prove it in the Playground first.
+2. **The tether**: the kite, Barnes steering and Moon flying. Then **enemy families**. Each in the Playground first.
+3. **Optimisation** (Scott's: wanted once the copy is in). Candidates to measure first: skies painted strip by strip every
+   frame (the Playground's, HB2's levels'), `depth.js`'s live passes, the one-canvas-per-level terrain (big levels
+   on phones), and `levelPlay()` called many times a frame.
+4. **The screen: keep 320×200 or grow it.** Open (Scott's: HB3 should feel like an evolution while the code stays
+   efficient). A larger canvas touches every piece of art and the menus; depth already reaches past pixel art
+   (Bible Rule #7) without it.
+5. **The sound.** Open (Scott's: sweeping and cinematic). A new `SND` replaces `game/sound.js` with the same names.
+6. **The gold helmet** (bible section 3): the helmet's colours in `hero.js`'s palette.
+7. **Pickups and score**: the engine still keeps `orbs`, `score`, `unlocked` and `nagAt`, HOMEBOUND 1's. Take them out
+   once nothing needs them.
+
+## Testing
+
+`tests/` holds Playwright scripts that load the real game in headless Chromium and drive its frames directly.
+- `playground.js`: the title draws; each stretch of the Playground works (ledges up and dropped through; the crawlway
+  stops him standing and lets him through crouched; hidden in the hollow; wet in the pool; the view taken and given
+  back; the way on reached); random play throws nothing. Run it after any code change: `node tests/playground.js`.
+  Passing: every line `PASS`, the last `[]`.
+
+Screenshots go to `tests/out/`, which git ignores.
