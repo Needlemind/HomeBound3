@@ -4,6 +4,7 @@
 # several recordings: at different strengths (lv, 0..1: the engine plays the one nearest the note's velocity) and
 # takes of the same strength (the engine goes round them, so no two hits in a row are the same).
 # Levels stay as recorded, relative to the drum's loudest, so soft takes stay soft.
+# The hand drums (60-64) are from the same library's congas and bongos.
 # Usage: python3 tools/drums.py <folder of the WAVs below> <out dir>     Needs numpy, scipy and ffmpeg.
 import numpy as np, scipy.io.wavfile as wf, subprocess, base64, json, os, sys, tempfile, warnings
 warnings.filterwarnings('ignore')
@@ -21,6 +22,11 @@ DRUMS = {
   49: ('crash cymbals', 3.5, [('crash_hit_mp_loose', 'mp'), ('crash_hit_ff_loose', 'ff')]),
   52: ('cymbal swell', 0, [('susp_hit_softmall_roll2_cresc', 'f')]),   # (0: cut at its loudest, so it can be timed to land on a beat)
   54: ('shaker', 0, [('shake1', 'p'), ('shake2', 'p'), ('shake3', 'p'), ('shake4', 'p')]),     # (0: all of it)
+  60: ('bongo, high', 0.8, [('HighBongo1', 'f'), ('HighBongo2', 'f')]),
+  61: ('bongo, low', 0.8, [('LowBongo1', 'f'), ('LowBongo2', 'f')]),
+  62: ('conga, high', 0.8, [('ethnicHighOpen_hit_f_1', 'f'), ('ethnicHighOpen_hit_f_2', 'f')]),
+  63: ('conga, low', 0.9, [('ethnicLowOpen_hit_mp_1', 'mp'), ('ethnicLowOpen_hit_mp_2', 'mp'), ('ethnicLowOpen_hit_f_1', 'f'), ('ethnicLowOpen_hit_f_2', 'f')]),
+  64: ('conga, high, muted', 0.6, [('ethnicHigh_hit_mp_1', 'mp'), ('ethnicHigh_hit_f_1', 'f')]),
 }
 
 def load(p):

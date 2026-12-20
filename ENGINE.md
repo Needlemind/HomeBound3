@@ -147,6 +147,27 @@ climbing arpeggio and Moon's theme on FM bells in *water*; two arpeggios, brass,
 the view. Cost: the busiest moment renders at 1.7 times real time on the test machine's slow CPU (the orchestral
 version 1.9); the organ is one oscillator a note (its drawbars as one wave), the arpeggios one each.
 
+**Immortal's pull, the psychedelic episode** (`immortal`; Scott's, 2026-12-20). Near the middle of the story Moon goes
+through something bad that presents as bright, drug-like colour. Prog rock leads, the sixties woven through, and the
+music shows the bad before it's understood. Five movements, each running on into the next: *lure* (72bpm, 4/4, E
+dorian: a drone, a tanpura, the sitar with Immortal's theme, tabla, tape-darkened strings and flute; gorgeous, and
+already a little out of true), *rush* (132bpm, 5/4: Hammond, gliding bass, drums and congas, the sitar circling the
+head, the Moog with her theme, then fuzz guitar with wah and voices), *turn* (the drift rises through it: the harmony
+slides down a semitone every two bars over a held E, echoes pile up, sounds run backwards), *collapse* (the tape stops)
+and *after* (60bpm, near-silence, until the game moves on). Immortal's theme here is its lure form: sinuous, ending on
+the note below home, unresolved. Her true theme comes later.
+
+What it added to the engine: a section can have its own `bpm` and `beats` (movements); an instrument's `fx`: `lowpass`,
+`wah`, `phaser`, `flanger`, `tape` (wavering pitch), `echo` (tape echo) and `pan` (sweeping side to side); `reverse:
+true` plays its recordings backwards, timed so the strike lands as the note ends; **drift**, `MUSIC.drift(k, seconds)`
+(0 true, 1 badly wrong: the whole mix wavers and sags in pitch, notes go a little flat, each by its own amount, and
+echoes build), which a section can set as it starts (`drift`, `driftOver`); and `tapeStop` (seconds), the tape slowing
+to a halt, its echoes dying with it. New instruments: a sitar (a buzzing plucked string, with sympathetic strings
+ringing under it) and tabla, made in code; congas and bongos, recorded, in the kit (60 to 64). In the Playground: I
+plays it (and I again goes back), `[` and `]` move the drift down or up a quarter, 1 to 5 jump to a movement at the
+next bar. Each movement sets its own drift as it starts, so the keys are for exploring it. Cost: the *rush* renders at
+1.5 times real time, about the synth version's view.
+
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
 Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but
 they ask to be credited, and the game's credits should name them.

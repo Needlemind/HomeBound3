@@ -119,6 +119,43 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     && G.pool === 'water' && G.view === 'view' && (G.back === 'walk' || G.back === 'dawn')
     && G.switchedTo === 'playgroundSynth' && G.switchWaits === 'playgroundSynth', G);   // (V: the synth version, from the next bar)
 
+  // ── Immortal's pull, the psychedelic episode: its five movements in order, each at its own tempo, clean, the turn
+  // pulled out of true and the collapse falling to near-silence; and the Playground's keys for it ──
+  const I = await p.evaluate(async () => {
+    const SEC = 100; MUSIC.state.log = [];
+    const buf = await MUSIC.render(SEC, [[0, () => MUSIC.play('immortal', { at: 'now' })]]);
+    const log = MUSIC.state.log.filter(e => e.inst && e.piece === 'immortal'); MUSIC.state.log = null;   // (not the Playground's, playing live)
+    const L = buf.getChannelData(0), R = buf.getChannelData(1), sr = buf.sampleRate; let pk = 0, clicks = 0;
+    for (let i = 0; i < L.length; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+    for (const d of [L, R]){ let loc = 0; const w = 441, dd = i => Math.abs(d[i + 1] - 2 * d[i] + d[i - 1]);
+      for (let i = 1; i <= w; i++) loc += dd(i);
+      for (let i = w + 1; i < d.length - w - 1; i++){ loc += dd(i + w) - dd(i - w); if (dd(i) > 25 * (loc / (2 * w + 1) + 1e-4)) clicks++; } }
+    const db = (a, b) => { let e = 0; for (let i = Math.round(a * sr); i < b * sr; i++) e += L[i] * L[i] + R[i] * R[i]; return +(10 * Math.log10(e / ((b - a) * sr * 2) + 1e-12)).toFixed(1); };
+    const first = {}, beatLen = {};
+    for (const e of log){ if (first[e.sec] == null) first[e.sec] = e.t;
+      const k = e.sec; (beatLen[k] = beatLen[k] || []).push(e); }
+    for (const k in beatLen){ const es = beatLen[k], b0 = es[0], b1 = es.find(e => e.beat > b0.beat + 1);   // (seconds a beat)
+      beatLen[k] = b1 ? +((b1.t - b0.t) / (b1.beat - b0.beat)).toFixed(3) : null; }
+    const order = Object.keys(first).sort((a, b) => first[a] - first[b]);
+    return { pk, clicks, order, first, beatLen, reversed: log.filter(e => MUSIC.instruments[e.inst].reverse).length,
+      rushDb: db(40, 60), afterDb: db(90, 100), endOfCollapseDb: db(first.after - 1, first.after) };
+  });
+  check('immortalMovements', I.order.join() === 'lure,rush,turn,collapse,after' && Math.abs(I.beatLen.lure - 60 / 72) < 0.01
+    && Math.abs(I.beatLen.rush - 60 / 132) < 0.01 && Math.abs(I.beatLen.after - 1) < 0.01 && I.reversed > 0, I);
+  check('immortalClean', I.pk < 1 && I.clicks === 0 && I.rushDb - I.afterDb > 20 && I.endOfCollapseDb < -28,
+    { peak: +I.pk.toFixed(3), clicks: I.clicks, rushDb: I.rushDb, afterDb: I.afterDb, endOfCollapseDb: I.endOfCollapseDb });   // (the tape stops; then almost nothing)
+  const K2 = await p.evaluate(async () => {
+    const key = code => { document.dispatchEvent(new KeyboardEvent('keydown', { code })); document.dispatchEvent(new KeyboardEvent('keyup', { code })); };
+    const out = {}; key('KeyI'); out.want = SND.want; out.waits = MUSIC.state.pending && MUSIC.state.pending.piece && MUSIC.state.pending.piece.name;
+    for (let i = 0; i < 60 && !(MUSIC.state.piece && MUSIC.state.piece.name === 'immortal'); i++) await new Promise(r => setTimeout(r, 100));
+    await new Promise(r => setTimeout(r, 1500));   // (in, and its opening drift settled)
+    key('BracketRight'); key('BracketRight'); await new Promise(r => setTimeout(r, 1800)); out.drift = +MUSIC.driftLevel.toFixed(2);
+    key('BracketLeft'); await new Promise(r => setTimeout(r, 1800)); out.driftDown = +MUSIC.driftLevel.toFixed(2);
+    key('KeyI'); out.back = SND.want; return out;
+  });
+  check('immortalKeys', K2.want === 'immortal' && K2.waits === 'immortal' && Math.abs(K2.drift - 0.5) < 0.05 && Math.abs(K2.driftDown - 0.25) < 0.05
+    && K2.back === 'playgroundSynth', K2);   // (I: in and out; ] and [: the drift up and down)
+
   console.log(JSON.stringify(errs));
   await b.close();
 })();

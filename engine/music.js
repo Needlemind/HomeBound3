@@ -3,6 +3,8 @@
 //
 // INSTRUMENTS  MUSIC.instrument(name, def). A def is a recorded one, {sample: 'piano'} (its notes in samples/piano.js,
 //   loaded the first time a piece uses it), or a made one, {synth: 'pluck' | 'lead' | 'choir' | 'bass' | 'beat' | 'pad'}.
+//   And for the psychedelic: 'sitar' (symp: its sympathetic strings' notes), 'tabla' (made; see SYNTHS). An
+//   instrument's fx are its effects (see fx()); reverse: true plays a recorded one backwards (see backwards()).
 //   The synth set: 'poly' (an analogue polysynth: brass, strings, a pluck, by its envelopes), 'fm' (electric piano;
 //   bells with ratio 3.5 and ring), 'organ' (drawbars, a rotating speaker), 'mono' (a bass that glides), 'drone'.
 //   A recorded kit (samples/perc.js: its file says {kit: true}) plays a drum for each note number, as recorded: the
@@ -17,6 +19,7 @@
 //   velocity 0 to 1 (0.8 if not given); pitch a MIDI number. Sections loop, so a piece plays until it's changed.
 // TRANSITIONS  MUSIC.play(name, {at, section, fade}): change piece, or MUSIC.section(name, {at, fade}): change section.
 //   at: 'now', 'beat' (the next beat), 'bar' (the next bar line, the default) or 'end' (when the section ends).
+//   A section can have its own bpm and beats (a piece in movements), drift and tapeStop (see drift()).
 //   Asking for the section already playing calls off a change still waiting. A section's sting (0..1, 1 if not given)
 //   is how loud stingers play in it: a near-silent section wants them near-silent too.
 //   Notes still sounding from before fade over `fade` seconds (0.6 if not given): tails, not cuts.
@@ -35,6 +38,7 @@ var MUSIC_SAMPLES = window.MUSIC_SAMPLES || {};       // samples/<name>.js fill 
 
 const MUSIC = (() => {
   const LOOKAHEAD = 0.2, TICK = 25;                 // queue notes this far ahead, checking this often (ms)
+  const TAPE = 0.03;                                 // the tape stage's resting delay (seconds; see graph())
   const MODES = {major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10],
     mixolydian: [0, 2, 4, 5, 7, 9, 10], lydian: [0, 2, 4, 6, 7, 9, 11], phrygian: [0, 1, 3, 5, 7, 8, 10]};
   const INST = {}, PIECES = {}, STINGERS = {}, MOTIFS = {}, SAMPLES = {};   // SAMPLES: decoded notes, by sample name
@@ -60,9 +64,13 @@ const MUSIC = (() => {
     const music = ctx.createGain(), duck = ctx.createGain(), sting = ctx.createGain();
     const hall = ctx.createConvolver(); hall.buffer = hallIR(ctx, 2.8); const hallIn = ctx.createGain(); hallIn.gain.value = 1;
     const pre = ctx.createGain(), clip = ctx.createWaveShaper(); pre.gain.value = 0.5; clip.curve = softClip();   // (a last, soft ceiling: never past 1)
-    music.connect(duck); duck.connect(comp); sting.connect(comp); hallIn.connect(hall); hall.connect(comp);
+    // the tape: the music runs through a short delay whose length can wander (wow: the pitch wobbles), grow (drag: it
+    // sags) or run away (a tape stop). Untouched, it's a fixed 30ms and changes nothing.
+    const wob = ctx.createDelay(5), wl = ctx.createOscillator(), wd = ctx.createGain(), wg = ctx.createGain();
+    wob.delayTime.value = TAPE; wl.frequency.value = 0.45; wd.gain.value = 0; wl.connect(wd); wd.connect(wob.delayTime); wl.start(0);
+    music.connect(wob); wob.connect(wg); wg.connect(duck); duck.connect(comp); sting.connect(comp); hallIn.connect(hall); hall.connect(comp);
     comp.connect(lim); lim.connect(master); master.connect(pre); pre.connect(clip); clip.connect(ctx.destination);
-    return {ctx, master, music, duck, sting, hall: hallIn};
+    return {ctx, master, music, duck, sting, hall: hallIn, wob, wl, wd, wg, echoes: []};
   }
   // the ceiling: in at half (so -1..1 here is -2..2 of sound), out straight up to 0.8, then bending to meet 1 by 2
   let CLIP = null;
@@ -111,7 +119,7 @@ const MUSIC = (() => {
   // round), made once per pitch and kept. bright 0..1, decay (seconds to fade 60dB), pick (0..0.5: where it's plucked)
   const PLUCK = new Map();
   function pluckBuf(midi, o){
-    const k = midi + '|' + o.bright + '|' + o.decay + '|' + o.pick; let b = PLUCK.get(k); if(b) return b;
+    const k = midi + '|' + o.bright + '|' + o.decay + '|' + o.pick + '|' + (o.buzz || 0); let b = PLUCK.get(k); if(b) return b;
     const sr = 44100, f = 440 * Math.pow(2, (midi - 69) / 12), D = sr / f - 0.5, len = Math.floor(Math.min(6, o.decay * 1.1) * sr);
     const y = new Float32Array(len), N = Math.ceil(D) + 2;
     const g = Math.pow(10, -3 / (o.decay * f));     // the loss each time round, so it falls 60dB over `decay`
@@ -120,10 +128,13 @@ const MUSIC = (() => {
     for(let i = 0; i < N; i++){ lp += a * (R() - lp); ex[i] = lp; }
     const pk = Math.max(1, Math.round(N * (o.pick || 0.13)));
     for(let i = N - 1; i >= pk; i--) ex[i] -= ex[i - pk];   // (the pick's place: a comb on the burst)
+    let exMax = 0; for(let i = 0; i < N; i++) exMax = Math.max(exMax, Math.abs(ex[i]));
+    const bz = o.buzz || 0, th = exMax * 0.3;        // buzz: the string brushing a flat bridge, clipped a little each time round
     for(let i = 0; i < len; i++){
       const x = i < N ? ex[i] : 0, p = i - D;
       let fb = 0; if(p >= 1){ const j = Math.floor(p), fr = p - j; const a0 = y[j - 1] ?? 0, a1 = y[j], a2 = y[j + 1] ?? a1;
-        fb = g * (0.5 * ((a1 + (a2 - a1) * fr) + (a0 + (a1 - a0) * fr))); }
+        fb = g * (0.5 * ((a1 + (a2 - a1) * fr) + (a0 + (a1 - a0) * fr)));
+        if(bz){ const a = Math.abs(fb); if(a > th) fb = Math.sign(fb) * (th + (a - th) * (1 - bz)); } }
       y[i] = x + fb;
     }
     let pkv = 0; for(let i = 0; i < len; i++) pkv = Math.max(pkv, Math.abs(y[i]));
@@ -135,6 +146,7 @@ const MUSIC = (() => {
     for(let i = 0; i < 2048; i++){ const x = i / 1023.5 - 1, y = x >= 0 ? Math.tanh(3 * x) : Math.tanh(4.5 * x) * 0.85; GRIT[i] = y; }
     return GRIT; }
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const SYMP = {bright: 0.35, decay: 6, pick: 0.1, buzz: 0.35};   // (a sitar's sympathetic strings)
   // an envelope: up to peak over A, down to peak × S over D, held, let go over R once the note's length is played
   function adsr(p, t, dur, peak, A, D, S, R){
     p.setValueAtTime(0, t); p.linearRampToValueAtTime(peak, t + A); p.setTargetAtTime(peak * S, t + A, D / 3);
@@ -155,7 +167,8 @@ const MUSIC = (() => {
   function driveCurve(k){ let c = DRIVE.get(k); if(c) return c; c = new Float32Array(1024);
     for(let i = 0; i < 1024; i++){ const x = i / 511.5 - 1; c[i] = Math.tanh(x * k) / Math.tanh(k); } DRIVE.set(k, c); return c; }
   // each synth: (ctx, t, midi, dur, vel, def, dest) → {end}: dest takes the voice; end: when it's silent
-  const PLUCKS = {pluck: o => ({bright: o.bright ?? 0.6, decay: o.decay ?? 3, pick: o.pick ?? 0.13}), lead: () => ({bright: 0.9, decay: 1.2, pick: 0.13}),
+  const PLUCKS = {pluck: o => ({bright: o.bright ?? 0.6, decay: o.decay ?? 3, pick: o.pick ?? 0.13}),
+    sitar: o => ({bright: 0.9, decay: o.decay ?? 4, pick: 0.07, buzz: o.buzz ?? 0.55}), lead: () => ({bright: 0.9, decay: 1.2, pick: 0.13}),
     bass: o => ({bright: o.bright ?? 0.25, decay: o.decay ?? 2.5, pick: 0.25})};   // (each synth's string, for warm())
   const SYNTHS = {
     pluck(ctx, t, m, dur, v, o, dest){                // an acoustic guitar, a harp, a mandolin: by its bright/decay/pick
@@ -318,6 +331,35 @@ const MUSIC = (() => {
       for(const x of osc){ x.start(t); x.stop(end + 0.02); } n.start(t, (t * 1.7) % 0.5); n.stop(end + 0.02);
       return {end};
     },
+    sitar(ctx, t, m, dur, v, o, dest){                // a sitar: a buzzing plucked string, a bright body, and its sympathetic
+      const src = ctx.createBufferSource(); src.buffer = pluckBuf(m, PLUCKS.sitar(o));   // strings (symp: their notes) ringing
+      const body = ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 1100; body.Q.value = 1.4; body.gain.value = 7;   // on with it
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 130;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.002);
+      src.connect(body); body.connect(hp); hp.connect(g); g.connect(dest);
+      const end = t + Math.min(src.buffer.duration, dur + (o.ring ?? 2.5));
+      g.gain.setValueAtTime(v, Math.max(t + 0.003, end - 0.1)); g.gain.linearRampToValueAtTime(0, end); src.start(t); src.stop(end + 0.01);
+      for(const sm of o.symp || []){ const s2 = ctx.createBufferSource(); s2.buffer = pluckBuf(sm, SYMP);
+        const g2 = ctx.createGain(); g2.gain.setValueAtTime(0, t + 0.02); g2.gain.linearRampToValueAtTime(v * (o.sympGain ?? 0.07), t + 0.15);
+        g2.gain.setValueAtTime(v * (o.sympGain ?? 0.07), Math.max(t + 0.16, end - 0.2)); g2.gain.linearRampToValueAtTime(0, end);
+        s2.connect(g2); g2.connect(dest); s2.start(t + 0.02); s2.stop(end + 0.01); }
+      return {end};
+    },
+    tabla(ctx, t, m, dur, v, o, dest){                // a tabla, made: 50 'ka' (a dry slap), below it the bayan (a deep drum whose
+      m = Math.round(m); const nz = (lo, hi, d, k) => {   // pitch rises as the palm presses: 'ge'), above it the dayan (tuned, ringing)
+        const n = ctx.createBufferSource(), f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noiseBuf(ctx);
+        f1.type = 'highpass'; f1.frequency.value = lo; f2.type = 'lowpass'; f2.frequency.value = hi;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * k, t + 0.001); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+        n.connect(f1); f1.connect(f2); f2.connect(g); g.connect(dest); n.start(t, (t * 5.3) % 0.5); n.stop(t + d + 0.01); };
+      if(m === 50){ nz(300, 1500, 0.07, 0.5); return {end: t + 0.08}; }
+      const tone = (f, k, d, bend) => { const s = ctx.createOscillator(), g = ctx.createGain(); s.frequency.setValueAtTime(f, t);
+        if(bend) s.frequency.exponentialRampToValueAtTime(f * Math.pow(2, bend / 12), t + 0.3);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * k, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+        s.connect(g); g.connect(dest); s.start(t); s.stop(t + d + 0.01); };
+      if(m < 50){ tone(hz(m), 0.6, 0.7, o.bend ?? 4); nz(40, 400, 0.03, 0.2); return {end: t + 0.72}; }
+      for(const [p, k, d] of [[1, 0.35, 0.5], [2, 0.18, 0.3], [3, 0.12, 0.2], [4.1, 0.06, 0.12]]) tone(hz(m) * p, k, d);
+      nz(2500, 9000, 0.015, 0.25); return {end: t + 0.52};
+    },
     pad(ctx, t, m, dur, v, o, dest){                  // a warm held pad: detuned saws, the filter opening slowly
       const f = 440 * Math.pow(2, (m - 69) / 12), A = o.attack ?? 1.5, Rl = o.release ?? 2;
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
@@ -337,14 +379,38 @@ const MUSIC = (() => {
     let C = chans.get(O); if(!C) chans.set(O, C = {});
     const I = INST[name], k = name + '|' + (pan ?? I.pan ?? 0) + (sting ? '|s' : ''); if(C[k]) return C[k];
     const ctx = O.ctx, g = ctx.createGain(); g.gain.value = I.gain ?? 1;
-    const p = ctx.createStereoPanner(); p.pan.value = pan ?? I.pan ?? 0; g.connect(p); p.connect(sting ? O.sting : O.music);
+    const p = ctx.createStereoPanner(); p.pan.value = pan ?? I.pan ?? 0; fx(O, I.fx || {}, g, p); p.connect(sting ? O.sting : O.music);
     const r = ctx.createGain(); r.gain.value = I.reverb ?? 0.25; p.connect(r); r.connect(O.hall);
     return C[k] = g;
+  }
+  // EFFECTS, an instrument's fx: {lowpass: Hz, wah: {rate, lo, hi}, phaser: {rate, depth, mix}, flanger: {rate, depth,
+  // feedback, mix}, tape: {rate, depth} (a warble: Mellotron's), echo: {time, feedback, mix} (a tape echo: its repeats
+  // darken; drift makes them pile up), pan: {rate, depth} (round from ear to ear)}. In this order, from x to p.
+  function fx(O, F, x, p){
+    const ctx = O.ctx, lfo = (rate, amt, ...to) => { const l = ctx.createOscillator(), d = ctx.createGain(); l.frequency.value = rate; d.gain.value = amt;
+      l.connect(d); for(const q of to) d.connect(q); l.start(0); };
+    const blend = (src, wet, mix) => { const out = ctx.createGain(), dg = ctx.createGain(), wg = ctx.createGain(); dg.gain.value = 1 - mix; wg.gain.value = mix;
+      src.connect(dg); dg.connect(out); wet.connect(wg); wg.connect(out); return out; };
+    if(F.lowpass){ const l = ctx.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = F.lowpass; x.connect(l); x = l; }
+    if(F.wah){ const w = ctx.createBiquadFilter(), lo = F.wah.lo ?? 400, hi = F.wah.hi ?? 2200; w.type = 'peaking'; w.Q.value = 3; w.gain.value = 14;
+      w.frequency.value = (lo + hi) / 2; lfo(F.wah.rate ?? 1.2, (hi - lo) / 2, w.frequency); x.connect(w); x = w; }
+    if(F.phaser){ const P = F.phaser, ap = []; for(let i = 0; i < 4; i++){ const a = ctx.createBiquadFilter(); a.type = 'allpass'; a.frequency.value = 800; a.Q.value = 0.6; if(i) ap[i - 1].connect(a); ap.push(a); }
+      lfo(P.rate ?? 0.3, P.depth ?? 600, ...ap.map(a => a.frequency)); x.connect(ap[0]); x = blend(x, ap[3], P.mix ?? 0.5); }
+    if(F.flanger){ const L = F.flanger, d = ctx.createDelay(0.05), fb = ctx.createGain(); d.delayTime.value = 0.004; fb.gain.value = L.feedback ?? 0.5;
+      lfo(L.rate ?? 0.2, L.depth ?? 0.003, d.delayTime); x.connect(d); d.connect(fb); fb.connect(d); x = blend(x, d, L.mix ?? 0.5); }
+    if(F.tape){ const d = ctx.createDelay(0.1); d.delayTime.value = 0.012; lfo(F.tape.rate ?? 0.7, F.tape.depth ?? 0.0012, d.delayTime); x.connect(d); x = d; }
+    if(F.echo){ const E = F.echo, d = ctx.createDelay(3), lp = ctx.createBiquadFilter(), fb = ctx.createGain(), wet = ctx.createGain();
+      d.delayTime.value = E.time ?? 0.35; lp.type = 'lowpass'; lp.frequency.value = 2600; const base = E.feedback ?? 0.35, k = driftAt(now());
+      fb.gain.value = base + (0.93 - base) * k; x.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.gain.value = E.mix ?? 0.35;
+      const sum = ctx.createGain(); x.connect(sum); wet.connect(sum); x = sum; O.echoes.push({fb: fb.gain, base}); }
+    x.connect(p);
+    if(F.pan) lfo(F.pan.rate ?? 0.25, F.pan.depth ?? 0.8, p.pan);
   }
   // each voice goes out through a fader of its own, so a change of section can fade it from wherever its envelope is
   function voice(O, name, t, m, dur, vel, dest, tr){
     const I = INST[name]; if(!I) return null; const ctx = O.ctx;
     if(tr){ t += tr.late || 0; m += (tr.detune || 0) / 100; }
+    const dk = driftAt(t); if(dk) m -= dk * (0.15 + 0.35 * (((t * 7919.3) % 1 + 1) % 1));   // (drift: each note a different amount flat)
     t = (Math.round(t * ctx.sampleRate) + 0.001) / ctx.sampleRate;   // (just after a sample: a hair before one starts with a one-sample spike)
     const f = ctx.createGain(); f.connect(dest || chan(O, name, tr && tr.pan));
     const v = make(ctx, I, t, m, dur, vel, f); if(v) v.f = f; else f.disconnect(); return v;
@@ -355,6 +421,7 @@ const MUSIC = (() => {
     if(S.kit) return hit(ctx, I, S, t, m, vel, dest);
     const n = nearest(S.notes, m), src = ctx.createBufferSource(); src.buffer = n.buf;
     src.playbackRate.value = Math.pow(2, (m - n.m) / 12);
+    if(I.reverse) return backwards(ctx, src, n, t, dur, vel, dest);
     const g = ctx.createGain(), A = I.attack ?? 0.005, Rl = I.release ?? 0.4;
     src.connect(g); g.connect(dest);
     let end;
@@ -376,6 +443,7 @@ const MUSIC = (() => {
     const lv = all.reduce((b, n) => Math.abs(n.lv - vel) < Math.abs(b - vel) ? n.lv : b, all[0].lv), takes = all.filter(n => n.lv === lv);
     const k = I.sample + m + '|' + lv, i = RR.get(k) || 0; RR.set(k, i + 1); const n = takes[i % takes.length];
     const src = ctx.createBufferSource(); src.buffer = n.buf;
+    if(I.reverse) return backwards(ctx, src, n, t, null, vel, dest);
     const r = Math.min(1.4, Math.max(0.3, vel / lv)), g = ctx.createGain(); g.gain.value = r;
     const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = Math.min(20000, Math.max(2500, 18000 * Math.pow(r, 1.5)));
     src.connect(tone); tone.connect(g); g.connect(dest);
@@ -383,12 +451,60 @@ const MUSIC = (() => {
     return {end};
   }
 
+  // REVERSED: an instrument with reverse: true plays its recordings backwards, timed so the strike, now the end, lands
+  // as the note ends: a swell into the next beat. (A kit's drums: the whole recording; others: the note's length of it.)
+  const REV = new WeakMap();
+  function backwards(ctx, src, n, t, dur, vel, dest){
+    let b = REV.get(n.buf); if(!b){ b = ctx.createBuffer(1, n.buf.length, n.buf.sampleRate); const a = n.buf.getChannelData(0), d = b.getChannelData(0);
+      for(let i = 0; i < a.length; i++) d[i] = a[a.length - 1 - i]; REV.set(n.buf, b); }
+    const rate = src.playbackRate.value; src = ctx.createBufferSource(); src.buffer = b; src.playbackRate.value = rate; const whole = (b.duration - n.off) / rate, len = dur == null ? whole : Math.min(whole, dur);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + Math.min(0.05, len / 4));
+    src.connect(g); g.connect(dest); src.start(t, Math.max(0, b.duration - n.off - len * rate)); src.stop(t + len + 0.01);
+    return {end: t + len};
+  }
+
+  // ── drift and the tape (see graph()) ──
+  // MUSIC.drift(k, seconds): pull the music out of true, k from 0 (true) to 1 (badly wrong), over seconds. A section's
+  // drift: k (with driftOver: seconds, or 'section' for all of it) does the same as it starts. tapeStop (seconds): the
+  // tape slows to a halt and the music with it; the next section starts with the tape back to normal.
+  const DR = {from: 0, to: 0, t0: 0, t1: 0};
+  function driftAt(t){ if(t >= DR.t1) return DR.to; if(t <= DR.t0) return DR.from; return DR.from + (DR.to - DR.from) * (t - DR.t0) / (DR.t1 - DR.t0); }
+  function drift(k, over = 2, at = now()){
+    DR.from = driftAt(at); DR.to = k; DR.t0 = at; DR.t1 = at + Math.max(0.01, over);
+    const O = out; if(!O) return; const tc = Math.max(0.01, over) / 3;
+    O.wd.gain.setTargetAtTime(k * 0.012, at, tc); O.wl.frequency.setTargetAtTime(0.45 - 0.25 * k, at, tc);   // (wow: deeper, slower)
+    for(const e of O.echoes) e.fb.setTargetAtTime(e.base + (0.93 - e.base) * k, at, tc);
+  }
+  function tapeStop(secs = 3, at = now()){
+    const O = out; if(!O) return; const n = 64, c = new Float32Array(n);
+    for(let i = 0; i < n; i++){ const u = i / (n - 1); c[i] = TAPE + secs * u * u / 2; }   // (the delay grows ever faster: the pitch falls to nothing)
+    O.wob.delayTime.cancelScheduledValues(at); O.wob.delayTime.setValueAtTime(TAPE, at); O.wob.delayTime.setValueCurveAtTime(c, at, secs);
+    O.wg.gain.cancelScheduledValues(at); O.wg.gain.setValueAtTime(1, at + secs * 0.6); O.wg.gain.linearRampToValueAtTime(0, at + secs);
+    for(const e of O.echoes){ e.fb.cancelScheduledValues(at); e.fb.setValueAtTime(e.fb.value, at); e.fb.linearRampToValueAtTime(0, at + secs); }   // (the echoes die with it)
+    O.stopped = true;
+  }
+  function tapeReset(O, at){
+    if(!O.stopped) return; O.stopped = false;
+    O.wob.delayTime.cancelScheduledValues(at); O.wob.delayTime.setValueAtTime(TAPE, at);
+    O.wg.gain.cancelScheduledValues(at); O.wg.gain.setValueAtTime(0, at); O.wg.gain.linearRampToValueAtTime(1, at + 3);   // (slowly: what was left ringing stays buried)
+    for(const e of O.echoes){ e.fb.cancelScheduledValues(at); e.fb.setValueAtTime(0, at); e.fb.setTargetAtTime(e.base + (0.93 - e.base) * driftAt(at), at, 0.5); }
+  }
+  // a section begins (at time at): its drift and tape
+  function enter(P, name, at){
+    const S = P.sections[name], O = out; if(!S || !O) return;
+    if(!S.tapeStop) tapeReset(O, at);
+    if(S.drift != null) drift(S.drift, S.driftOver === 'section' ? S.bars * beatsOf(P, S) * 60 / (S.bpm ?? P.bpm) : (S.driftOver ?? 2), at);
+    if(S.tapeStop) tapeStop(S.tapeStop, at);
+  }
+
   // ── the conductor: what's playing, a beat at a time ──
-  const spb = () => 60 / M.piece.bpm;                // seconds a beat
+  // a section can have its own bpm and beats (a bar's): a piece in movements
+  const beatsOf = (P, S) => S.beats ?? P.beats;
+  const spb = () => { const P = M.piece, S = P.sections[M.sec]; return 60 / ((S && S.bpm) ?? P.bpm); };   // seconds a beat
   function secOf(P, name){ return P.sections[name] || P.sections[P.start]; }
   function startPiece(P, sec, t){
     M.piece = P; M.sec = sec || P.start; M.beat = 0; M.beatT = t;
-    warm(P);
+    warm(P); if(P.sections[M.sec].drift == null) drift(0, 0.5, t); enter(P, M.sec, t);
   }
   // plucked strings are made once a pitch, and making one takes a few ms: make a piece's all as it starts (a level
   // loading), not in the middle of it, where it would cost a frame
@@ -397,12 +513,13 @@ const MUSIC = (() => {
     if(P.warm) return; P.warm = true;
     for(const tr of allTracks(P)) if(INST[tr.inst] && INST[tr.inst].sample) loadSample(INST[tr.inst].sample);
     for(const tr of allTracks(P)){ const I = INST[tr.inst]; if(!I || !PLUCKS[I.synth]) continue;
-      for(const m of new Set(tr.notes.map(n => n[1] + (tr.detune || 0) / 100))) pluckBuf(m, PLUCKS[I.synth](I)); }
+      for(const m of new Set(tr.notes.map(n => n[1] + (tr.detune || 0) / 100))) pluckBuf(m, PLUCKS[I.synth](I));
+      for(const m of I.symp || []) pluckBuf(m, SYMP); }
   }
   const allTracks = P => Object.values(P.sections).flatMap(S => S.tracks || []);
   // the beat the clock has reached is due: queue its notes, then see whether anything waits for it
   function stepBeat(O){
-    const P = M.piece, S = secOf(P, M.sec), t0 = M.beatT, b = M.beat, len = S.bars * P.beats, sp = spb();
+    const P = M.piece, S = secOf(P, M.sec), t0 = M.beatT, b = M.beat, len = S.bars * beatsOf(P, S), sp = spb();
     for(const tr of S.tracks || []) for(const n of tr.notes){ if(n[0] < b || n[0] >= b + 1) continue;
       const t = t0 + (n[0] - b) * sp, v = voice(O, tr.inst, t, n[1], n[2] * sp, n[3] ?? 0.8, null, tr);
       if(v){ v.piece = P.name; M.voices.push(v); }
@@ -412,10 +529,11 @@ const MUSIC = (() => {
     // next beat: the end of the section moves to its next; a waiting change happens on its boundary
     let nb = b + 1, nt = t0 + sp, sec = M.sec; if(nb >= len){ nb = 0; sec = S.next || M.sec; }
     const W = M.pending;
-    if(W && (W.at === 'beat' || (W.at === 'bar' && nb % P.beats === 0) || (W.at === 'end' && nb === 0))){
+    if(W && (W.at === 'beat' || (W.at === 'bar' && nb % beatsOf(P, S) === 0) || (W.at === 'end' && nb === 0))){
       M.pending = null; tails(nt, W.fade);
       if(W.piece){ startPiece(W.piece, W.section, nt); if(M.log) M.log.push({t: +nt.toFixed(4), change: W.piece.name, sec: M.sec}); return; }
       sec = W.section; nb = 0; if(M.log) M.log.push({t: +nt.toFixed(4), change: P.name, sec}); }
+    if(nb === 0 && sec !== M.sec) enter(P, sec, nt);
     M.beat = nb; M.beatT = nt; M.sec = sec;
   }
   function tails(at, fade){                         // notes still sounding at a change fade out, over `fade` seconds
@@ -458,19 +576,19 @@ const MUSIC = (() => {
   function section(name, o = {}){
     if(!M.piece || !M.piece.sections[name]) return;
     if(name === M.sec && o.at !== 'now'){ if(M.pending && !M.pending.piece) M.pending = null; return; }   // (stay: a waiting change is called off)
-    if(o.at === 'now'){ tails(now(), o.fade ?? 0.6); M.sec = name; M.beat = 0; M.beatT = now() + 0.05; return; }
+    if(o.at === 'now'){ tails(now(), o.fade ?? 0.6); M.sec = name; M.beat = 0; M.beatT = now() + 0.05; enter(M.piece, name, M.beatT); return; }
     M.pending = {section: name, at: o.at || 'bar', fade: o.fade ?? 0.6};
   }
   function sting(name, o = {}){                     // on the next beat (or bar) of what's playing
     if(!STINGERS[name]) return;
     if(!M.piece || !out){ return; }
-    const P = M.piece, S = secOf(P, M.sec), len = S.bars * P.beats;
-    let b = M.beat; if(o.at === 'bar') while(b % P.beats) b++;
+    const P = M.piece, S = secOf(P, M.sec), len = S.bars * beatsOf(P, S);
+    let b = M.beat; if(o.at === 'bar') while(b % beatsOf(P, S)) b++;
     if(b >= len){ return; }                          // (past the section's end: rare; skipped rather than misplaced)
     M.stings.push({name, beat: b, sec: M.sec, piece: P});
     const I = INST[STINGERS[name].inst]; if(I && I.sample) loadSample(I.sample);
   }
-  function stop(fade = 1){ tails(now(), fade); M.playing = false; M.piece = null; M.pending = null; }
+  function stop(fade = 1){ tails(now(), fade); M.playing = false; M.piece = null; M.pending = null; drift(0, fade); if(out) tapeReset(out, now() + fade); }
   function setOn(on){ M.on = on; if(out) out.music.gain.setTargetAtTime(on ? 1 : 0, now(), 0.15); }
   function duck(k){ if(out) out.music.gain.setTargetAtTime(M.on ? 1 - k : 0, now(), 0.4); }
 
@@ -478,16 +596,16 @@ const MUSIC = (() => {
   // script: [[seconds, () => {...}], ...] run at those times (MUSIC.section, MUSIC.sting...). Resolves to an AudioBuffer.
   function render(seconds, script = [], sr = 44100){
     const ctx = new OfflineAudioContext(2, Math.ceil(seconds * sr), sr), O = graph(ctx);
-    const keep = {...M, voices: [], stings: []}, wasAc = ac, wasOut = out;
+    const keep = {...M, voices: [], stings: []}, keepDR = {...DR}, wasAc = ac, wasOut = out;
     const names = new Set(Object.values(INST).filter(I => I.sample).map(I => I.sample));
     return Promise.all([...names].map(loadSample)).then(() => {
-      ac = ctx; out = O; M.voices = []; M.stings = []; M.pending = null; M.playing = true;
+      ac = ctx; out = O; M.voices = []; M.stings = []; M.pending = null; M.playing = true; Object.assign(DR, {from: 0, to: 0, t0: 0, t1: 0});
       const steps = [...script].sort((a, b) => a[0] - b[0]); let k = 0;
       for(let t = 0; t <= seconds; t += 0.05){
         while(k < steps.length && steps[k][0] <= t){ NOW = t; steps[k][1](); k++; }
         NOW = t; schedule(O, Math.min(seconds, t + LOOKAHEAD));
       }
-      NOW = null; ac = wasAc; out = wasOut; Object.assign(M, keep);
+      NOW = null; ac = wasAc; out = wasOut; Object.assign(M, keep); Object.assign(DR, keepDR);
       return ctx.startRendering();
     });
   }
@@ -519,7 +637,7 @@ const MUSIC = (() => {
     return out;
   }
 
-  const api = {start, play, arp, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
+  const api = {start, play, arp, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
     loadSample, state: M, MODES, get context(){ return ac; }, get pieces(){ return PIECES; }, get instruments(){ return INST; }};
   return api;
 })();

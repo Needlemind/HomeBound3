@@ -78,7 +78,15 @@ PG.play = {
   },
   drawHUD(){ if(isHidden()) pxc('HIDDEN', 8, '#8aa8d0'); },
   // V: the music's other version (orchestral or synth-led), from the same place in the same section
-  key(e){ if(e.code !== 'KeyV' || e.repeat) return;
+  key(e){ if(e.repeat) return;
+    if(e.code === 'KeyI'){ const to = SND.want === 'immortal' ? (LEVELS[lv].song || 'playground') : 'immortal'; SND.want = to;   // I: Immortal's pull, or back
+      if(MUSIC.context) MUSIC.play(to, {at: 'bar', fade: 1.5}); showToast(to === 'immortal' ? 'IMMORTAL' : 'BACK', 90); return; }
+    if(SND.want === 'immortal' && (e.code === 'BracketLeft' || e.code === 'BracketRight')){   // [ and ]: the drift down or up
+      const q = MUSIC.driftTarget * 4, k = Math.max(0, Math.min(1, e.code === 'BracketRight' ? (Math.floor(q + 1e-6) + 1) / 4 : (Math.ceil(q - 1e-6) - 1) / 4)); MUSIC.drift(k, 1.5);   // (in quarters)
+      showToast('DRIFT ' + Math.round(k * 100) + '%', 90); return; }
+    const mv = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code);   // 1 to 5: its movements, from the next bar
+    if(SND.want === 'immortal' && mv >= 0){ const n = ['lure', 'rush', 'turn', 'collapse', 'after'][mv]; MUSIC.section(n, {at: 'bar', fade: 1}); showToast(n.toUpperCase(), 90); return; }
+    if(e.code !== 'KeyV') return;
     const to = SND.want === 'playgroundSynth' ? 'playground' : 'playgroundSynth'; LEVELS[lv].song = to;
     SND.want = to; if(MUSIC.context) MUSIC.play(to, {at: 'bar', section: MUSIC.state.sec, fade: 1});
     showToast(to === 'playground' ? 'ORCHESTRA' : 'SYNTHS', 90); },
