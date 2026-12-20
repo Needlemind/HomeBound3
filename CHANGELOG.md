@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | Moon's arc added to the bible under Moon in the Character List: his answers as Decided, Claude's two ideas as Proposed. | Scott's, written in by Claude at his request |
 | 2026-12-20 | Moon defends Barnes his own way, not Jelly's. Act 3 opens with their reunion; together for the rest of act 3, firing on all cylinders, until the confrontation with Immortal and the planet pulls Moon away (his final temptation); then the ending. Child to teenager breaks on size. | Scott's |
 | 2026-12-20 | Three runaways in act 1; the third is the one he doesn't come back from. Child Moon: hops first, then climbing and glowing (skills unlike Jelly's, which matters). Teenage Moon: too big for the backpack; he follows Barnes around and defends him, as his mother used to. | Scott's |
 | 2026-12-20 | Moon's running away: the first level opens with a little runaway (briefly out of view, easily found); at the end of act 1 he goes beyond Barnes's reach, feeling like "Moon being Moon again" but far worse, and Barnes panics. Moon's frustration: not big or experienced enough to really help Barnes, hating being along for the ride (feeding Immortal's call). Early Moon can't chute; he prods the native plants, which snap at him and Barnes. | Scott's |

@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-20 (doc rev 3458).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-20 (doc rev 3459).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -84,6 +84,16 @@ The HOMEBOUND morals, game-by-game:
 | Moon | Co-Protagonist | The small, orange coloured space-jelly, son of Jelly (star of HB2), who is compelled to visit this planet, enticed by Immortal, and suffers terrible things. |
 | Immortal | Victim (rescue the princess!) | Many hundreds of thousands of years old, crusty, slightly cantankerous but ultimately very grateful for being rescued. She has been trapped on this weird world for several millennia. Moon is the first jelly to respond (or even hear) her call for help. |
 | The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to give her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. |
+
+*Moon's row, continued (in the doc this sits inside Moon's Details cell):*
+
+**Decided.** Moon's arc: three stages, his ageing sped up by Immortal's call.
+
+- **Baby (act 1):** rides the backpack, pushes buttons, prods the native plants so they snap at him and Barnes. Can't chute. Frustrated that he isn't big or experienced enough to really help Barnes; hates being along for the ride. Runs away three times; the third time he doesn't come back.
+- **Child (act 2):** on his own path, with his own levels. Hops first, then climbs and glows. Skills unlike Jelly's.
+- **Teenager (act 3):** reunited with Barnes. Too big for the backpack (size is what breaks), so he follows Barnes and defends him, his own way. Flies, building to the kite.
+
+**Proposed.** Prodding stops working because the plants learn. Moon chooses Barnes twice: in the frozen forest from need (Barnes is hurt, the call still pulling), and at the end freely (the call gone, no danger).
 
 ## 9. The Three Act Structure
 
