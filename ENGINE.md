@@ -90,6 +90,29 @@ Key globals: `P` (the player), `K` (keys held), `LEVEL`, `CUR` (its `LEVELS` ent
 
 - **HOMEBOUND 2's story taken out** (2026-12-20): the heavenly voice and the old voice (`vistas.js`), since HB3
   puts no story voice on screen; the Garden's carrying poses (`hero.js`).
+- **Optimised** (2026-12-20, Scott's: the base engine smooth before it's changed). Measured first, on HB2's twelve
+  levels and the Playground (headless Chromium, the canvas flushed every frame so each frame pays its own cost):
+  `update()` costs under 0.2ms a frame, and the engine's own drawing little. The heavy frames (16 to 20ms) were HB2's
+  level art, painted dot by dot every frame; none of it came across. What changed:
+  - **The frame loop** (`core.js` `loop()`): a refresh within 3ms of a 60th of a second counts as exactly one update,
+    within 1ms of a 120th as half, and nothing is drawn unless something was updated. Before, at 60 Hz a quarter of
+    refreshes held the picture and the next jumped two steps (about 1,700 hitches a minute); now none. At 120 Hz
+    half the draws repainted an unchanged picture; now none. Other rates (50, 75, 144, 30 Hz) keep real time.
+    `tests/loop.js` checks every display.
+  - **Text** (`px`, `pxs`, `textW`): each letter parsed once (`glyph()`), and on whole pixels each row's lit run drawn
+    as one rectangle: about a third less time a line.
+  - **Water's surface** (`water.js`): drawn in runs of one colour and height, not pixel by pixel.
+  - All three proved by parity: the Playground identical in every scenario, and the same text and water changes on a
+    copy of HOMEBOUND 2: its twelve levels identical too.
+  - The Playground's own sky, painted once instead of every frame: its frame from 7.2ms to 1.0ms.
+
+## Painting levels so they stay smooth
+
+What the measuring showed, as a rule for every level: **paint once, copy every frame.** Anything that doesn't change
+from frame to frame (skies, far scenery, glows that only drift) is painted into a canvas when the level is built, or
+the first time it's needed, and copied with `drawImage`. A loop of `fillRect` or `plot` over the screen every frame
+is where HB2's slow levels spent their time (the Lost City's glow, the Garden's bokeh). Depth's baked layers
+(`depthLayer(z, fn, {baked: true})`) do this for pictures that blur.
 
 ## Left behind in HOMEBOUND 2, on purpose
 
@@ -111,9 +134,10 @@ The order of work after this (from the engine breakdown, 2026-12-20):
    second character: his own sprite, size, physics and abilities. Today everything assumes one player, `P`, drawn
    as the spaceman. The biggest change, and the one the story leans on. Prove it in the Playground first.
 2. **The tether**: the kite, Barnes steering and Moon flying. Then **enemy families**. Each in the Playground first.
-3. **Optimisation** (Scott's: wanted once the copy is in). Candidates to measure first: skies painted strip by strip every
-   frame (the Playground's, HB2's levels'), `depth.js`'s live passes, the one-canvas-per-level terrain (big levels
-   on phones), and `levelPlay()` called many times a frame.
+3. **Terrain in tiles.** Each level's terrain is one canvas: HB2's Wreck was 23MB, and its Lost City (14400×4480)
+   would have been 245MB, over the 16.7 million pixels iPhones allow a canvas, so it painted itself its own way.
+   HB3's levels grow (bible section 5), so the engine should paint and keep terrain in tiles (say 1024px square),
+   only those near the camera alive. It changes how a level's `build()` paints, so it waits for Scott's go-ahead.
 4. **The screen: keep 320×200 or grow it.** Open (Scott's: HB3 should feel like an evolution while the code stays
    efficient). A larger canvas touches every piece of art and the menus; depth already reaches past pixel art
    (Bible Rule #7) without it.
@@ -130,4 +154,12 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   back; the way on reached); random play throws nothing. Run it after any code change: `node tests/playground.js`.
   Passing: every line `PASS`, the last `[]`.
 
-Screenshots go to `tests/out/`, which git ignores.
+- `parity.js`: for a change that should alter nothing (a tidy-up, an optimisation): record before, record after,
+  compare. `node tests/parity.js tests/out/before.json` on the old code, `.../after.json` on the new, then
+  `node tests/parity.js --compare tests/out/before.json tests/out/after.json`. Passing: `ALL SCENARIOS IDENTICAL`.
+  It plays the Playground's stretches, the title, the password screen, the level select, the pause menu and the
+  end, and keeps a trace of the state and a hash of the screen. Add scenarios as levels and mechanics arrive.
+- `loop.js`: the frame loop against displays at 60 Hz, a little off it, with a jittery clock, 120, 144, 75, 50 and
+  30 Hz. Run it after any change to `loop()`. Passing: every line `PASS`.
+
+Screenshots and traces go to `tests/out/`, which git ignores.
