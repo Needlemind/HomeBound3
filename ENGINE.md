@@ -104,7 +104,8 @@ of each are recorded; the rest are repitched from the nearest, and held notes lo
 bass, a pad. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
 
 **Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
-velocity]`. The game asks for a section; it changes **on the next bar line** (or beat, or the section's end) and the
+velocity]`. A track can set its own `pan`, `late` (seconds) and `detune` (cents): Oldfield's two players, one
+in each ear, on the same part or a harmony of it, are two tracks a few ms and cents apart. The game asks for a section; it changes **on the next bar line** (or beat, or the section's end) and the
 notes still sounding fade, not cut. **Stingers** are short phrases written in scale degrees, so they play in the key
 of whatever's playing, on its next beat. **Leitmotifs** are themes in degrees too: `MUSIC.theme('barnes', {key,
 mode})` gives the notes in any key, for any track; a stinger can quote one. The header of `engine/music.js` has the
@@ -115,10 +116,11 @@ stumble, and the frame never waits for the music (scheduling takes about 0.05ms 
 at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
 
 **The Playground test piece** (`game/score.js`): D major, 7/8, one piano figure throughout. *dawn* (the piano alone)
-grows into *walk* (bass, harp, guitar, then Barnes's theme on the flute) on the ground and ledges; *under* (B minor,
-hushed) in the crawlway and the hollow, a glockenspiel stinger when he hides; *water* (strings, voices, Moon's
-theme) in the pool, a harp ripple when he goes in; *view* (horns with Barnes's theme, bells, timpani, voices, then the
-electric guitar) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
+grows into *walk* (bass, harp, a guitar doubling the piano in the other ear, then Barnes's theme on flute, left, and
+mandolin, right) on the ground and ledges; *under* (B minor, hushed) in the crawlway and the hollow, a low harp chord
+when he hides; *water* (strings, voices, Moon's theme on two flutes a third apart, one each side) in the pool, a harp
+ripple when he goes in; *view* (Barnes's theme on horns left and cellos right, bells, timpani, voices, then two
+electric guitars, double-tracked) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
 engine, not the game's music.
 
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
@@ -208,7 +210,7 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   Run it after any change to `engine/terrain.js`. Passing: every line `PASS`.
 
 - `music.js`: the music. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
-  changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; the piece builds. In the game:
+  changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; wide in stereo; the piece builds. In the game:
   the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
   listen to. Run it after any change to the music or the score. Passing: every line `PASS`, the last `[]`.
 

@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-20 | Music: no doorbell (the two-note glockenspiel stinger for hiding goes). More stereo: parts in pairs, one in each ear, Oldfield's way. | Scott's |
 | 2026-12-20 | The music: a hybrid sound (recorded orchestra and made instruments), nearest inspiration *Tubular Bells II*; it changes on the beat, with stingers and leitmotifs (no intensity layers). First: the engine and one test piece in the Playground. | Scott's |
 | 2026-12-20 | Moon grows in three stages (baby, child, teenager). Immortal's call drives it: his ageing is accelerated. The first break: frustration and Immortal's pull make him run away. | Scott's |
 | 2026-12-20 | Bible section 9, End: rewritten with the tendrils, the kite as the moment the planet lets go, and the planet keeping its mind. | Scott's, written in by Claude at his request |

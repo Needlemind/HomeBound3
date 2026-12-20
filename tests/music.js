@@ -1,7 +1,7 @@
 // The music test: loads the game in headless Chromium and checks the music engine (engine/music.js) and the score
 // (game/score.js). Offline, it plays the Playground piece through every section with stingers, and checks: every
 // recorded instrument loads; changes of section land on bar lines; stingers start on a beat, in the key of what's
-// playing; a leitmotif comes out right in any key; nothing clips or clicks; the piece builds. In the game, it walks
+// playing; a leitmotif comes out right in any key; nothing clips or clicks; it's wide in stereo; the piece builds. In the game, it walks
 // him through the Playground and checks the music follows: the section for each stretch, a stinger for hiding.
 // Writes tests/out/music.wav (the offline render) to listen to.
 //   node tests/music.js       Passing: every line PASS, last line [] (no page errors).
@@ -47,6 +47,10 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     for (const d of [L, Rr]){ let loc = 0; const w = 441, dd = i => Math.abs(d[i + 1] - 2 * d[i] + d[i - 1]);
       for (let i = 1; i <= w; i++) loc += dd(i);
       for (let i = w + 1; i < d.length - w - 1; i++){ loc += dd(i + w) - dd(i - w); if (dd(i) > 25 * (loc / (2 * w + 1) + 1e-4)) clicks++; } }
+    // stereo width, a section at a time: the side (L-R) against the middle (L+R), in dB
+    const width = {}; for (const [k, a, b2] of [['dawn', 1, 7], ['walk', 8, 25], ['under', 26, 35], ['water', 36, 44], ['view', 45, 60]]){
+      let m = 0, sd = 0; for (let i = a * sr; i < b2 * sr; i++){ const x = (L[i] + Rr[i]) / 2, y = (L[i] - Rr[i]) / 2; m += x * x; sd += y * y; }
+      width[k] = +(10 * Math.log10(sd / m)).toFixed(1); }
     // a WAV, to listen to
     const n = L.length, ab = new ArrayBuffer(44 + n * 4), dv = new DataView(ab), W = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
     W(0, 'RIFF'); dv.setUint32(4, 36 + n * 4, true); W(8, 'WAVE'); W(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
@@ -57,7 +61,7 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     const notes = log.filter(e => e.m != null && !e.sting), start = notes[0].t;
     const stings = log.filter(e => e.sting).map(e => { const at = notes.filter(q => q.t <= e.beatT + 1e-6).pop(), S = P.sections[at.sec];
       return { sting: e.sting, m: e.m, sec: at.sec, inKey: sc(S.key ?? P.key, S.mode || P.mode).includes(e.m % 12), onBeat: Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1) < 1e-3 || Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1 - 1) < 1e-3 }; });
-    return { wav: btoa(str), pk, clicks, rms: rms.map(x => +x.toFixed(1)), start, bar: B,
+    return { wav: btoa(str), pk, clicks, width, rms: rms.map(x => +x.toFixed(1)), start, bar: B,
       changes: log.filter(e => e.change).map(e => ({ sec: e.sec, bars: +((e.t - start) / B).toFixed(4) })), stings };
   });
   fs.writeFileSync(path.join(OUT, 'music.wav'), Buffer.from(R.wav, 'base64'));
@@ -67,6 +71,7 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
   const avg = (a, b) => R.rms.slice(a, b).reduce((x, y) => x + y, 0) / (b - a);
   const dawn = avg(1, 7), view = avg(46, 58);
   check('noClipsOrClicks', R.pk < 1 && R.clicks === 0, { peak: +R.pk.toFixed(3), clicks: R.clicks });
+  check('stereo', Object.values(R.width).every(w => w > -14), { sideVsMiddleDb: R.width });   // (parts in pairs, left and right)
   check('builds', view > dawn + 6, { dawnDb: +dawn.toFixed(1), viewDb: +view.toFixed(1) });
 
   // ── in the game: the music follows him through the Playground ──
