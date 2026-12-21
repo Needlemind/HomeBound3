@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Barnes's panic look (fog, music cut, camera) is saved for the third runaway, at the end of act 1: "1.A this is what I meant" | Scott |
+| 2026-12-21 | The planet learns family by family, not area by area: each family is harmless at its first meeting and strikes at a later one. "Agreed. Every family, with variation." Replaces the pace by area for Watching, Warning and Striking; Hunting still waits for areas 6 and 7. Visual Dictionary changed (Areas, Planet life), rev 832 | Scott, on Claude's proposal |
+| 2026-12-21 | Decided changes go straight into the Visual Dictionary: "Don't just suggest the change, make the change. It's a living breathing document and as we work through it, I expect dozens of changes to take place." | Scott |
 | 2026-12-21 | The wings fail in level 18, and then he falls. "Fail before the fall. Level 18 is a good choice." | Scott |
 | 2026-12-21 | The planet's first attack comes in level 2, not the shelter: "Definitely need to bring it forward. I was wrong before... Almost unexpectedly. Perhaps a blades attack, where he's walked through the grass unhurt in the previous level." Changes the pace through areas 1 to 3; the Visual Dictionary still has the old pace | Scott |
 | 2026-12-21 | The road drafted level by level (LEVELS.md), 19 levels, for Scott to pull apart | Claude's draft |

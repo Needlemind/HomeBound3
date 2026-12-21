@@ -24,7 +24,7 @@ it points to. Written 2026-12-21.
 | What | Where |
 |---|---|
 | The story (the rules) | Scott's Claude Doc **HOMEBOUND 3: the bible**: https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39. Repo copy `BIBLE.md` (doc rev 3490). Its sections change only by Scott's hand (Bible Rule #1). |
-| The look (the rules) | Scott's Claude Doc **HOMEBOUND 3: the Visual Dictionary**: https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE (slug fd72c2b2-4b0c-4608-95b5-9d0f37bf57b5). Repo copy `VISUAL_DICTIONARY.md` (doc rev 827). Every entry is Decided. |
+| The look (the rules) | Scott's Claude Doc **HOMEBOUND 3: the Visual Dictionary**: https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE (slug fd72c2b2-4b0c-4608-95b5-9d0f37bf57b5). Repo copy `VISUAL_DICTIONARY.md` (doc rev 827). Every entry is Decided. Once Scott decides a change, make it in the doc directly: "Don't just suggest the change, make the change." |
 | Every decision, dated | `CHANGELOG.md` (newest first: Date, Decision, Whose) |
 | Interviews, options weighed, what each phase carried forward | `NOTES.md`, especially "Phase 1 signed off" and "Phase 2 signed off" at the end |
 | How the game is built | `ENGINE.md` (start here for code); `README.md` lists every file |
@@ -54,7 +54,8 @@ has the act-by-act road.
   from, and Immortal's roots lift him back ("a kind of reset, but it's in game and not a fade to black"). No resets
   and no air-loss levels. Checkpoints are save points and test jumps, never respawns. When Moon is on his own,
   failure only slows him for a while. (NOTES: "the rules of failure".)
-- **Planet Life's pace by area:** Watching in area 1, Warning in 2–3, Striking in 4–5, Hunting in 6–7.
+- **Planet Life's pace, family by family** (changed 2026-12-21): each family is harmless at its first meeting and strikes
+  at a later one, the gap varied. Blades strike first, in level 2. Hunting waits for areas 6–7.
   - One Hunting move per family.
   - Only Crystals and Snappers ever block a path.
   - Every family has a tell, so a player always gets a warning. Plants darken from green to the planet's

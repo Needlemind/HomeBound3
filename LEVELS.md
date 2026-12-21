@@ -31,19 +31,19 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | | **The final level** | | | |
 | 19 | The black forest, the Cliff, the Frozen Sea | **Hunting** | **Black and alone; Jelly's vision; light. Moon finds him. The kite. The planet holds on, and Barnes lets out the line. Immortal rises. Moon chooses his father, and the player catches him.** | **The kite; Moon as the catcher** |
 
-## How the planet learns (proposed, from Scott's grass)
+## How the planet learns
 
-Scott's level 1 and 2 are a pattern worth keeping: **each family is met harmless first, and hurts him the next time.**
-So the planet learns family by family, instead of a whole area at once, and the player learns to distrust whatever
-was safe last time. The tell never lies: it's shown the first time too, when it means nothing yet.
+**Decided: every family is met harmless first, and strikes at a later meeting, with the gap between the two varied** so
+it never becomes predictable. The planet learns family by family, instead of a whole area at once, and the player learns
+to distrust whatever was safe last time. The tell never lies: it's shown the first time too, when it means nothing yet.
+(Visual Dictionary: Planet life.) Which family turns where, in the table above, is still a proposal.
 
 ## Problems to solve
 
-1. **The pace in the Visual Dictionary now disagrees with this.** It has area 1 Watching and areas 2 and 3 Warning, with
-   no strikes. The words need to change there first, by Scott's hand.
+1. **The gaps aren't varied enough yet.** In the table most families strike a level or two after they first appear, and
+   some first meetings (Snappers, Rocks, Roots, Crystals) aren't placed. Next: a map of both meetings for every family.
 2. **The second and third runaways are one level apart.** Proposed: make them opposites. The second is quiet, dark and
-   close by; the third is loud, bright and far. For Scott's review.
-3. **Where Barnes's panic look (fog, music cut, camera) is first seen:** the third runaway (level 10, end of act 1, as
-   in the Dictionary) or act 3. To confirm with Scott.
-4. **Moon has two levels for three skills** and must grow from baby to nearly teenage. Each skill gets one idea.
-5. **The wings last about one level.** Proposed: that's right. They should be missed.
+   close by; the third is loud, bright and far. For Scott's review. **Barnes's panic look (fog, music cut, camera) is
+   saved for the third** (level 10, the end of act 1).
+3. **Moon has two levels for three skills** and must grow from baby to nearly teenage. Each skill gets one idea.
+4. **The wings last about one level.** Proposed: that's right. They should be missed.

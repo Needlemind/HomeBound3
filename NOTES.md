@@ -376,3 +376,10 @@ Read as: "tracks" = attacks; the wings fail, and that is why he falls.
 To confirm: Claude had offered the fog for the third runaway (end of act 1); Scott wrote "Act 3".
 Retired: the planet's first unprovoked strike in the shelter; the shelter now has no strikes.
 Proposed: each family is met harmless first and strikes the next time, so the planet learns family by family.
+
+## Interview: the planet learns family by family (2026-12-21)
+
+Scott's answers: "1.A this is what I meant, sorry! 2. You read it correctly. 3. Agreed. Every family, with variation.
+Don't just suggest the change, make the change. It's a living breathing document and as we work through it, I expect
+dozens of changes to take place. All improvements, no regressions." (Said of the Visual Dictionary. The bible keeps its
+own Rule #1: agreed with Scott before each change.)
