@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3462).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3465).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -96,7 +96,7 @@ The HOMEBOUND morals, game-by-game:
 | Moon | Co-Protagonist | The small, orange coloured space-jelly, son of Jelly (star of HB2), who is compelled to visit this planet, enticed by Immortal, and suffers terrible things. |
 | Jelly | Vision (a comfort, not a confidant) | **Decided.** Moon’s mother, star of HB2. She appears twice as a vision, a ghost-visitor: to Moon in his first independent level, and to Barnes in his hour of need, when the final level opens entirely black and he is utterly alone. Nothing said between them; a brief scene with little for the player to do, the music selling the emotion. She floats there, a vision of love: a comfort, not a confidant. As Barnes comes round, light fills the gaps and she fades. The two visions look the same, or obviously meant to. New players see a jelly; returning players may see who she is. **Lore, never shown.** She stayed behind because it was her time to breed and ascend; she will become a Watcher. **Proposed.** Moon’s vision opens the same way as Barnes’s: black, then light filling in as she fades. |
 | Immortal | Victim (rescue the princess!) | Many hundreds of thousands of years old, crusty, slightly cantankerous but ultimately very grateful for being rescued. She has been trapped on this weird world for several millennia. Moon is the first jelly to respond (or even hear) her call for help. |
-| The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to give her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. |
+| The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to give her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. **Decided.** It watches them all game: rocks twist to keep them in sight, plants turn as they pass. Its vines reach for them and pull back, as if scared, at first; they grow bolder; in the end the planet lets go. **Proposed.** The planet's dark tendrils and vines never look like Immortal's jelly tendrils: hers translucent, gold and glowing; the planet's dark, woody and thorned. |
 
 *Moon's row, continued (in the doc this sits inside Moon's Details cell):*
 
@@ -114,13 +114,17 @@ Beginning:
 
 Arriving on the nameless planet, there are hints from the earliest moment that there’s a battle going on here. The planet keeping Immortal down, Immortal trying her hardest to escape.
 
+**Decided.** On arrival the planet takes the Kestrel: vines grab it, wrap it and drag it underground. There is no way back for Barnes and Moon until Immortal is freed. From the first moments the planet watches them: rocks twist unnaturally to keep them in sight, plants turn as they pass, and constricting vines reach for them and pull back, as if slightly scared.
+
 Middle:
 
 The journey. Barnes and Moon are on their own paths. Barnes is the main player controlled character, but Moon will get a smattering of his own levels. For story purposes, but under player control.
 
+**Decided.** Immortal comes into view in three steps across the game. First, a glow coming up from the ground, only when she is directly supporting Barnes. Then giant jelly tendrils in the background, saving Barnes and Moon (snaring a rogue plant, holding up a falling tree): the player sees them, Barnes does not. Finally the reveal: Immortal, vast beneath the ice, unmoving.
+
 End:
 
-Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
+Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
 
 ## 10. Cautions
 
