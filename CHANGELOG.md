@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Level cards: the level's name over its own opening view (first frame held, the name fades in, then out as play begins). No separate card screen, no painted picture. Visual Dictionary rev 7. | Scott's |
 | 2026-12-21 | Barnes's panic, without words: breath fogging his visor from the bottom up, clearing when Moon is back; searching left and right instead of idling; a touch faster running. Never a gold flare. Visual Dictionary rev 6. | Scott's |
 | 2026-12-21 | Moon is a deep, red blood orange, never near gold; his act 2 glow stays at that deep, red end of orange. Gold is Immortal's alone. Visual Dictionary rev 5. | Scott's |
 | 2026-12-21 | The screen stays 320×200, as HB2. 16:9 tested on phones in landscape: the side buttons leave a gap narrower than 16:10, so a wider screen only shrinks Barnes, and on a small phone runs under the buttons. Visual Dictionary rev 4. | Scott's |

@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 6).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 7).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -77,6 +77,6 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Proposed.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. No gold (that’s Immortal’s) and no cold blue (that’s the planet’s).
 
-**Open.** Do the level cards show the area’s name, a picture, or both?
+**Decided.** A level card is the level’s name over its own opening view. The first frame of the world holds still, the name fades in over it, then out as play begins. There’s no separate card screen and no painted picture: the world is the picture. The name sits on the screen, never in the world.
 
 *Playground: the Frame Room, with a level card, the hint arrow and the pause menu, all shown over one area’s background.*
