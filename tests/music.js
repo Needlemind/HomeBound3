@@ -169,10 +169,10 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     const cyc = ['harpL', 'iceStruck', 'glockC', 'bellsFar'], at = {};
     for (const e of log) if (cyc.includes(e.inst)) (at[e.t] = at[e.t] || new Set()).add(e.inst);
     const together = Object.keys(at).filter(t => at[t].size === cyc.length).map(Number), sp = 60 / 168;
-    return { pk, clicks, together: together.map(t => +((t - log[0].t) / sp).toFixed(2)), beforeDb: db(10, 19), thoughtDb: db(21.4, 26.4), afterDb: db(30, 39) };
+    return { pk, clicks, together: together.map(t => +((t - log[0].t) / sp).toFixed(2)), noB: log.every(e => !MUSIC.instruments[e.inst].sample && !['ice', 'drop'].includes(MUSIC.instruments[e.inst].synth) ? true : Math.round(e.m) % 12 !== 11), beforeDb: db(10, 19), thoughtDb: db(21.4, 26.4), afterDb: db(30, 39) };
   });
-  check('planetThinks', Pl.together.length === 1 && Math.abs(Pl.together[0] - 60) < 0.01 && Pl.thoughtDb > Pl.beforeDb + 3 && Pl.thoughtDb > Pl.afterDb + 3
-    && Pl.pk < 1 && Pl.clicks === 0, Pl);   // (once, at its eighth 60; the peak of it)
+  check('planetThinks', Pl.noB && Pl.together.length === 1 && Math.abs(Pl.together[0] - 60) < 0.01 && Pl.thoughtDb > Pl.beforeDb + 3 && Pl.thoughtDb > Pl.afterDb + 3
+    && Pl.pk < 1 && Pl.clicks === 0, Pl);   // (once, at its eighth 60; the peak of it; and no B: Immortal's note, unknown in act 1)
   const K3 = await p.evaluate(async () => {
     const key = code => { document.dispatchEvent(new KeyboardEvent('keydown', { code })); document.dispatchEvent(new KeyboardEvent('keyup', { code })); };
     const run = n => { for (let t = 0; t < n; t++){ for (const k in K) K[k] = false; update(); } };

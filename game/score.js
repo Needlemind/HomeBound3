@@ -227,7 +227,7 @@ const imStabs = (chs, up = -12, v = 0.65, shift = () => 0) => chs.flatMap((c, b)
 const imBass = (chs, v = 0.8) => chs.flatMap((c, b) => [0, 0, 12, 0, 7, 0, 0, 12, 7, 12].map((o, i) => [b * 5 + i * 0.5, IM_R[c] + o, 0.5, i % 2 ? v * 0.75 : v]));
 const IM_LEAD = [...MUSIC.theme('immortal', {key: 64, mode: 'minor', speed: 0.8}), ...MUSIC.theme('immortal', {key: 64, mode: 'minor', speed: 0.8, at: 10, shift: 2}),
   ...MUSIC.theme('immortal', {key: 76, mode: 'minor', speed: 0.8, at: 20}),
-  [30, 69, 1, 0.8], [31, 71, 1, 0.8], [32, 72, 1.5, 0.85], [33.5, 74, 0.5, 0.8], [34, 75, 1, 0.9], [35, 75, 2, 0.9], [37, 71, 1, 0.8], [38, 78, 2, 0.95]];   // (climbing to the B: the leading note)
+  [30, 69, 1, 0.8], [31, 71, 1, 0.8], [32, 72, 1.5, 0.85], [33.5, 74, 0.5, 0.8], [34, 75, 1, 0.9], [35, 75, 2, 0.9], [37, 71, 1, 0.8], [38, 78, 2, 0.95]];   // (climbing to a high F#, unresolved)
 const IM_DRUMS = [[0, DR.kick, 0.5, 0.85], [1.5, DR.kick, 0.5, 0.6], [3, DR.kick, 0.5, 0.8]];
 const IM_HATS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5].map((at, i) => [at, DR.hat, 0.25, i % 2 ? 0.25 : 0.42]);
 const IM_SNARE = [[2, DR.snare, 0.5, 0.8], [4, DR.snare, 0.5, 0.85]];
@@ -290,11 +290,12 @@ MUSIC.piece('immortal', {bpm: 132, beats: 5, key: 52, mode: 'minor', start: 'lur
 // Clear blue ice, awakened, not by choice: what does a planet think? A million things kept in balance. Its music is
 // cycles, short figures of different lengths each going round on its own, drifting in and out of step; when they all
 // land together, that's a thought, and the notes they land on spell its theme. Its sound stays near nature: ice
-// struck and sung, wind, water, harp, glockenspiel, bells. F lydian, bright and unearthly; its raised fourth, B, is
-// the note Immortal's theme hangs on. Its arc: indifference (act 1, sketched here), obsession (act 2: one cycle
+// struck and sung, wind, water, harp, glockenspiel, bells. F lydian; but in act 1 it has no B at all (F G A C D E: open,
+// harmonious): we don't know Immortal yet, and B is her note (her theme opens on it). It arrives with her, in act 2: the next step in its
+// chain of fifths (F C G D A E, then B), a note its world never had. Its arc: indifference (act 1, sketched here), obsession (act 2: one cycle
 // fixed on Immortal, butting at her note: a wince, not a laugh), letting go (act 3: the cycles align and stay; the
 // theme whole and resolved). The psychedelic palette is its own: its senses, flooding Moon.
-MUSIC.motif('planet', [[0, 0, 2], [2, 4, 2], [4, 8, 2], [6, 10, 3], [9, 9, 1], [10, 11, 4]]);   // (in eighths: F C G, B held, A, high C: open, not home)
+MUSIC.motif('planet', [[0, 1, 2], [2, 5, 2], [4, 9, 2], [6, 13, 3], [9, 10, 1], [10, 12, 4]]);   // (in eighths: F C G D, rising in fifths, D held, then A, high C: open, not home)
 MUSIC.instrument('iceStruck', {synth: 'ice', ring: 4, gain: 0.5, pan: 0.6, reverb: 0.6});
 MUSIC.instrument('iceSung', {synth: 'ice', bow: true, attack: 1.5, ring: 3, gain: 0.25, reverb: 0.7});
 MUSIC.instrument('wind', {synth: 'wind', q: 4, gust: 0.09, gain: 0.9, reverb: 0.3});
@@ -312,10 +313,10 @@ const plCycle = (fig, len, anchor, from, to) => { const out = []; let k = Math.c
   return out; };
 const PL_A = 60, PL_THOUGHT = 14, PL_END = 128;          // (in eighths: the thought at 60, its theme 14 long)
 const PL_DROPS = Array.from({length: 22}, (_, i) => { const h = Math.sin(i * 91.7) * 43758.5; const u = h - Math.floor(h);
-  return [Math.floor(u * PL_END), [89, 91, 93, 95, 96, 98][Math.floor(u * 997) % 6], 0.2, 0.3 + 0.3 * ((u * 13) % 1)]; }).filter(n => n[0] < PL_A - 4 || n[0] > PL_A + PL_THOUGHT + 4);
+  return [Math.floor(u * PL_END), [89, 91, 93, 96, 98, 100][Math.floor(u * 997) % 6], 0.2, 0.3 + 0.3 * ((u * 13) % 1)]; }).filter(n => n[0] < PL_A - 4 || n[0] > PL_A + PL_THOUGHT + 4);
 const PL_FIGS = {        // [figure, length], all from F lydian (F G A B C D E)
   harpL: [[[0, 65, 1, 0.55], [1, 72, 1, 0.35], [2, 79, 1, 0.35]], 3],     // 3: rising fifths, left
-  iceStruck: [[[0, 88, 1, 0.5], [2, 83, 1, 0.3]], 4],                     // 4: E, B: the raised fourth glinting, right
+  iceStruck: [[[0, 88, 1, 0.5], [2, 84, 1, 0.3]], 4],                     // 4: E, C, right
   glockC: [[[0, 81, 1, 0.45], [3, 86, 1, 0.3]], 5],                       // 5: A, D
   bellsFar: [[[0, 72, 4, 0.35]], 7],                                     // 7: a low C, slow
 };

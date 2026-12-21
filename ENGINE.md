@@ -173,7 +173,9 @@ What does a planet think? A million things kept in balance. So its music is cycl
 beats long, each going round on its own, drifting in and out of step; when all of them land together, that's a
 thought, and the notes they land on spell its theme. Its sounds stay near nature: struck and sung ice, wind, water
 drops, a frozen lake singing (all made in code from how the real things work), with harp, glockenspiel and bells. F
-lydian: bright and unearthly; its raised fourth, B, is the note Immortal's theme hangs on. Its arc: indifference (act
+lydian, but act 1 has no B at all (F G A C D E: open and harmonious). B is Immortal's note (her theme opens on it), and we don't know her
+yet; it arrives with her in act 2, the next step in the planet's chain of fifths (F C G D A E, then B), a note its
+world never had. The theme rises in fifths (F C G D), holds the D, falls to A and lands on a high C. Its arc: indifference (act
 1), obsession (act 2: one cycle fixed on Immortal, butting at her note; it should make you wince, not laugh; and
 under it the fear of losing the mind she gives it), letting go (act 3: the cycles land together and stay; the theme
 whole, resolved on F). The psychedelic palette belongs to the planet (its senses, flooding Moon); the lure's melody
