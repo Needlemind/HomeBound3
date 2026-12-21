@@ -26,15 +26,27 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     const run = (keys, n) => { for (let t = 0; t < n; t++){ for (const k in K) K[k] = false; for (const k of keys) K[k] = true; update(); } };
     const put = (x, y) => { P.x = x; P.y = y; P.vx = P.vy = 0; run([], 20); };
     const out = {};
-    put(150, 270); run(['ArrowUp'], 1); run([], 50);
+    put(PG_O + 150, 270); run(['ArrowUp'], 1); run([], 50);
     out.ledges = { onLedge: P.grnd && P.y + P.h <= 262 };
     run(['ArrowDown'], 2); run([], 40); out.ledges.droppedThrough = P.y + P.h >= 299;
-    put(440, 270); run(['ArrowRight'], 120); out.crawl = { standingStopped: P.x < 470 };
-    run(['ArrowDown', 'ArrowRight'], 400); run(['ArrowRight'], 60); out.crawl.crawledThrough = P.x > 630;
-    put(722, 270); run(['ArrowDown'], 10); out.hide = { hidden: isHidden() }; run([], 10);
-    put(842, 300); run(['ArrowRight'], 60); out.pool = { wet: !!P.wet, y: Math.round(P.y) };
-    put(1335, 270); run([], 220); out.view = { taken: VIS.k > 0.5 }; run(['ArrowRight'], 60); out.view.back = VIS.k < 0.5;
-    put(1600, 270); run(['ArrowRight'], 200); out.wayOn = { won: win };
+    put(PG_O + 440, 270); run(['ArrowRight'], 120); out.crawl = { standingStopped: P.x < PG_O + 470 };
+    run(['ArrowDown', 'ArrowRight'], 400); run(['ArrowRight'], 60); out.crawl.crawledThrough = P.x > PG_O + 630;
+    put(PG_O + 722, 270); run(['ArrowDown'], 10); out.hide = { hidden: isHidden() }; run([], 10);
+    put(PG_O + 842, 300); run(['ArrowRight'], 60); out.pool = { wet: !!P.wet, y: Math.round(P.y) };
+    put(PG_O + 1335, 270); run([], 220); out.view = { taken: VIS.k > 0.5 }; run(['ArrowRight'], 60); out.view.back = VIS.k < 0.5;
+    // the Garden of Moods (game/lookbook-garden.js): the grab shoves him back and flashes him blue, but never stops him;
+    // a fall into its pit is caught by Immortal's root and he's put back on the edge (no traps: Bible Rule #3)
+    put(GM_X + 250, 270); let flashAt = null, minAfter = 1e9;
+    for (let t = 0; t < 80; t++){ run(['ArrowRight'], 1); if (GM_STATE.flash > 0 && flashAt === null) flashAt = P.x; if (flashAt !== null) minAfter = Math.min(minAfter, P.x); }
+    out.grab = { flashed: flashAt !== null, shovedBack: flashAt !== null && minAfter < flashAt - 15 };
+    run(['ArrowRight'], 200); out.grab.gotPast = P.x > GM_X + 345;
+    put(GM_PIT.x - 20, 270); run(['ArrowRight'], 40); out.fall = { caught: GM_STATE.rescue > 0 };
+    run([], 140); out.fall.putBack = P.grnd && P.y + P.h <= 301 && P.x < GM_PIT.x;
+    // Panic (game/lookbook-panic.js): with Moon gone he fogs up and searches; with Moon back it clears
+    put(PN.gone + 10, 270); let flips = 0, d = P.dir; for (let t = 0; t < 300; t++){ run([], 1); if (P.dir !== d){ flips++; d = P.dir; } }
+    out.panic = { panicked: PN_STATE.panic > 0.9, searched: flips >= 4 };
+    put(PN.back + 20, 270); run([], 150); out.panic.calmed = PN_STATE.panic === 0;
+    put(PG.exit.x - 160, 270); run(['ArrowRight'], 200); out.wayOn = { won: win };
     return out;
   });
   await shot('end');
@@ -43,6 +55,9 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('hide', r.hide.hidden, r.hide);
   check('pool', r.pool.wet, r.pool);
   check('view', r.view.taken && r.view.back, r.view);
+  check('grab', r.grab.flashed && r.grab.shovedBack && r.grab.gotPast, r.grab);
+  check('fall', r.fall.caught && r.fall.putBack, r.fall);
+  check('panic', r.panic.panicked && r.panic.searched && r.panic.calmed, r.panic);
   check('wayOn', r.wayOn.won, r.wayOn);
 
   // random play: nothing thrown, update or draw

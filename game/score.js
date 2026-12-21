@@ -3,14 +3,14 @@
 // stingers, a title piece, and the Playground's test piece, which builds the way a long instrumental does: one
 // figure going round, instruments joining it, a quiet turn underground, and everything at the view.
 //
-// THE PLAYGROUND PIECE: D major, 7/8 (2+2+3: the beat is an eighth). One piano figure throughout; four bars to a turn
-// of its chords, D, G, Bm, A. Parts come in pairs, one in each ear, a few ms and cents apart (MUSIC's track pan, late,
-// detune): the piano left, a guitar doubling it right; a melody left, its double or a harmony right.
-//   dawn   the piano alone, a pad under it. Goes on by itself to:
-//   walk   + bass, harp; then Barnes's theme on the flute             (ground, ledges)
+// THE PLAYGROUND PIECE: D major, 7/8 (2+2+3: the beat is an eighth). Two acoustic guitars throughout, fingerpicked and strummed; four
+// bars to a turn of its chords, D, G, Bm, A. Parts come in pairs, one in each ear, a few ms and cents apart (MUSIC's
+// track pan, late, detune). Who plays whom: Barnes is the piano (the cello his shadow), left; Moon the flute, right.
+//   dawn   the fingerpicked guitar alone, left, a pad under it. Goes on by itself to:
+//   walk   + bass, harp, the strummed guitar right; then Barnes's theme on the piano   (ground, ledges)
 //   under  B minor, hushed: harp, cello, glockenspiel                (crawl, hide)
 //   water  + strings, voices on 'oo', Moon's theme on the flute       (pool)
-//   view   everything: horns with Barnes's theme, bells, timpani, voices, then the electric guitar   (the view on)
+//   view   everything: Barnes's theme on the piano in octaves, bells, timpani, voices, then the electric guitar   (the view on)
 
 // ── the instruments ──
 MUSIC.instrument('piano', {sample: 'piano', gain: 0.55, pan: -0.55, release: 0.6, reverb: 0.3});
@@ -18,12 +18,14 @@ MUSIC.instrument('harp', {sample: 'harp', gain: 0.5, pan: 0.6, release: 0.8, rev
 MUSIC.instrument('strings', {sample: 'strings', gain: 0.32, pan: 0.1, attack: 0.35, release: 1.2, reverb: 0.45});
 MUSIC.instrument('cello', {sample: 'cello', gain: 0.42, pan: -0.25, attack: 0.15, release: 0.8, reverb: 0.35});
 MUSIC.instrument('horn', {sample: 'horn', gain: 0.38, pan: -0.3, attack: 0.06, release: 0.7, reverb: 0.5});
-MUSIC.instrument('flute', {sample: 'flute', gain: 0.36, pan: -0.4, attack: 0.05, release: 0.5, reverb: 0.45});
+MUSIC.instrument('flute', {sample: 'flute', gain: 0.36, pan: 0.45, attack: 0.05, release: 0.5, reverb: 0.45});
 MUSIC.instrument('glock', {sample: 'glock', gain: 0.25, pan: 0.45, reverb: 0.5});
 MUSIC.instrument('bells', {sample: 'bells', gain: 0.4, pan: 0.2, reverb: 0.55, damp: false});
 MUSIC.instrument('timpani', {sample: 'timpani', gain: 0.55, reverb: 0.4, damp: false});
 MUSIC.instrument('roll', {sample: 'timpaniroll', gain: 0.4, attack: 1.2, release: 0.3, reverb: 0.4});
 MUSIC.instrument('guitar', {synth: 'pluck', gain: 0.3, pan: 0.3, bright: 0.55, decay: 4, reverb: 0.3});
+MUSIC.instrument('guitarL', {synth: 'pluck', gain: 0.3, pan: -0.6, bright: 0.5, decay: 5, pick: 0.18, body: 180, ring: 0.6, reverb: 0.3});   // (fingerpicked, left)
+MUSIC.instrument('guitarR', {synth: 'pluck', gain: 0.24, pan: 0.6, bright: 0.62, decay: 3, pick: 0.1, body: 240, ring: 0.25, reverb: 0.3});   // (strummed, right: a hand damping it)
 MUSIC.instrument('mandolin', {synth: 'pluck', gain: 0.2, pan: 0.5, bright: 0.8, decay: 1, pick: 0.2, body: 500, ring: 0.05, reverb: 0.4});
 MUSIC.instrument('electric', {synth: 'lead', gain: 0.26, pan: -0.7, drive: 5, tone: 3000, vibrato: 16, grit: 0.4, release: 0.6, reverb: 0.5});
 MUSIC.instrument('electric2', {synth: 'lead', gain: 0.26, pan: 0.7, drive: 4.5, tone: 2700, vibrato: 12, rate: 4.7, grit: 0.4, release: 0.6, reverb: 0.5});   // (the second take: a touch darker, its vibrato slower)
@@ -77,48 +79,74 @@ const scSwellInto = (beat, bpm, v = 0.8) => [[beat - DR_SWELL / (60 / bpm), DR.s
 const scShift = (notes, by) => notes.map(n => [n[0] + by, ...n.slice(1)]);
 const scTwice = (notes, bars) => [...notes, ...scShift(notes, bars * 7)];
 
+// the guitars, played as a person would: a hand's looseness (a few ms early or late, never twice the same, and an
+// uneven touch), from a fixed seed so every play is the same
+const scHand = (i, k = 1) => { const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return h - Math.floor(h); };
+// fingerpicked: the thumb on each group's bass note (2+2+3), the fingers rolling up and back through the chord in
+// sixteenths; every note left ringing to the end of the bar, so they blur into the chord
+function scPicked(chords, up = 0, vel = 0.6){
+  const n = []; let i = 0;
+  chords.forEach((c, bar) => { const C = SC[c].map(m => m + up), end = (bar + 1) * 7;
+    const fingers = [C[2], C[3], C[4], C[3], C[2], C[3], C[4], C[3], C[2], C[3], C[4], C[3], C[2], C[3]];   // (i m a m, round)
+    for(let k = 0; k < 14; k++){ const at = bar * 7 + k / 2, group = k === 0 || k === 4 || k === 8;
+      const jt = scHand(i) * 0.05, v = vel * (group ? 1 : k % 2 ? 0.55 : 0.72) * (0.88 + 0.24 * scHand(i, 2)); i++;
+      if(group) n.push([at + jt, k === 4 ? C[1] : C[0], end - at, vel * (k ? 0.85 : 1)]);   // (the thumb: root, then the fifth)
+      n.push([at + jt + (group ? 0.03 : 0), fingers[k], Math.max(0.5, end - at), v]); } });
+  return n;
+}
+// strummed: the chord across the strings on each group's start, down (low to high) and up (high to low), the strings a
+// few ms apart; quieter and shorter between, as a hand damps them
+function scStrummed(chords, up = 0, vel = 0.5){
+  const n = []; let i = 0;
+  chords.forEach((c, bar) => { const C = SC[c].map(m => m + up);
+    for(const [e, down, len, k] of [[0, true, 1.6, 1], [2, true, 1.6, 0.85], [3.5, false, 0.4, 0.5], [4, true, 1.6, 0.9], [5.5, false, 0.4, 0.5], [6, false, 0.6, 0.6]]){
+      const strings = down ? C : [...C].reverse().slice(0, 4), jt = scHand(i, 3) * 0.05; i++;
+      strings.forEach((m, s) => n.push([bar * 7 + e + jt + s * 0.045, m, len, vel * k * (0.85 + 0.3 * scHand(i * 7 + s, 4)) * (down ? 1 - s * 0.06 : 1)])); } });
+  return n;
+}
+
 const PG_CH = ['D', 'G', 'Bm', 'A'];
 MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
   dawn: {bars: 4, next: 'walk', tracks: [
-    {inst: 'piano', notes: scFigure(PG_CH, 12, 0.55)},
+    {inst: 'guitarL', notes: scPicked(PG_CH, 0, 0.6)},
     {inst: 'pad', notes: scHeld(PG_CH, -12, 0.5)},
   ]},
   walk: {bars: 8, tracks: [
-    {inst: 'piano', notes: scTwice(scFigure(PG_CH, 12, 0.6), 4)},
+    {inst: 'guitarL', notes: scTwice(scPicked(PG_CH, 0, 0.55), 4)},
     {inst: 'bass', notes: scTwice(scBass(PG_CH), 4)},
-    {inst: 'harp', notes: scTwice(scFigure(PG_CH, 24, 0.35, [4, 2, 3, 1, 2, 0, 1]), 4)},
-    {inst: 'guitar', pan: 0.6, late: 0.014, notes: scTwice(scFigure(PG_CH, 12, 0.5), 4)},           // (the piano's figure, doubled right)
-    {inst: 'flute', pan: -0.5, notes: MUSIC.theme('barnes', {key: 62, octave: 1, at: 28})},
-    {inst: 'mandolin', pan: 0.55, late: 0.01, notes: scTremolo(MUSIC.theme('barnes', {key: 62, octave: 1, at: 28}), 3)},
+    {inst: 'harp', notes: scTwice(scFigure(PG_CH, 24, 0.26, [4, 2, 3, 1, 2, 0, 1]), 4)},
+    {inst: 'guitarR', notes: scTwice(scStrummed(PG_CH, 0, 0.42), 4)},           // (strummed, right)
+    {inst: 'piano', pan: -0.45, notes: MUSIC.theme('barnes', {key: 62, at: 28}).map(n => [n[0], n[1], n[2], 1.5])},   // Barnes: piano, left
+    {inst: 'cello', pan: -0.25, late: 0.01, notes: MUSIC.theme('barnes', {key: 62, octave: -1, at: 28}).map(n => [n[0], n[1], n[2], 0.5])},   // (his shadow)
     // a low pulse: the shaker throughout, right; a soft kick once the theme comes
     {inst: 'perc', pan: 0.5, notes: scDrum([[0, DR.shaker, 0.45], [1, DR.shaker, 0.28], [2, DR.shaker, 0.4], [3, DR.shaker, 0.26], [4, DR.shaker, 0.42], [5, DR.shaker, 0.26], [6, DR.shaker, 0.3]], scBars(0, 8))},
     {inst: 'kit', notes: scDrum([[0, DR.kick, 0.55], [4, DR.kick, 0.45]], scBars(4, 8))},
   ]},
   under: {bars: 4, key: 59, mode: 'minor', tracks: [
     {inst: 'harp', pan: -0.5, notes: scFigure(['Bm', 'Gr', 'Em', 'Fs'], 12, 0.4)},
-    {inst: 'guitar', pan: 0.5, late: 0.018, notes: scFigure(['Bm', 'Gr', 'Em', 'Fs'], 12, 0.3)},
+    {inst: 'guitarL', pan: 0.5, notes: scPicked(['Bm', 'Gr', 'Em', 'Fs'], 0, 0.32)},
     {inst: 'cello', notes: [[0, 47, 14, 0.6], [14, 40, 7, 0.55], [21, 42, 7, 0.6]]},
     {inst: 'pad', notes: scHeld(['Bm', 'Gr', 'Em', 'Fs'], -12, 0.35)},
     {inst: 'glock', notes: [[4, 78, 2, 0.35], [18, 76, 2, 0.3], [25, 73, 3, 0.3]]},
   ]},
   water: {bars: 4, tracks: [
-    {inst: 'piano', notes: scFigure(['Gr', 'D', 'Em', 'A'], 12, 0.5)},
+    {inst: 'guitarL', notes: scPicked(['Gr', 'D', 'Em', 'A'], 0, 0.5)},
     {inst: 'harp', notes: scFigure(['Gr', 'D', 'Em', 'A'], 24, 0.35, [4, 3, 2, 3, 4, 3, 2])},
     {inst: 'bass', notes: scBass(['Gr', 'D', 'Em', 'A'], 0.65)},
-    {inst: 'strings', notes: scHeld(['Gr', 'D', 'Em', 'A'], 0, 0.6)},
-    {inst: 'voicesOo', notes: scHeld(['Gr', 'D', 'Em', 'A'], -12, 0.55)},
-    {inst: 'flute', pan: 0.55, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7})},
-    {inst: 'flute', pan: -0.55, late: 0.012, detune: -6, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7, shift: -2}).map(n => [n[0], n[1], n[2], (n[3] ?? 0.8) * 0.8])},   // (a third below, the other ear)
+    {inst: 'strings', notes: scHeld(['Gr', 'D', 'Em', 'A'], 0, 0.42)},
+    {inst: 'voicesOo', notes: scHeld(['Gr', 'D', 'Em', 'A'], -12, 0.38)},
+    {inst: 'flute', pan: 0.6, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7}).map(n => [n[0], n[1], n[2], 1.3])},   // Moon: flute, right
+    {inst: 'flute', pan: 0.2, late: 0.012, detune: -6, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7, shift: -2}).map(n => [n[0], n[1], n[2], 0.55])},   // (a third below, nearer the middle: still his side)
   ]},
   view: {bars: 8, tracks: [
-    {inst: 'piano', notes: scTwice(scFigure(PG_CH, 12, 0.65), 4)},
+    {inst: 'guitarL', notes: scTwice(scPicked(PG_CH, 0, 0.55), 4)},
     {inst: 'harp', notes: scTwice(scFigure(PG_CH, 24, 0.4, [4, 2, 3, 1, 2, 0, 1]), 4)},
-    {inst: 'guitar', pan: 0.6, late: 0.014, notes: scTwice(scFigure(PG_CH, 12, 0.45), 4)},
+    {inst: 'guitarR', notes: scTwice(scStrummed(PG_CH, 0, 0.45), 4)},
     {inst: 'bass', notes: scTwice(scBass(PG_CH, 0.9), 4)},
-    {inst: 'strings', notes: scTwice(scHeld(PG_CH, 0, 0.75), 4)},
-    {inst: 'voices', notes: scTwice(scHeld(PG_CH, -12, 0.7), 4)},
-    {inst: 'horn', pan: -0.45, notes: scTwice(MUSIC.theme('barnes', {key: 62, octave: 0}), 4)},
-    {inst: 'cello', pan: 0.45, late: 0.012, notes: scTwice(MUSIC.theme('barnes', {key: 62, octave: -1}), 4)},          // (the horns' line an octave down, the other side)
+    {inst: 'strings', notes: scTwice(scHeld(PG_CH, 0, 0.58), 4)},
+    {inst: 'voices', notes: scTwice(scHeld(PG_CH, -12, 0.5), 4)},
+    {inst: 'piano', pan: -0.45, notes: scTwice([...MUSIC.theme('barnes', {key: 62}), ...MUSIC.theme('barnes', {key: 62, octave: 1})].map(n => [n[0], n[1], n[2], 1.5]), 4)},   // Barnes: piano, in octaves, left
+    {inst: 'cello', pan: -0.25, late: 0.012, notes: scTwice(MUSIC.theme('barnes', {key: 62, octave: -1}), 4)},          // (his shadow, an octave down)
     {inst: 'electric', notes: MUSIC.theme('barnes', {key: 62, octave: 1, at: 28}).map(n => [n[0], n[1], n[2], 0.75])},
     {inst: 'electric2', late: 0.017, detune: 7, notes: MUSIC.theme('barnes', {key: 62, octave: 1, at: 28}).map(n => [n[0], n[1], n[2], 0.72])},   // (double-tracked)
     {inst: 'bells', notes: scTwice([[0, 74, 7, 0.9], [7, 74, 7, 0.75], [14, 71, 7, 0.8], [21, 69, 7, 0.85]], 4)},
@@ -138,19 +166,286 @@ MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'd
   ]},
 }});
 
-// the title: slow, and Moon's theme before anything else (it's his story too)
+// ── the synth-led variation: the same piece, the same sections, mostly synths (V in the Playground switches) ──
+// Shows the synth set, and the range the music needs: walk and the view drive; under is almost silence.
+MUSIC.instrument('epiano', {synth: 'fm', ratio: 1, index: 1.4, mdecay: 0.9, decay: 2.4, tine: 0.35, release: 0.3, gain: 1, pan: -0.55, reverb: 0.3});
+MUSIC.instrument('fmbell', {synth: 'fm', ratio: 3.5, index: 2.6, mdecay: 1.4, decay: 4, ring: true, gain: 0.4, pan: 0.5, reverb: 0.6});
+MUSIC.instrument('polybrass', {synth: 'poly', cutoff: 650, env: 3.5, fattack: 0.07, fdecay: 0.6, attack: 0.04, decay: 0.5, sustain: 0.75, release: 0.35, res: 1.4, gain: 0.9, pan: -0.45, reverb: 0.45});
+MUSIC.instrument('polystrings', {synth: 'poly', cutoff: 1300, env: 0.6, fattack: 1.2, fdecay: 2, attack: 1.1, sustain: 1, release: 1.8, res: 0.7, sub: 0, gain: 0.6, reverb: 0.55});
+MUSIC.instrument('arpL', {synth: 'poly', lite: true, cutoff: 1000, env: 4, fattack: 0.003, fdecay: 0.14, attack: 0.003, decay: 0.15, sustain: 0.25, release: 0.12, res: 4, sub: 0, gain: 0.5, pan: -0.6, reverb: 0.35});
+MUSIC.instrument('arpR', {synth: 'poly', lite: true, cutoff: 1300, env: 3.5, fattack: 0.003, fdecay: 0.12, attack: 0.003, decay: 0.13, sustain: 0.2, release: 0.1, res: 3, sub: 0, gain: 0.5, pan: 0.6, reverb: 0.35});
+MUSIC.instrument('synthPluck', {synth: 'poly', lite: true, cutoff: 900, env: 2.2, fattack: 0.012, fdecay: 0.16, attack: 0.01, decay: 0.18, sustain: 0.25, release: 0.12, res: 2, sub: 0, gain: 0.5, pan: -0.6, reverb: 0.35});   // (the figure's player in the synth version, left)
+MUSIC.instrument('organ', {synth: 'organ', bars: [6, 0, 8, 6, 0, 4, 0, 0, 2], leslie: 0.8, click: 0.25, gain: 0.5, pan: 0.45, reverb: 0.4});
+MUSIC.instrument('organFast', {synth: 'organ', bars: [8, 0, 8, 8, 4, 6, 0, 0, 4], leslie: 6.5, click: 0.3, gain: 0.55, pan: 0.5, reverb: 0.4});
+MUSIC.instrument('monobass', {synth: 'mono', cutoff: 200, env: 4, fdecay: 0.22, glide: 0.07, gain: 0.95, reverb: 0.05});
+MUSIC.instrument('drone', {synth: 'drone', lo: 180, hi: 900, sweep: 0.06, air: 0.1, gain: 0.3, reverb: 0.7});
+
+// a bass that runs note into note, so the monosynth slides between them
+const scBassLegato = (chords, vel = 0.8) => chords.flatMap((c, b) => [[b * 7, SC.root[c], 4, vel], [b * 7 + 4, SC.root[c] + 12, 3, vel * 0.8]]);
+const scFrom = (piece, sec, insts) => MUSIC.pieces[piece].sections[sec].tracks.filter(t => insts.includes(t.inst));   // (borrowed parts)
+const PG_W = ['Gr', 'D', 'Em', 'A'], PG_U = ['Bm', 'Gr', 'Em', 'Fs'];
+MUSIC.piece('playgroundSynth', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
+  dawn: {bars: 4, next: 'walk', tracks: [
+    {inst: 'synthPluck', notes: scFigure(PG_CH, 12, 0.7)},
+    {inst: 'fmbell', late: 0.012, notes: scFigure(PG_CH, 24, 0.3).filter((n, i) => i % 7 === 0 || i % 7 === 4)},   // (the figure's peaks, an octave up, right)
+    {inst: 'polystrings', notes: scHeld(PG_CH, -12, 0.5)},
+  ]},
+  walk: {bars: 8, tracks: [
+    {inst: 'synthPluck', notes: scTwice(scFigure(PG_CH, 12, 0.7), 4)},
+    {inst: 'arpR', notes: scTwice(MUSIC.arp(scHeld(PG_CH, 0, 0.6), {rate: 2, pattern: 'updown', octaves: 2, vel: 0.45}), 4)},
+    {inst: 'monobass', notes: scTwice(scBassLegato(PG_CH), 4)},
+    {inst: 'polystrings', notes: scTwice(scHeld(PG_CH, -12, 0.45), 4)},
+    {inst: 'epiano', pan: -0.45, notes: MUSIC.theme('barnes', {key: 62, at: 28}).map(n => [n[0], n[1], n[2], 1.3])},   // Barnes: the electric piano, left
+    {inst: 'polybrass', pan: -0.25, notes: MUSIC.theme('barnes', {key: 62, octave: -1, at: 28}).map(n => [n[0], n[1], n[2], 0.45])},   // (his shadow)
+    ...scFrom('playground', 'walk', ['perc', 'kit']),
+  ]},
+  under: {bars: 4, key: 59, mode: 'minor', sting: 0.35, tracks: [    // almost silence: a drone, a bell now and then (and quiet stingers)
+    {inst: 'drone', notes: [[0, 35, 28, 0.55]]},
+    {inst: 'fmbell', notes: [[3, 78, 4, 0.3], [17, 74, 4, 0.22]]},
+  ]},
+  water: {bars: 4, tracks: [
+    {inst: 'organ', notes: scHeld(PG_W, -12, 0.38)},
+    {inst: 'arpL', notes: MUSIC.arp(scHeld(PG_W, -12, 0.55), {rate: 2, pattern: 'up', octaves: 2, vel: 0.5})},
+    {inst: 'polystrings', notes: scHeld(PG_W, 0, 0.32)},
+    {inst: 'monobass', notes: scBassLegato(PG_W, 0.65)},
+    {inst: 'flute', pan: 0.6, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7}).map(n => [n[0], n[1], n[2], 1.3])},   // Moon: flute, right, even here
+    {inst: 'fmbell', pan: 0.3, late: 0.012, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7, shift: -2}).map(n => [n[0], n[1], n[2], 0.4])},   // (a third below, his side)
+  ]},
+  view: {bars: 8, tracks: [
+    {inst: 'arpL', notes: scTwice(MUSIC.arp(scHeld(PG_CH, -12, 0.6), {rate: 2, pattern: 'up', octaves: 2, vel: 0.6}), 4)},
+    {inst: 'arpR', late: 0.01, notes: scTwice(MUSIC.arp(scHeld(PG_CH, 0, 0.6), {rate: 2, pattern: 'down', octaves: 2, vel: 0.6}), 4)},
+    {inst: 'epiano', pan: -0.45, notes: scTwice(MUSIC.theme('barnes', {key: 62}).map(n => [n[0], n[1], n[2], 1.4]), 4)},   // Barnes, left
+    {inst: 'polybrass', pan: -0.25, notes: scTwice(MUSIC.theme('barnes', {key: 62, octave: -1}).map(n => [n[0], n[1], n[2], 0.6]), 4)},   // (his shadow)
+    {inst: 'organFast', notes: scTwice(scHeld(PG_CH, -12, 0.45), 4)},
+    {inst: 'polystrings', notes: scTwice(scHeld(PG_CH, 0, 0.42), 4)},
+    {inst: 'monobass', notes: scTwice(scBassLegato(PG_CH, 0.9), 4)},
+    ...scFrom('playground', 'view', ['electric', 'electric2', 'bells', 'timpani', 'roll', 'perc', 'kit']),
+  ]},
+}});
+
+// ── IMMORTAL'S PULL: the psychedelic episode (Scott's, 2026-12-20) ──
+// Moon goes through something bad that presents as bright, drug-like colour. Prog rock leads, 1960s psychedelia woven
+// through. Five movements, each running on into the next: the lure (seductive, already a little off true), the rush
+// (a prog anthem in 5/4), the turn (drift rising through it: the harmony slides, the echoes pile up, sounds run
+// backwards), the collapse (the tape stops), and after (near-silence). Immortal's theme in its lure form: sinuous,
+// in E dorian, ending on the note below home, unresolved. Her true theme comes later in the story; this is its mask.
+MUSIC.motif('immortal', [[0, 5, 1.5], [1.5, 6, 0.5], [2, 5, 1], [3, 3, 1], [4, 4, 0.5], [4.5, 3, 0.5], [5, 1, 1.5], [6.5, 2, 0.5], [7, 0, 1]]);
+MUSIC.instrument('sitar', {synth: 'sitar', symp: [52, 59, 64, 71], gain: 1.3, pan: -0.3, reverb: 0.45, fx: {phaser: {rate: 0.15, depth: 500, mix: 0.35}}});
+MUSIC.instrument('sitarRiff', {synth: 'sitar', symp: [52, 64], decay: 2.5, ring: 0.8, gain: 0.8, pan: 0.3, reverb: 0.4, fx: {pan: {rate: 0.3, depth: 0.85}, echo: {time: 0.341, feedback: 0.3, mix: 0.25}}});   // (circling the head)
+MUSIC.instrument('sitarFar', {synth: 'sitar', symp: [52, 64], gain: 0.6, pan: 0.5, reverb: 0.8, fx: {echo: {time: 0.75, feedback: 0.55, mix: 0.5}}});
+MUSIC.instrument('tanpura', {synth: 'sitar', buzz: 0.75, decay: 6, ring: 4, gain: 0.5, pan: 0.25, reverb: 0.6, fx: {pan: {rate: 0.07, depth: 0.5}}});
+MUSIC.instrument('tabla', {synth: 'tabla', gain: 0.55, pan: 0.3, reverb: 0.3});
+MUSIC.instrument('hand', {sample: 'perc', gain: 0.6, pan: -0.35, reverb: 0.3});
+MUSIC.instrument('tronFlute', {sample: 'flute', gain: 0.4, pan: 0.45, attack: 0.08, release: 0.5, reverb: 0.5, fx: {lowpass: 4200, tape: {rate: 0.6, depth: 0.0014}}});
+MUSIC.instrument('tronStrings', {sample: 'strings', gain: 0.32, attack: 0.25, release: 1, reverb: 0.5, fx: {lowpass: 3800, tape: {rate: 0.5, depth: 0.0012}}});
+MUSIC.instrument('tronChoir', {synth: 'choir', vowel: 'ah', gain: 1, reverb: 0.6, fx: {tape: {rate: 0.55, depth: 0.0012}, flanger: {rate: 0.1, depth: 0.002, feedback: 0.4, mix: 0.3}}});
+MUSIC.instrument('hammond', {synth: 'organ', bars: [8, 0, 8, 8, 0, 6, 0, 0, 6], leslie: 6.2, click: 0.4, gain: 0.42, pan: -0.4, reverb: 0.3});
+MUSIC.instrument('moog', {synth: 'mono', cutoff: 900, env: 3, res: 5, fdecay: 0.4, glide: 0.09, sustain: 0.9, release: 0.25, gain: 0.45, pan: -0.25, reverb: 0.35, fx: {echo: {time: 0.341, feedback: 0.3, mix: 0.3}}});
+MUSIC.instrument('fuzz', {synth: 'lead', drive: 9, tone: 3400, vibrato: 20, grit: 0.9, release: 0.5, gain: 0.12, pan: 0.35, reverb: 0.4, fx: {wah: {rate: 1.6, lo: 450, hi: 1900}}});
+MUSIC.instrument('progbass', {synth: 'mono', cutoff: 260, env: 5, res: 3, glide: 0.035, gain: 0.6, reverb: 0.05});
+MUSIC.instrument('revcrash', {sample: 'perc', reverse: true, gain: 0.7, pan: 0.2, reverb: 0.5});
+MUSIC.instrument('revpiano', {sample: 'piano', reverse: true, gain: 0.5, pan: 0.5, reverb: 0.6, fx: {echo: {time: 0.45, feedback: 0.5, mix: 0.4}}});
+MUSIC.instrument('revbells', {sample: 'bells', reverse: true, gain: 0.4, pan: -0.4, reverb: 0.7});
+
+// writing helpers for it: a bar's pattern on bars, chords a bar each
+const imRep = (hits, bars, beats) => bars.flatMap(b => hits.map(h => [b * beats + h[0], h[1], h[2] ?? 0.5, h[3] ?? 0.7]));
+const IM_V = {Em: [59, 64, 67, 71], C: [60, 64, 67, 72], G: [59, 62, 67, 71], D: [57, 62, 66, 69], Am: [57, 60, 64, 69], B: [59, 63, 66, 71]};
+const IM_R = {Em: 40, C: 36, G: 43, D: 38, Am: 45, B: 35};
+const IM_RUSH = ['Em', 'C', 'G', 'D', 'Em', 'C', 'Am', 'B'], IM_16 = [...IM_RUSH, ...IM_RUSH];
+const imChords = (chs, beats, len, up = 0, v = 0.6, shift = () => 0) => chs.flatMap((c, b) => IM_V[c].map(m => [b * beats, m + up + shift(b), len, v]));
+const imStabs = (chs, up = -12, v = 0.65, shift = () => 0) => chs.flatMap((c, b) => [[0, 1], [1.5, 0.5], [2, 1], [3, 2]].flatMap(([at, l]) => IM_V[c].map(m => [b * 5 + at, m + up + shift(b), l, v])));
+const imBass = (chs, v = 0.8) => chs.flatMap((c, b) => [0, 0, 12, 0, 7, 0, 0, 12, 7, 12].map((o, i) => [b * 5 + i * 0.5, IM_R[c] + o, 0.5, i % 2 ? v * 0.75 : v]));
+const IM_LEAD = [...MUSIC.theme('immortal', {key: 64, mode: 'minor', speed: 0.8}), ...MUSIC.theme('immortal', {key: 64, mode: 'minor', speed: 0.8, at: 10, shift: 2}),
+  ...MUSIC.theme('immortal', {key: 76, mode: 'minor', speed: 0.8, at: 20}),
+  [30, 69, 1, 0.8], [31, 71, 1, 0.8], [32, 72, 1.5, 0.85], [33.5, 74, 0.5, 0.8], [34, 75, 1, 0.9], [35, 75, 2, 0.9], [37, 71, 1, 0.8], [38, 78, 2, 0.95]];   // (climbing to a high F#, unresolved)
+const IM_DRUMS = [[0, DR.kick, 0.5, 0.85], [1.5, DR.kick, 0.5, 0.6], [3, DR.kick, 0.5, 0.8]];
+const IM_HATS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5].map((at, i) => [at, DR.hat, 0.25, i % 2 ? 0.25 : 0.42]);
+const IM_SNARE = [[2, DR.snare, 0.5, 0.8], [4, DR.snare, 0.5, 0.85]];
+const IM_FILL = [[3, DR.tenorHi, 0.5, 0.7], [3.25, DR.tenorHi, 0.5, 0.6], [3.5, DR.tenorLo, 0.5, 0.75], [3.75, DR.tenorLo, 0.5, 0.65], [4, DR.snare, 0.5, 0.8], [4.25, DR.snare, 0.5, 0.85], [4.5, DR.giant, 0.5, 0.95]];
+const IM_CONGA = [[0.5, 62, 0.5, 0.6], [1.5, 63, 0.5, 0.7], [2.5, 62, 0.5, 0.55], [3.5, 64, 0.5, 0.6], [4.5, 63, 0.5, 0.65]];
+const IM_SLIDE = b => -Math.floor((b + 1) / 2);   // (the turn: down a semitone every two bars, over a held E)
+
+MUSIC.piece('immortal', {bpm: 132, beats: 5, key: 52, mode: 'minor', start: 'lure', sections: {
+  lure: {bars: 8, bpm: 72, beats: 4, mode: 'dorian', next: 'rush', drift: 0.1, driftOver: 1, tracks: [
+    {inst: 'drone', notes: [[0, 40, 32, 0.5]]},
+    {inst: 'tanpura', notes: imRep([[0, 47], [1, 52], [2, 52], [3, 40]], [0, 1, 2, 3, 4, 5, 6, 7], 4).map(n => [n[0], n[1], 1, 0.5])},
+    {inst: 'sitar', notes: [[2, 71, 0.5, 0.6], [2.5, 69, 0.5, 0.55], [3, 67, 1, 0.65], [4, 64, 2, 0.7], [6.5, 66, 0.25, 0.5], [6.75, 67, 1.25, 0.65],
+      ...MUSIC.theme('immortal', {key: 64, mode: 'dorian', at: 8}), ...MUSIC.theme('immortal', {key: 64, mode: 'dorian', at: 24})]},
+    {inst: 'tronFlute', late: 0.015, notes: MUSIC.theme('immortal', {key: 64, mode: 'dorian', octave: 1, at: 24}).map(n => [n[0], n[1], n[2], 0.55])},
+    {inst: 'tronStrings', notes: [[8, [52, 59, 66, 67]], [16, [52, 57, 61, 64]], [24, [52, 59, 66, 67]]].flatMap(([at, c]) => c.map(m => [at, m, 8, 0.5]))},
+    {inst: 'tabla', notes: imRep([[0, 45, 0.5, 0.7], [0.75, 64, 0.25, 0.55], [1, 64, 0.25, 0.4], [1.5, 50, 0.25, 0.5], [2, 45, 0.5, 0.65], [2.5, 64, 0.25, 0.55], [3, 64, 0.25, 0.45], [3.5, 64, 0.25, 0.35]], [4, 5, 6, 7], 4)},
+    {inst: 'tronChoir', notes: [[16, 64, 16, 0.4], [16, 71, 16, 0.35]]},
+    {inst: 'revcrash', notes: [[28, DR.crash, 4, 0.8]]},   // (backwards, into the rush)
+  ]},
+  rush: {bars: 16, next: 'turn', drift: 0.04, driftOver: 1, tracks: [
+    {inst: 'hammond', notes: imStabs(IM_16)},
+    {inst: 'progbass', notes: imBass(IM_16)},
+    {inst: 'tronStrings', notes: imChords(IM_16, 5, 5, 0, 0.5)},
+    {inst: 'tronChoir', notes: imChords(IM_16.slice(8), 5, 5, -12, 0.5).map(n => [n[0] + 40, n[1], n[2], n[3]])},
+    {inst: 'moog', notes: [...IM_LEAD, ...IM_LEAD.map(n => [n[0] + 40, n[1], n[2], n[3]])]},
+    {inst: 'fuzz', late: 0.015, notes: IM_LEAD.map(n => [n[0] + 40, n[1], n[2], 0.75])},
+    {inst: 'sitarRiff', notes: MUSIC.arp(imChords(IM_16, 5, 5, 12, 0.45), {rate: 2, pattern: 'outside', vel: 0.45, gate: 0.9})},
+    {inst: 'kit', notes: [...imRep(IM_DRUMS, Array.from({length: 16}, (_, i) => i), 5), ...imRep(IM_HATS, Array.from({length: 16}, (_, i) => i), 5)].map(n => [n[0], n[1], n[2], n[3]])},
+    {inst: 'perc', pan: -0.1, notes: [...imRep(IM_SNARE, [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14], 5), ...imRep(IM_FILL, [7, 15], 5), ...imRep([[0, DR.crash, 0.5, 0.85]], [0, 8], 5)]},
+    {inst: 'hand', notes: imRep(IM_CONGA, Array.from({length: 16}, (_, i) => i), 5)},
+    {inst: 'revcrash', notes: [[36, DR.crash, 4, 0.75], [76, DR.crash, 4, 0.8]]},
+  ]},
+  turn: {bars: 8, next: 'collapse', drift: 1, driftOver: 'section', tracks: [
+    {inst: 'tronStrings', notes: imChords(Array(8).fill('Em'), 5, 5, 0, 0.55, IM_SLIDE)},
+    {inst: 'hammond', notes: imStabs(Array(6).fill('Em'), -12, 0.6, IM_SLIDE)},
+    {inst: 'progbass', notes: Array.from({length: 60}, (_, i) => [i * 0.5, 40, 0.45, i % 2 ? 0.6 : 0.8])},   // (the E held under it all)
+    {inst: 'moog', notes: [0, 10, 20, 30].flatMap((at, k) => MUSIC.theme('immortal', {key: 64, mode: 'minor', speed: 0.8 - k * 0.1, at}).slice(0, 4))},
+    {inst: 'sitarRiff', notes: MUSIC.arp(imChords(['Em', 'Em', 'Em', 'Em'], 5, 5, 12, 0.4, IM_SLIDE), {rate: 2 - 0, pattern: 'outside', vel: 0.4}).filter((n, i) => n[0] < 20 && i % (1 + Math.floor(n[0] / 5)) === 0)},
+    {inst: 'kit', notes: [...imRep(IM_DRUMS, [0, 1, 2, 3], 5), ...imRep(IM_HATS, [0, 1, 2], 5), ...imRep([[0, DR.kick, 0.5, 0.7], [2.5, DR.kick, 0.5, 0.5]], [4, 5, 6, 7], 5)]},
+    {inst: 'perc', pan: -0.1, notes: imRep(IM_SNARE, [0, 1, 2, 3], 5)},
+    {inst: 'revpiano', notes: [[2, 76, 3, 0.7], [12, 75, 3, 0.6], [22, 74, 3, 0.6], [32, 73, 3, 0.7]]},
+    {inst: 'tronChoir', notes: [[20, 64, 20, 0.45], [20, 65, 20, 0.4]]},   // (E against F)
+    {inst: 'revbells', notes: [[36, 76, 4, 0.6]]},
+  ]},
+  collapse: {bars: 2, next: 'after', tapeStop: 4, tracks: [
+    {inst: 'tronStrings', notes: [52, 53, 59, 64, 65].map(m => [0, m, 10, 0.6])},
+    {inst: 'hammond', notes: [40, 52, 59, 64, 65].map(m => [0, m, 10, 0.65])},
+    {inst: 'moog', notes: [[0, 76, 10, 0.8]]},
+    {inst: 'tronChoir', notes: [[0, 64, 10, 0.5], [0, 65, 10, 0.45]]},
+    {inst: 'perc', notes: [[0, DR.crash, 1, 0.9], [0, DR.giant, 1, 0.95]]},
+  ]},
+  after: {bars: 4, bpm: 60, beats: 4, mode: 'dorian', drift: 0, driftOver: 6, sting: 0.3, tracks: [   // (near-silence; loops until the game moves on)
+    {inst: 'drone', notes: [[0, 40, 16, 0.35]]},
+    {inst: 'revbells', notes: [[4, 76, 4, 0.25]]},
+    {inst: 'sitarFar', notes: [[11, 71, 3, 0.25]]},
+  ]},
+}});
+
+// ── THE PLANET (Scott's, 2026-12-20) ──
+// Clear blue ice, awakened, not by choice: what does a planet think? A million things kept in balance. Its music is
+// cycles, short figures of different lengths each going round on its own, drifting in and out of step; when they all
+// land together, that's a thought, and the notes they land on spell its theme. Its sound stays near nature: ice
+// struck and sung, wind, water, harp, glockenspiel, bells. F lydian; but in act 1 it has no B at all (F G A C D E: open,
+// harmonious): we don't know Immortal yet, and B is her note (her theme opens on it). It arrives with her, in act 2: the next step in its
+// chain of fifths (F C G D A E, then B), a note its world never had. Its arc: indifference (act 1, sketched here), obsession (act 2: one cycle
+// fixed on Immortal, butting at her note: a wince, not a laugh), letting go (act 3: the cycles align and stay; the
+// theme whole and resolved). The psychedelic palette is its own: its senses, flooding Moon.
+MUSIC.motif('planet', [[0, 1, 2], [2, 5, 2], [4, 9, 2], [6, 13, 3], [9, 10, 1], [10, 12, 4]]);   // (in eighths: F C G D, rising in fifths, D held, then A, high C: open, not home)
+MUSIC.instrument('iceStruck', {synth: 'ice', ring: 4, gain: 0.5, pan: 0.6, reverb: 0.6});
+MUSIC.instrument('iceSung', {synth: 'ice', bow: true, attack: 1.5, ring: 3, gain: 0.25, reverb: 0.7});
+MUSIC.instrument('wind', {synth: 'wind', q: 4, gust: 0.09, gain: 0.9, reverb: 0.3});
+MUSIC.instrument('wind2', {synth: 'wind', q: 6, gust: 0.13, gain: 0.6, pan: 0.5, reverb: 0.3});
+MUSIC.instrument('drops', {synth: 'drop', gain: 0.5, reverb: 0.5});
+MUSIC.instrument('sing', {synth: 'sing', len: 0.5, gain: 0.45, reverb: 0.7});
+MUSIC.instrument('harpL', {sample: 'harp', gain: 0.42, pan: -0.6, release: 0.8, reverb: 0.5});
+MUSIC.instrument('glockC', {sample: 'glock', gain: 0.5, pan: -0.2, reverb: 0.6});
+MUSIC.instrument('bellsFar', {sample: 'bells', gain: 0.4, pan: 0.25, reverb: 0.7, damp: false});
+MUSIC.instrument('stringsLow', {sample: 'strings', gain: 0.2, attack: 3, release: 3, reverb: 0.6});
+
+// a cycle: its figure, going round from `anchor` (where every cycle lands together) in both directions, heard from..to
+const plCycle = (fig, len, anchor, from, to) => { const out = []; let k = Math.ceil((from - anchor) / len);
+  for(let at = anchor + k * len; at < to; at += len) for(const [o, m, l, v] of fig) if(at + o >= from && at + o < to) out.push([at + o, m, l, v]);
+  return out; };
+const PL_A = 60, PL_THOUGHT = 14, PL_END = 128;          // (in eighths: the thought at 60, its theme 14 long)
+const PL_DROPS = Array.from({length: 22}, (_, i) => { const h = Math.sin(i * 91.7) * 43758.5; const u = h - Math.floor(h);
+  return [Math.floor(u * PL_END), [89, 91, 93, 96, 98, 100][Math.floor(u * 997) % 6], 0.2, 0.3 + 0.3 * ((u * 13) % 1)]; }).filter(n => n[0] < PL_A - 4 || n[0] > PL_A + PL_THOUGHT + 4);
+const PL_FIGS = {        // [figure, length], all from F lydian (F G A B C D E)
+  harpL: [[[0, 65, 1, 0.55], [1, 72, 1, 0.35], [2, 79, 1, 0.35]], 3],     // 3: rising fifths, left
+  iceStruck: [[[0, 88, 1, 0.5], [2, 84, 1, 0.3]], 4],                     // 4: E, C, right
+  glockC: [[[0, 81, 1, 0.45], [3, 86, 1, 0.3]], 5],                       // 5: A, D
+  bellsFar: [[[0, 72, 4, 0.35]], 7],                                     // 7: a low C, slow
+};
+const PL_IN = {bellsFar: 4, harpL: 8, iceStruck: 18, glockC: 28};          // (each joins in turn; none lands with another until the thought)
+const PL_AFTER = {harpL: 0, iceStruck: 1, glockC: 3, bellsFar: 5};          // (after it, each a little out of step: the balance kept, not held)
+
+MUSIC.piece('planet', {bpm: 168, beats: 4, key: 65, mode: 'lydian', start: 'act1', sections: {
+  act1: {bars: PL_END / 4, tracks: [
+    {inst: 'wind', notes: [[0, 77, PL_END - 8, 0.5]]},
+    {inst: 'wind2', notes: [[16, 84, 40, 0.35], [80, 81, 40, 0.3]]},
+    {inst: 'stringsLow', notes: [[8, 53, 48, 0.4], [8, 60, 48, 0.35], [PL_A, 53, 40, 0.5], [PL_A, 60, 40, 0.45], [PL_A, 67, 40, 0.35]]},
+    ...Object.entries(PL_FIGS).flatMap(([inst, [fig, len]]) => [
+      {inst, notes: plCycle(fig, len, PL_A, PL_IN[inst], PL_A + 1).map(n => [n[0], n[1], n[2], n[3] * (n[0] === PL_A ? 1.2 : Math.min(0.8, 0.25 + (n[0] - PL_IN[inst]) / 30))])},   // (growing in; the thought's downbeat together)
+      {inst, notes: plCycle(fig, len, PL_A + PL_THOUGHT + PL_AFTER[inst], PL_A + PL_THOUGHT, PL_END - 12 - PL_AFTER[inst] * 2).map(n => [n[0], n[1], n[2], n[3] * Math.max(0.2, 0.65 - (n[0] - PL_A - PL_THOUGHT) / 90)])}]),   // (then back, and away)
+    // the thought: they land together, the lake sings, and the theme is spelled out in octaves
+    {inst: 'sing', notes: [[PL_A, 77, 1, 0.6], [PL_A + 9, 84, 1, 0.35]]},
+    {inst: 'iceSung', notes: MUSIC.theme('planet', {key: 65, mode: 'lydian', octave: 1, at: PL_A + 1}).map(n => [n[0], n[1], n[2], 0.75])},
+    {inst: 'harpL', notes: MUSIC.theme('planet', {key: 65, mode: 'lydian', at: PL_A + 1}).map(n => [n[0], n[1], n[2], 0.65])},
+    {inst: 'glockC', notes: MUSIC.theme('planet', {key: 65, mode: 'lydian', octave: 1, at: PL_A + 1}).map(n => [n[0], n[1], n[2], 0.35])},
+    {inst: 'bellsFar', notes: [[PL_A + 11, 72, 6, 0.4]]},
+    {inst: 'drops', notes: PL_DROPS},
+    {inst: 'sing', notes: [[100, 72, 1, 0.3]]},
+  ]},
+}});
+
+// ── THE DARKNESS: the last level of act 1 (Scott's, 2026-12-21) ──
+// The planet's cosy cold goes wrong from inside. Its bright notes cloud over one by one (A to Ab, E to Eb, D to Db:
+// F lydian becomes F minor), and its cycles keep turning, but the thought never comes: they nearly land together and
+// one lands a beat late. Barnes's and Moon's themes argue over it, talking across each other, Moon's quicker and
+// higher. Then Moon's breaks off mid-phrase; Barnes calls, twice, on the piano, and nothing answers; the cycles stop one by one.
+// Then only wind, as he finds he's alone. Still no B: Immortal isn't known yet. The planet's slight drift under the
+// argument is its own palette, its unease. Sections: dusk, quarrel, gone, alone (loops: the wind until the game moves on).
+const DK_FLAT = [[16, 81, 80], [16, 69, 68], [28, 88, 87], [28, 76, 75], [40, 86, 85], [40, 74, 73]];   // [from, note, clouded]
+const dkCloud = (notes, base = 0) => notes.map(n => { let m = n[1]; for(const [at, a, b] of DK_FLAT) if(base + n[0] >= at && m === a) m = b; return [n[0], m, n[2], n[3]]; });
+const DK_CYC = (from, to, anchor, late, fade) => Object.entries(PL_FIGS).map(([inst, [fig, len]]) => ({inst,
+  notes: dkCloud(plCycle(fig, len, anchor + (inst === 'iceStruck' ? late : 0), from, to)).map(n => [n[0], n[1], n[2], n[3] * fade(n[0], inst)])}));
+const DK_GONE = {glockC: 8, iceStruck: 14, harpL: 22, bellsFar: 30};       // (in 'gone': each cycle stops in turn)
+const dkTheme = (name, o) => MUSIC.theme(name, {mode: 'minor', ...o});
+
+MUSIC.piece('darkness', {bpm: 168, beats: 4, key: 65, mode: 'minor', start: 'dusk', sections: {
+  dusk: {bars: 16, next: 'quarrel', mode: 'lydian', tracks: [   // (the planet as it was, clouding; the thought missed at 56)
+    {inst: 'wind', notes: [[0, 77, 64, 0.5]]},
+    {inst: 'stringsLow', notes: [[0, 53, 64, 0.35], [0, 60, 32, 0.3], [32, 56, 32, 0.35]]},   // (C, then Ab under it: darker)
+    {inst: 'cello', pan: 0, notes: [[40, 41, 24, 0.35]]},                                   // (a low F, creeping in)
+    ...DK_CYC(0, 64, 56, 1, (b, inst) => Math.min(0.75, 0.35 + b / 60)),
+    {inst: 'drops', notes: PL_DROPS.filter(n => n[0] < 30).map(n => [n[0], n[1] === 93 ? 92 : n[1] === 100 ? 99 : n[1] === 98 ? 97 : n[1], n[2], n[3]])},
+  ]},
+  quarrel: {bars: 16, next: 'gone', drift: 0.12, driftOver: 'section', tracks: [   // (the themes argue; the planet uneasy under them)
+    {inst: 'wind', notes: [[0, 77, 64, 0.4]]},
+    {inst: 'wind2', notes: [[16, 80, 40, 0.25]]},
+    {inst: 'stringsLow', notes: [[0, 53, 32, 0.28], [0, 56, 32, 0.25], [32, 49, 32, 0.28], [32, 56, 32, 0.28]]},   // (F minor, then Db under it)
+    ...DK_CYC(0, 64, 2, 1, () => 0.26).map(t => ({...t, notes: dkCloud(t.notes, 64)})),
+    {inst: 'cello', pan: -0.45, notes: dkTheme('barnes', {key: 53, at: 0}).map(n => [n[0], n[1], n[2], 0.65])},                         // Barnes, low, left
+    {inst: 'flute', pan: 0.5, notes: dkTheme('moon', {key: 77, at: 16}).map(n => [n[0], n[1], n[2], 1.05])},                            // Moon, across him, right
+    {inst: 'piano', pan: -0.4, notes: dkTheme('barnes', {key: 53, at: 32}).map(n => [n[0], n[1], n[2], 0.9])},   // Barnes again, firmer
+    {inst: 'flute', pan: 0.5, notes: dkTheme('moon', {key: 77, speed: 1.5, at: 40}).map(n => [n[0], n[1], n[2], 0.9])},   // Moon, higher, quicker
+    {inst: 'flute', pan: 0.4, notes: dkTheme('moon', {key: 77, speed: 1.5, at: 50}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.95])},   // (and again, cut short)
+    {inst: 'timpani', notes: [0, 8, 16, 24, 32, 36, 40, 44, 48, 50, 52, 54, 56, 58, 60, 62].map((b, i) => [b, 41, 1, 0.22 + i * 0.025])},   // (a heartbeat, quickening)
+    {inst: 'roll', notes: [[56, 41, 8, 0.6]]},
+  ]},
+  gone: {bars: 12, next: 'alone', drift: 0, driftOver: 4, sting: 0.3, tracks: [   // (Moon's theme breaks off; Barnes calls; no answer)
+    {inst: 'wind', notes: [[0, 77, 48, 0.45]]},
+    {inst: 'wind2', notes: [[0, 80, 44, 0.3]]},
+    {inst: 'flute', pan: 0.6, notes: dkTheme('moon', {key: 77, at: 0}).slice(0, 3).map((n, i) => [n[0], n[1], i === 2 ? 1.2 : n[2], 0.8])},   // (and he's gone)
+    ...DK_CYC(0, 48, 2, 1, () => 0.35).map(t => ({...t, notes: dkCloud(t.notes, 64).filter(n => n[0] < DK_GONE[t.inst])})),
+    {inst: 'stringsLow', notes: [[0, 53, 30, 0.35], [0, 56, 30, 0.3]]},
+    {inst: 'piano', pan: -0.35, notes: dkTheme('barnes', {key: 53, octave: 1, at: 12}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.7])},   // Barnes calls
+    {inst: 'piano', pan: -0.55, notes: dkTheme('barnes', {key: 53, octave: 1, at: 28}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.4])},   // again, further off
+    {inst: 'sing', notes: [[40, 72, 1, 0.25]]},                                                  // (the ice, far away, and nothing else)
+  ]},
+  alone: {bars: 8, sting: 0.2, tracks: [   // only the wind
+    {inst: 'wind', notes: [[0, 77, 32, 0.9]]},            // (louder now: nothing between him and it)
+    {inst: 'wind2', notes: [[2, 80, 26, 0.55]]},
+  ]},
+}});
+
+// the title (Scott's, 2026-12-21): the two of them, introduced. Barnes's theme whole on the piano, left; Moon's answering
+// on the flute, right: a call and a reply, warm, in D major, nothing in the way. This is the duet the darkness turns
+// into a quarrel, so the player has to learn it here: each theme plain, on its own instrument, in its own ear.
+// (Barnes: piano, the cello his shadow, left. Moon: flute, right. They don't swap.)
+const TI_SP = 7 / 4;                                         // (the themes' eighths at a bar of 4 beats each 7)
+const TI_CH = ['D', 'Bm', 'D', 'G', 'Bm', 'A', 'D', 'A', 'D', 'D', 'A', 'D'];   // a bar each
 MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
-  open: {bars: 8, tracks: [
-    {inst: 'strings', notes: ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A'].flatMap((c, b) => SC.V[c].map(m => [b * 4, m - 12, 4, 0.55]))},
-    {inst: 'cello', notes: ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A'].map((c, b) => [b * 4, SC.root[c] + 12, 4, 0.5])},
-    {inst: 'bells', notes: [[0, 74, 4, 0.7], [8, 71, 4, 0.55], [16, 74, 4, 0.7], [24, 69, 4, 0.6]]},
-    {inst: 'piano', notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 16, speed: 2})},
-    {inst: 'voicesOo', notes: [[16, 62, 16, 0.4], [16, 66, 16, 0.35]]},
+  open: {bars: 12, tracks: [
+    {inst: 'strings', notes: TI_CH.flatMap((c, b) => SC.V[c].map(m => [b * 4, m - 12, 4, b < 2 || b > 10 ? 0.5 : 0.26]))},   // (under the themes, back)
+    {inst: 'cello', notes: TI_CH.map((c, b) => [b * 4, SC.root[c] + 12, 4, b < 2 || b > 10 ? 0.45 : 0.32])},
+    {inst: 'bells', notes: [[0, 74, 4, 0.6], [4, 71, 4, 0.5], [40, 74, 4, 0.55], [44, 69, 4, 0.45]]},
+    {inst: 'piano', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 8, speed: TI_SP}).map(n => [n[0], n[1], n[2], 1.1])},   // Barnes, whole
+    {inst: 'flute', pan: 0.45, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 24, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.9])},   // Moon answers
+    {inst: 'harp', pan: 0.55, notes: [[24, 'D'], [28, 'A']].flatMap(([at, c]) => SC[c].map((m, k) => [at + k * 0.5, m + 12, 1.5, 0.35]))},   // (light under him)
+    {inst: 'piano', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 32, speed: TI_SP}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.8])},   // Barnes again, softer: his first phrase
+    {inst: 'flute', pan: 0.45, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 36, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.6])},   // and Moon, with him this time
+    {inst: 'voicesOo', notes: [[40, 62, 8, 0.35], [40, 66, 8, 0.3]]},
   ]},
 }});
 
 // ── the levels' cues: where in a level each section belongs (game/sound.js follows them) ──
 // [from x, section, sections that may go on playing there]
-PG.music = [[0, 'walk', ['dawn']], [440, 'under'], [790, 'water'], [1220, 'view']];
+const PG_RUN = typeof PG_O === 'undefined' ? 0 : PG_O;   // (the original run starts this far in: the Lookbook comes first)
+PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'water'], [PG_RUN + 1220, 'view']];
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
 const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon']};

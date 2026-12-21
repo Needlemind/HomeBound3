@@ -23,8 +23,10 @@ const SND = {
     if(Z && M.piece && M.piece.name === SND.want){
       let z = Z[0]; for(const c of Z) if(P.x >= c[0]) z = c;
       const to = z[2] && z[2].includes(M.sec) ? M.sec : z[1], waiting = M.pending && M.pending.section;
+      if(!M.piece.sections[to]) return SND.hideCue();       // (a piece without the zones' sections, a sketch: left alone)
       if(waiting ? waiting !== to : M.sec !== to) MUSIC.section(to, {at: 'bar', fade: 1.5});
     }
-    const h = isHidden(); if(h && !SND.hid) SND.sfx('hide'); SND.hid = h;
+    SND.hideCue();
   },
+  hideCue(){ const h = isHidden(); if(h && !SND.hid) SND.sfx('hide'); SND.hid = h; },
 };

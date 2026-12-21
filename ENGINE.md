@@ -35,6 +35,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 |---|---|
 | `paint.js` | Painting helpers: ordered dithering (`BAYER`, `ramp`), seeded randomness (`rng`, `hash2`, `noise2`), the `Pix` pixel buffer |
 | `terrain.js` | **Terrain in tiles**: `tiledTerrain(L, paint)` paints a level's terrain 256px at a time as the camera comes near, ahead of it a tile a frame, and lets far tiles go (40 at most, 10MB). `paint(T, x0, y0, x1, y1)` must paint from the place alone (`hash2`, not `rng`). A plain canvas still works |
+| `glow.js` | **Glow** (the Visual Dictionary's entry): `glow(x, y, {size, colour, intensity, pulse}, phase)`, the one way anything gives off light: added to what's behind ('lighter'), never painted. Pulse 0 (still) to 1 (very quick); `glowLevel(G, phase)` is its breath now |
 | `level.js` | `newLevel()` and the builders `solid`, `plat`, `wall`, `orbRow`; `WW`, `WH`, `LEVEL`; `TL()`, the safe hook into a play log (does nothing without one) |
 | `hero.js` | The spaceman, drawn in code: 26×31 frames, poses for standing, running, jumping, falling, hanging, diving, sinking, crouching, crawling and carrying (`c_`). A pose's `head: [dx, dy]` shifts the helmet. `buildHeroSprites(pack)` dresses him |
 | `core.js` | Screen and font, `plot`/`line`, the state (`P`, `frame`, `camX`…), `LEVELS`/`GAME`/`MODES`, `loadLevel`, `reset`, `beginLevel`, `startAt`, `advance`, toasts, particles, rain, `update()`, `draw()`, the loop |
@@ -46,7 +47,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `lighting.js` | Darkness and the head torch |
 | `depth.js` | Depth: `depthLayer(z, fn)` softens, hazes and paces a layer for its distance; focus pulls; baked blurs. Costs nothing in a level without `LEVEL.depth` |
 | `vistas.js` | Views: stand still on a spot and the camera drifts out, bars close in, the music ducks. Each spot can carry `lines`; HB3 shows no story text, so its spots carry none (`lines: []`) |
-| `menus.js` | Password screen and list, pause menu, the level select (with test starts), menu headings |
+| `menus.js` | Password screen and list, pause menu, the level select (with test starts), menu headings, the hint arrow. `FRM` holds the Frame's colours (Visual Dictionary: Frame): Barnes's silver and bronze for every menu and the toast; Immortal's gold and white, with her deep gold edge, for the hint arrow |
 | `bridges.js` | Scenes between levels |
 | `music.js` | **The music** (`MUSIC`): instruments, recorded and made, pieces in sections, changes on the beat or bar, stingers, leitmotifs. See The music, below |
 
@@ -57,6 +58,12 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `score.js` | **The score**: the instruments, Barnes's and Moon's themes, the stingers, the title piece and the Playground's test piece, and where in the Playground each section plays |
 | `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Painted in tiles (`pgPaint`). Placeholder colours until the Visual Dictionary |
 | `telemetry.js` | **The play log** (MEASURING.md): `TELE`, anonymous rows to HB3's Google Sheet, fed by `TL()`; off until `LOG_URL` is set, in tests, and with `?nolog`. Loaded before `hb3.js`. `GAME.hero()` and `GAME.logState()`, if the game sets them, say who's played and the game's state |
+| `lookbook.js` | **The Lookbook**: the Visual Dictionary's spots, at the Playground's start, newest first (Panic, the Area Strip, the Frame Room, the Garden, the Colour Wall, the Glow Bench, the Scale Line), so the latest is found first; the Playground's own run follows at `PG_O`. So far the Scale Line, the Glow Bench (each glow over the field's green and the planet's blue) and the Colour Wall (a board per family, a character from another family before each). The Scale Line: Moon at three sizes (studies drawn in code, blood orange), Barnes, and Immortal's bell as added light (`'lighter'`: translucent gold painted over the planet's blue goes olive). Studies, not the art |
+| `lookbook-garden.js` | **The Garden of Moods**: the planet's living language, one station each, set off by walking past: watching rocks and plants (early, late), the reaching vine's three stages (the grab is real knockback: `P.push`, and he flashes the planet's blue), the pit where Immortal's gold root catches him and puts him back (`PG.play.hold` while it lifts him), prodding, and Moon alone dimming when hit. Over a field backdrop, so the dark wood and blue read |
+| `lookbook-frame.js` | **The Frame Room**: the Frame over the verdant field. Three pads: stand on LEVEL CARD and the level's name fades in over the view in Immortal's gold and white (her deep gold edge under the letters, a white sweep, light behind); a study, until the game has a level card. HINT ARROW shows the game's own arrow beside HB2's; stand on PAUSE MENU and the game's own pause menu shows. |
+| `lookbook-areas.js` | **The Area Strip**: the seven areas side by side, in order, a panel each (ground colour, sky and distance, a near thing or two), the sky's blue deepening from the first to inky blue-black at the last, so the drift shows. First sketches. |
+| `lookbook-life.js` | **Planet Life**, a ladder per plant family (Turners, Snappers, Creepers, Puffers, Blades, Airborne), each in its four stages (Watching, Warning, Striking, Hunting) on the backdrop of the area it belongs to: each plant shows its tell, then its strike, with knockback; a Striking or Hunting puffer's spores slow him through the `speed()` hook. |
+| `lookbook-panic.js` | **Panic**, on the player himself: baby Moon rides along, drifts up out of sight, and Barnes panics (his breath fogs the visor from his mouth, a soft cloud spreading up and back across the glass; each breath adds fog and the glass clears steadily, so faster breathing, with panic and when running, means more fog; standing, he searches left and right; running, 6% faster through the level's `speed()` hook) until Moon comes back and it clears. |
 | `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
 
 ## How a frame runs, and where the game plugs in
@@ -98,6 +105,13 @@ Scott's brief (2026-12-20): sweeping and cinematic, leaving the Amiga behind; ne
 His choices: a **hybrid** sound (recorded orchestra and made instruments together), and music that **changes on the
 beat**, with **stingers** and **leitmotifs**. Not intensity layers.
 
+What the score is for (Scott's, 2026-12-20): **each character is a theme that evolves as they do** through the story.
+Barnes, Moon, Immortal and the planet each sound distinct, even where their stories rhyme; the planet's sound is its
+own, as far from Moon's as Barnes's is from Immortal's. The music **ebbs and flows**: moments of pure adrenaline and
+moments of pure, almost silent calm. A way to get there, offered by Claude and agreed: each character an instrumental
+world as well as a theme (Barnes the orchestra and the electric guitar; Moon lighter, younger sounds; the planet the
+least human ones), and the finale the first time everything plays together.
+
 **Instruments.** Recorded: piano, harp, violins, cello, horns, flute, glockenspiel, tubular bells, timpani (struck and
 rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (made by `tools/samples.py`). Its
 percussion is a kit, `samples/perc.js` (made by `tools/drums.py`): marching snare and rimshot, tenor drums, a giant
@@ -105,7 +119,9 @@ drum, bass drum, crash cymbals, a cymbal swell, shaker. A kit's drums are note n
 nearest the velocity's strength, a different take each hit, and softer than its recording a little darker. A few notes
 of each are recorded; the rest are repitched from the nearest, and held notes loop. Made in code: a plucked string
 (acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain (and `grit`, a tight distortion beside its smooth one), voices on *ah* or *oo*, a
-bass, a pad, and the pulse under the kit: a kick and hi-hats. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
+bass, a pad, and the pulse under the kit: a kick and hi-hats. And **the synth set**: an analogue polysynth (brass,
+strings, quick plucks, by its envelopes; `lite` for one oscillator), FM (an electric piano; bells), a drawbar organ
+with a rotating speaker, a mono bass that glides between notes that touch, and a drone. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
 
 **Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
 velocity]`. A track can set its own `pan`, `late` (seconds) and `detune` (cents): Oldfield's two players, one
@@ -115,18 +131,80 @@ of whatever's playing, on its next beat. **Leitmotifs** are themes in degrees to
 mode})` gives the notes in any key, for any track; a stinger can quote one. The header of `engine/music.js` has the
 full notation.
 
+**Arpeggios**: `MUSIC.arp(notes, {rate, pattern, octaves})` turns held chords into running notes, for any
+instrument. **Calm**: a section's `sting` (0..1) sets how loud stingers play in it, so a near-silent section keeps its
+stingers near-silent.
+
 **Time** is the audio clock's, not the frames': notes are queued 0.2s ahead, so a slow frame never makes the music
 stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
 at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
 
-**The Playground test piece** (`game/score.js`): D major, 7/8, one piano figure throughout. *dawn* (the piano alone)
-grows into *walk* (bass, harp, a shaker, a guitar doubling the piano in the other ear, a soft kick with the theme, then Barnes's theme on flute, left, and
-mandolin, right) on the ground and ledges; *under* (B minor, hushed) in the crawlway and the hollow, a low harp chord
-when he hides; *water* (strings, voices, Moon's theme on two flutes a third apart, one each side) in the pool, a harp
-ripple when he goes in; *view* (Barnes's theme on horns left and cellos right, bells, timpani, voices, then two
-electric guitars, double-tracked; the drums at full weight, a snare roll and a cymbal swell landing as the guitars
-come in) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
-engine, not the game's music.
+**The Playground test piece** (`game/score.js`): D major, 7/8, two acoustic guitars throughout, played as a person would
+(`scPicked`, `scStrummed`: a hand's looseness in time and touch): one fingerpicked, left, one strummed, right. *dawn* (the fingerpicked guitar alone, a pad under it) grows into *walk* (bass, harp, the strummed guitar, a shaker,
+then Barnes's theme on the piano, left, the cello shadowing it, with a soft kick) on the ground and ledges; *under* (B
+minor, hushed) in the crawlway and the hollow, a low harp chord when he hides; *water* (strings, voices, Moon's theme
+on the flute, right, a second flute a third below it) in the pool, a harp ripple when he goes in; *view* (Barnes's
+theme on the piano in octaves, the cello under it, bells, timpani, voices, then two electric guitars with his theme,
+double-tracked; the drums at full weight, a snare roll and a cymbal swell landing as the guitars come in) at the view,
+where Moon's theme answers once on the flute. The way on: bells and horns. Each theme sits at or above what's around
+it (the view's piano a little under the full band, which plays his theme with it). It's a test of the engine, not
+the game's music.
+
+**The synth-led version** (`playgroundSynth`, V in the Playground switches between the two at the next bar, from the
+same section): a synth pluck for the figure, an arpeggiator and the mono bass in *walk*, Barnes's theme on the FM
+electric piano (polysynth brass his shadow); *under* is near-silence (a drone, a bell now and then, 20dB and more
+below the view); organ, a climbing arpeggio and Moon's theme on the real flute in *water* (an FM bell a third below);
+two arpeggios, the electric piano with Barnes's theme, fast organ, the drums and guitars at the view. Cost: the busiest
+moment renders at 1.6 times real time on the test machine's slow CPU.
+
+**Immortal's pull, the psychedelic episode** (`immortal`; Scott's, 2026-12-20). Near the middle of the story Moon goes
+through something bad that presents as bright, drug-like colour. Prog rock leads, the sixties woven through, and the
+music shows the bad before it's understood. Five movements, each running on into the next: *lure* (72bpm, 4/4, E
+dorian: a drone, a tanpura, the sitar with Immortal's theme, tabla, tape-darkened strings and flute; gorgeous, and
+already a little out of true), *rush* (132bpm, 5/4: Hammond, gliding bass, drums and congas, the sitar circling the
+head, the Moog with her theme, then fuzz guitar with wah and voices), *turn* (the drift rises through it: the harmony
+slides down a semitone every two bars over a held E, echoes pile up, sounds run backwards), *collapse* (the tape stops)
+and *after* (60bpm, near-silence, until the game moves on). Immortal's theme here is its lure form: sinuous, ending on
+the note below home, unresolved. Her true theme comes later.
+
+What it added to the engine: a section can have its own `bpm` and `beats` (movements); an instrument's `fx`: `lowpass`,
+`wah`, `phaser`, `flanger`, `tape` (wavering pitch), `echo` (tape echo) and `pan` (sweeping side to side); `reverse:
+true` plays its recordings backwards, timed so the strike lands as the note ends; **drift**, `MUSIC.drift(k, seconds)`
+(0 true, 1 badly wrong: the whole mix wavers and sags in pitch, notes go a little flat, each by its own amount, and
+echoes build), which a section can set as it starts (`drift`, `driftOver`); and `tapeStop` (seconds), the tape slowing
+to a halt, its echoes dying with it. New instruments: a sitar (a buzzing plucked string, with sympathetic strings
+ringing under it) and tabla, made in code; congas and bongos, recorded, in the kit (60 to 64). In the Playground: I
+plays it (and I again goes back), `[` and `]` move the drift down or up a quarter, 1 to 5 jump to a movement at the
+next bar. Each movement sets its own drift as it starts, so the keys are for exploring it. Cost: the *rush* renders at
+1.5 times real time, about the synth version's view.
+
+**The planet's theme** (`planet`; Scott's, 2026-12-20; act 1 sketched). Clear blue ice, awakened, not by choice.
+What does a planet think? A million things kept in balance. So its music is cycles: short figures 3, 4, 5 and 7
+beats long, each going round on its own, drifting in and out of step; when all of them land together, that's a
+thought, and the notes they land on spell its theme. Its sounds stay near nature: struck and sung ice, wind, water
+drops, a frozen lake singing (all made in code from how the real things work), with harp, glockenspiel and bells. F
+lydian, but act 1 has no B at all (F G A C D E: open and harmonious). B is Immortal's note (her theme opens on it), and we don't know her
+yet; it arrives with her in act 2, the next step in the planet's chain of fifths (F C G D A E, then B), a note its
+world never had. The theme rises in fifths (F C G D), holds the D, falls to A and lands on a high C. Its arc: indifference (act
+1), obsession (act 2: one cycle fixed on Immortal, butting at her note; it should make you wince, not laugh; and
+under it the fear of losing the mind she gives it), letting go (act 3: the cycles land together and stay; the theme
+whole, resolved on F). The psychedelic palette belongs to the planet (its senses, flooding Moon); the lure's melody
+stays Immortal's. L in the Playground plays the sketch. A piece can say where its cycles land together (see
+`plCycle` in `game/score.js`).
+
+**The darkness** (`darkness`; Scott's, 2026-12-21: the last level of act 1). The planet's act 1 is the game's
+opening, cold but slightly cosy; this takes it and lets the darkness in. *dusk*: its bright notes cloud over one by one
+(A, E, D each go flat: F lydian into F minor) and its cycles keep turning, but the thought never comes (one lands a
+beat late). *quarrel*: Barnes's theme (cello, then piano, left) and Moon's (flute, right, quicker each time) argue over
+the planet's cycles and a quickening heartbeat on the timpani, the planet a little out of true under them. *gone*:
+Moon's theme breaks off after three notes; Barnes calls twice on the piano, the second further off, and nothing answers;
+the cycles stop one by one. *alone*: only wind, nearer now, until the game moves on. Still no B. N in the Playground.
+
+**Who plays whom** (Scott's, 2026-12-21). Each theme must be learned early, plainly, before it's varied. Barnes is the
+piano (the cello his shadow), in the left ear; Moon is the flute, in the right. They don't swap. The title introduces
+them: Barnes's theme whole on the piano, then Moon's answering on the flute: the duet the darkness turns into a quarrel.
+The game opens with both of them in a verdant field, no threat from the planet yet: their themes play there
+unhindered, Barnes a little hesitant, Moon rushing off (not far).
 
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
 Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but

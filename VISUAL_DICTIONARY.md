@@ -1,0 +1,393 @@
+# HOMEBOUND 3: the Visual Dictionary
+
+> A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 790).
+> Don't edit this file; edit the doc, then copy it here. Copied word for word.
+
+## How this works
+
+This is Scott’s document: the look of HB3, in words, so it never drifts (Bible Rule #6). The bible says what happens; this says how it looks. Every item is **Decided** (by Scott), **Proposed**, or **Open**, as in the bible.
+
+**Decided.** It is a dictionary, A to Z: the place for Scott and Claude to look up how the visuals are meant to work, so they stay consistent across the whole game. It is also a working practice to carry into future games.
+
+**Decided.** Every entry has a spot in the Playground (Bible Rule #5), named at its end, where it can be seen on screen. Words change here first, then the Playground follows; anything that looks wrong on screen comes back here to be reworded. A copy lives in the repository as VISUAL\_DICTIONARY.md.
+
+An entry gives the word, what it is, then what is Decided, Proposed or Open, then *See also*, then its Playground spot. A word with nothing of its own points to the entry that holds it.
+
+## A
+
+**Areas** *(noun)*. The distinct geographical regions that the game runs through, in order.
+
+**Decided.** The game’s road begins ordinary and twists further with every area, so a player always feels deeper in. Each line below is a first sketch.
+
+1. **The verdant field.** Almost Earth. Green, bright and calm; the only strangeness is the plants that turn to follow the player as they move around the level.
+2. **The lake.** Still water and reflections; something under the surface. A threat, half seen.
+3. **The moving mountains.** Stone giants fighting: the land itself moves, slow and huge. The player may wish to stop and watch the battle raging in the background.
+4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in. Bright blue veins within the cavern walls light the path. The veins are painted bright, not lit: the planet never glows (see Glow).
+5. **The glass river.** A long winding river of shimmering glass, light splitting into colours, refracting through the water. Fantastical, and beautiful. Barnes will travel along it, and the world will be mesmerising to him and the player.
+6. **The Frozen Sea (Moon).** Wide, flat and empty. Where the kite flies. White frozen waves, a deep Arctic-greeny-blue sea.
+7. **The Ice Forest and the Cliff (Barnes).** Obsidian redwoods, crystal forms and rock arches. Creepy. The most twisted place in the game. Barnes will walk in front of and beyond these glass trees. When behind he will be distorted by the glass. As physically accurate as possible.
+
+*Playground: the Area Strip, a short run of ground and background for each area, side by side, so drift between them shows.*
+
+**Airborne** *(noun)*. Planet life that flies: seeds with wings, like sycamore keys, spinning as they fall.
+
+**Proposed.** A dark woody seed with one or two papery wings, spinning. Its tell: the seed-head rattles and its keys lift before they let go. Watching: keys drift down and turn in the air towards him. Warning: a flurry spins down around him and lands just short. Striking: keys dive at him and knock him back. Hunting: a swarm rides the wind after him and settles to block a ledge or a gap.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Airborne ladder.*
+
+## B
+
+**Barnes** *(noun)*. The spaceman: Moon’s father, and the player.
+
+**Decided.** Barnes stays HB2’s size: 22 pixels tall, 10 wide. He is the ruler everything else is measured against.
+
+**Decided in the bible.** His suit as in HB2, with his glass helmet now gold. The glass itself is gold-tinted, with a gold rim and a pale gold glint, and his face, seen through it, takes the tint. His suit is silver, its trim (chest panel, gloves, boots) bronze.
+
+*See also:* Gold, Panic, Scale.
+
+*Playground: the Scale Line.*
+
+**Blades** *(noun)*. Grasses and reeds.
+
+**Proposed.** Thin upright blades, green early in the game and blue-black late; in water, tall reeds. Their tell: they all lean one way, as if a wind had come. Watching: they part as he passes and close behind him. Warning: they stiffen and rattle; at the lake, reeds hide a shape. Striking: they snap flat to trip him or flick him back. Hunting: a wave ripples through the grass towards him.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Blades ladder.*
+
+**Blood orange** *(noun)*. Moon’s colour. See Moon.
+
+**Blue** *(noun)*. The planet’s hostility. See Planet.
+
+## C
+
+**Colour** *(noun)*. How HB3 tells friend from enemy.
+
+**Decided.** Three colour families, never mixed, so a player can tell friend from enemy by colour alone:
+
+- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon a deep, red blood orange; Jelly as she was in HB2. So their colours are precious metals: silver, bronze, and gold (the gold is the tie to Immortal). With the exception of Jelly who is teal, and Moon who is blood-orange.
+- **Immortal: Gold and White.** Translucent, glowing and warm.
+- **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue. And that blue colour deepens as the game goes on, into a real inky blue-black at the end.
+
+*See also:* Blue, Glow, Gold.
+
+*Playground: the Colour Wall, one swatch row per family, with each character standing in front of the other families’ colours.*
+
+**Creepers** *(noun)*. Vines and tendrils: the planet’s reach.
+
+**Proposed.** Dark, woody and thorned, as the planet is. Their stages are Reaching’s (Decided): a twitch, a reach that stops short, then a grab. Watching: they lie still and a tip lifts. Warning: they twitch, reach and stop short. Striking: they grab and shove. Hunting: they wrap and drag him under, as they did to the Kestrel, several at once out of the dark.
+
+*See also:* Planet life, Reaching.
+
+*Playground: Planet Life, the Creepers ladder.*
+
+**Crystals** *(noun)*. Living mineral: glass, ice and quartz that grows.
+
+**Proposed.** Clean and faceted, cool white to blue. They catch light but never give it (the planet never glows). Their tell: a crack runs through one with a high ring before it grows. Watching: their facets turn to catch him. Warning: they grow a little towards him, then stop. Striking: shards shoot out, and spikes push up underfoot. Hunting: they grow across gaps and seal the way behind him. Most at home at the glass river, the Frozen Sea and the ice forest.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Crystals ladder.*
+
+## F
+
+**Falls** *(noun)*. Barnes dropping from somewhere he can’t climb back to.
+
+**Decided in the bible.** Immortal’s gold root catches him and puts him back, with no fade to black.
+
+**Decided.** Gold rises from below, so the rescue reads as hers, never the planet’s.
+
+*See also:* Gold, Knockback.
+
+*Playground: the Garden of Moods.*
+
+**Frame** *(noun)*. Everything on screen that isn’t the world: the level cards, the hint arrow and the menus.
+
+**Decided in the bible.** No writing inside the world. The level cards, the hint arrow and the menus stay.
+
+**Decided.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. The menus use Barnes’s silver and bronze colouring: no gold and no cold blue (that’s the planet’s). The level cards and the hint arrow are the exception: they are Immortal’s guidance, so they are drawn in her gold and white. The title screen counts as a menu: the name in silver, on a bronze shadow.
+
+*See also:* Level card, Screen.
+
+*Playground: the Frame Room, with a level card, the hint arrow and the pause menu, all shown over one area’s background.*
+
+**Fungi and moss** *(noun)*. Soft life: caps, mats and lichen.
+
+**Proposed.** Spongy, dull and damp: green early, blue-grey late. They take away footing; clouds are the Puffers’. Their tell: the mat ripples and the caps shiver. Watching: caps turn their gills to him. Warning: moss creeps towards his foot. Striking: a mat grows over a foothold or a ledge’s edge, so it slips or vanishes. Hunting: moss swallows a path and climbs the walls, closing the way.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Fungi and moss ladder.*
+
+## G
+
+**Glow** *(noun)*. Light given off by something alive.
+
+**Decided.** Everything in HB3 glows the same way: as light added to whatever is behind it, never painted on (see Immortal). Only four settings change from one glow to the next:
+
+- **Size:** how far the light reaches, in pixels, from the thing glowing.
+- **Colour:** the light’s colour, from the glowing thing’s own family.
+- **Intensity:** how bright it is at its heart, from 0 (none) to 1 (as bright as the game allows).
+- **Pulse:** how the glow breathes, swelling and easing. Living things breathe: slow for Immortal, quick for Moon when he’s scared. This also has a scale of 0 (no pulse) to 1 (pulsing very quickly)
+
+**Decided.** The glows so far, and their settings:
+
+| Who | Size | Colour | Intensity |
+| --- | --- | --- | --- |
+| Immortal | Beyond the screen | Gold | Low at first, rising through the game as she comes into view |
+| Barnes’s powers (wings, sword, boots) | Close: a few pixels around each | Gold (hers) | Bright while a power is used |
+| Moon (act 2 on) | About his own width | Deep, red blood orange | Soft; brighter as he grows |
+| Jelly’s vision | Fills the black as she fades | Her HB2 colours | Rises as the light fills in |
+
+**Decided.** The planet never glows. It is dark; its blue is the colour of what attacks, never a light. Light is always a friend.
+
+*See also:* Colour, Gold, Immortal, Moon.
+
+*Playground: the Glow Bench, every glow side by side, each shown over the field’s green and over the planet’s blue.*
+
+**Gold** *(noun)*. Immortal’s colour.
+
+**Decided.** Gold is Immortal’s alone. It belongs to her and to whatever she gives: Barnes’s helmet, his wings, his sword, his boots. Nothing else in the world is gold. Her white is not hers alone: see White.
+
+*See also:* Colour, Glow, Immortal.
+
+*Playground: the Colour Wall.*
+
+## H
+
+**Hint arrow** *(noun)*. See Frame. The arrow itself should be drawn in Immortal’s colour range.
+
+## I
+
+**Immortal** *(noun)*. The ancient space jelly trapped beneath the ice.
+
+**Decided.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit. Any time we see her though, she is highly detailed. And ancient being, and she looks it.
+
+**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over the planet’s blue she turns a muddy olive (seen on the Scale Line). The one exception is her deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape so she still reads. It is the only part of her that is painted. Her tendrils carry a thin warm-white highlight down their lit side, for character depth (not focal depth): she reads as round and alive, not a flat line. It fades out as a tendril thins to its tip.
+
+*See also:* Glow, Gold, Scale.
+
+*Playground: the Scale Line, her bell behind the line.*
+
+## J
+
+**Jelly** *(noun)*. Moon’s mother, seen only as a vision.
+
+**Decided.** As she was in HB2.
+
+*See also:* Glow.
+
+*Playground: the Glow Bench.*
+
+## K
+
+**Knockback** *(noun)*. What a hit does: the planet pushing Barnes away. There should be a visual clue as well, to show Barnes has been knocked. He flashes the planet’s blue for a moment.
+
+**Decided in the bible.** The planet expels; it doesn’t kill.
+
+**Decided.** When confronted by the planet, either a vine or rock, or other level-appropriate planet life (no animals) shoves him back, with a flash of the planet’s blue on the hit.
+
+*See also:* Falls, Planet.
+
+*Playground: the Garden of Moods.*
+
+## L
+
+**Level card** *(noun)*. The level’s name, shown as it begins.
+
+**Decided.** A level card is the level’s name over its own opening view. The first frame of the world holds still, the name fades in artfully over it, then out as play begins. The title card letters are all coloured in Immortals gold and white colour scheme. There’s no separate card screen and no painted picture: the world is the picture. The name sits on the screen, never in the world.
+
+*See also:* Frame.
+
+*Playground: the Frame Room.*
+
+**Look, the** *(noun)*. HB3’s look, in one line.
+
+**Decided.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze, god-rays, and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7).
+
+*See also:* Glow.
+
+*Playground: the entrance, where one crisp rock sits beside one soft gold glow.*
+
+## M
+
+**Menus** *(noun)*. See Frame.
+
+**Moon** *(noun)*. Barnes’s son: a young space jelly, growing up fast.
+
+**Decided.** Moon is a deep, red blood orange, never near gold. His glow in act 2 stays at that deep, red end of orange: the first light in the game that isn’t Immortal’s.
+
+**Decided.** Moon’s three sizes, set against Barnes:
+
+- **Baby (act 1):** about a third of his height, small enough to ride the backpack.
+- **Child (act 2):** about half his height, big enough to carry a level alone.
+- **Teenager (act 3):** close to his height. Too big for the backpack, and you see why at a glance.
+
+**Decided in the bible.** Moon is slowed when he’s hit alone. **Decided:** his colour dims until he recovers.
+
+*See also:* Glow, Prodding, Scale.
+
+*Playground: the Scale Line.*
+
+## P
+
+**Panic** *(noun)*. Barnes when Moon is gone.
+
+**Decided.** Barnes’s panic, without words: his breath fogs the visor from the bottom up as it quickens, and clears when Moon is back. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s.
+
+*See also:* Barnes.
+
+*Playground: Panic, its own spot: baby Moon rides along, drifts out of sight, and Barnes himself panics until Moon comes back.*
+
+**Planet, the** *(noun)*. The villain: the living world itself.
+
+Everything is alive (Bible Rule #8), so the planet acts through movement, never words.
+
+**Decided.** Dark, with a cold blue: see Colour.
+
+**Decided.** The planet never glows.
+
+*See also:* Blue, Falls, Knockback, Prodding, Reaching, Watching.
+
+*Playground: the Garden of Moods, one vine and one rock for each stage, set off by walking past.*
+
+**Planet life** *(noun)*. Everything that lives on the planet: plants, rocks, trees and the rest. No animals.
+
+**Proposed.** The planet learns, so every family climbs the same four stages across the game. **Watching** (area 1): it notices him; it turns, twists and stirs, and does no harm. **Warning** (areas 2 and 3): it shows what it could do; it twitches, reaches and stops short. **Striking** (areas 4 and 5): it acts; it grabs, snaps and shoves, with the planet’s blue on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and closes the way. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning.
+
+**Proposed.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
+
+*See also:* Knockback, Planet, Tell.
+
+*Playground: Planet Life, a ladder per family, its four stages left to right, set off by walking past.*
+
+**Prodding** *(noun)*. Baby Moon poking the planet’s plants.
+
+**Decided in the bible.** Baby Moon prods a plant and it snaps.
+
+**Decided.** The same snap, kept for every prod, so the player learns it once.
+
+*See also:* Moon, Planet.
+
+*Playground: the Garden of Moods.*
+
+**Puffers** *(noun)*. Pod plants that burst.
+
+**Proposed.** Round pods on short stalks, dark, with seams. Their tell: the pod swells and its seams pale. Watching: the pods turn their seams to him. Warning: a small puff, harmless and short of him. Striking: a burst of spores, a dull cloud that blinds or slows him. Hunting: pods burst in a chain as he passes, one setting off the next.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Puffers ladder.*
+
+**Pulse** *(noun)*. See Glow.
+
+## R
+
+**Reaching** *(noun)*. The planet’s vines going for Barnes and Moon.
+
+**Decided in the bible.** Vines reach and pull back, as if scared, then grow bolder.
+
+**Decided.** Three stages of the same vine: a twitch, a reach that stops short, then a grab.
+
+*See also:* Planet, Watching.
+
+*Playground: the Garden of Moods.*
+
+**Rocks** *(noun)*. The planet’s stone, from pebbles to boulders.
+
+**Proposed.** Five sizes: pebbles (a few pixels), small (shin-high), medium (waist-high, a step to climb), large (his height and more) and boulders (several times his height). One stone per area: field stone (grey-green, mossed), lake stone (smooth and dark, wet), mountain granite (grey, the giants’ flesh), cavern basalt (black-brown, veined), river glass (clear), sea rime (crusted with ice) and forest obsidian (black glass). Their tell: a grinding turn, and grit trickling. Watching: they twist to keep him in sight (Decided). Warning: pebbles skitter towards him and a rock rocks in place. Striking: rocks shift to shove him or roll into him, and a large one tips. Hunting: boulders roll after him and rocks gather into walls; at the top, the stone giants.
+
+*See also:* Planet life, Tell, Watching.
+
+*Playground: Planet Life, the Rocks ladder, each size in each stone.*
+
+**Roots** *(noun)*. The planet’s hands under the ground.
+
+**Proposed.** Thick, woody, dark and thorned, seen breaking the surface. Never gold: gold roots are Immortal’s (see Falls). Their tell: the ground bulges and cracks, and soil jumps. Watching: a ridge in the ground follows his steps from below. Warning: roots heave up just behind him. Striking: they burst up under him and throw him. Hunting: they tear the ground away, opening holes and pulling ledges down.
+
+*See also:* Falls, Planet life, Tell.
+
+*Playground: Planet Life, the Roots ladder.*
+
+## S
+
+**Scale** *(noun)*. How big things are against each other.
+
+**Decided.** Barnes is the ruler; Moon has three sizes against him; Immortal is bigger than the screen. The details are under each.
+
+*See also:* Barnes, Immortal, Moon.
+
+*Playground: the Scale Line, the four of them standing side by side on flat ground.*
+
+**Screen** *(noun)*. The size of the picture the game draws.
+
+**Decided.** The screen stays 320×200, as in HB2. On a phone in landscape the buttons sit either side of the game, and the gap between them is narrower than 16:10. A wider 16:9 screen would only shrink Barnes there, and on a small phone it would run under the buttons.
+
+*See also:* Frame.
+
+*Playground: the whole of it.*
+
+**Snappers** *(noun)*. Trap plants with jaws.
+
+**Proposed.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly towards him, like breathing. Warning: they snap shut in the air beside him; this is the snap Moon’s prodding sets off (Decided). Striking: they snap at him. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
+
+*See also:* Planet life, Prodding, Tell.
+
+*Playground: Planet Life, the Snappers ladder.*
+
+## T
+
+**Tell** *(noun)*. What planet life shows just before it acts.
+
+**Proposed.** Every family has one, and it is always visible, so a player always gets a warning. A tell is movement, never words. Families’ tells are given in their own entries.
+
+*See also:* Planet life.
+
+**Trees** *(noun)*. From bushes to giants.
+
+**Proposed.** Bushes (knee to waist high), saplings, broadleaf trees, conifers, and the obsidian redwoods of the ice forest. Their tell: the canopy shivers with no wind. Watching: branches lean towards him, and bushes turn. Warning: a bush rustles hard and spreads its branches, and a tree sheds leaves or needles. Striking: bushes lash out and branches swat. Hunting: trees close ranks and lean across the path; the glass redwoods distort whatever is behind them (area 7).
+
+*See also:* Areas, Planet life, Tell.
+
+*Playground: Planet Life, the Trees ladder, from a bush to a glass redwood.*
+
+**Turners** *(noun)*. Flower-headed watchers: the field’s plants that turn.
+
+**Proposed.** A head on a stalk. Their tell: their faces turn as one. Watching: they turn to follow him (Decided). Warning: once one really looks, its eye shows the planet’s blue. Striking: they raise the alarm: a ripple of turning and blue runs ahead of him, and what it reaches wakes sooner. Hunting: every plant ahead of him has already turned, before he arrives.
+
+*See also:* Planet life, Tell, Watching.
+
+*Playground: Planet Life, the Turners ladder.*
+
+## W
+
+**Watching** *(noun)*. The planet keeping Barnes and Moon in sight.
+
+**Decided in the bible.** Rocks twist to keep Barnes and Moon in sight. Plants turn as they pass.
+
+**Decided.** Slow and small at first, easy to miss on a first play.
+
+*See also:* Planet, Reaching.
+
+*Playground: the Garden of Moods.*
+
+**Water weed** *(noun)*. The lake’s: long ribbons under the surface.
+
+**Proposed.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and pull him down. Hunting: they rise above the surface and reach for the bank.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Water weed ladder.*
+
+**White** *(noun)*. Shared: Immortal’s, and the cold world’s.
+
+**Decided.** Immortal is gold and white, but white is not hers alone. Gold is what marks her; white is free for snow, ice and frost.
+
+**Proposed.** The two whites never look alike. Immortal’s is warm (a touch of cream), always light, and always comes with her gold: the white-hot heart of a gold glow, never white on its own. The world’s is cool (a touch of blue), and is a surface, not a light: snow and ice are painted, never glowing. So white with gold is her; white with blue is the cold.
+
+*See also:* Gold, Immortal, Glow.
+
+*Playground: the Colour Wall, her warm white beside the world’s cold white.*

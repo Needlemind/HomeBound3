@@ -269,7 +269,7 @@ function draw(){
   { const g=GAME.guide?GAME.guide():null; if(g) drawGuideArrow(g.x,g.y); }
   if(!(B.hideHUD&&B.hideHUD())&&GAME.drawHUD) GAME.drawHUD();
   if(B.drawHUD&&!gameover) B.drawHUD();
-  if(toastT>0&&!gameover&&!paused&&!(B.hideToast&&B.hideToast())){ const w=textW(toast)+8; ctx.fillStyle='rgba(4,8,18,0.8)'; ctx.fillRect((VW-w)>>1,170,w,11); pxc(toast,173,toastStory?'#ffd8a8':'#8affff'); }
+  if(toastT>0&&!gameover&&!paused&&!(B.hideToast&&B.hideToast())){ const w=textW(toast)+8; ctx.fillStyle=FRM.bg+'0.8)'; ctx.fillRect((VW-w)>>1,170,w,11); pxc(toast,173,toastStory?FRM.bronze[3]:FRM.text); }   // the Frame's colours (engine/menus.js)
   if(B.drawCaption) B.drawCaption();
   drawVistaOverlay();
   if(!gameover&&!(B.hidePauseBtn&&B.hidePauseBtn())) drawPauseBtn();
