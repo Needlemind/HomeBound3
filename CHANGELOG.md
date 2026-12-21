@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The Playground reversed: the Lookbook spots now come first, newest first (Frame Room, Garden of Moods, Colour Wall, Glow Bench, Scale Line), and the Playground's original run (ground to the way on) follows them | Scott |
 | 2026-12-21 | The Frame Room built in the Playground's Lookbook: the level card (name over the verdant field, gold and white, fading in and out), Immortal's hint arrow beside today's, and the pause menu in silver and bronze. Studies only; the game's own menus unchanged for now | Scott (ask), Claude (build) |
 | 2026-12-21 | The Garden of Moods built in the Playground's Lookbook: watching, reaching (twitch, stops short, grab), knockback with the blue flash, falls caught by Immortal's root, prodding, Moon dimming when hit alone. The Playground test now checks the grab never stops him and the root always puts him back. | Scott's go-ahead; Claude's build |
 | 2026-12-21 | Immortal's tendrils carry a thin warm-white highlight down their lit side, for character depth; it fades as a tendril thins. Her tendrils now tapered, drawn whole and added as light once. Visual Dictionary rev 783. | Scott's |

@@ -1,24 +1,24 @@
 // ═══ The Lookbook: the Visual Dictionary's spots in the Playground ═══
 // Each entry in the Visual Dictionary (VISUAL_DICTIONARY.md, a copy of Scott's doc) names a spot here, so the words
-// can be seen on screen. Words change in the doc first; this follows. The spots extend the Playground to the right,
-// after the VIEW, and the way on moves to their end. Everything drawn here is a study (sizes and colours), not the
+// can be seen on screen. Words change in the doc first; this follows. The spots come first in the Playground, newest
+// first, so the latest is found as soon as play starts; the Playground's own run follows them. Everything drawn here is a study (sizes and colours), not the
 // art: the art pass is phase 4.
 
-const LB_X = 1800, LB_W = 2800;                // where the Lookbook starts, and how wide it is so far:
-                                               // the Scale Line 1800, the Glow Bench 2220, the Colour Wall 2660,
-                                               // the Garden of Moods 3400 (game/lookbook-garden.js), the Frame Room 4160 (game/lookbook-frame.js)
-PG.w += LB_W;
-const GM_X = LB_X + 1600, GM_PIT = {x: GM_X + 390, w: 24, floor: 392};   // the Garden, and its pit (Visual Dictionary: Falls)
-LEVEL = PG; solid(LB_X, 300, GM_PIT.x - LB_X, 100); solid(GM_PIT.x, GM_PIT.floor, GM_PIT.w, 400 - GM_PIT.floor);
-solid(GM_PIT.x + GM_PIT.w, 300, LB_X + LB_W - GM_PIT.x - GM_PIT.w, 100); LEVEL = null;
+// Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
+// own run (game/playground.js) follows at PG_O, and the level is widened by that much.
+const LB_FR = 80, LB_GM = 500, LB_CW = 1270, LB_GB = 1980, LB_SL = 2420;   // the Frame Room (game/lookbook-frame.js), the
+                                                                         // Garden of Moods (game/lookbook-garden.js), the
+                                                                         // Colour Wall, the Glow Bench, the Scale Line
+PG.w += PG_O;
+const GM_X = LB_GM + 30, GM_PIT = {x: GM_X + 390, w: 24, floor: 392};   // the Garden, and its pit (Visual Dictionary: Falls)
+LEVEL = PG; solid(0, 300, GM_PIT.x, 100); solid(GM_PIT.x, GM_PIT.floor, GM_PIT.w, 400 - GM_PIT.floor);
+solid(GM_PIT.x + GM_PIT.w, 300, PG_O - GM_PIT.x - GM_PIT.w, 100); LEVEL = null;
 PG.colliders = [...PG.solids, ...PG.plats];
-PG.exit.x += LB_W;
-for(const s of PG_SIGNS) if(s[1] === 'THE WAY ON') s[0] += LB_W;
 
 // ── the Scale Line (Visual Dictionary: Scale) ──
 // Moon at his three sizes, Barnes, and a slice of Immortal, standing side by side on flat ground. A dotted line
 // at Barnes's height (22px) runs along them to measure against.
-const LB_SCALE = {x: LB_X + 60, ground: 300};
+const LB_SCALE = {x: LB_SL + 40, ground: 300};
 const MOON_PAL = ['#3a0804', '#7a1608', '#b02a0e', '#d8441a', '#ff7a40'];   // a deep, red blood orange (Decided)
 const MOON_SIZES = [                                                       // [name, bell width, bell height, tendrils]
   ['BABY', 7, 5, 3],                                                      // about a third of Barnes: rides the backpack
@@ -94,7 +94,7 @@ const SWORD = (() => { const T = new Pix(3, 9);          // Barnes's sword of fl
 // ── the Glow Bench (Visual Dictionary: Glow) ──
 // One column per glow, each glow shown twice: over the field's green (top) and over the planet's blue (bottom). Every
 // glow is engine/glow.js's glow(), with only its four settings changed.
-const LB_GLOW = {x: LB_X + 500, top: 196, mid: 246, ground: 300, col: 70};
+const LB_GLOW = {x: LB_GB + 80, top: 196, mid: 246, ground: 300, col: 70};
 const GLOWS = [
   {name: 'IMMORTAL', G: {size: 34, colour: COL.gold[1], intensity: 0.6, pulse: 0.12}, core: {size: 9, colour: COL.white[0], intensity: 0.7, pulse: 0.12},
    draw(x, y){ ctx.fillStyle = COL.gold[2]; for(let t = 0; t < 14; t++) ctx.fillRect(Math.round(x + Math.sin(t / 3 + frame / 50) * 2), y + 8 - t, 1, 1); }},
@@ -120,7 +120,7 @@ function lbGlowBench(){
 // A board of swatches per family, and in front of each board a character from another family, to see that they
 // never mix: Immortal's tendril before the family's colours, Moon before Immortal's gold, Barnes before the planet's;
 // and THE COLD: the world's cool white, with her gold and warm white shining over it.
-const LB_WALL = {x: LB_X + 940, top: 206, ground: 300, board: 110, gap: 24};
+const LB_WALL = {x: LB_CW + 80, top: 206, ground: 300, board: 110, gap: 24};
 // one of Immortal's tendrils rising from the ground at x, h tall: light, and over pale ground her deep gold edge under it
 const LB_TCV = document.createElement('canvas'), LB_TG = LB_TCV.getContext('2d');   // a scratch layer: the tendril is drawn
                                                                                   // whole here, then added as light once
@@ -170,8 +170,7 @@ function lbColourWall(){
   ctx.drawImage(HERO.idleR, plx - 12, ground - STAND_H - 8);                                            // Barnes before the planet
 }
 
-PG_SIGNS.push([LB_X + 420, 'GLOW BENCH'], [LB_X + 860, 'COLOUR WALL']);
-PG_SIGNS.push([LB_X + 20, 'SCALE LINE']);
+PG_SIGNS.push([LB_GB, 'GLOW BENCH'], [LB_CW, 'COLOUR WALL'], [LB_SL, 'SCALE LINE']);
 const lbDrawWorld = PG.play.drawWorld, lbDrawBackground = PG.play.drawBackground;
 PG.play.drawWorld = function(){ lbScaleLine(); lbGlowBench(); lbColourWall(); lbDrawWorld.call(this); };
 PG.play.drawBackground = function(cx, cy){ lbDrawBackground.call(this, cx, cy);

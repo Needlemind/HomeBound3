@@ -7,7 +7,7 @@
 // These are studies drawn here, not the engine's own Frame (engine/menus.js), which keeps its HB2 colours until
 // Scott says otherwise.
 
-const FR_X = LB_X + 2360, FR = {card: FR_X + 40, arrow: FR_X + 150, pause: FR_X + 260, ground: 300, pad: 26};
+const FR_X = LB_FR + 20, FR = {card: FR_X + 40, arrow: FR_X + 150, pause: FR_X + 260, ground: 300, pad: 26};
 const FR_GOLD = ['#ffffff', '#fff8ec', '#ffe8a0', '#ffd060', '#c89030'];          // Immortal's: white to gold
 const FR_SILVER = ['#ffffff', '#e2e8f2', '#a8b2c4', '#687286', '#3a4250'];        // Barnes's suit, for headings
 let frCardT = 0;                                                                   // how far into the card it's played
