@@ -100,8 +100,8 @@ function draw(){
  for(let n=1;n<=N;n++){const m=n===12||n===14,y=m?U1:n>10&&n<16?B+12:n===19?B+6:B;o+=`<circle cx="${c(n)}" cy="${y}" r="6" fill="${m?C.moon:C.silver}" stroke="#fff" stroke-width="2"/>`}
  for(const [n,y,t] of [[1,272,'Runaway 1'],[9,262,'Runaway 2'],[10,Y.b0+16,'Runaway 3: gone'],[12,248,'Jelly’s vision'],[14,248,'Immortal seen'],[16,Y.b0+16,'Reunion'],[18,248,'Pulled away'],[19,Y.b0+16,'The kite']])o+=T(Math.max(38,c(n)),y,t);
  // the powers she lends
- [[3,18],[13,18],[17,18]].forEach(([a,b],i)=>{const y=Y.pow+i*24;o+=`<path d="M0 ${y}H${W}" stroke="${C.line}"/><rect x="${(a-1)*cw+8}" y="${y-7}" width="${(b-a+1)*cw-16}" height="14" rx="4" fill="${C.gold}"/><path d="M${W-14} ${y-7}l7 7-7 7-7-7z" fill="${C.gold}"/>`});
- o+=T(W-4,Y.pow+76,'all three fail, then hers to give for good','end',`style="fill:${C.dim}"`);
+ [[3,10,0],[15,18,0],[13,18,1],[17,18,2]].forEach(([a,b,i],k)=>{const y=Y.pow+i*24;o+=(k===1?'':`<path d="M0 ${y}H${W}" stroke="${C.line}"/>`)+`<rect x="${(a-1)*cw+8}" y="${y-7}" width="${(b-a+1)*cw-16}" height="14" rx="4" fill="${C.gold}"/><path d="M${W-14} ${y-7}l7 7-7 7-7-7z" fill="${C.gold}"/>`});
+ o+=T(W-4,Y.pow+76,'all three fail in the forest, then hers to give for good','end',`style="fill:${C.dim}"`);
  // the planet's families
  D.families.forEach((f,i)=>{const y=Y.fam+i*FH+12;o+=`<path d="M0 ${y}H${W}" stroke="${C.line}"/><path d="M${c(f.met)} ${y}H${c(f.strike)}" stroke="${C.dim}" stroke-width="2" stroke-dasharray="2 5"/><path d="M${c(f.strike)} ${y}H${c(f.hunt)}" stroke="${C.blue}" stroke-width="2"/>`+shape('met',c(f.met),y)+shape('strike',c(f.strike),y)+shape('hunt',c(f.hunt),y)});
  s.innerHTML=o;pick(sel);

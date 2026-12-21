@@ -4,6 +4,10 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The boots fail at the third runaway (level 10), so Barnes can't catch Moon, and return at River 3 (level 15). "Agree on all four" | Scott, on Claude's proposal |
+| 2026-12-21 | Fungi and moss first strike in level 11, not 15. "Agree on all four" | Scott, on Claude's proposal |
+| 2026-12-21 | The Kestrel is taken about a minute into level 1. "Agree on all four" | Scott, on Claude's proposal |
+| 2026-12-21 | Moon's buttons are living things: buds and root-knots that open the way when pressed (Rule #8). "Agree on all four" | Scott, on Claude's proposal |
 | 2026-12-21 | LEVELS.md drawn as a page: the road, Barnes and Moon together and apart, the lent powers, the twelve families (reports/road.html) | Scott asked; Claude built |
 | 2026-12-21 | Rocks hunt in level 14, not 16: frozen boulders rolling after Moon at the edge of the Frozen Sea. "Move rocks to level 14" | Scott, on Claude's proposal |
 | 2026-12-21 | The Creepers are the one family not harmless at first: they take the Kestrel in level 1. "Creepers yes, good idea to show them as an immediate danger." Visual Dictionary rev 833 | Scott, on Claude's proposal |
