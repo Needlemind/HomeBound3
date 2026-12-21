@@ -5,7 +5,7 @@ MEASURING.md.
 
 ## How a row is made
 
-- **One row per session per day**, written by Claude in the session's last commit of the day (or the row extended if
+- **One row per session per day** (two if a day's sittings were in different areas), written by Claude in the session's last commit of the day (or the row extended if
   the session goes on).
 - **Minutes** come from the session's own record, not memory: every message and reply has a time; a gap of more than
   30 minutes starts a new sitting; each sitting counts from its first event to its last, plus 5 minutes for reading
@@ -27,13 +27,18 @@ MEASURING.md.
 | 2026-12-17 | Story kickoff | 23:39–23:41 | 6 | story | The bible synced from Scott's restructured doc; decisions logged; tensions noted |
 | 2026-12-18 | Story kickoff | 05:55–06:05, 10:05, 10:39–10:40, 17:55–18:14 | 50 | story | Final-level interview, rounds 1 to 3: the kite, no story text, the planet as villain |
 | 2026-12-19 | Story kickoff | 10:50–11:53 | 67 | story | The planet's secret: Immortal, Barnes's powers, Moon's choice; character list and three acts synced |
-| 2026-12-20 | Story kickoff | 06:45–06:58, 09:51 | 23 | story | The ending: the tendrils, the kite as the moment, three releases; Moon's growth arc begun |
-| 2026-12-20 | Engine and music | 12:01–12:04, 12:50–13:13 | 36 | engine | The engine copied from HB2 and its story taken out; the Playground; a smooth frame loop, measured |
-| 2026-12-20 | Engine and music | 14:22–15:29 | 72 | music | Terrain in tiles; the music engine, the orchestra's samples, a Playground test piece |
-| 2026-12-20 | Engine and music | 18:10–19:01 | 56 | music | Stereo pairs, guitar grit, hybrid drums: the music engine proven (session still running) |
+| 2026-12-20 | Story kickoff | 06:45–06:58, 09:51, 19:07–20:03 | 84 | story | The ending: the tendrils, the kite as the moment, three releases; Moon's growth arc; his runaways; Jelly; the rules of failure |
+| 2026-12-20 | Act 1 planet music | 12:01–12:04, 12:50–13:13 | 36 | engine | The engine copied from HB2 and its story taken out; the Playground; a smooth frame loop, measured |
+| 2026-12-20 | Act 1 planet music | 14:22–15:29 | 72 | music | Terrain in tiles; the music engine, the orchestra's samples, a Playground test piece |
+| 2026-12-20 | Act 1 planet music | 18:10–20:07, 22:41–23:07, 23:37–23:51 | 172 | music | Stereo pairs, guitar grit, hybrid drums: the music engine proven; the psychedelic episode; the palette signed off; the character themes; the planet's theme begun |
 | 2026-12-20 | Measuring | 18:58–19:22 | 29 | measuring | This log, BUGS.md, the play log, the report, MEASURING.md; Scott's own time added |
 | 2026-12-16 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
 | 2026-12-17 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
 | 2026-12-18 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
 | 2026-12-19 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
-| 2026-12-20 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
+| 2026-12-20 | Scott | - | 60 | music | Scott's own time outside sessions: listening to the music tests, mostly (his estimate) |
+| 2026-12-21 | Story kickoff | 09:28–10:31, 11:27–11:34 | 80 | story | Gold Barnes; what a player must understand; Bible Rule #8 and the road of areas; the bible tidied; phase 1 signed off |
+| 2026-12-21 | Story kickoff | 12:30–15:12 | 167 | art | Phase 2, the Visual Dictionary: the screen stays 320x200, Moon's blood orange, Immortal's gold and glow, the Colour Wall, the Lookbook, the Frame, Barnes's gold glass helmet, his panic, Planet Life (session still running) |
+| 2026-12-21 | Act 1 planet music | 08:51–09:37, 10:13–10:35, 11:21–11:46, 12:50–13:13, 14:01–14:32 | 173 | music | The planet's act 1 and the darkness; the title as Barnes and Moon's duet; Barnes on the piano; the Playground pieces rebuilt to the themes; the acoustic guitars by hand; merged to main |
+| 2026-12-21 | Measuring | 15:10–15:20 | 15 | measuring | Scott's hour moved to music; the sessions since yesterday evening measured and logged |
+| 2026-12-21 | Scott | - | 30 | art | Scott's own time outside sessions: the Visual Dictionary doc, mostly, by Claude's reading (his estimate: 30 minutes) |
