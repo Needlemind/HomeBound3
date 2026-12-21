@@ -311,3 +311,31 @@ has its spot in the Playground. Carried into phase 3 (Level design):
 - The Ice Forest is drawn calm; its twist is the planet's Hunting moves inside that calm, placed by the level design.
 - The Stone giants are background only; the Kite carries the final level from the Cliff over the Frozen Sea.
 - Everything in the Playground is a study. The art itself is phase 4.
+
+## Phase 3: started 2026-12-21
+
+## Interview: the planet's last attack and the cap on lost ground (2026-12-21)
+
+Raised (Claude): the flight already has "the planet throws everything at them", so the last attack should not be one
+more thing on the pile but the planet's own nature turned on them. Its flaw all game is holding on (to Immortal, its
+mind, the Kestrel); the final scene is it learning to let go.
+Options for the last attack: A, the planet holds on (tendrils through the frozen waves grab the tether and Barnes;
+pulling fails; letting out line lifts Moon clear while Barnes swings lower, steered through; the planet sees a father
+let go); B, it goes for Moon (but that makes the player pull in, against the moral, and repeats Immortal's call); C, a
+gauntlet of every Hunting move (kept as the flight before the last attack, not the attack); D, something vast rises
+from the sea (rejected: reads as a creature or boss, against Rule #8 and the stone giants).
+Raised: in the final level Barnes's powers are spent and Immortal is weakest, so who catches a fall from the kite?
+Proposed: Moon, diving to scoop him back.
+
+Scott's answers: "A is the way. And yes to Moon being the catcher at this point. We show he's matured."
+
+Raised (Claude), the cap: one pixel figure won't hold; the danger is chains of hits (Airborne's Hunting move strikes
+"again and again", and areas 6–7 hunt with several families at once). The engine's knockback today is about 45 px
+with a hop, each plant with its own 2.5 s cooldown, nothing stopping two plants in a row.
+Options: A, a three-part cap (a shove of at most ~48 px; never off the ledge he stands on; earned ground stays
+earned, a fall lifting him back to the last high point he reached, no failure costing more than ~5 s of replay);
+B, a distance cap only; C, a time cap only. Repeated hits: weaker each time, or a short window after a hit when he
+can't be hit (recommended: the window, learned once, as HB2 did).
+
+Scott's answers: "Agree with your recommendation here though I would like to see it in action to be sure."
+So: A, with the window; Decided in principle, the figures tuned in the Playground (the Lost Ground spot).
