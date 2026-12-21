@@ -5,7 +5,12 @@
 // faster. Further on Moon drifts back down to him, and the fog clears. Never a gold flare: gold is Immortal's.
 
 const PN_X = LB_PN + 20, PN = {gone: PN_X + 110, back: PN_X + 270, end: PN_X + 340, ground: 300};
-const PN_STATE = {mx: PN_X + 30, my: 280, panic: 0, searchT: 0, wasGone: false};
+const PN_STATE = {mx: PN_X + 30, my: 280, panic: 0, searchT: 0, fog: 0, puff: 0, ph: 0};
+// his breathing, and the fog it leaves: each out-breath puts a little fog on the glass, and the glass always clears a
+// little. Breathe fast and the fog outpaces the clearing; breathe slower and it settles back. So how fogged he gets
+// follows how hard he's breathing: worst running in full panic, less standing still, none when calm (Scott's)
+const PN_BREATH = {calm: 80, panic: 34, run: 0.38, puff: 0.32, clear: 0.01};   // frames a breath, at rest and in full panic; running
+                                                                              // shortens it; each breath's fog; the clearing a frame
 const PN_FOG = 'rgba(226,236,246,';
 const PN_TOP = new WeakMap();                                                    // each frame's helmet glass (pnMask)
 
@@ -22,6 +27,11 @@ function pnTick(){
   const k = gone ? 0.03 : 0.08; S.mx += (tx - S.mx) * k; S.my += (ty - S.my) * k;
   // panic builds while he's gone, and ebbs once he's back
   S.panic = gone ? Math.min(1, S.panic + 1 / 300) : Math.max(0, S.panic - 1 / 90);
+  const B = PN_BREATH, running = P.grnd && P.vx !== 0;
+  const period = (B.calm + (B.panic - B.calm) * S.panic) * (running ? B.run : 1);
+  S.ph += 1 / period; if(S.ph >= 1){ S.ph -= 1; S.puff += B.puff * S.panic * (1 - S.fog); }   // a breath out
+  const step = S.puff * 0.15; S.puff -= step; S.fog = Math.min(1, S.fog + step);             // (the breath spreads over a few frames)
+  S.fog *= 1 - B.clear;
   // searching: standing still, he looks one way, then the other, quicker as the panic grows
   const still = P.grnd && P.vx === 0 && !P.crouch;
   if(gone && still && S.panic > 0.1){ if(++S.searchT > 50 - 25 * S.panic){ S.searchT = 0; P.dir = -P.dir; } }
@@ -52,19 +62,19 @@ function pnMask(img){
 // so its edge is soft, and kept to the glass
 const PN_HI = document.createElement('canvas'), PN_HG = PN_HI.getContext('2d');
 function pnFog(){                                         // (screen space: drawn after the world's depth layers, kept sharp)
-  const S = PN_STATE; if(S.panic <= 0.01) return;
+  const S = PN_STATE; if(S.fog <= 0.01) return;
   const F = playerFrame(); if(!F.img) return;
   let M = PN_TOP.get(F.img);
   if(!M){ M = pnMask(F.img); PN_TOP.set(F.img, M); }
-  const rate = 10 - 5 * S.panic, breath = Math.max(0, Math.sin(frame / rate));       // quicker breaths as it grows; out-breaths only
-  const R = 1.5 + S.panic * 9 + breath * (1 + S.panic * 1.5);                         // how far the fog has spread from his mouth
+  const breath = Math.min(1, S.puff * 8);                                             // a breath going out, swelling the cloud
+  const R = 1 + S.fog * 9 + breath * 1.2;                                             // how far the fog has spread from his mouth
   const [mx, my] = M.mouth, cx = mx - M.front * R * 0.35, cy = my - R * 0.35;         // it rises and drifts back as it spreads
   const w = F.img.width * SCALE, h = F.img.height * SCALE;
   if(PN_HI.width !== w || PN_HI.height !== h){ PN_HI.width = w; PN_HI.height = h; }
   PN_HG.clearRect(0, 0, w, h); PN_HG.imageSmoothingEnabled = false;
   PN_HG.globalCompositeOperation = 'source-over'; PN_HG.drawImage(M.cv, 0, 0, w, h);   // the glass, at full resolution
   PN_HG.globalCompositeOperation = 'source-in';
-  const a = 0.6 + 0.15 * breath, g = PN_HG.createRadialGradient(mx * SCALE, my * SCALE, 0, cx * SCALE, cy * SCALE, R * SCALE);
+  const a = 0.3 + 0.45 * S.fog + 0.1 * breath, g = PN_HG.createRadialGradient(mx * SCALE, my * SCALE, 0, cx * SCALE, cy * SCALE, R * SCALE);
   g.addColorStop(0, PN_FOG + a + ')'); g.addColorStop(0.55, PN_FOG + a * 0.75 + ')'); g.addColorStop(1, PN_FOG + '0)');
   PN_HG.fillStyle = g; PN_HG.fillRect(0, 0, w, h);
   PN_HG.globalCompositeOperation = 'source-over';
@@ -80,7 +90,7 @@ function pnDraw(){                                        // world space: Moon, 
 
 PG_SIGNS.push([LB_PN, 'PANIC']);
 { const tick0 = PG.play.tick, world0 = PG.play.drawWorld, fg0 = PG.play.drawFG, speed0 = PG.play.speed;
-  PG.play.tick = function(){ if(tick0) tick0.call(this); if(pnHere()) pnTick(); else { PN_STATE.panic = 0; PN_STATE.mx = PN_X + 30; PN_STATE.my = 280; } };
+  PG.play.tick = function(){ if(tick0) tick0.call(this); if(pnHere()) pnTick(); else { PN_STATE.panic = PN_STATE.fog = PN_STATE.puff = 0; PN_STATE.mx = PN_X + 30; PN_STATE.my = 280; } };
   PG.play.speed = function(){ const s = speed0 ? speed0.call(this) : 1; return PN_STATE.panic > 0.2 ? s * 1.06 : s; };   // a touch faster: not worth panicking for
   PG.play.drawWorld = function(){ world0.call(this); if(camX + VW > PN_X - 60 && camX < PN.end + 60) pnDraw(); };
   PG.play.drawFG = function(cx, cy){ if(fg0) fg0.call(this, cx, cy); pnFog(); };
