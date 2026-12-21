@@ -146,11 +146,11 @@ function airborneTick(o, s){
     else if(k.home === 2 && k.life < 170){ const tx = P.x + P.w / 2 + Math.sin(k.life / 20 + k.a) * 14, ty = P.y - 10 + Math.cos(k.life / 15 + k.a) * 6;   // a swarm, following
       k.vx += (tx - k.x) * 0.004; k.vy += (ty - k.y) * 0.004; k.vx *= 0.96; k.vy *= 0.96;
       if(Math.hypot(tx - k.x, ty - k.y) < 5 && k.life > 60) plHit(o, k.x); }
-    else if(k.home === 2){ k.vx += ((o.pileX ??= P.x + P.w / 2 + P.dir * 30) - k.x) * 0.01; k.vy = Math.min(k.vy + 0.03, 0.8); }   // then settles ahead of him
+    else if(k.home === 2){ k.vx *= 0.97; k.vy = Math.min(k.vy + 0.02, 0.6); }   // then, spent, it drifts down where it is
     else { k.vy = Math.min(k.vy + 0.004, 0.45); k.vx += (s === 0 ? Math.sign(plDx(k.x)) * 0.004 : 0); }
     k.x += k.vx; k.y += k.vy;
     if(k.y >= PL_G - 2){ k.y = PL_G - 2; k.landed = true; } }
-  o.k = o.k.filter(k => !(k.landed && k.life > (s === 3 ? 900 : 400))); if(!o.k.some(k => k.home === 2)) o.pileX = undefined;
+  o.k = o.k.filter(k => !(k.landed && k.life > (s === 3 ? 900 : 400)));
 }
 function airborneDraw(o, s){
   const L = PL_LEAF[s], hx = o.x, top = PL_G - 34, shake = o.t > 0 ? ((frame >> 1) & 1) * (frame & 2 ? 1 : -1) : 0;

@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 799).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 806).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -32,7 +32,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Airborne** *(noun)*. Planet life that flies: seeds with wings, like sycamore keys, spinning as they fall.
 
-**Proposed.** A dark woody seed with one or two papery wings, spinning. Its tell: the seed-head rattles and its keys lift before they let go. Watching: keys drift down and turn in the air towards him. Warning: a flurry spins down around him and lands just short. Striking: keys dive at him and knock him back. Hunting: a swarm rides the wind after him and settles to block a ledge or a gap.
+**Proposed.** A dark woody seed with one or two papery wings, spinning. Its tell: the seed-head rattles and its keys lift before they let go. Watching: keys drift down and turn in the air towards him. Warning: a flurry spins down around him and lands just short. Striking: keys dive at him and knock him back. Hunting: a swarm rides the wind after him, striking again and again.
 
 *See also:* Planet life, Tell.
 
@@ -116,7 +116,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Fungi and moss** *(noun)*. Soft life: caps, mats and lichen.
 
-**Proposed.** Spongy, dull and damp: green early, blue-grey late. They take away footing; clouds are the Puffers’. Their tell: the mat ripples and the caps shiver. Watching: caps turn their gills to him. Warning: moss creeps towards his foot. Striking: a mat grows over a foothold or a ledge’s edge, so it slips or vanishes. Hunting: moss swallows a path and climbs the walls, closing the way.
+**Proposed.** Spongy, dull and damp: green early, blue-grey late. They take away footing; clouds are the Puffers’. Their tell: the mat ripples and the caps shiver. Watching: caps turn their gills to him. Warning: moss creeps towards his foot. Striking: a mat grows over a foothold or a ledge’s edge, so it slips or vanishes. Hunting: moss spreads ahead of him and takes his footholds, one after another.
 
 *See also:* Planet life, Tell.
 
@@ -256,7 +256,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Planet life** *(noun)*. Everything that lives on the planet: plants, rocks, trees and the rest. No animals.
 
-**Proposed.** The planet learns, so every family climbs the same four stages across the game. **Watching** (area 1): it notices him; it turns, twists and stirs, and does no harm. **Warning** (areas 2 and 3): it shows what it could do; it twitches, reaches and stops short. **Striking** (areas 4 and 5): it acts; it grabs, snaps and shoves, with the planet’s blue on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and closes the way. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning.
+**Proposed.** The planet learns, so every family climbs the same four stages across the game. **Watching** (area 1): it notices him; it turns, twists and stirs, and does no harm. **Warning** (areas 2 and 3): it shows what it could do; it twitches, reaches and stops short. **Striking** (areas 4 and 5): it acts; it grabs, snaps and shoves, with the planet’s blue on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and takes the way from him, each family in its own way: only Crystals and Snappers block a path. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning. Decided: this pace through the areas, and one Hunting move for each family.
 
 **Proposed.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
 
@@ -298,7 +298,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Rocks** *(noun)*. The planet’s stone, from pebbles to boulders.
 
-**Proposed.** Five sizes: pebbles (a few pixels), small (shin-high), medium (waist-high, a step to climb), large (his height and more) and boulders (several times his height). One stone per area: field stone (grey-green, mossed), lake stone (smooth and dark, wet), mountain granite (grey, the giants’ flesh), cavern basalt (black-brown, veined), river glass (clear), sea rime (crusted with ice) and forest obsidian (black glass). Their tell: a grinding turn, and grit trickling. Watching: they twist to keep him in sight (Decided). Warning: pebbles skitter towards him and a rock rocks in place. Striking: rocks shift to shove him or roll into him, and a large one tips. Hunting: boulders roll after him and rocks gather into walls; at the top, the stone giants.
+**Proposed.** Five sizes: pebbles (a few pixels), small (shin-high), medium (waist-high, a step to climb), large (his height and more) and boulders (several times his height). One stone per area: field stone (grey-green, mossed), lake stone (smooth and dark, wet), mountain granite (grey, the giants’ flesh), cavern basalt (black-brown, veined), river glass (clear), sea rime (crusted with ice) and forest obsidian (black glass). Their tell: a grinding turn, and grit trickling. Watching: they twist to keep him in sight (Decided). Warning: pebbles skitter towards him and a rock rocks in place. Striking: rocks shift to shove him or roll into him, and a large one tips. Hunting: boulders roll after him. The stone giants are not Rocks: they stand apart, the moving mountains’ own (Decided).
 
 *See also:* Planet life, Tell, Watching.
 
@@ -348,7 +348,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Trees** *(noun)*. From bushes to giants.
 
-**Proposed.** Bushes (knee to waist high), saplings, broadleaf trees, conifers, and the obsidian redwoods of the ice forest. Their tell: the canopy shivers with no wind. Watching: branches lean towards him, and bushes turn. Warning: a bush rustles hard and spreads its branches, and a tree sheds leaves or needles. Striking: bushes lash out and branches swat. Hunting: trees close ranks and lean across the path; the glass redwoods refract whatever is behind them as real glass does (area 7): each trunk is a rod of smoked glass, so the world behind it shows inside, flipped and narrowed, and Barnes passing behind one is seen in it walking the other way; the rims go dark, it is smokiest where it is thickest, and it catches the sky’s light down its lit side but gives none.
+**Proposed.** Bushes (knee to waist high), saplings, broadleaf trees, conifers, and the obsidian redwoods of the ice forest. Their tell: the canopy shivers with no wind. Watching: branches lean towards him, and bushes turn. Warning: a bush rustles hard and spreads its branches, and a tree sheds leaves or needles. Striking: bushes lash out and branches swat. Hunting: trees lean over him and hide the way ahead; the glass redwoods refract whatever is behind them as real glass does (area 7): each trunk is a rod of smoked glass, so the world behind it shows inside, flipped and narrowed, and Barnes passing behind one is seen in it walking the other way; the rims go dark, it is smokiest where it is thickest, and it catches the sky’s light down its lit side but gives none (Decided: real glass, flipped image and all).
 
 *See also:* Areas, Planet life, Tell.
 

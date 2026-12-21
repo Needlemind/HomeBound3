@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Planet life: the four stages' pace through the areas kept; one Hunting move for each family, and only Crystals and Snappers block a path (moss now takes footholds; rocks no longer build walls; airborne keys no longer pile up ahead; trees lean over him and hide the way) | Scott |
+| 2026-12-21 | The glass redwoods stay real glass, flipped image and all; the stone giants stand apart from Rocks | Scott |
 | 2026-12-21 | Visual Dictionary, Panic: the fog wording (from his mouth, following his breathing, clearing steadily) accepted | Scott |
 | 2026-12-21 | Visual Dictionary, Trees: the glass redwoods refract what's behind them as real glass does (wording accepted) | Scott |
 | 2026-12-21 | Glass redwoods refract as real glass: a ray traced through each column of the trunk; one stands in front of Barnes so he's seen in it; the Dictionary wording suggested | Scott asked; Claude built |

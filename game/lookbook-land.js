@@ -62,7 +62,7 @@ function rocksInit(o, s){
   if(s === 1){ o.r = [{z: 'medium', x: o.x + 16, face: 0, seed: 4, tilt: 0}]; o.peb = [0, 1, 2, 3, 4].map(i => ({z: 'pebble', x: o.x - 14 + i * 4, home: o.x - 14 + i * 4, face: 0, seed: 10 + i})); }
   if(s === 2) o.r = [{z: 'medium', x: o.x - 2, home: o.x - 2, face: 0, seed: 5, vx: 0, ang: 0}, {z: 'large', x: o.x + 22, face: 0, seed: 6, tip: 0}];
   if(s === 3){ o.r = [{z: 'large', x: o.x - 20, home: o.x - 20, face: 0, seed: 7, vx: 0, ang: 0}];
-    o.wall = [0, 1, 2, 3].map(i => ({z: 'small', x: o.x + (i & 1 ? 40 : -40), home: o.x + (i & 1 ? 40 : -40), lift: 0, face: 0, seed: 20 + i})); }
+  }
 }
 function rocksTick(o, s){
   plGritTick(o); const st = PL_RSTONE[s], grit = PL_STONE[st].c[1];
@@ -82,22 +82,17 @@ function rocksTick(o, s){
     else { r.x += (r.home - r.x) * 0.02; r.ang *= 0.94; if(o.cool <= 0 && plNear(r.x, 40)) o.t = 1; }
     L.tip += ((plNear(L.x, 34) ? (Math.sign(plDx(L.x)) || 1) * 0.22 : 0) - L.tip) * 0.05;
     if(Math.abs(L.tip) > 0.18 && plFrame % 9 === 0) plGrit(o, L.x, PL_G - 2, 1, grit); }
-  if(s === 3){ const r = o.r[0], ahead = plDx(r.x);      // the boulder rolls after him; stones gather into a wall ahead
+  if(s === 3){ const r = o.r[0], ahead = plDx(r.x);      // the boulder rolls after him (the stone giants are not Rocks)
     if(ahead > 6 && plNear(r.x, 90)) r.vx = Math.min(1.3, r.vx + 0.03); else r.vx *= 0.94;
     r.x = plClamp(r.x + r.vx, o.x - 24, o.x + 70); r.ang += r.vx / 11;
     if(Math.abs(ahead) < 11 && r.vx > 0.5) plHit(o, r.x);
     if(r.vx < 0.05 && !plNear(r.x, 100)){ r.vx = 0; r.x += (r.home - r.x) * 0.03; }
-    const wx = plNear(o.x, 60) ? plMid() + P.dir * 30 : null;
-    o.wall.forEach((w, i) => { const tx = wx === null ? w.home : wx + (i < 2 ? (i ? 4 : -4) : 0), lift = wx === null ? 0 : [0, 0, 5, 10][i];
-      if(Math.abs(tx - w.x) > 0.8){ w.x += Math.sign(tx - w.x) * 0.9; w.lift += (0 - w.lift) * 0.2; if(plFrame % 11 === i) plGrit(o, w.x, PL_G - 2, 1, grit); }
-      else w.lift += (lift - w.lift) * 0.15;
-      plFaceTurn(o, w, grit); }); }
+  }
 }
 function rocksDraw(o, s){
   const st = PL_RSTONE[s];
   if(o.peb) for(const p of o.peb) plRockDraw(p, st);
   for(const r of o.r) plRockDraw(r, st, {round: r.ang !== undefined, rot: r.ang || 0, tilt: r.tilt || r.tip || 0, shake: s === 2 && o.t > 0 && o.t < 40 ? plShake() : 0});
-  if(o.wall) for(const w of o.wall){ ctx.save(); ctx.translate(0, -Math.round(w.lift)); plRockDraw(w, st); ctx.restore(); }
   plGritDraw(o);
 }
 
@@ -274,13 +269,18 @@ function plMat(x0, x1, s, ripple, y = PL_G - 1){        // a mat of moss, lying 
   const M = PL_MOSS[s]; for(let x = Math.round(Math.min(x0, x1)); x < Math.max(x0, x1); x++){ const r = ripple ? ((x + (frame >> 2)) & 3) === 0 : false;
     ctx.fillStyle = M[1]; ctx.fillRect(x, y - (r ? 1 : 0), 1, 1); if(hash2(x, s) < 0.4){ ctx.fillStyle = M[2]; ctx.fillRect(x, y - 1 - (r ? 1 : 0), 1, 1); } ctx.fillStyle = M[0]; ctx.fillRect(x, y + 1, 1, 1); }
 }
-function fungiInit(o, s){ o.t = 0; o.turn = 0; o.reach = 0; o.ledge = 1; o.crumbs = []; o.wall = 0; o.mat = 0; }
+function fungiInit(o, s){ o.t = 0; o.turn = 0; o.reach = 0; o.ledge = 1; o.crumbs = []; o.mat = 0;
+  o.holds = [[-14, 8], [2, 14], [18, 10]].map(([dx, h]) => ({x: o.x + dx, h, moss: 0, left: 1})); }
 function fungiTick(o, s){
   const near = plNear(o.x, s === 3 ? 60 : 44);
   o.turn += ((plNear(o.x, 80) ? plClamp(plDx(o.x) / 20, -1, 1) : 0) - o.turn) * 0.06;
   for(const c of o.crumbs){ c.vy += 0.1; c.y = Math.min(PL_G - 1, c.y + c.vy); } o.crumbs = o.crumbs.filter(c => c.y < PL_G - 1);
-  if(s === 3){ o.mat += ((near ? 1 : 0) - o.mat) * 0.02; o.wall += ((near && o.mat > 0.6 ? 1 : 0) - o.wall) * 0.02;   // it swallows the path, then climbs, ahead
-    if(near && o.mat < 0.05) o.wx = plMid() + P.dir * 30; return; }
+  if(s === 3){ const go = plNear(o.x, 70);              // moss spreads ahead of him and takes his footholds, one after another
+    for(const h of o.holds){ const ahead = (h.x - plMid()) * P.dir;
+      if(go && ahead > 0 && ahead < 34) h.moss = Math.min(1, h.moss + 0.03);
+      if(h.moss >= 1 && h.left > 0){ h.left = Math.max(0, h.left - 0.02); if(plFrame % 5 === 0) o.crumbs.push({x: h.x + Math.round(12 * h.left) - 6, y: PL_G - h.h, vy: 0}); }
+      if(!go){ h.moss = Math.max(0, h.moss - 0.01); if(h.moss === 0) h.left = Math.min(1, h.left + 0.02); } }
+    return; }
   if(o.t > 0){ o.t++;
     if(s === 1) o.reach = o.t < 30 ? 0 : o.t < 110 ? Math.min(1, (o.t - 30) / 60) : Math.max(0, 1 - (o.t - 110) / 60);
     if(s === 2){ o.reach = o.t < 30 ? 0 : Math.min(1, (o.t - 30) / 40);
@@ -300,12 +300,13 @@ function fungiDraw(o, s){
     if(o.reach > 0.7){ ctx.fillStyle = PL_MOSS[s][1]; for(let d = 0; d < Math.round((o.reach - 0.7) * 20); d++) ctx.fillRect(lx + lw - 1, PL_G - 14 + d, 1, 1); }   // over the edge
     ctx.fillStyle = '#5a524a'; for(const c of o.crumbs) ctx.fillRect(c.x, Math.round(c.y), 2, 1);
     plCap(o.x - 20, 6, 4, o.turn, s, tell); plCap(o.x - 12, 4, 3, o.turn, s, tell); }
-  if(s === 3){ const wx = Math.round(o.wx || o.x + 20), span = 34 * o.mat;
-    plMat(o.x - 30, o.x - 30 + Math.round((wx - o.x + 30) * o.mat), s, false);
-    const h = Math.round(34 * o.wall);                                                // the moss wall, closing the way
-    for(let y = 0; y < h; y++) for(let dx = -4; dx <= 4; dx++){ if(Math.abs(dx) === 4 && hash2(dx, y) < 0.5) continue; ctx.fillStyle = PL_MOSS[s][dx < -1 ? 2 : dx > 1 ? 0 : 1]; ctx.fillRect(wx + dx, PL_G - 1 - y, 1, 1); }
-    if(h > 12){ plCap(wx - 5, Math.round(h * 0.4), 3, o.turn, s, false); plCap(wx + 4, Math.round(h * 0.7), 3, o.turn, s, false); }
-    plCap(o.x - 26, 6, 4, o.turn, s, false); }
+  if(s === 3){ for(const h of o.holds){ const w = Math.round(12 * h.left), lx = h.x - 6, ty = PL_G - h.h;   // footholds: stone, mossed over, then gone
+      if(w > 0){ ctx.fillStyle = '#4a4650'; ctx.fillRect(lx, ty, w, 3); ctx.fillStyle = '#2e2a34'; ctx.fillRect(lx, ty + 3, w, 1);
+        plMat(lx, lx + Math.round(w * h.moss), s, h.moss > 0 && h.moss < 1, ty - 1);
+        if(h.moss >= 1){ ctx.fillStyle = PL_MOSS[s][1]; for(let d = 0; d < 3; d++) ctx.fillRect(lx + w - 1, ty + d, 1, 1); } } }
+    ctx.fillStyle = '#4a4650'; for(const c of o.crumbs) ctx.fillRect(c.x, Math.round(c.y), 2, 1);
+    plMat(o.x - 34, o.x + 34, s, false);
+    plCap(o.x - 26, 6, 4, o.turn, s, false); plCap(o.x + 28, 5, 3, o.turn, s, false); }
 }
 
 // ── CRYSTALS: living mineral that catches light, never gives it ──
