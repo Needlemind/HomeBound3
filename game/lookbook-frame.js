@@ -2,14 +2,13 @@
 // The Frame (Visual Dictionary: Frame, Level card, Hint arrow, Menus) shown over one area's background, the verdant
 // field. Three pads on the ground; stand on one and its piece plays on the screen, over the world as it is:
 //   LEVEL CARD  the level's name fades in over the view, in Immortal's gold and white, holds, then fades out
-//   HINT ARROW  the arrow in Immortal's gold and white over a post, beside the arrow the engine draws today
-//   PAUSE MENU  the pause menu in Barnes's silver and bronze, beside nothing: stand on it to see it
-// These are studies drawn here, not the engine's own Frame (engine/menus.js), which keeps its HB2 colours until
-// Scott says otherwise.
+//   HINT ARROW  the game's arrow, in Immortal's gold and white, over a post, beside HB2's yellow and black one
+//   PAUSE MENU  the game's pause menu, in Barnes's silver and bronze: stand on it to see it
+// The arrow and the pause menu are the engine's own (engine/menus.js), in the Frame's colours since Scott's go-ahead;
+// the level card is still a study here, until the game has one.
 
 const FR_X = LB_FR + 20, FR = {card: FR_X + 40, arrow: FR_X + 150, pause: FR_X + 260, ground: 300, pad: 26};
 const FR_GOLD = ['#ffffff', '#fff8ec', '#ffe8a0', '#ffd060', '#c89030'];          // Immortal's: white to gold
-const FR_SILVER = ['#ffffff', '#e2e8f2', '#a8b2c4', '#687286', '#3a4250'];        // Barnes's suit, for headings
 let frCardT = 0;                                                                   // how far into the card it's played
 
 const frOn = x => Math.abs(P.x + P.w / 2 - x) < FR.pad / 2 && P.y + P.h >= FR.ground - 1;
@@ -35,39 +34,27 @@ function frCard(t){
   ctx.restore();
 }
 
-// ── the hint arrow: hers (gold and white, a deep gold edge in place of the black) and today's (yellow, black) ──
-function frArrow(ax, ay, body, tip, edge){
-  for(let i = 0; i < 5; i++){ ctx.fillStyle = edge; ctx.fillRect(ax - i - 1, ay - i - 1, i * 2 + 3, 1); }
-  for(let i = 0; i < 5; i++){ ctx.fillStyle = i < 2 ? tip : body[i < 3 ? 0 : 1]; ctx.fillRect(ax - i, ay - i, i * 2 + 1, 1); }
-  ctx.fillStyle = edge; ctx.fillRect(ax - 2, ay - 11, 5, 7);
-  ctx.fillStyle = body[1]; ctx.fillRect(ax - 1, ay - 10, 3, 6); ctx.fillStyle = tip; ctx.fillRect(ax - 1, ay - 10, 1, 6);
+// ── the hint arrow: the game's own (engine/menus.js), now hers, beside HB2's yellow and black, for comparison ──
+function frArrowHB2(ax, ay){
+  for(let i = 0; i < 5; i++){ ctx.fillStyle = '#000'; ctx.fillRect(ax - i - 1, ay - i - 1, i * 2 + 3, 1); }
+  for(let i = 0; i < 5; i++){ ctx.fillStyle = i < 2 ? '#ffffff' : '#ffe060'; ctx.fillRect(ax - i, ay - i, i * 2 + 1, 1); }
+  ctx.fillStyle = '#000'; ctx.fillRect(ax - 2, ay - 11, 5, 7); ctx.fillStyle = '#ffe060'; ctx.fillRect(ax - 1, ay - 10, 3, 6);
 }
-function frArrows(){
+function frArrows(){                                                    // (world space: the posts, HB2's arrow, the labels)
   const bob = Math.round(Math.abs(Math.sin(frame / 8)) * 5), {arrow: x, ground} = FR;
-  for(const [dx, label, lc] of [[-24, 'TODAY', '#8aa8d0'], [24, 'HERS', COL.gold[0]]]){
-    ctx.fillStyle = COL.wood ? COL.wood[1] : '#4a3020'; ctx.fillRect(x + dx - 1, ground - 16, 2, 16);   // a post to point at
+  for(const [dx, label, lc] of [[-24, 'HB2', '#8aa8d0'], [24, 'HB3', COL.gold[0]]]){
+    ctx.fillStyle = COL.wood[1]; ctx.fillRect(x + dx - 1, ground - 16, 2, 16);   // a post to point at
     px(label, x + dx - (textW(label) >> 1), ground + 14, lc); }
-  frArrow(x - 24, ground - 22 - bob, ['#ffe060', '#ffe060'], '#ffffff', '#000');
-  ctx.save(); glow(x + 24, ground - 26 - bob, {size: 12, colour: COL.gold[1], intensity: 0.35, pulse: 0}); ctx.restore();
-  frArrow(x + 24, ground - 22 - bob, [COL.gold[2], COL.gold[1]], COL.white[0], COL.edge);
+  frArrowHB2(x - 24, ground - 22 - bob);
+}
+function frArrowHB3(){                                                  // (screen space: the engine's own arrow, as the game draws it)
+  const x = FR.arrow + 24; if(x < camX - 8 || x > camX + VW + 8) return;
+  drawGuideArrow(x, FR.ground - 22);
 }
 
-// ── the pause menu in silver and bronze: the same layout as engine/menus.js's, only the colours change ──
-function frBox(b, label, sel, col){
-  ctx.fillStyle = sel ? '#2a2420' : 'rgba(14,12,12,0.9)'; ctx.fillRect(b.x, b.y, b.w, b.h);
-  ctx.fillStyle = sel && ((frame >> 4) & 1) ? COL.bronze[2] : COL.bronze[0];
-  ctx.fillRect(b.x, b.y, b.w, 1); ctx.fillRect(b.x, b.y + b.h - 1, b.w, 1); ctx.fillRect(b.x, b.y, 1, b.h); ctx.fillRect(b.x + b.w - 1, b.y, 1, b.h);
-  px(label, b.x + ((b.w - textW(label)) >> 1), b.y + ((b.h - 5) >> 1), col);
-}
-function frPause(){
-  ctx.fillStyle = 'rgba(8,6,6,0.78)'; ctx.fillRect(0, 0, VW, VH);
-  ctx.fillStyle = 'rgba(8,6,6,0.9)'; ctx.fillRect(0, 0, VW, 24);
-  ctx.fillStyle = COL.bronze[1]; ctx.fillRect(0, 23, VW, 1);
-  pxs('PAUSED', (VW - textW('PAUSED') * 2) >> 1, 5, 2, FR_SILVER);
-  const sel = (frame >> 6) % PAUSE_OPTS.length;                                     // the choice walks down on its own
-  PAUSE_OPTS.forEach((o, i) => frBox(PAUSE_ROW(i), o, i === sel, i === 3 ? COL.bronze[2] : COL.silver[2]));
-  pxc('A STUDY  STEP OFF TO CLOSE', 134, COL.silver[1]);
-}
+// ── the pause menu: the game's own (engine/menus.js), in silver and bronze; the choice walks down on its own ──
+function frPause(){ const keep = pauseCur; pauseCur = (frame >> 6) % PAUSE_OPTS.length; drawPause(frame); pauseCur = keep;
+  pxc('STEP OFF TO CLOSE', 150, FRM.help); }
 
 // ── the room: the verdant field behind, three pads, and their names under the ground ──
 function frRoom(){
@@ -90,5 +77,5 @@ PG_SIGNS.push([FR_X - 20, 'FRAME ROOM']);
   PG.play.drawWorld = function(){ world0.call(this); if(camX + VW > FR_X - 40 && camX < FR_X + 340) frRoom(); };
   PG.play.drawHUD = function(){ if(hud0) hud0.call(this);
     if(frCardT > 0) frCard(frCardT);
-    if(frOn(FR.pause)) frPause(); };
+    frArrowHB3(); if(frOn(FR.pause)) frPause(); };
 }

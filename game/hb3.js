@@ -25,9 +25,9 @@ Object.assign(GAME, {
     if((frame >> 4) & 1){ ctx.fillStyle = '#fff4d0'; ctx.fillRect(ex.x - 2, ex.y - 18, 4, 3); }
   },
   drawEnd(t){
-    ctx.fillStyle = 'rgba(2,4,12,0.85)'; ctx.fillRect(60, 150, VW - 120, 25);
-    pxc(CUR.name, 155, '#ffd870');
-    if(t > 60 && (blink >> 4) & 1) pxc(TOUCH ? 'TAP TO GO ON' : 'FIRE TO GO ON', 165, '#8aa8d0');
+    ctx.fillStyle = FRM.bg + '0.85)'; ctx.fillRect(60, 150, VW - 120, 25);
+    pxc(CUR.name, 155, FRM.gold[1]);                    // the level's name: Immortal's gold, as on its card (Visual Dictionary: Level card)
+    if(t > 60 && (blink >> 4) & 1) pxc(TOUCH ? 'TAP TO GO ON' : 'FIRE TO GO ON', 165, FRM.help);
   },
   drawTitle(t){
     ctx.fillStyle = '#02040c'; ctx.fillRect(0, 0, VW, VH);

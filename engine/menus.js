@@ -1,28 +1,35 @@
 // ═══ Menus and the bits of screen furniture every game needs ═══
-// The guide arrow, the banner, the password screen, the level select, and the pause menu with its list of passwords.
+// The guide arrow (the hint arrow), the banner, the password screen, the level select, and the pause menu with its list of passwords.
 
-// the yellow arrow: over the target when it's on screen, at the edge pointing the way when it isn't
+// The Frame's colours (Visual Dictionary: Frame, Hint arrow, Menus; Decided). The menus are the family's: Barnes's
+// silver for words, his bronze for borders and choices, with no gold and no cold blue (the planet's). The hint arrow is
+// Immortal's guidance, so it alone is hers: gold and white, with her deep gold edge where HB2's arrow had black.
+const FRM={silver:['#ffffff','#e2e8f2','#a8b2c4','#687286','#3a4250'], bronze:['#6a3e18','#a0662a','#cd8a3c','#e8c08a'],
+  text:'#e2e8f2', help:'#8a92a2', off:'#4a4440', bg:'rgba(10,8,8,', sel:'#2a2420',
+  gold:['#c89030','#ffd060','#ffe8a0'], white:'#fff8ec', edge:'#6a3a08'};
+// the hint arrow: over the target when it's on screen, at the edge pointing the way when it isn't
 function drawGuideArrow(wx,wy){
   if((frame>>4)%4===3) return;
   const sx=wx-camX, sy=wy-camY, bob=Math.abs(Math.sin(frame/8));
   if(sx>=8&&sx<=VW-8&&sy>=26&&sy<=VH-12){
     const ax=Math.round(sx), ay=Math.round(sy-bob*5);
-    for(let i=0;i<5;i++){ ctx.fillStyle='#000'; ctx.fillRect(ax-i-1,ay-i-1,i*2+3,1); }
-    for(let i=0;i<5;i++){ ctx.fillStyle=i<2?'#ffffff':'#ffe060'; ctx.fillRect(ax-i,ay-i,i*2+1,1); }
-    ctx.fillStyle='#000'; ctx.fillRect(ax-2,ay-11,5,7); ctx.fillStyle='#ffe060'; ctx.fillRect(ax-1,ay-10,3,6); return; }
+    for(let i=0;i<5;i++){ ctx.fillStyle=FRM.edge; ctx.fillRect(ax-i-1,ay-i-1,i*2+3,1); }
+    for(let i=0;i<5;i++){ ctx.fillStyle=i<2?FRM.white:FRM.gold[i<3?2:1]; ctx.fillRect(ax-i,ay-i,i*2+1,1); }
+    ctx.fillStyle=FRM.edge; ctx.fillRect(ax-2,ay-11,5,7); ctx.fillStyle=FRM.gold[1]; ctx.fillRect(ax-1,ay-10,3,6);
+    ctx.fillStyle=FRM.white; ctx.fillRect(ax-1,ay-10,1,6); return; }
   const cx=VW/2, cy=VH/2+6, dx=sx-cx, dy=sy-cy, a=Math.atan2(dy,dx);
   const k=Math.min((VW/2-8)/Math.max(1e-3,Math.abs(dx)),(VH/2-22)/Math.max(1e-3,Math.abs(dy)));
   const ex=cx+dx*k-Math.cos(a)*bob*3, ey=cy+dy*k-Math.sin(a)*bob*3;
   const tri=(r,col)=>{ ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(ex+Math.cos(a)*r,ey+Math.sin(a)*r);
     ctx.lineTo(ex+Math.cos(a+2.4)*r,ey+Math.sin(a+2.4)*r); ctx.lineTo(ex+Math.cos(a-2.4)*r,ey+Math.sin(a-2.4)*r); ctx.closePath(); ctx.fill(); };
-  tri(8,'#000'); tri(6,'#ffe060');
+  tri(8,FRM.edge); tri(6,FRM.gold[1]); tri(3,FRM.white);
 }
 function drawBanner(a,b,pw,bf){
   const w=Math.max(textW(a),textW(b),textW(pw))+20, h=pw?36:26;
   if(bf>170&&(frame&2)) return;
-  ctx.fillStyle='rgba(2,4,12,0.85)'; ctx.fillRect((VW-w)>>1,58,w,h);
-  ctx.fillStyle='#ff6ae0'; ctx.fillRect((VW-w)>>1,58,w,1); ctx.fillRect((VW-w)>>1,57+h,w,1);
-  pxc(a,63,'#8affff'); pxc(b,73,'#ffffff'); if(pw) pxc(pw,84,'#ffc060');
+  ctx.fillStyle=FRM.bg+'0.85)'; ctx.fillRect((VW-w)>>1,58,w,h);
+  ctx.fillStyle=FRM.bronze[2]; ctx.fillRect((VW-w)>>1,58,w,1); ctx.fillRect((VW-w)>>1,57+h,w,1);
+  pxc(a,63,FRM.silver[0]); pxc(b,73,FRM.text); if(pw) pxc(pw,84,FRM.bronze[3]);
 }
 
 // ── Password screen: letter slots, ▲/▼ through the alphabet, ENTER and BACK boxes ──
@@ -68,33 +75,33 @@ function tryPass(){
   SND.start(); SND.sfx('orb'); startAt(n);
 }
 function drawBox(b,label,sel,t,col){
-  ctx.fillStyle=sel?'#1a2a50':'rgba(6,10,28,0.9)'; ctx.fillRect(b.x,b.y,b.w,b.h);
-  ctx.fillStyle=sel&&((t>>4)&1)?'#ff6ae0':'#3a4a80';
+  ctx.fillStyle=sel?FRM.sel:FRM.bg+'0.9)'; ctx.fillRect(b.x,b.y,b.w,b.h);
+  ctx.fillStyle=sel&&((t>>4)&1)?FRM.bronze[2]:FRM.bronze[0];
   ctx.fillRect(b.x,b.y,b.w,1); ctx.fillRect(b.x,b.y+b.h-1,b.w,1); ctx.fillRect(b.x,b.y,1,b.h); ctx.fillRect(b.x+b.w-1,b.y,1,b.h);
-  if(label) px(label,b.x+((b.w-textW(label))>>1),b.y+((b.h-5)>>1),col||'#c8d0ff');
+  if(label) px(label,b.x+((b.w-textW(label))>>1),b.y+((b.h-5)>>1),col||FRM.text);
 }
 function tri(x,y,up,col){ ctx.fillStyle=col; for(let k=0;k<3;k++) ctx.fillRect(x+2-k,up?y+k:y+2-k,1+k*2,1); }
-function dimTitleBg(t){ if(GAME.menuBackdrop) GAME.menuBackdrop(t); ctx.fillStyle='rgba(2,4,14,0.7)'; ctx.fillRect(0,0,VW,VH); }   // the game's backdrop, dimmed
+function dimTitleBg(t){ if(GAME.menuBackdrop) GAME.menuBackdrop(t); ctx.fillStyle=FRM.bg+'0.7)'; ctx.fillRect(0,0,VW,VH); }   // the game's backdrop, dimmed
 function drawPass(t){
   dimTitleBg(t);
   drawMenuHeading('PASSWORD',t);
   for(let i=0;i<PASS_LEN;i++){
     const x=PB.x0+i*(PB.bw+PB.gap), sel=i===passCur;
     drawBox({x,y:PB.y,w:PB.bw,h:PB.h},'',sel,t);
-    pxs(ABC[passSlots[i]],x+4,PB.y+5,2,['#ffffff','#ffe0a0','#f8b050','#d87028','#9a3c18']);
-    tri(x+6,PB.y-6,true,sel?'#8affff':'#3a4a80'); tri(x+6,PB.y+PB.h+3,false,sel?'#8affff':'#3a4a80');
+    pxs(ABC[passSlots[i]],x+4,PB.y+5,2,HEAD_WARM);
+    tri(x+6,PB.y-6,true,sel?FRM.bronze[3]:FRM.bronze[0]); tri(x+6,PB.y+PB.h+3,false,sel?FRM.bronze[3]:FRM.bronze[0]);
   }
-  drawBox(PB.enter,'ENTER',passCur===PASS_LEN,t,'#ffc060');
+  drawBox(PB.enter,'ENTER',passCur===PASS_LEN,t,FRM.bronze[3]);
   drawBox(BACK_BOX,'BACK',false,t);
   if(passMsgT>0&&((passMsgT>>3)&1)) pxc(passMsg,108,'#ff5050');
-  if(TOUCH){ pxc('DOWN: A TO B TO C    JUMP: BACK, A TO Z',120,'#8a94c8'); pxc('LEFT RIGHT  MOVE    OR TAP THE LETTERS',130,'#8a94c8'); }
-  else { pxc('TYPE IT, OR UP DOWN THROUGH THE ALPHABET',120,'#8a94c8'); pxc('ENTER TO CONFIRM    ESC TO GO BACK',130,'#8a94c8'); }
+  if(TOUCH){ pxc('DOWN: A TO B TO C    JUMP: BACK, A TO Z',120,FRM.help); pxc('LEFT RIGHT  MOVE    OR TAP THE LETTERS',130,FRM.help); }
+  else { pxc('TYPE IT, OR UP DOWN THROUGH THE ALPHABET',120,FRM.help); pxc('ENTER TO CONFIRM    ESC TO GO BACK',130,FRM.help); }
 }
 
 // ── Every menu's heading: the game's copper bar under the band (GAME.menuBars(t), if it has one) and the word, big ──
-const HEAD_COLS=['#ffffff','#c0fff4','#4ae0c4','#1a9aa8','#0a6478'], HEAD_WARM=['#ffffff','#ffe0a0','#f8b050','#d87028','#9a3c18'];
+const HEAD_COLS=FRM.silver, HEAD_WARM=['#ffffff','#e8c08a','#cd8a3c','#a0662a','#6a3e18'];   // silver; and bronze (test play, passwords)
 function drawMenuHeading(text,t,cols){
-  if(GAME.menuBars) GAME.menuBars(t); else { ctx.fillStyle='#3a4a80'; ctx.fillRect(0,23,VW,1); }
+  if(GAME.menuBars) GAME.menuBars(t); else { ctx.fillStyle=FRM.bronze[1]; ctx.fillRect(0,23,VW,1); }
   pxs(text,(VW-textW(text)*2)>>1,5,2,cols||HEAD_COLS);
 }
 
@@ -160,25 +167,25 @@ function drawSelect(t){
   ctx.save(); ctx.beginPath(); ctx.rect(0,L.top,VW,listH); ctx.clip();        // the rows scroll under the list's edges
   LEVELS.forEach((E,i)=>{ if(i>=n) return; const b=SEL_ROW(i); if(b.y<=L.top-L.pitch||b.y>=L.top+listH) return;
     const open=i<=best, sel=open&&i===selCur, ty=b.y+((b.h-5)>>1);
-    if(sel){ ctx.fillStyle='rgba(26,42,80,0.9)'; ctx.fillRect(b.x,b.y,b.w,b.h);
-      ctx.fillStyle=(t>>4)&1?'#ff6ae0':'#3a4a80'; ctx.fillRect(b.x,b.y+b.h-1,b.w,1); }
-    else if(TOUCH&&open){ ctx.fillStyle='rgba(16,24,52,0.55)'; ctx.fillRect(b.x,b.y,b.w,b.h); }   // a phone's rows read as things to tap
-    px(`LEVEL ${E.num}`,b.x+4,ty,open?'#ffc060':'#3a4268');
+    if(sel){ ctx.fillStyle=FRM.sel; ctx.fillRect(b.x,b.y,b.w,b.h);
+      ctx.fillStyle=(t>>4)&1?FRM.bronze[2]:FRM.bronze[0]; ctx.fillRect(b.x,b.y+b.h-1,b.w,1); }
+    else if(TOUCH&&open){ ctx.fillStyle=FRM.bg+'0.55)'; ctx.fillRect(b.x,b.y,b.w,b.h); }   // a phone's rows read as things to tap
+    px(`LEVEL ${E.num}`,b.x+4,ty,open?FRM.bronze[2]:FRM.off);
     const S=sel&&selStarts(i);
-    if(S){ const x=b.x+56; px(S[selStart],x+3,ty,'#ffc060');                // (test play: where to start, between two arrows)
-      ctx.fillStyle='#ffc060'; for(let k=0;k<3;k++){ ctx.fillRect(x-5+k,ty+2-k,1,1+k*2); ctx.fillRect(b.x+b.w-6-k,ty+2-k,1,1+k*2); } }
-    else px(open?E.name:'LOCKED',b.x+52,ty,open?(sel?'#8affe8':'#ffffff'):'#3a4268');
+    if(S){ const x=b.x+56; px(S[selStart],x+3,ty,FRM.bronze[2]);                // (test play: where to start, between two arrows)
+      ctx.fillStyle=FRM.bronze[2]; for(let k=0;k<3;k++){ ctx.fillRect(x-5+k,ty+2-k,1,1+k*2); ctx.fillRect(b.x+b.w-6-k,ty+2-k,1,1+k*2); } }
+    else px(open?E.name:'LOCKED',b.x+52,ty,open?(sel?FRM.silver[0]:FRM.text):FRM.off);
   });
   ctx.restore();
   if(n>L.vis){                                                                // where the list is: a bar at its right
     const bx=SEL_X+SEL_W+6, th=Math.max(8,Math.round(listH*L.vis/n)), ty=L.top+Math.round((listH-th)*selScroll/selScrollMax());
-    ctx.fillStyle='#1a2448'; ctx.fillRect(bx,L.top,2,listH);
-    ctx.fillStyle=selDrag&&selDrag.moved?'#ffc060':'#8a94c8'; ctx.fillRect(bx,ty,2,th); }
+    ctx.fillStyle=FRM.bronze[0]; ctx.fillRect(bx,L.top,2,listH);
+    ctx.fillStyle=selDrag&&selDrag.moved?FRM.bronze[2]:FRM.help; ctx.fillRect(bx,ty,2,th); }
   const below=L.top+listH+5;
-  if(selStarts(selCur)) pxc(TOUCH?'TAP ITS RIGHT END: WHERE TO START':'LEFT RIGHT: WHERE TO START',below,'#ffc060');
-  else { const locked=(GAME.plannedLevels||LEVELS.length)-LEVELS.length; if(locked>0) pxc(`${locked} MORE LEVELS TO COME`,below,'#3a4268'); }
+  if(selStarts(selCur)) pxc(TOUCH?'TAP ITS RIGHT END: WHERE TO START':'LEFT RIGHT: WHERE TO START',below,FRM.bronze[2]);
+  else { const locked=(GAME.plannedLevels||LEVELS.length)-LEVELS.length; if(locked>0) pxc(`${locked} MORE LEVELS TO COME`,below,FRM.off); }
   drawBox(SEL_BACK(),'BACK',false,t);
-  pxc(TOUCH?'SWIPE TO SCROLL   TAP A LEVEL, AGAIN TO PLAY':'UP DOWN TO CHOOSE   ENTER TO PLAY   ESC BACK',186,'#8a94c8');
+  pxc(TOUCH?'SWIPE TO SCROLL   TAP A LEVEL, AGAIN TO PLAY':'UP DOWN TO CHOOSE   ENTER TO PLAY   ESC BACK',186,FRM.help);
 }
 
 // ── Pause menu: the II button on screen, or Esc on a keyboard ──
@@ -211,17 +218,17 @@ function pauseTap(p){
   if(inBox(p,PAUSE_BTN,6)) paused=false;
 }
 function drawPauseBtn(){
-  const b=PAUSE_BTN; ctx.fillStyle=paused?'#ff6ae0':'#8a94c8';
+  const b=PAUSE_BTN; ctx.fillStyle=paused?FRM.bronze[2]:FRM.help;
   ctx.fillRect(b.x+4,b.y+2,2,6); ctx.fillRect(b.x+8,b.y+2,2,6);
 }
 function drawPause(t){
-  ctx.fillStyle='rgba(2,4,14,0.78)'; ctx.fillRect(0,0,VW,VH);
-  ctx.fillStyle='rgba(2,4,14,0.9)'; ctx.fillRect(0,0,VW,24);                  // (the heading's band: the HUD kept out of it)
+  ctx.fillStyle=FRM.bg+'0.78)'; ctx.fillRect(0,0,VW,VH);
+  ctx.fillStyle=FRM.bg+'0.9)'; ctx.fillRect(0,0,VW,24);                  // (the heading's band: the HUD kept out of it)
   drawPauseBtn();                                                            // (the II: tap it to resume)
   if(pausePw){ drawPasswords(t); return; }
   drawMenuHeading('PAUSED',t);
-  PAUSE_OPTS.forEach((o,i)=>drawBox(PAUSE_ROW(i),o,i===pauseCur,t,i===3?'#ffc060':'#ffffff'));
-  pxc(TOUCH?'TAP AN OPTION':'UP DOWN TO CHOOSE   ENTER   ESC TO RESUME',134,'#8a94c8');
+  PAUSE_OPTS.forEach((o,i)=>drawBox(PAUSE_ROW(i),o,i===pauseCur,t,i===3?FRM.bronze[3]:FRM.text));
+  pxc(TOUCH?'TAP AN OPTION':'UP DOWN TO CHOOSE   ENTER   ESC TO RESUME',134,FRM.help);
 }
 // every level reached so far, with its password; and any the game adds after a level (checkpoints)
 function drawPasswords(t){
@@ -229,11 +236,11 @@ function drawPasswords(t){
   const rows=[], best=bestLevel();
   LEVELS.forEach((L,i)=>{ if(i>best||!L.password) return; rows.push([`LEVEL ${L.num}`,L.name,L.password]);
     if(GAME.morePasswords) GAME.morePasswords(i,rows); });
-  if(!rows.length) pxc('NONE YET. FINISH LEVEL 1 TO EARN ONE',90,'#8a94c8');
+  if(!rows.length) pxc('NONE YET. FINISH LEVEL 1 TO EARN ONE',90,FRM.help);
   // the rows close up as they grow, so the list and its hint always fit (twelve ran off the foot of the screen)
   const x0=34, x1=VW-34, y0=36, step=Math.min(12,Math.floor((VH-y0-22)/Math.max(rows.length,3)));
   rows.forEach((r,i)=>{ const [a,n,b]=r.length===2?[r[0],null,r[1]]:r, y=y0+i*step;   // (a game's own rows (morePasswords): [label, password])
-    px(a,x0,y,'#ffffff'); if(n!=null) px(n,x0+50,y,'#ffffff'); px(b,x1-textW(b),y,'#ffc060'); });
-  pxc(TOUCH?'TAP TO GO BACK':'ANY KEY TO GO BACK',y0+Math.max(rows.length,3)*step+8,'#8a94c8');
+    px(a,x0,y,FRM.text); if(n!=null) px(n,x0+50,y,FRM.text); px(b,x1-textW(b),y,FRM.bronze[2]); });
+  pxc(TOUCH?'TAP TO GO BACK':'ANY KEY TO GO BACK',y0+Math.max(rows.length,3)*step+8,FRM.help);
 }
 
