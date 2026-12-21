@@ -197,6 +197,15 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
   });
   check('darkness', Dk.order.join() === 'dusk,quarrel,gone,alone' && Dk.noB && Dk.missed && Dk.themes && Dk.aloneOnlyWind && Dk.pk < 1, Dk);
 
+  // ── the title introduces them: Barnes's theme whole on the horn (left) first, then Moon's on the flute (right) ──
+  const Ti = await p.evaluate(() => {
+    const T = MUSIC.pieces.title.sections.open.tracks, first = i => Math.min(...T.filter(t => t.inst === i).flatMap(t => t.notes.map(n => n[0])));
+    const hornT = T.find(t => t.inst === 'horn'), fluteT = T.find(t => t.inst === 'flute');
+    return { hornFirst: first('horn'), fluteFirst: first('flute'), barnesWhole: hornT.notes.length === MUSIC.theme('barnes').length,
+      moonWhole: fluteT.notes.length === MUSIC.theme('moon').length, hornPan: hornT.pan, flutePan: fluteT.pan, piano: T.some(t => t.inst === 'piano') };
+  });
+  check('titleIntroduces', Ti.hornFirst < Ti.fluteFirst && Ti.barnesWhole && Ti.moonWhole && Ti.hornPan < 0 && Ti.flutePan > 0 && !Ti.piano, Ti);
+
   console.log(JSON.stringify(errs));
   await b.close();
 })();

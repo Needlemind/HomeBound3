@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Barnes's and Moon's themes must be established early and obviously. The title is their duet: Barnes's theme on the horn, Moon's answering on the flute. The game opens with both in a verdant field, no threat yet, their themes unhindered; Barnes a little hesitant, Moon rushing off (not far). | Scott's |
 | 2026-12-21 | The planet's act 1 theme is the game's opening: cold but slightly cosy, before the darkness and the parental drama. For act 1's last level, a darker track: the planet's music with the darkness in it, Barnes's and Moon's themes, then a drop to just wind as Barnes finds he's alone and Moon isn't coming back. No Immortal yet. | Scott's |
 | 2026-12-21 | The planet's act 1 has no hint of Immortal: we don't know her yet. No B (her note) anywhere in it; the struck ice plays E and C. | Scott's |
 | 2026-12-20 | The planet's theme: what does a planet think? A million things kept in balance, so cycles drifting in and out of step, aligning into a thought. Clear blue ice; never far from nature. It lusts after Immortal (the music should make you wince); it wants to stay sentient. The psychedelic palette is the planet's; the lure's melody stays Immortal's. | Scott's |

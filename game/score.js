@@ -393,14 +393,23 @@ MUSIC.piece('darkness', {bpm: 168, beats: 4, key: 65, mode: 'minor', start: 'dus
   ]},
 }});
 
-// the title: slow, and Moon's theme before anything else (it's his story too)
+// the title (Scott's, 2026-12-21): the two of them, introduced. Barnes's theme whole on the horn, left; Moon's answering
+// on the flute, right: a call and a reply, warm, in D major, nothing in the way. This is the duet the darkness turns
+// into a quarrel, so the player has to learn it here: each theme plain, on its own instrument, in its own ear.
+// (Barnes: horn, the cello his shadow, left. Moon: flute, right. They don't swap.)
+const TI_SP = 7 / 4;                                         // (the themes' eighths at a bar of 4 beats each 7)
+const TI_CH = ['D', 'Bm', 'D', 'G', 'Bm', 'A', 'D', 'A', 'D', 'D', 'A', 'D'];   // a bar each
 MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
-  open: {bars: 8, tracks: [
-    {inst: 'strings', notes: ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A'].flatMap((c, b) => SC.V[c].map(m => [b * 4, m - 12, 4, 0.55]))},
-    {inst: 'cello', notes: ['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A'].map((c, b) => [b * 4, SC.root[c] + 12, 4, 0.5])},
-    {inst: 'bells', notes: [[0, 74, 4, 0.7], [8, 71, 4, 0.55], [16, 74, 4, 0.7], [24, 69, 4, 0.6]]},
-    {inst: 'piano', notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 16, speed: 2})},
-    {inst: 'voicesOo', notes: [[16, 62, 16, 0.4], [16, 66, 16, 0.35]]},
+  open: {bars: 12, tracks: [
+    {inst: 'strings', notes: TI_CH.flatMap((c, b) => SC.V[c].map(m => [b * 4, m - 12, 4, b < 2 || b > 9 ? 0.5 : 0.4]))},
+    {inst: 'cello', notes: TI_CH.map((c, b) => [b * 4, SC.root[c] + 12, 4, 0.45])},
+    {inst: 'bells', notes: [[0, 74, 4, 0.6], [4, 71, 4, 0.5], [40, 74, 4, 0.55], [44, 69, 4, 0.45]]},
+    {inst: 'horn', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 8, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.75])},   // Barnes, whole
+    {inst: 'flute', pan: 0.45, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 24, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.75])},   // Moon answers
+    {inst: 'harp', pan: 0.55, notes: [[24, 'D'], [28, 'A']].flatMap(([at, c]) => SC[c].map((m, k) => [at + k * 0.5, m + 12, 1.5, 0.35]))},   // (light under him)
+    {inst: 'horn', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 32, speed: TI_SP}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.55])},   // Barnes again, softer: his first phrase
+    {inst: 'flute', pan: 0.45, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 36, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.6])},   // and Moon, with him this time
+    {inst: 'voicesOo', notes: [[40, 62, 8, 0.35], [40, 66, 8, 0.3]]},
   ]},
 }});
 

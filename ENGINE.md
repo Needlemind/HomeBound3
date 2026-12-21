@@ -190,6 +190,12 @@ the planet's cycles and a quickening heartbeat on the timpani, the planet a litt
 Moon's theme breaks off after three notes; Barnes calls twice on the horn, the second further off, and nothing answers;
 the cycles stop one by one. *alone*: only wind, nearer now, until the game moves on. Still no B. N in the Playground.
 
+**Who plays whom** (Scott's, 2026-12-21). Each theme must be learned early, plainly, before it's varied. Barnes is the
+horn (the cello his shadow), in the left ear; Moon is the flute, in the right. They don't swap. The title introduces
+them: Barnes's theme whole on the horn, then Moon's answering on the flute: the duet the darkness turns into a quarrel.
+The game opens with both of them in a verdant field, no threat from the planet yet: their themes play there
+unhindered, Barnes a little hesitant, Moon rushing off (not far).
+
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
 Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but
 they ask to be credited, and the game's credits should name them.
