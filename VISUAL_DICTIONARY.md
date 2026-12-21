@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 797).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 799).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -236,7 +236,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Panic** *(noun)*. Barnes when Moon is gone.
 
-**Decided.** Barnes’s panic, without words: his breath fogs the visor from the bottom up as it quickens, and clears when Moon is back. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s.
+**Decided.** Barnes’s panic, without words: his breath fogs the visor from his mouth, filling it diagonally, and clears when Moon is back. Each breath adds a little fog and the glass always clears a little, so the faster he breathes, the more it fogs: most when he runs in full panic, never a white bowl. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s.
 
 *See also:* Barnes.
 
