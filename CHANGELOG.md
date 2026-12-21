@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Frame: the menus in Barnes's silver and bronze; the level cards and the hint arrow are Immortal's guidance, in her gold and white. Visual Dictionary rev 779. | Scott's |
 | 2026-12-21 | The Glow Bench and the Colour Wall built in the Playground's Lookbook. Glow is now one engine function (engine/glow.js) with the four settings. | Scott's go-ahead; Claude's build |
 | 2026-12-21 | Visual Dictionary: every Proposed now Decided, with Scott's additions (the areas described; the family as precious metals, Jelly teal; the planet's blue deepening to inky blue-black; Immortal gold and white, highly detailed; pulse 0 to 1; knockback flash; level card letters and hint arrow in Immortal's colours; the Frame in Barnes's silver and bronze; god-rays). Doc rev 778. | Scott's |
 | 2026-12-21 | The Visual Dictionary is all dictionary, A to Z: a place for Scott and Claude to look up how the visuals work, kept consistent across the game, and a working practice for future games. Every section folded into entries, words and decisions unchanged. Glow: the settings table and "the planet never glows" Decided; pulse added as the fourth setting. Visual Dictionary rev 10. | Scott's |

@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 778).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 779).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -76,7 +76,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided in the bible.** No writing inside the world. The level cards, the hint arrow and the menus stay.
 
-**Decided.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. No gold (that’s Immortal’s) and no cold blue (that’s the planet’s). Use Barnes’s silver and bronze colouring.
+**Decided.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. The menus use Barnes’s silver and bronze colouring: no gold and no cold blue (that’s the planet’s). The level cards and the hint arrow are the exception: they are Immortal’s guidance, so they are drawn in her gold and white.
 
 *See also:* Level card, Screen.
 
