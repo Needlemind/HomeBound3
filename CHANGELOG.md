@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | LEVELS.md drawn as a page: the road, Barnes and Moon together and apart, the lent powers, the twelve families (reports/road.html) | Scott asked; Claude built |
+| 2026-12-21 | Rocks hunt in level 14, not 16: frozen boulders rolling after Moon at the edge of the Frozen Sea. "Move rocks to level 14" | Scott, on Claude's proposal |
 | 2026-12-21 | The Creepers are the one family not harmless at first: they take the Kestrel in level 1. "Creepers yes, good idea to show them as an immediate danger." Visual Dictionary rev 833 | Scott, on Claude's proposal |
 | 2026-12-21 | Rocks and Fungi hunt in level 16, not 18, leaving 18 to Moon's loss and the wings: "Agree. Otherwise it's too climactic." | Scott, on Claude's proposal |
 | 2026-12-21 | The bible tidied: the last attack moved to section 9, the cap to section 2, and the empty "Still open" section removed (rev 3492) | Scott agreed; Claude made the change |

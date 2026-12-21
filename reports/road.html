@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HOMEBOUND 3: the road</title>
+<meta name="claude:search" content="A picture of HOMEBOUND 3's 19 levels as one road, from the green field to the Frozen Sea. Shows the landscape, when Barnes and Moon are together or apart, when each power is lent, and when each family of planet life is met, strikes and hunts. Point at or tap a level to read it. A level map, timeline or game design overview on a night-blue ground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070b16;--ink:#e8eef8;--dim:#a3b2c9;--line:#26334c;--panel:#111a2e;--gold:#ffd060;--moon:#f0592e;--silver:#cfd8e6;--blue:#5f9ff5;--ice:#eef6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+header,section,.in{max-width:1320px;margin:auto;padding-inline:16px}
+header{padding-block:26px 14px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0 0 8px}
+h2{font:700 26px/1.1 "Pixelify Sans",system-ui,sans-serif;margin:36px 0 10px}
+p{margin:0;max-width:68ch}
+.scroll{overflow-x:auto}
+#chart{display:flex;width:max-content;min-width:100%}
+#names{position:sticky;left:0;z-index:2;width:104px;flex:none;background:var(--bg);font-size:14px}
+#names span{position:absolute;left:0;transform:translateY(-50%);white-space:nowrap}
+#names .k{color:var(--dim)}
+svg{display:block;cursor:pointer}
+svg:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+text{font-family:"Nunito Sans",system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+#key{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--dim);font-size:14px;padding-block:10px 18px}
+#key svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+#panel{position:sticky;bottom:0;z-index:5;background:var(--panel);border-top:3px solid var(--line)}
+#panel .in{display:grid;grid-template-columns:200px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px 28px;padding-block:14px;align-items:start}
+#panel h3{font-size:21px;line-height:1.2;margin:0}
+#panel small{display:block;color:var(--dim);font-size:14px}
+button{font:700 20px/1 "Nunito Sans",sans-serif;width:44px;height:44px;border:0;border-radius:6px;background:#24324f;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+details{border-top:1px solid var(--line);margin-top:28px}summary{padding:14px 0;cursor:pointer;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:800px){#panel .in{grid-template-columns:minmax(0,1fr) auto;padding-block:10px;max-height:44vh;overflow:auto;font-size:15px}#panel .in>div{grid-column:1/-1}#panel .in>.who{grid-column:1}#panel .in>.nav{grid-column:2;grid-row:1}
+ table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{padding:10px 0;border-bottom:1px solid var(--line)}td::before{content:attr(data-l);display:block;color:var(--dim);font-size:13px}}
+</style></head><body>
+<header><h1>HOMEBOUND 3: the road</h1>
+<p>19 levels, left to right. Point at or tap any level to read it below. In the text, <b>bold is decided</b> and the rest is still a proposal.</p></header>
+<section>
+<div class="scroll" id="sc"><div id="chart"><div id="names" aria-hidden="true"></div><svg id="s" tabindex="0" role="img" aria-label="The 19 levels as a road, with Barnes and Moon's paths, the lent powers and the twelve families of planet life. Use the left and right arrow keys to move between levels; the same facts are in the list at the end."></svg></div></div>
+<div id="key"></div>
+</section>
+<div id="panel" aria-live="polite"><div class="in"><div class="who"><h3 id="pn"></h3><small id="pa"></small></div><div id="pw"></div><div><small>New to play</small><span id="pp"></span></div><div><small>The planet</small><span id="pl"></span></div><div class="nav"><button id="prev" aria-label="Previous level">‹</button> <button id="next" aria-label="Next level">›</button></div></div></div>
+<section><details><summary>Read it all as lists</summary>
+<h2>The levels</h2><table id="t1"><thead><tr><th>Level<th>What happens<th>New to play<th>The planet</thead><tbody></tbody></table>
+<h2>The planet's families</h2><table id="t2"><thead><tr><th>Family<th>First met<th>First strike<th>Hunts<th>How it plays</thead><tbody></tbody></table></details><br></section>
+<script>{
+// Built from LEVELS.md by tools/road.py: change that file, not this page.
+const D={"levels": [{"n": 1, "name": "Field 1", "planet": "**Watching**", "what": "**The planet drags the Kestrel underground. The first runaway, easily found. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it.", "play": "Walking, jumping; **Moon pushes buttons**", "act": "Act 1: baby Moon, on the pack"}, {"n": 2, "name": "Field 2", "planet": "**Blades strike**", "what": "**The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back.", "play": "**The first knockback**", "act": "Act 1: baby Moon, on the pack"}, {"n": 3, "name": "Field 3", "planet": "Snappers snap, but only when Moon prods them", "what": "Moon prods a plant and it snaps at them both. A glow comes up from the ground: Immortal's first help.", "play": "**Moon's prodding; speed boots**", "act": "Act 1: baby Moon, on the pack"}, {"n": 4, "name": "Lake 1", "planet": "Water weed met", "what": "Down into the valley. Something under the surface, half seen, brushes his legs.", "play": "Wading; weed that slows him", "act": "Act 1: baby Moon, on the pack"}, {"n": 5, "name": "Lake 2", "planet": "Water weed strikes; the grass, now reeds, stays harmless", "what": "Across the water. Reeds hide a shape. The weed that brushed him now pulls him under.", "play": "Prodding used on purpose, to solve something", "act": "Act 1: baby Moon, on the pack"}, {"n": 6, "name": "Lake 3", "planet": "Snappers strike, unprovoked", "what": "Out of the valley, the mountains ahead. One of them moves. The jaws that only ever snapped for Moon now snap by themselves.", "play": "Boots and prodding together", "act": "Act 1: baby Moon, on the pack"}, {"n": 7, "name": "Mountains, up 1", "planet": "Rocks strike", "what": "**The stone giants fight in the background.** Each blow shakes the path.", "play": "Ground that moves", "act": "Act 1: baby Moon, on the pack"}, {"n": 8, "name": "Mountains, up 2", "planet": "Creepers and Airborne strike", "what": "Higher, and the path is breaking. The vines aren't scared any more. A giant gold tendril holds up falling rock: the player sees it, Barnes doesn't.", "play": "Long climbs; her root as the catch", "act": "Act 1: baby Moon, on the pack"}, {"n": 9, "name": "The shelter", "planet": "Nothing strikes; Fungi and moss met", "what": "A warm, still night. Then **the second runaway, in the dark.** Barnes finds him by the flute, near a faint gold leaking through the rock.", "play": "Finding Moon by ear", "act": "Act 1: baby Moon, on the pack"}, {"n": 10, "name": "Mountains, down", "planet": "Roots strike; Turners raise the alarm", "what": "**Down to the glass river. The third runaway: he doesn't come back. Barnes panics.**", "play": "Everything so far, at speed", "act": "Act 1: baby Moon, on the pack"}, {"n": 11, "name": "River 1 (Barnes)", "planet": "Puffers strike; Crystals met", "what": "**Alone.** The pack is empty and nobody pushes the buttons.", "play": "Old puzzles, without Moon", "act": "Act 2: apart"}, {"n": 12, "name": "Moon 1", "planet": "Nothing new", "what": "**Jelly's vision**, then the river through a child's eyes.", "play": "**Hops**", "act": "Act 2: apart"}, {"n": 13, "name": "River 2 (Barnes)", "planet": "Crystals strike", "what": "The glass closes in on him.", "play": "**Sword of flame**", "act": "Act 2: apart"}, {"n": 14, "name": "Moon 2 (the Frozen Sea's edge)", "planet": "**Hunting**: Water weed, Rocks", "what": "He grows fast. **Ends on the reveal: Immortal, vast beneath the ice.**", "play": "**Climbs, glows**", "act": "Act 2: apart"}, {"n": 15, "name": "River 3 (Barnes)", "planet": "Fungi and moss strike", "what": "The player knows what's waiting. Barnes doesn't. The river opens out.", "play": "Sword and boots together", "act": "Act 2: apart"}, {"n": 16, "name": "Forest 1", "planet": "**Hunting**: Turners, Fungi and moss. Trees strike", "what": "**The reunion at the river's mouth. He left a baby; he meets a teenager, too big for the pack.**", "play": "**Moon follows, and defends his own way**", "act": "Act 3: together, then apart"}, {"n": 17, "name": "Forest 2", "planet": "**Hunting**: Blades, Snappers, Puffers", "what": "**Firing on all cylinders.** The happiest level in the most frightening place.", "play": "**Golden wings**", "act": "Act 3: together, then apart"}, {"n": 18, "name": "Forest 3, to the far edge", "planet": "**Hunting**: Trees, Roots", "what": "**Moon is pulled away towards the sea.** Barnes flies after him. **The wings fail, and then he falls.** Immortal's root is too faint to do more than slow him.", "play": "Losing the wings, in play", "act": "Act 3: together, then apart"}, {"n": 19, "name": "The black forest, the Cliff, the Frozen Sea", "planet": "**Hunting**: Airborne, Crystals, Creepers", "what": "**Black and alone; Jelly's vision; light. Moon finds him. The kite. The planet holds on, and Barnes lets out the line. Immortal rises. Moon chooses his father, and the player catches him.**", "play": "**The kite; Moon as the catcher**", "act": "The final level"}], "families": [{"name": "Blades", "met": 1, "strike": 2, "hunt": 17, "how": "**He walks through unhurt; then the same grass strikes.** Quiet again for the rest of the field"}, {"name": "Water weed", "met": 4, "strike": 5, "hunt": 14, "how": "Brushes his legs, then pulls him under. Forgotten until it rises for Moon at the sea's edge"}, {"name": "Snappers", "met": 1, "strike": 6, "hunt": 17, "how": "Jaws opening and closing like breathing. From level 3 they snap when Moon prods, so he takes the blame"}, {"name": "Rocks", "met": 1, "strike": 7, "hunt": 14, "how": "They twist to watch him: odd, never dangerous. At the sea's edge, frozen boulders roll after Moon"}, {"name": "Creepers", "met": 1, "strike": 8, "hunt": 19, "how": "The broken promise: they take the Kestrel, then act scared of him for six levels"}, {"name": "Airborne", "met": 2, "strike": 8, "hunt": 19, "how": "Pretty keys spinning down in the field; then they dive at him on a high ledge"}, {"name": "Turners", "met": 1, "strike": 10, "hunt": 16, "how": "The flowers nobody notices any more, until they raise the alarm as Moon runs"}, {"name": "Roots", "met": 6, "strike": 10, "hunt": 18, "how": "A ridge in the ground follows his steps"}, {"name": "Puffers", "met": 6, "strike": 11, "hunt": 17, "how": "Small, harmless puffs. The first burst blinds him when he has nobody with him"}, {"name": "Crystals", "met": 11, "strike": 13, "hunt": 19, "how": "The prettiest thing on the river, turning to catch him"}, {"name": "Fungi and moss", "met": 9, "strike": 15, "hunt": 16, "how": "Soft and welcoming in the shelter; on the glass it takes his footing"}, {"name": "Trees", "met": 3, "strike": 16, "hunt": 18, "how": "Branches lean as he passes. Gone for most of the game, then the forest"}]};
+const $=i=>document.getElementById(i),N=19,esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const C={gold:'#ffd060',moon:'#f0592e',silver:'#cfd8e6',blue:'#5f9ff5',ice:'#eef6ff',dim:'#a3b2c9',line:'#26334c',bg:'#070b16'};
+// ── the landscape: pixels, 24 to a level ──
+const U=24,H=72,cv=document.createElement('canvas');cv.width=N*U;cv.height=H;
+{const g=cv.getContext('2d'),r=(x,y=0)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5;return v-Math.floor(v)},px=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+ for(let x=0;x<N*U;x++)for(let y=0;y<H;y++){const t=x/(N*U),d=(r(x,y)-.5)*.12,k=Math.min(1,t*1.15);px(mix(mix('#3f7fc0','#0a1020',k),mix('#a8d8f0','#2a4468',k),Math.max(0,Math.min(1,y/H*1.2+d))),x,y)}
+ for(let i=0;i<70;i++)px('#dfe9ff',190+r(i)*266,r(i,2)*30);
+ const col=(x,h,cs)=>{for(let y=0;y<h;y++)px(cs[Math.min(cs.length-1,y===0?0:1+Math.floor((y+r(x,y)*4)/9))],x,H-h+y)};
+ const at=(a,b,f)=>{for(let x=(a-1)*U;x<b*U;x++)f(x,x-(a-1)*U)};
+ const GR=['#7cc04e','#4a9434','#357526','#1e4a18'],ST=['#a49c94','#6a6460','#4a4440','#2e2a28'],GL=['#eef6ff','#9ab4d0','#6a84a8','#3a4c6c'],SN=['#f2f8ff','#a8c0dc','#5a7090','#1a2438'];
+ at(1,3,x=>{col(x,20+Math.sin(x/13)*5+Math.sin(x/5),['#3a7a2a','#2e6a22','#2e6a22']);col(x,12+Math.sin(x/19)*2,GR);if(x%3===0)px('#7cc04e',x,H-15+Math.sin(x/19)*-2,1,3)});
+ for(let i=0;i<9;i++){const x=6+i*8;if(i!==2){px('#235a1a',x,H-19,1,7);px('#f4e29a',x-1,H-21,3,2)}}
+ for(let y=0;y<13;y++)px(y<4?'#e2e8f2':'#a8b2c4',21-Math.min(3,y/2),H-26+y,1+2*Math.min(3,y/2|0));px('#cd8a3c',17,H-14,2,3);px('#cd8a3c',24,H-14,2,3);
+ at(4,6,(x,i)=>{const shore=i<9||i>62;if(shore)col(x,13+Math.sin(x/6)*2,GR);else{col(x,10,['#bfe2f4','#3a7aa4','#1e4a6c','#123048']);if(x%5===0)px('#bfe2f4',x,H-6+(x%3),3)}});
+ for(let x=100;x<124;x++)for(let y=0;y<3;y++)if(Math.abs(x-112)<12-y*3)px('#0a1c2c',x,H-5+y);
+ for(const [X,d] of [[148,1],[188,-1]])for(let y=0;y<62;y++){const w=5+y*.32+(r(X,y>>2)*3),lean=d*(62-y)*.12,x0=X+lean-w/2;px(y<9?'#7f8dae':'#66738f',y<9?X+lean+d*2-4:x0,H-66+y,y<9?8:w);if(y>11&&y<17)px('#7f8dae',d>0?X+lean:X+lean-15,H-66+y-(y-11)*.5,15)}
+ for(let k=0;k<12;k++)px('#b9b4ae',163+r(k)*10,6+r(k,3)*14);
+ at(7,8,(x,i)=>col(x,16+i*.8+Math.abs(Math.sin(x/5))*7,ST));
+ at(9,9,x=>col(x,60,ST));at(10,10,(x,i)=>col(x,52-i*1.65+Math.abs(Math.sin(x/5))*5,ST));
+ for(let x=195;x<213;x++){const h=22*Math.sqrt(1-((x-204)/9.5)**2);px('#140e0a',x,H-8-h,1,h)}px('#8a6a2a',200,H-24,1,4);px('#ffd060',201,H-26,1,5);for(let k=0;k<9;k++)px('#6ab0f0',208+(k%3===0),H-22+k);
+ at(11,15,(x,i)=>{if(x>=13*U&&x<14*U)return;col(x,13+Math.sin(x/9)*4,GL);if(x%4===0)px(['#ff9a9a','#ffd890','#a8f0b0','#90d0ff','#c0b0ff'][(x/4)%5],x,H-9+Math.sin(x/9)*-4,2,2)});
+ for(let i=0;i<13;i++){const x=(i<8?242:338)+(i<8?i*9:(i-8)*4.5),h=8+r(i)*14;for(let y=0;y<h;y++)px(y%3?'#8fb4dc':'#d8ecff',x+y*.25,H-14-y,Math.max(1,3-y/6|0))}
+ at(14,14,(x,i)=>{col(x,10+Math.abs(Math.sin(x/4))*5,['#f2f8ff','#5aa0ac','#2a6a78','#123c48'])});
+ at(16,18,x=>{col(x,12+Math.sin(x/8)*2,SN)});
+ for(let i=0;i<9;i++){const x=364+i*8,w=3+(i%3===0?2:0);px('#0a0e18',x,0,w,H-12);px('#7d93b8',x,0,1,H-12);if(i%2)px('#e8f2ff',x-1,14+r(i)*20,w+2,2)}
+ at(19,19,(x,i)=>{if(i<8)col(x,34-(i>5?4:0),SN);else col(x,8+Math.abs(Math.sin(x/3))*3,['#f2f8ff','#5aa0ac','#2a6a78','#123c48'])});
+ const q=g.createRadialGradient(449,H,1,449,H,15);q.addColorStop(0,'rgba(255,208,96,.95)');q.addColorStop(1,'rgba(255,190,60,0)');g.fillStyle=q;g.fillRect(434,H-16,22,16);
+ for(let k=-4;k<=4;k++)px('#f0592e',446+k,22+Math.abs(k)*.6,1,3);for(let y=26;y<36;y++)px('#f0592e',446,y);px('#ffd060',445,36,3,2);px('#cfd8e6',445,38,3,4)}
+const IMG=cv.toDataURL();
+// ── the chart ──
+const Y={act:14,land:28,lh:150,num:198,area:217,b0:330,pow:396,fam:492},FH=27,HT=Y.fam+D.families.length*FH+4;
+const nm=[['Level',Y.num,1],['Barnes and Moon',290,1],['Speed boots',Y.pow],['Sword of flame',Y.pow+24],['Golden wings',Y.pow+48],...D.families.map((f,i)=>[f.name,Y.fam+i*FH+12])];
+$('names').innerHTML=nm.map(([t,y,k])=>`<span class="${k?'k':''}" style="top:${y}px">${esc(t).replace('Barnes and','Barnes<br>and').replace('Fungi and moss','Fungi, moss')}</span>`).join('');
+let sel=1,W=0,cw=0;
+const cx=n=>(n-.5)*cw,shape=(k,x,y)=>k==='met'?`<circle cx="${x}" cy="${y}" r="5" fill="${C.bg}" stroke="${C.dim}" stroke-width="2"/>`:k==='strike'?`<path d="M${x} ${y-8}l8 8-8 8-8-8z" fill="${C.blue}"/>`:`<path d="M${x} ${y-10}l11 19h-22z" fill="${C.ice}" stroke="${C.bg}" stroke-width="2"/>`;
+function draw(){
+ const w=Math.max(1080,$('sc').clientWidth-104);if(w===W)return;W=w;cw=W/N;const s=$('s');s.setAttribute('width',W);s.setAttribute('height',HT);let o='';
+ const T=(x,y,t,a='middle',f='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${f}>${esc(t)}</text>`;
+ for(const [a,b,t] of [[1,10,'Act 1: Moon on the pack'],[11,15,'Act 2: apart'],[16,18,'Act 3: together, then apart'],[19,19,'Final']])o+=T((a-1)*cw+(a>1?6:0),Y.act,t,'start','style="font-size:14px;font-weight:700"');
+ o+=`<image href="${IMG}" x="0" y="${Y.land}" width="${W}" height="${Y.lh}" preserveAspectRatio="none" style="image-rendering:pixelated"/><rect id="hl" y="${Y.land}" height="${HT-Y.land}" width="${cw}" fill="#fff" opacity=".12"/>`;
+ for(const x of [10,15,18])o+=`<path d="M${x*cw} 0V${HT}" stroke="#4a5d82" stroke-width="1.5"/>`;
+ for(let n=1;n<=N;n++)o+=T(cx(n),Y.num+4,n,'middle','style="font-size:18px;font-weight:700"');
+ for(const [a,b,t] of [[1,3,'The field'],[4,6,'The lake'],[7,8,'Mountains'],[9,9,'Shelter'],[10,10,'Down'],[11,11,'River'],[12,12,'Moon'],[13,13,'River'],[14,14,'Moon'],[15,15,'River'],[16,18,'The Ice Forest'],[19,19,'The sea']])o+=T((cx(a)+cx(b))/2,Y.area+5,t,'middle',`style="fill:${C.dim}"`);
+ // Barnes and Moon: two lines, touching while they're together
+ const B=Y.b0-14,M=B-8,U1=262,c=cx,h=cw/2,loop=(n,y,k)=>`L${c(n)-h*k} ${M} C${c(n)-h*k*.6} ${y} ${c(n)+h*k*.6} ${y} ${c(n)+h*k} ${M}`;
+ const bar=`M0 ${B}H${c(10)} C${c(10)+h} ${B} ${c(10)+h} ${B+12} ${c(11)} ${B+12}H${c(15)} C${c(15)+h*1.4} ${B+12} ${c(15)+h} ${B} ${c(16)} ${B}H${c(18)} C${c(18)+h} ${B} ${c(18)+h*.8} ${B+12} ${c(19)-h*.6} ${B+12} S${c(19)+h*.3} ${B} ${W-3} ${B}`;
+ o+=`<path d="${bar}" fill="none" stroke="${C.silver}" stroke-width="5"/>`;
+ const P=(d,sw)=>`<path d="${d}" fill="none" stroke="${C.moon}" stroke-width="${sw}" stroke-linecap="round"/>`;
+ o+=P(`M2 ${M} ${loop(1,M-34,.6)} ${loop(9,M-46,.75)} L${c(10)} ${M}`,3)+P(`M${c(10)} ${M} C${c(10)+h} ${M} ${c(10)+h} ${U1} ${c(11)} ${U1} H${c(14)}`,5)+P(`M${c(14)} ${U1} H${c(15)} C${c(15)+h*1.4} ${U1} ${c(15)+h} ${M} ${c(16)} ${M} H${c(18)} C${c(18)+h} ${M} ${c(18)+h*.7} ${U1} ${c(19)-h*.6} ${U1} S${c(19)+h*.4} ${M} ${W-4} ${M}`,8);
+ for(let n=1;n<=N;n++){const m=n===12||n===14,y=m?U1:n>10&&n<16?B+12:n===19?B+6:B;o+=`<circle cx="${c(n)}" cy="${y}" r="6" fill="${m?C.moon:C.silver}" stroke="#fff" stroke-width="2"/>`}
+ for(const [n,y,t] of [[1,272,'Runaway 1'],[9,262,'Runaway 2'],[10,Y.b0+16,'Runaway 3: gone'],[12,248,'Jelly’s vision'],[14,248,'Immortal seen'],[16,Y.b0+16,'Reunion'],[18,248,'Pulled away'],[19,Y.b0+16,'The kite']])o+=T(Math.max(38,c(n)),y,t);
+ // the powers she lends
+ [[3,18],[13,18],[17,18]].forEach(([a,b],i)=>{const y=Y.pow+i*24;o+=`<path d="M0 ${y}H${W}" stroke="${C.line}"/><rect x="${(a-1)*cw+8}" y="${y-7}" width="${(b-a+1)*cw-16}" height="14" rx="4" fill="${C.gold}"/><path d="M${W-14} ${y-7}l7 7-7 7-7-7z" fill="${C.gold}"/>`});
+ o+=T(W-4,Y.pow+76,'all three fail, then hers to give for good','end',`style="fill:${C.dim}"`);
+ // the planet's families
+ D.families.forEach((f,i)=>{const y=Y.fam+i*FH+12;o+=`<path d="M0 ${y}H${W}" stroke="${C.line}"/><path d="M${c(f.met)} ${y}H${c(f.strike)}" stroke="${C.dim}" stroke-width="2" stroke-dasharray="2 5"/><path d="M${c(f.strike)} ${y}H${c(f.hunt)}" stroke="${C.blue}" stroke-width="2"/>`+shape('met',c(f.met),y)+shape('strike',c(f.strike),y)+shape('hunt',c(f.hunt),y)});
+ s.innerHTML=o;pick(sel);
+}
+function pick(n,see){sel=Math.max(1,Math.min(N,n));const L=D.levels[sel-1],r=$('hl');if(r)r.setAttribute('x',(sel-1)*cw);
+ $('pn').textContent=sel+'. '+L.name;$('pa').textContent=L.act;$('pw').innerHTML=md(L.what);$('pp').innerHTML=md(L.play);$('pl').innerHTML=md(L.planet);$('prev').disabled=sel===1;$('next').disabled=sel===N;
+ if(see){const q=$('sc'),x=(sel-.5)*cw;if(x<q.scrollLeft+30||x>q.scrollLeft+q.clientWidth-134)q.scrollLeft=x-(q.clientWidth-104)/2}}
+const hit=e=>Math.floor((e.clientX-$('s').getBoundingClientRect().left)/cw)+1;
+$('s').addEventListener('click',e=>pick(hit(e)));$('s').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&hit(e)!==sel)pick(hit(e))});
+$('s').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pick(sel+d,1)}});
+$('prev').onclick=()=>pick(sel-1,1);$('next').onclick=()=>pick(sel+1,1);
+$('key').innerHTML=['met','strike','hunt'].map((k,i)=>`<span><svg width="24" height="22">${shape(k,12,11)}</svg>${['First met: harmless (the Creepers take the Kestrel)','First strike','Hunts'][i]}</span>`).join('')+`<span><svg width="24" height="22"><path d="M0 11h24" stroke="${C.silver}" stroke-width="5"/><circle cx="12" cy="11" r="6" fill="${C.silver}" stroke="#fff" stroke-width="2"/></svg>Barnes</span><span><svg width="24" height="22"><path d="M0 11h24" stroke="${C.moon}" stroke-width="5"/><circle cx="12" cy="11" r="6" fill="${C.moon}" stroke="#fff" stroke-width="2"/></svg>Moon, thicker as he grows. The dot is who you play</span>`;
+const rows=(id,ls,rs)=>$(id).tBodies[0].innerHTML=rs.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${ls[i]}">${md(String(c))}</td>`).join('')).join('');
+rows('t1',['Level','What happens','New to play','The planet'],D.levels.map(l=>[l.n+'. '+l.name,l.what,l.play,l.planet]));
+rows('t2',['Family','First met','First strike','Hunts','How it plays'],D.families.map(f=>[f.name,f.met,f.strike,f.hunt,f.how]));
+const ro=new ResizeObserver(draw);ro.observe($('sc'));draw();
+}</script></body></html>

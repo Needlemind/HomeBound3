@@ -22,10 +22,10 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | 11 | River 1 (Barnes) | Puffers strike; Crystals met | **Alone.** The pack is empty and nobody pushes the buttons. | Old puzzles, without Moon |
 | 12 | Moon 1 | Nothing new | **Jelly's vision**, then the river through a child's eyes. | **Hops** |
 | 13 | River 2 (Barnes) | Crystals strike | The glass closes in on him. | **Sword of flame** |
-| 14 | Moon 2 (the Frozen Sea's edge) | **Hunting**: Water weed | He grows fast. **Ends on the reveal: Immortal, vast beneath the ice.** | **Climbs, glows** |
+| 14 | Moon 2 (the Frozen Sea's edge) | **Hunting**: Water weed, Rocks | He grows fast. **Ends on the reveal: Immortal, vast beneath the ice.** | **Climbs, glows** |
 | 15 | River 3 (Barnes) | Fungi and moss strike | The player knows what's waiting. Barnes doesn't. The river opens out. | Sword and boots together |
 | | **Act 3: together, then apart** | | | |
-| 16 | Forest 1 | **Hunting**: Turners, Rocks, Fungi and moss. Trees strike | **The reunion at the river's mouth. He left a baby; he meets a teenager, too big for the pack.** | **Moon follows, and defends his own way** |
+| 16 | Forest 1 | **Hunting**: Turners, Fungi and moss. Trees strike | **The reunion at the river's mouth. He left a baby; he meets a teenager, too big for the pack.** | **Moon follows, and defends his own way** |
 | 17 | Forest 2 | **Hunting**: Blades, Snappers, Puffers | **Firing on all cylinders.** The happiest level in the most frightening place. | **Golden wings** |
 | 18 | Forest 3, to the far edge | **Hunting**: Trees, Roots | **Moon is pulled away towards the sea.** Barnes flies after him. **The wings fail, and then he falls.** Immortal's root is too faint to do more than slow him. | Losing the wings, in play |
 | | **The final level** | | | |
@@ -48,7 +48,7 @@ to distrust whatever was safe last time. The tell never lies: it's shown the fir
 | Roots | 6 | 10 | 4 | 18 | A ridge in the ground follows his steps |
 | Snappers | 1 | 6 | 5 | 17 | Jaws opening and closing like breathing. From level 3 they snap when Moon prods, so he takes the blame |
 | Puffers | 6 | 11 | 5 | 17 | Small, harmless puffs. The first burst blinds him when he has nobody with him |
-| Rocks | 1 | 7 | 6 | **16** | They twist to watch him: odd, never dangerous |
+| Rocks | 1 | 7 | 6 | **14** | They twist to watch him: odd, never dangerous. At the sea's edge, frozen boulders roll after Moon |
 | Airborne | 2 | 8 | 6 | 19 | Pretty keys spinning down in the field; then they dive at him on a high ledge |
 | Fungi and moss | 9 | 15 | 6 | **16** | Soft and welcoming in the shelter; on the glass it takes his footing |
 | Creepers | **1** | 8 | 7 | 19 | The broken promise: they take the Kestrel, then act scared of him for six levels |
@@ -64,9 +64,8 @@ to distrust whatever was safe last time. The tell never lies: it's shown the fir
 
 ## Problems to solve
 
-1. **Level 16 is now the crowded one,** since Rocks and Fungi moved there from 18 (Decided): three families hunt and the
-   Trees strike, in the reunion level. Proposed: Rocks hunt in level 14 instead, frozen boulders rolling after Moon at the
-   sea's edge. Levels 8 and 10 have two new strikes each.
+1. **Watch the busy levels:** 8 and 10 have two new strikes each; 16 has two hunts and the Trees' first strike; 17 and 19
+   have three hunts each.
 2. **The second and third runaways are one level apart.** Proposed: make them opposites. The second is quiet, dark and
    close by; the third is loud, bright and far. For Scott's review. **Barnes's panic look (fog, music cut, camera) is
    saved for the third** (level 10, the end of act 1).
