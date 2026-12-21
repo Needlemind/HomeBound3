@@ -133,8 +133,8 @@ stingers near-silent.
 stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
 at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
 
-**The Playground test piece** (`game/score.js`): D major, 7/8, one figure throughout on acoustic guitars, one in each
-ear. *dawn* (the figure alone, left, a pad under it) grows into *walk* (bass, harp, the figure doubled right, a shaker,
+**The Playground test piece** (`game/score.js`): D major, 7/8, two acoustic guitars throughout, played as a person would
+(`scPicked`, `scStrummed`: a hand's looseness in time and touch): one fingerpicked, left, one strummed, right. *dawn* (the fingerpicked guitar alone, a pad under it) grows into *walk* (bass, harp, the strummed guitar, a shaker,
 then Barnes's theme on the piano, left, the cello shadowing it, with a soft kick) on the ground and ledges; *under* (B
 minor, hushed) in the crawlway and the hollow, a low harp chord when he hides; *water* (strings, voices, Moon's theme
 on the flute, right, a second flute a third below it) in the pool, a harp ripple when he goes in; *view* (Barnes's

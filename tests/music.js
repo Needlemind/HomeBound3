@@ -60,7 +60,7 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     for (let i = 0; i < n; i++){ dv.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true); dv.setInt16(46 + i * 4, Math.max(-1, Math.min(1, Rr[i])) * 32767, true); }
     const u = new Uint8Array(ab); let str = ''; for (let i = 0; i < u.length; i += 32768) str += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
     const P = MUSIC.pieces.playground, sc = (k, mode) => MUSIC.MODES[mode].map(x => (k + x) % 12);
-    const notes = log.filter(e => e.m != null && !e.sting), start = notes[0].t;
+    const notes = log.filter(e => e.m != null && !e.sting), start = notes.find(e => e.inst === 'pad').t;   // (the pad starts on the beat; the guitars, played by hand, a touch after it)
     const stings = log.filter(e => e.sting).map(e => { const at = notes.filter(q => q.t <= e.beatT + 1e-6).pop(), S = P.sections[at.sec];
       return { sting: e.sting, m: e.m, sec: at.sec, inKey: sc(S.key ?? P.key, S.mode || P.mode).includes(e.m % 12), onBeat: Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1) < 1e-3 || Math.abs(((e.beatT - start) / (60 / P.bpm)) % 1 - 1) < 1e-3 }; });
     const drums = log.filter(e => e.inst === 'perc' || e.inst === 'kit'), eighth = 60 / P.bpm / 2, bySec = {};   // (a sixteenth: rolls are in them)
