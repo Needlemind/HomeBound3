@@ -356,3 +356,11 @@ Forest) at three each = 18; Moon two (down the river, the Frozen Sea's edge); th
 18-20" in chat was added up wrong.)
 Raised, Proposed: inside the mountains is the quiet level, so one level there, not three (19 in all); Moon's two levels
 set between the glass river's three, so neither is away for long.
+
+## Interview: the shelter, Moon's levels, the runaways (2026-12-21)
+
+Scott's answers: "1. A 2. A 3. In the mountain shelter (in the dark). 48px and 1.5 seconds feels right."
+So: the shelter is one level (19 in all); Moon's levels woven through the glass river; the second runaway in the
+shelter (Claude had proposed the lake; retired). The cap is settled. Still open: how the window looks (HB2's flicker,
+or the blue flash fading across it).
+The road drafted from this in LEVELS.md, with the problems it raises.

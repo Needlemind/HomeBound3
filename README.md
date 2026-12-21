@@ -12,6 +12,7 @@ crouch, Escape to pause, M for music on or off. T on the title opens every level
 ## Files
 
 - `BIBLE.md`: the story's rules (a copy of Scott's doc; edit the doc, not this)
+- `LEVELS.md`: the road, level by level: a working draft (phase 3)
 - `NOTES.md`, `CHANGELOG.md`: options weighed, and every decision with its date
 - `MEASURING.md`: how the game is measured and reported: time, decisions, bugs, the play log, the report
 - `TIMELOG.md`: time spent, session by session; `BUGS.md`: every bug found and fixed

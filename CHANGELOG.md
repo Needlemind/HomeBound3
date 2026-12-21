@@ -4,6 +4,11 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The road drafted level by level (LEVELS.md), 19 levels, for Scott to pull apart | Claude's draft |
+| 2026-12-21 | The cap on lost ground is settled, having been tried in the Playground: "48px and 1.5 seconds feels right." | Scott |
+| 2026-12-21 | The second runaway is "In the mountain shelter (in the dark)." | Scott |
+| 2026-12-21 | Moon's two levels are woven between Barnes's three on the glass river: River 1, Moon 1, River 2, Moon 2 (the reveal), River 3 | Scott, on Claude's proposal |
+| 2026-12-21 | The mountain shelter is one level, not three, so the game is 19 levels | Scott, on Claude's proposal |
 | 2026-12-21 | Levels per area: "Three for each Barnes area, only 1 for each of the Moon levels (they're side missions by design, to make the player feel Barnes's absence, just as Moon feels it, but that effect wears off if not handled promptly." | Scott |
 | 2026-12-21 | Barnes's lent powers, in order: speed boots in act 1, sword of flame in act 2 (alone, down the glass river), golden wings late in act 3. "Agreed." | Scott, on Claude's proposal |
 | 2026-12-21 | The wings come before the kite and are lost: they fail in the Ice Forest as Immortal weakens, so the kite is Moon giving back the flight his father has just lost. "Agreed." | Scott, on Claude's proposal |
