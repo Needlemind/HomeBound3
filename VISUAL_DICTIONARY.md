@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 10).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 778).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -16,17 +16,17 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 ## A
 
-**Areas** *(noun)*. The places the road runs through, in order.
+**Areas** *(noun)*. The distinct geographical regions that the game runs through, in order.
 
-**Proposed.** The road begins almost ordinary and twists further with every area, so a player always feels deeper in. Each line below is a first sketch.
+**Decided.** The game’s road begins ordinary and twists further with every area, so a player always feels deeper in. Each line below is a first sketch.
 
-1. **The verdant field.** Almost Earth. Green, bright and calm; the only strangeness is the plants that turn.
-2. **The lake.** Still water and reflections; something under the surface.
-3. **The moving mountains.** Stone giants fighting: the land itself moves, slow and huge.
-4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in.
-5. **The glass river.** A desert of glass, light splitting into colours: where the road splits.
-6. **The Frozen Sea (Moon).** Wide, flat and empty. Where the kite flies.
-7. **The Ice Forest and the Cliff (Barnes).** Obsidian redwoods, crystal forms and rock arches. Creepy. The most twisted place in the game.
+1. **The verdant field.** Almost Earth. Green, bright and calm; the only strangeness is the plants that turn to follow the player as they move around the level.
+2. **The lake.** Still water and reflections; something under the surface. A threat, half seen.
+3. **The moving mountains.** Stone giants fighting: the land itself moves, slow and huge. The player may wish to stop and watch the battle raging in the background.
+4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in. Bright blue veins within the cavern walls light the path.
+5. **The glass river.** A long winding river of shimmering glass, light splitting into colours, refracting through the water. Fantastical, and beautiful. Barnes will travel along it, and the world will be mesmerising to him and the player.
+6. **The Frozen Sea (Moon).** Wide, flat and empty. Where the kite flies. White frozen waves, a deep Arctic-greeny-blue sea.
+7. **The Ice Forest and the Cliff (Barnes).** Obsidian redwoods, crystal forms and rock arches. Creepy. The most twisted place in the game. Barnes will walk in front of and beyond these glass trees. When behind he will be distorted by the glass. As physically accurate as possible.
 
 *Playground: the Area Strip, a short run of ground and background for each area, side by side, so drift between them shows.*
 
@@ -34,7 +34,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Barnes** *(noun)*. The spaceman: Moon’s father, and the player.
 
-**Proposed.** Barnes stays HB2’s size: 22 pixels tall, 10 wide. He is the ruler everything else is measured against.
+**Decided.** Barnes stays HB2’s size: 22 pixels tall, 10 wide. He is the ruler everything else is measured against.
 
 **Decided in the bible.** His suit as in HB2, with his glass helmet now gold.
 
@@ -50,11 +50,11 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Colour** *(noun)*. How HB3 tells friend from enemy.
 
-**Proposed.** Three families, never mixed, so a player can tell friend from enemy by colour alone:
+**Decided.** Three colour families, never mixed, so a player can tell friend from enemy by colour alone:
 
-- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon a deep, red blood orange; Jelly as she was in HB2.
-- **Immortal: gold.** Translucent, glowing and warm.
-- **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue.
+- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon a deep, red blood orange; Jelly as she was in HB2. So their colours are precious metals: silver, bronze, and gold (the gold is the tie to Immortal). With the exception of Jelly who is teal, and Moon who is blood-orange.
+- **Immortal: Gold and White.** Translucent, glowing and warm.
+- **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue. And that blue colour deepens as the game goes on, into a real inky blue-black at the end.
 
 *See also:* Blue, Glow, Gold.
 
@@ -66,7 +66,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided in the bible.** Immortal’s gold root catches him and puts him back, with no fade to black.
 
-**Proposed.** Gold rises from below, so the rescue reads as hers, never the planet’s.
+**Decided.** Gold rises from below, so the rescue reads as hers, never the planet’s.
 
 *See also:* Gold, Knockback.
 
@@ -76,7 +76,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided in the bible.** No writing inside the world. The level cards, the hint arrow and the menus stay.
 
-**Proposed.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. No gold (that’s Immortal’s) and no cold blue (that’s the planet’s).
+**Decided.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. No gold (that’s Immortal’s) and no cold blue (that’s the planet’s). Use Barnes’s silver and bronze colouring.
 
 *See also:* Level card, Screen.
 
@@ -91,7 +91,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 - **Size:** how far the light reaches, in pixels, from the thing glowing.
 - **Colour:** the light’s colour, from the glowing thing’s own family.
 - **Intensity:** how bright it is at its heart, from 0 (none) to 1 (as bright as the game allows).
-- **Pulse:** how the glow breathes, swelling and easing. Living things breathe: slow for Immortal, quick for Moon when he’s scared.
+- **Pulse:** how the glow breathes, swelling and easing. Living things breathe: slow for Immortal, quick for Moon when he’s scared. This also has a scale of 0 (no pulse) to 1 (pulsing very quickly)
 
 **Decided.** The glows so far, and their settings:
 
@@ -118,13 +118,13 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 ## H
 
-**Hint arrow** *(noun)*. See Frame.
+**Hint arrow** *(noun)*. See Frame. The arrow itself should be drawn in Immortal’s colour range.
 
 ## I
 
 **Immortal** *(noun)*. The ancient space jelly trapped beneath the ice.
 
-**Proposed.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit.
+**Decided.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit. Any time we see her though, she is highly detailed. And ancient being, and she looks it.
 
 **Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over the planet’s blue she turns a muddy olive (seen on the Scale Line).
 
@@ -136,7 +136,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Jelly** *(noun)*. Moon’s mother, seen only as a vision.
 
-**Proposed.** As she was in HB2.
+**Decided.** As she was in HB2.
 
 *See also:* Glow.
 
@@ -144,11 +144,11 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 ## K
 
-**Knockback** *(noun)*. What a hit does: the planet pushing Barnes away.
+**Knockback** *(noun)*. What a hit does: the planet pushing Barnes away. There should be a visual clue as well, to show Barnes has been knocked. He flashes the planet’s blue for a moment.
 
 **Decided in the bible.** The planet expels; it doesn’t kill.
 
-**Proposed.** A vine or rock shoves him back, with a flash of the planet’s blue on the hit.
+**Decided.** When confronted by the planet, either a vine or rock, or other level-appropriate planet life (no animals) shoves him back, with a flash of the planet’s blue on the hit.
 
 *See also:* Falls, Planet.
 
@@ -158,7 +158,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Level card** *(noun)*. The level’s name, shown as it begins.
 
-**Decided.** A level card is the level’s name over its own opening view. The first frame of the world holds still, the name fades in over it, then out as play begins. There’s no separate card screen and no painted picture: the world is the picture. The name sits on the screen, never in the world.
+**Decided.** A level card is the level’s name over its own opening view. The first frame of the world holds still, the name fades in artfully over it, then out as play begins. The title card letters are all coloured in Immortals gold and white colour scheme. There’s no separate card screen and no painted picture: the world is the picture. The name sits on the screen, never in the world.
 
 *See also:* Frame.
 
@@ -166,7 +166,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Look, the** *(noun)*. HB3’s look, in one line.
 
-**Proposed.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7).
+**Decided.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze, god-rays, and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7).
 
 *See also:* Glow.
 
@@ -180,13 +180,13 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** Moon is a deep, red blood orange, never near gold. His glow in act 2 stays at that deep, red end of orange: the first light in the game that isn’t Immortal’s.
 
-**Proposed.** Moon’s three sizes, set against Barnes:
+**Decided.** Moon’s three sizes, set against Barnes:
 
 - **Baby (act 1):** about a third of his height, small enough to ride the backpack.
 - **Child (act 2):** about half his height, big enough to carry a level alone.
 - **Teenager (act 3):** close to his height. Too big for the backpack, and you see why at a glance.
 
-**Decided in the bible.** Moon is slowed when he’s hit alone. **Proposed:** his colour dims until he recovers.
+**Decided in the bible.** Moon is slowed when he’s hit alone. **Decided:** his colour dims until he recovers.
 
 *See also:* Glow, Prodding, Scale.
 
@@ -206,7 +206,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 Everything is alive (Bible Rule #8), so the planet acts through movement, never words.
 
-**Proposed.** Dark, with a cold blue: see Colour.
+**Decided.** Dark, with a cold blue: see Colour.
 
 **Decided.** The planet never glows.
 
@@ -218,7 +218,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided in the bible.** Baby Moon prods a plant and it snaps.
 
-**Proposed.** The same snap, kept for every prod, so the player learns it once.
+**Decided.** The same snap, kept for every prod, so the player learns it once.
 
 *See also:* Moon, Planet.
 
@@ -232,7 +232,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided in the bible.** Vines reach and pull back, as if scared, then grow bolder.
 
-**Proposed.** Three stages of the same vine: a twitch, a reach that stops short, then a grab.
+**Decided.** Three stages of the same vine: a twitch, a reach that stops short, then a grab.
 
 *See also:* Planet, Watching.
 
@@ -242,7 +242,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Scale** *(noun)*. How big things are against each other.
 
-**Proposed.** Barnes is the ruler; Moon has three sizes against him; Immortal is bigger than the screen. The details are under each.
+**Decided.** Barnes is the ruler; Moon has three sizes against him; Immortal is bigger than the screen. The details are under each.
 
 *See also:* Barnes, Immortal, Moon.
 
@@ -262,7 +262,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided in the bible.** Rocks twist to keep Barnes and Moon in sight. Plants turn as they pass.
 
-**Proposed.** Slow and small at first, easy to miss on a first play.
+**Decided.** Slow and small at first, easy to miss on a first play.
 
 *See also:* Planet, Reaching.
 
