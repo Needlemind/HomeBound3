@@ -298,3 +298,5 @@ Bible at doc rev 3490. Carried into phase 2 (Visual Dictionary and Playground):
 - Playground page (https://claude.ai/artifact/2jTqhAfaREyTAcVSfDzf2G) is shared with the music chat, which also updates it. Both update it from merged work: before updating it, merge claude/modest-darwin-7kubfx so the music isn't lost; that chat needs this branch merged for the same reason.
 - Finding from the Scale Line: translucent gold painted over the planet's blue goes a muddy olive. Immortal is drawn as added light ('lighter'), which stays gold.
 - Gold seen elsewhere on screen that breaks 'gold is Immortal's alone': the way-on post, the win burst, the title lettering, the end card's level name. For Scott, next.
+
+- **Open (Area Strip):** Area 4's "bright blue veins within the cavern walls light the path" meets the Glow rule "the planet never glows; its blue is the colour of what attacks, never a light". In the strip the veins are painted bright, not lit, until Scott decides. (2026-12-21)

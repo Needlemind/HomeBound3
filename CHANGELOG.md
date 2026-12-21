@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The Area Strip built, the Lookbook's last spot and now its first: the seven areas side by side as first sketches, the sky's blue deepening through them to inky blue-black | Scott (ask), Claude (build) |
 | 2026-12-21 | Barnes's helmet decided: gold-tinted glass with a gold rim and glint, his face tinted through it; his suit silver, its trim bronze (Visual Dictionary: Barnes) | Scott |
 | 2026-12-21 | Barnes's helmet tried as gold-tinted glass (his face tinted through it), in place of a gold rim over dark glass, for Scott to judge in play | Scott |
 | 2026-12-21 | Barnes recoloured ahead of the art pass: his glass helmet gold (a gold rim and glint over dark glass; gold-tinted glass read as hair beside his face), and his suit's HB2 orange trim (chest panel, gloves, boots) now bronze, so he is silver and bronze | Scott |
