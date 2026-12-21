@@ -300,3 +300,14 @@ Bible at doc rev 3490. Carried into phase 2 (Visual Dictionary and Playground):
 - Gold seen elsewhere on screen that breaks 'gold is Immortal's alone': the way-on post, the win burst, the title lettering, the end card's level name. For Scott, next.
 
 - **Settled (Area Strip), Scott: painted, not lit.** Area 4's "bright blue veins within the cavern walls light the path" meets the Glow rule "the planet never glows; its blue is the colour of what attacks, never a light". The veins are painted bright, not lit; the rule stands. (2026-12-21)
+
+## Phase 2 signed off (Scott, 2026-12-21)
+
+The Visual Dictionary at doc rev 827 is the look of record: every entry Decided, none Proposed or Open. Every entry
+has its spot in the Playground. Carried into phase 3 (Level design):
+- Still open from phase 1: the planet's last attack; the cap on lost ground. Both shape levels, so settle them early.
+- Planet Life's pace by area (Watching 1, Warning 2–3, Striking 4–5, Hunting 6–7), one Hunting move per family, and
+  only Crystals and Snappers blocking a path: the levels are built to these.
+- The Ice Forest is drawn calm; its twist is the planet's Hunting moves inside that calm, placed by the level design.
+- The Stone giants are background only; the Kite carries the final level from the Cliff over the Frozen Sea.
+- Everything in the Playground is a study. The art itself is phase 4.
