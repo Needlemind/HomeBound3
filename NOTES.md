@@ -274,3 +274,17 @@ Raised: this puts the reunion at the very end, against the earlier decision (act
 until Moon is pulled away; the final level opens with Barnes alone). Proposed reconciliation below in chat. Also:
 Moon nearest Immortal ages fastest, so he returns a teenager; the reveal could close Moon's act 2; the stone giants
 must read as rock, not creatures; the mountain shelter as a quiet level.
+
+## Phase 1 signed off (Scott, 2026-12-21)
+
+Bible at doc rev 3490. Carried into phase 2 (Visual Dictionary and Playground):
+- Two visual families: Immortal (gold, translucent, glowing, warm; her roots and tendrils) and the planet (dark,
+  woody, thorned; tendrils, vines, cold blue). Never confusable.
+- The planet watching: plants turning, rocks twisting, vines reaching and recoiling.
+- Barnes's knockback (the planet expelling him); falls put right by Immortal's roots; Moon slowed when alone.
+- Moon's three sizes and his skills; the kite.
+- Barnes's panic shown without words (movement, music cut, camera).
+- The areas: field, lake, moving mountains (and inside), glass river, Frozen Sea, Ice Forest (obsidian redwoods,
+  crystal, rock arches), the Cliff. Mundane at first, twisting more as the game goes.
+- No in-world writing; level cards, the hint arrow and menus stay.
+- Open: the planet's last attack; the cap on lost ground; four Proposed items.
