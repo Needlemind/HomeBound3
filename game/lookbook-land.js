@@ -72,14 +72,14 @@ function rocksTick(o, s){
       if(o.t > 24 && o.t < 70) for(const p of o.peb){ const side = Math.sign(plDx(p.home)) || 1, tx = plMid() - side * (12 + (p.home - o.x + 14) * 0.6);
         if(Math.abs(tx - p.x) > 1 && (o.t & 3) === 0) p.x += Math.sign(tx - p.x) * 2; }
       if(o.t > 170) o.t = 0; }
-    else { for(const p of o.peb) p.x += (p.home - p.x) * 0.03; if(plNear(o.x, 40)) o.t = 1; } }
+    else { for(const p of o.peb) p.x += (p.home - p.x) * 0.03; if(plNear(o.x, 40)) (o.t = 1, plTell()); } }
   if(s === 2){ const r = o.r[0], L = o.r[1];             // it grinds, then rolls into him; the large one tips toward him
     if(o.t > 0){ o.t++;
       if(o.t < 40){ if(o.t % 4 === 0) plGrit(o, r.x + (Math.random() - 0.5) * 10, PL_G - 4, 1, grit); }
       else if(o.t === 40){ r.vx = (Math.sign(plDx(r.x)) || 1) * 1.9; SND.sfx('drop'); }
       if(r.vx){ r.x += r.vx; r.ang += r.vx / 7; r.vx *= 0.975; if(Math.abs(plDx(r.x)) < 10 && P.y > PL_G - 40) plHit(o, r.x); if(Math.abs(r.vx) < 0.15) r.vx = 0; }
       if(o.t > 220) o.t = 0; }
-    else { r.x += (r.home - r.x) * 0.02; r.ang *= 0.94; if(o.cool <= 0 && plNear(r.x, 40)) o.t = 1; }
+    else { r.x += (r.home - r.x) * 0.02; r.ang *= 0.94; if(o.cool <= 0 && plNear(r.x, 40)) (o.t = 1, plTell()); }
     L.tip += ((plNear(L.x, 34) ? (Math.sign(plDx(L.x)) || 1) * 0.22 : 0) - L.tip) * 0.05;
     if(Math.abs(L.tip) > 0.18 && plFrame % 9 === 0) plGrit(o, L.x, PL_G - 2, 1, grit); }
   if(s === 3){ const r = o.r[0], ahead = plDx(r.x);      // the boulder rolls after him (the stone giants are not Rocks)
@@ -184,7 +184,7 @@ function treesTick(o, s){
       if(s === 1 && o.t > 30 && o.t < 90 && o.t % 5 === 0) o.leaves.push({x: o.x + 18 + (Math.random() - 0.5) * 24, y: PL_G - 46, a: Math.random() * 6});   // the tree sheds
       if(s === 2 && o.t === 34){ SND.sfx('step'); if(Math.abs(plDx(o.x - 12)) < 24) plHit(o, o.x - 12); }
       if(o.t > 110) o.t = 0; }
-    else if(o.cool <= 0 && plNear(o.x, s === 2 ? 34 : 48)) o.t = 1; }
+    else if(o.cool <= 0 && plNear(o.x, s === 2 ? 34 : 48)) (o.t = 1, plTell()); }
   for(const l of o.leaves){ l.y += 0.35; l.a += 0.08; l.x += Math.sin(l.a) * 0.4; }
   o.leaves = o.leaves.filter(l => l.y < PL_G - 1);
   if(s === 3) o.close = (o.close || 0) + ((plNear(o.x, 60) ? 1 : 0) - (o.close || 0)) * 0.03;   // they close ranks over him
@@ -235,7 +235,7 @@ function rootsTick(o, s){
     if(o.t === 30){ SND.sfx('drop'); if(s === 2 && Math.abs(plDx(o.at)) < 10){ plHit(o, o.at); P.vy = -4.4; } plGrit(o, o.at, PL_G - 2, 8, G[1]); }
     o.up = o.t < 30 ? 0 : o.t < 38 ? (o.t - 30) / 8 : o.t < (s === 3 ? 240 : 90) ? 1 : Math.max(0, o.up - 0.03);
     if(o.t > (s === 3 ? 280 : 130)) o.t = 0; }
-  else if(o.cool <= 0 && near){ o.t = 1; o.at = s === 1 ? plMid() - P.dir * 16 : s === 2 ? plMid() : plMid() + P.dir * 26; }
+  else if(o.cool <= 0 && near){ o.t = 1; plTell(); o.at = s === 1 ? plMid() - P.dir * 16 : s === 2 ? plMid() : plMid() + P.dir * 26; }
 }
 function rootsDraw(o, s){
   const G = AREAS[PL_AREA[s]].ground, tell = o.t > 0 && o.t < 30;
@@ -286,7 +286,7 @@ function fungiTick(o, s){
     if(s === 2){ o.reach = o.t < 30 ? 0 : Math.min(1, (o.t - 30) / 40);
       if(o.t > 60 && o.t < 120){ o.ledge = Math.max(0.35, 1 - (o.t - 60) / 60); if(o.t % 4 === 0) o.crumbs.push({x: o.x + 4 + Math.round(26 * o.ledge), y: PL_G - 12, vy: 0}); } }
     if(o.t > (s === 2 ? 260 : 180)){ o.t = 0; o.ledge = 1; o.reach = 0; } }
-  else if(near) o.t = 1;
+  else if(near) (o.t = 1, plTell());
 }
 function fungiDraw(o, s){
   const tell = o.t > 0 && o.t < 30;
@@ -334,7 +334,7 @@ function crystalsTick(o, s){
       o.spikes = o.t < 60 ? 0 : o.t < 66 ? (o.t - 60) / 6 : Math.max(0, 1 - (o.t - 90) / 30);
       if(o.t === 64 && Math.abs(plDx(o.at)) < 8) plHit(o, o.at); }
     if(o.t > 200) o.t = 0; }
-  else if(o.cool <= 0 && plNear(o.x, 34)) o.t = 1;
+  else if(o.cool <= 0 && plNear(o.x, 34)) (o.t = 1, plTell());
 }
 function crystalsDraw(o, s){
   const f = o.face, crack = s === 1 || s === 2 ? Math.min(1, o.t / 20) * (o.t < 30 ? 1 : 0) : 0;
@@ -360,7 +360,7 @@ function weedTick(o, s){
   if(o.t > 0){ o.t++;
     if(o.t > 30 && o.t < (s === 2 ? 120 : 90) && near) LF.slow = Math.min(LF.slow, s === 2 ? 0.35 : 0.8);
     if(o.t > (s === 2 ? 220 : 150)) o.t = 0; }
-  else if(near) o.t = 1;
+  else if(near) (o.t = 1, plTell());
 }
 function weedRibbon(r, s, mode, k){                       // a ribbon: drifting, pointing, or reaching for his legs
   const W = PL_WEED[s], [lx, ly] = plLegs(), pts = [];
@@ -391,7 +391,7 @@ function weedFront(o, s){                                 // the water over it, 
 const PL_FAMS = [
   {kind: 'turners',  name: 'TURNERS',  init: turnersInit,  tick: turnersTick,  draw: turnersDraw},
   {kind: 'snappers', name: 'SNAPPERS', init: snappersInit, tick: snappersTick, draw: snappersDraw},
-  {kind: 'creepers', name: 'CREEPERS', init: creepersInit, tick: creepersTick, draw: creepersDraw},
+  {kind: 'creepers', name: 'CREEPERS', init: creepersInit, tick: creepersTick, draw: creepersDraw, front: creepersFront},
   {kind: 'puffers',  name: 'PUFFERS',  init: puffersInit,  tick: puffersTick,  draw: puffersDraw, front: puffersFront},
   {kind: 'blades',   name: 'BLADES',   init: bladesInit,   tick: bladesTick,   draw: bladesDraw},
   {kind: 'airborne', name: 'AIRBORNE', init: airborneInit, tick: airborneTick, draw: airborneDraw},
@@ -405,7 +405,8 @@ const PL_FAMS = [
   {kind: 'weed',     name: 'WATER WEED', init: weedInit,   tick: weedTick,     draw: weedDraw, front: weedFront},
 ];
 let plFrame = 0;
-const LF = {slow: 1, fams: []};
+function plTell(){ if(plFrame - LF.lastTell > 30){ LF.lastTell = plFrame; SND.sfx('tell'); } }   // the planet's one shared warning sound, under every tell
+const LF = {slow: 1, lastTell: -99, fams: []};
 { let fx = PL_X;
   for(const F of PL_FAMS){ const f = {...F, fx, w: F.w || PL_FW}; fx += f.w;
     if(f.panel){ f.st = []; f.init(f); }

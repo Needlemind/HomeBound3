@@ -52,7 +52,7 @@ function snappersTick(o, s){
       j.open += ((ahead ? 0 : 0.9) - j.open) * 0.3; if(j.open < 0.2 && Math.abs(plDx(j.x)) < 7) plHit(j, j.x); continue; }   // open behind
     if(j.t > 0){ j.t++; if(j.t < 30) j.open += (1 - j.open) * 0.2;                                    // the tell: open wide, and hold
       else { j.open *= 0.4; if(j.t === 31){ SND.sfx('step'); if(s === 2 && Math.abs(plDx(j.x)) < 16) plHit(j, j.x); } if(j.t > 50){ j.t = 0; j.cool = 70; } } }
-    else { j.open += (0.4 - j.open) * 0.1; if(j.cool <= 0 && plNear(j.x, s === 1 ? 34 : 26)) j.t = 1; } }
+    else { j.open += (0.4 - j.open) * 0.1; if(j.cool <= 0 && plNear(j.x, s === 1 ? 34 : 26)) (j.t = 1, plTell()); } }
 }
 function snappersDraw(o, s){
   const L = PL_LEAF[s];
@@ -66,7 +66,28 @@ function snappersDraw(o, s){
 
 // ── CREEPERS: the Garden's vines (lookbook-garden.js), a stage each; hunting, three at once ──
 function creepersInit(o, s){ o.v = (s === 3 ? [-18, 0, 18] : [0]).map(dx => ({x: o.x + dx, stage: Math.min(2, s), reach: 0, shiver: 0, cool: dx ? 20 + dx : 0})); }
-function creepersTick(o, s){ for(const v of o.v){ if(s === 0){ v.shiver += ((plNear(v.x, 46) ? 0.5 : 0) - v.shiver) * 0.05; v.reach = 0; } else gmVineTick(v); } }
+function creepersTick(o, s){
+  for(const v of o.v){ const was = v.reach;
+    if(s === 0){ v.shiver += ((plNear(v.x, 46) ? 0.5 : 0) - v.shiver) * 0.05; v.reach = 0; }
+    else if(s === 3){ plCreepGrab(o, v); }
+    else gmVineTick(v);
+    if(s > 0 && was < 0.15 && v.reach >= 0.15) plTell(); }
+}
+function plCreepGrab(o, v){                               // Hunting: it wraps his legs and drags him down, and he struggles free
+  if(v.cool > 0) v.cool--;
+  if(o.held && o.held.v === v){ o.held.t--; v.reach = 1; LF.slow = Math.min(LF.slow, 0.05);
+    if(o.held.t <= 0){ P.vy = -2.4; P.grnd = false; v.cool = 220; o.held = null; SND.sfx('drop'); } return; }
+  const near = Math.abs(plDx(v.x)) < 40 && P.y > PL_G - 60;
+  v.shiver += ((near ? 0.8 : 0) - v.shiver) * 0.1;
+  v.reach += ((near && v.cool <= 0 && !o.held ? 1 : 0) - v.reach) * (v.cool > 0 ? 0.06 : 0.1);
+  if(v.reach > 0.92 && v.cool <= 0 && !o.held){ o.held = {v, t: 80}; GM_STATE.flash = 10; SND.sfx('step'); }
+}
+function creepersFront(o, s){                             // the wrap, round his legs, over him
+  if(!o.held) return; const x = Math.round(P.x), y = Math.round(P.y + P.h), k = o.held.t;
+  for(let i = 0; i < 3; i++){ const yy = y - 3 - i * 3 + ((k >> 3) & 1 && i === 1 ? 1 : 0);
+    ctx.fillStyle = COL.wood[2]; ctx.fillRect(x - 1, yy, P.w + 2, 1); ctx.fillStyle = COL.wood[0]; ctx.fillRect(x + ((i * 4 + k) % P.w), yy - 1, 1, 1); }
+  ctx.fillStyle = COL.blue[0]; ctx.fillRect(x + P.w, y - 8, 2, 2);                // its tip: the planet's blue
+}
 function creepersDraw(o, s){ for(const v of o.v) gmVineDraw(v); }
 
 // ── PUFFERS: pods that swell, then burst ──
@@ -79,7 +100,7 @@ function puffersTick(o, s){
       if(p.t === dur){ p.swell = 0; p.t = 0; p.cool = s === 3 ? 400 : 150; p.cloud = s === 1 ? 50 : 110;
         const toward = plDx(p.x) >= 0 ? 1 : -1; p.cx = p.x + toward * (s === 1 ? 14 : 4); p.cr = s === 1 ? 8 : 24; SND.sfx('splash');
         if(s === 3){ const nx = o.p[i + P.dir]; if(nx && nx.cool <= 0 && nx.t === 0) nx.t = 1; } } }        // the next in the chain
-    else if(p.cool <= 0 && plNear(p.x, s === 3 ? 10 : 46) && (s !== 3 || i === (P.dir > 0 ? 0 : o.p.length - 1) || true)) p.t = 1; });
+    else if(p.cool <= 0 && plNear(p.x, s === 3 ? 10 : 46) && (s !== 3 || i === (P.dir > 0 ? 0 : o.p.length - 1) || true)) (p.t = 1, plTell()); });
 }
 function plCloudOn(){ for(const f of LF.fams) if(f.kind === 'puffers') for(const o of f.st) for(const p of o.p) if(p.cloud > 0 && o.s >= 2 && Math.abs(plDx(p.cx)) < p.cr) return true; return false; }
 function puffersDraw(o, s){
@@ -118,7 +139,7 @@ function bladesTick(o, s){
       b.lean += (want - b.lean) * (o.t >= 40 && s === 2 ? 0.6 : 0.15); }
     if(s === 2 && o.t === 42 && Math.abs(plDx(o.x)) < 30) plHit(o, o.x);
     if(o.t > 90){ o.t = 0; o.cool = 120; } }
-  else { for(const b of o.b) b.lean += (Math.sin(frame / 40 + b.x) * 0.6 - b.lean) * 0.1; if(o.cool <= 0 && plNear(o.x, 44)) o.t = 1; }
+  else { for(const b of o.b) b.lean += (Math.sin(frame / 40 + b.x) * 0.6 - b.lean) * 0.1; if(o.cool <= 0 && plNear(o.x, 44)) (o.t = 1, plTell()); }
 }
 function bladesDraw(o, s){
   const L = PL_LEAF[s];
@@ -137,7 +158,7 @@ function airborneTick(o, s){
       for(let i = 0; i < n; i++) plKey(o, (Math.random() - 0.5) * 0.6, s === 1 ? 0.5 : 0.2, s === 1 ? 0 : s === 2 ? 1 : 2);
       if(s === 1){ const short = (P.x + P.w / 2) - (plDx(o.x) >= 0 ? 16 : -16); for(const k of o.k) if(!k.landed && k.life === 0) k.tx = short + (Math.random() - 0.5) * 10; }
       o.t = 0; o.cool = s === 3 ? 360 : 180; } }
-  else if(o.cool <= 0 && plNear(o.x, s === 3 ? 70 : 54)) o.t = 1;
+  else if(o.cool <= 0 && plNear(o.x, s === 3 ? 70 : 54)) (o.t = 1, plTell());
   for(const k of o.k){ k.life++; if(k.landed){ continue; }
     k.a += k.home === 1 ? 0.5 : 0.25;
     if(k.tx !== undefined) k.vx += (k.tx - k.x) * 0.002;

@@ -51,6 +51,7 @@ MUSIC.stinger('winHorn', {inst: 'horn', notes: [[0, 1, 2, 0.7], [1, 5, 2, 0.75],
 MUSIC.stinger('hush', {inst: 'harp', notes: [[0, 1, 4, 0.5], [0.25, 5, 4, 0.42], [0.5, 8, 4, 0.36]], octave: -1, duck: 0.35});   // (a low open fifth, rolled: held breath)
 MUSIC.stinger('ripple', {inst: 'harp', notes: [[0, 1, 0.5, 0.6], [0.5, 3, 0.5, 0.6], [1, 5, 0.5, 0.65], [1.5, 8, 3, 0.7]], octave: 1});
 MUSIC.stinger('moon', {inst: 'flute', motif: 'moon', octave: 1, duck: 0.25});
+MUSIC.stinger('tell', {inst: 'cello', notes: [[0, 1, 1, 0.5]], octave: -1});   // (Planet life: one low note under every tell, the same across the planet)
 
 // ── writing helpers ──
 const SC = {
@@ -448,4 +449,4 @@ MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
 const PG_RUN = typeof PG_O === 'undefined' ? 0 : PG_O;   // (the original run starts this far in: the Lookbook comes first)
 PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'water'], [PG_RUN + 1220, 'view']];
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
-const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon']};
+const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell']};

@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Tells: each family keeps its own, and one shared low sound plays under every tell (a cello stinger, 'tell'); no shared look | Scott |
+| 2026-12-21 | Plants darken across the game to the planet's blue-black (kept); Creepers at Hunting wrap his legs and hold him, then he struggles free | Scott |
 | 2026-12-21 | Planet life: the four stages' pace through the areas kept; one Hunting move for each family, and only Crystals and Snappers block a path (moss now takes footholds; rocks no longer build walls; airborne keys no longer pile up ahead; trees lean over him and hide the way) | Scott |
 | 2026-12-21 | The glass redwoods stay real glass, flipped image and all; the stone giants stand apart from Rocks | Scott |
 | 2026-12-21 | Visual Dictionary, Panic: the fog wording (from his mouth, following his breathing, clearing steadily) accepted | Scott |
