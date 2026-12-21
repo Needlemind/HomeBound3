@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3466).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3468).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -112,6 +112,15 @@ The HOMEBOUND morals, game-by-game:
 
 ## 9. The Three Act Structure
 
+**Decided.** The road: several levels per area, on a geographically believable route.
+
+| Act | Barnes | Moon |
+| --- | --- | --- |
+| 1 (baby Moon) | The field; the lake in its valley; up the moving mountains (stone giants fighting), sheltering inside, and down. Act 1 ends at the glass river: the third runaway. | With Barnes. |
+| 2 (apart) | Slowly down the glass river, alone. | His own levels, down the river to the edge of the Frozen Sea. He ages fast. His last level ends with the reveal: Immortal, vast beneath the ice. |
+| 3 (together, then apart) | Reunion at the river's mouth, where it opens into the Ice Forest. Together through the forest, firing on all cylinders. At its far edge the confrontation: Moon is pulled away towards the sea. | Returns a teenager. Pulled away: his final temptation. |
+| Final level | Alone in the black Ice Forest; Jelly's vision; light. Moon finds him. The kite, from the Cliff out over the Frozen Sea, to Immortal. | Finds Barnes; the kite; chooses his father. |
+
 Beginning:
 
 Arriving on the nameless planet, there are hints from the earliest moment that there’s a battle going on here. The planet keeping Immortal down, Immortal trying her hardest to escape.
@@ -126,7 +135,7 @@ The journey. Barnes and Moon are on their own paths. Barnes is the main player c
 
 End:
 
-Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
+Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
 
 ## 10. Cautions
 
