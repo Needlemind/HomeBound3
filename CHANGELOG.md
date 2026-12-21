@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Glass redwoods refract as real glass: a ray traced through each column of the trunk; one stands in front of Barnes so he's seen in it; the Dictionary wording suggested | Scott asked; Claude built |
 | 2026-12-21 | Planet Life: the rest of the ladders built (Rocks, Trees, Roots, Fungi and moss, Crystals, Water weed), with every stone in every size and every kind of tree; the Lookbook's later spots and the original run moved along to make room | Claude, for Scott to react to |
 | 2026-12-21 | Planet Life: the plant ladders built (Turners, Snappers, Creepers, Puffers, Blades, Airborne, four stages each), first at the Playground's start | Claude, for Scott to react to |
 | 2026-12-21 | Visual Dictionary: Planet life, the plant families, Rocks, Trees, Roots, Fungi and moss, Crystals, Water weed and Tell added as Proposed | Claude, for Scott to decide |

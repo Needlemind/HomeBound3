@@ -138,21 +138,46 @@ function plConifer(x, H, L, lean = 0){
   for(let y = 8; y < H; y++){ const k = (y - 8) / (H - 8), w = Math.round((1 - k) * 12 * (0.75 + 0.25 * (((y - 8) % 9) / 9))), cx = Math.round(x + lean * k * k);
     for(let dx = -w; dx <= w; dx++){ ctx.fillStyle = L[dx < -w * 0.3 ? 2 : dx > w * 0.4 ? 0 : 1]; if(Math.abs(dx) < w || hash2(dx, y) < 0.5) ctx.fillRect(cx + dx, PL_G - 1 - y, 1, 1); } }
 }
-const PL_GL = document.createElement('canvas'), PL_GG = PL_GL.getContext('2d');   // a scratch copy of what's behind the glass
-function plRedwood(x, H, lean = 0, bw = 16){                       // the ice forest's obsidian redwood: black glass that bends what's behind it
-  const m = ctx.getTransform(), cv = ctx.canvas, span = Math.abs(lean) + bw + 8, x0 = x - span - 4, y0 = PL_G - H - 14;
-  const sx = Math.round(m.a * x0 + m.e), sy = Math.round(m.d * y0 + m.f), sw = Math.round(m.a * (span * 2 + 8)), shh = Math.round(m.d * (H + 14));
+// The ice forest's redwood: a trunk of smoky obsidian glass, refracting what's behind it as a real glass rod would.
+// The trunk is a vertical cylinder, so light bends across it and never up or down. Each column of it is a ray traced
+// through: in at the near face (Snell's law, n = 1.5), across the chord, and out at the far face, bent twice toward the
+// axis, then on to what stands behind. Near the middle, that shows the world behind it flipped and spread wide, as a
+// glass rod does. Toward the rims the rays graze, and the edges go dark. It is smoked by the depth of glass each ray
+// crosses, so it's darkest where it's thickest. It catches the sky's light in a sheen down its lit side but gives none.
+const PL_GL = document.createElement('canvas'), PL_GG = PL_GL.getContext('2d');   // a copy of what's behind it, taken first
+const PL_GLASS = {n: 1.5, depth: 3, band: 2, smoke: 0.018, tint: [14, 12, 26]};   // index; how far behind (in radii) the
+                                                                                    // world it shows stands; rows a step
+function plRay(u, R){                                     // where a ray through the rod at u (-1..1 across it) sees, from its axis
+  const th = Math.asin(u), tp = Math.asin(u / PL_GLASS.n), dev = 2 * (th - tp);
+  const exit = R * Math.sin(2 * tp - th), out = exit - Math.sign(u) * PL_GLASS.depth * R * Math.tan(Math.min(Math.abs(dev), 1.25));
+  return {x: out, len: 2 * R * Math.cos(tp)};             // (len: the glass it crossed)
+}
+function plRedwood(x, H, lean = 0, bw = 16){
+  const m = ctx.getTransform(), G = PL_GLASS, reach = bw * (G.depth + 1), x0 = Math.floor(x - Math.abs(lean) - reach), y0 = PL_G - H - 16;
+  const x1 = Math.ceil(x + Math.abs(lean) + reach);
+  const sx = Math.round(m.a * x0 + m.e), sy = Math.round(m.d * y0 + m.f), sw = Math.round(m.a * (x1 - x0)), shh = Math.round(m.d * (H + 16));
   if(PL_GL.width < sw || PL_GL.height < shh){ PL_GL.width = Math.max(PL_GL.width, sw); PL_GL.height = Math.max(PL_GL.height, shh); }
-  PL_GG.clearRect(0, 0, PL_GL.width, PL_GL.height); PL_GG.drawImage(cv, sx, sy, sw, shh, 0, 0, sw, shh);
-  const row = (wx, wy, w, bend) => { ctx.drawImage(PL_GL, Math.round((wx - x0 + bend) * m.a), Math.round((wy - y0) * m.d), Math.round(w * m.a), Math.round(m.d), wx, wy, w, 1); };
-  for(let y = 0; y < H; y++){ const k = y / H, wy = PL_G - 1 - y, w = Math.max(3, Math.round(bw * (1 - k * 0.8) + (y < 6 ? (6 - y) * bw / 8 : 0)));
-    const wx = Math.round(x - w / 2 + lean * k * k), bend = Math.round(Math.sin(y * 0.2 + frame * 0.02) * 2) + (w >> 1) - 1;
-    row(wx, wy, w, bend);                                                          // the glass: what's behind, displaced
-    ctx.fillStyle = 'rgba(6,6,14,0.62)'; ctx.fillRect(wx, wy, w, 1);
-    ctx.fillStyle = '#2a2e40'; ctx.fillRect(wx, wy, 1, 1); ctx.fillStyle = '#8a9ab8'; if(y % 17 < 12) ctx.fillRect(wx + 2, wy, 1, 1);   // its sheen: caught, not given
-    ctx.fillStyle = '#05050a'; ctx.fillRect(wx + w - 1, wy, 1, 1); }
-  for(let b = 0; b < 11; b++){ const k = 0.5 + b * 0.045, by = PL_G - 1 - Math.round(H * k), bx = Math.round(x + lean * k * k), side = b & 1 ? 1 : -1, len = 4 + (8 - b);   // glass boughs
-    plLine(bx, by, bx + side * len, by + 2, '#1a1c26'); ctx.fillStyle = '#a8b8d8'; ctx.fillRect(bx + side * len, by + 2, 1, 1); }
+  PL_GG.clearRect(0, 0, PL_GL.width, PL_GL.height); PL_GG.drawImage(ctx.canvas, sx, sy, sw, shh, 0, 0, sw, shh);
+  const [tr, tg, tb] = G.tint;
+  for(let y = 0; y < H; y += G.band){ const k = y / H, wy = PL_G - y - G.band;
+    const w = Math.max(3, Math.round(bw * (1 - k * 0.8) + (y < 6 ? (6 - y) * bw / 16 : 0))), R = w / 2, cx = x + lean * k * k, left = Math.round(cx - R);
+    for(let i = 0; i < w; i++){ const dx = left + i + 0.5 - cx, u = plClamp(dx / R, -0.995, 0.995);
+      const a = plRay(plClamp((dx - 0.5) / R, -0.995, 0.995), R), b = plRay(plClamp((dx + 0.5) / R, -0.995, 0.995), R), c = plRay(u, R);
+      const s0 = Math.min(a.x, b.x), s1 = Math.max(a.x, b.x) + 0.25;                   // the strip of the world this column shows
+      ctx.drawImage(PL_GL, (cx + s0 - x0) * m.a, (wy - y0) * m.d, Math.max(1, (s1 - s0) * m.a), G.band * m.d, left + i, wy, 1, G.band);
+      const smoke = 1 - Math.exp(-G.smoke * c.len), rim = Math.max(0, (Math.abs(u) - 0.8) / 0.2);   // the glass it crossed; grazing at the rims
+      ctx.fillStyle = `rgba(${tr},${tg},${tb},${Math.min(0.95, smoke + rim * rim * 0.85)})`; ctx.fillRect(left + i, wy, 1, G.band);
+      const sheen = Math.max(0, 1 - Math.abs(u + 0.5) * 6) * 0.65 + Math.max(0, 1 - Math.abs(u - 0.78) * 8) * 0.22;   // the sky, caught
+      if(sheen > 0.05){ ctx.fillStyle = `rgba(214,226,250,${sheen})`; ctx.fillRect(left + i, wy, 1, G.band); } } }
+  for(let b = 0; b < 11; b++){ const k = 0.5 + b * 0.045, by = PL_G - 1 - Math.round(H * k), bx = Math.round(x + lean * k * k), side = b & 1 ? 1 : -1, len = Math.round((4 + (10 - b)) * bw / 16);   // glass boughs
+    plLine(bx + side * 2, by, bx + side * len, by + 2, 'rgba(30,30,48,0.8)'); ctx.fillStyle = 'rgba(214,226,250,0.7)'; ctx.fillRect(bx + side * len, by + 2, 1, 1); }
+}
+function plIceWood(x0, w, seed){                          // the ice forest behind: far trunks and a cliff, something for the glass to bend
+  for(let i = 0; i < w; i += 7 + ((hash2(i, seed) * 9) | 0)){ const tw = 2 + ((hash2(seed, i) * 4) | 0), far = hash2(i * 3, seed) < 0.5;
+    ctx.fillStyle = far ? '#1c2a44' : '#2a3c5c'; ctx.fillRect(x0 + i, PL_G - 150, tw, 150);
+    ctx.fillStyle = far ? '#2a3a58' : '#4a6288'; ctx.fillRect(x0 + i, PL_G - 150, 1, 150); }
+  for(let i = 0; i < w; i++){ const h = 18 + Math.round(10 * Math.sin(i * 0.09 + seed) + 5 * Math.sin(i * 0.31 + seed * 2));   // the cliff, pale
+    ctx.fillStyle = '#6a8ab0'; ctx.fillRect(x0 + i, PL_G - h, 1, 1); ctx.fillStyle = '#3a5274'; ctx.fillRect(x0 + i, PL_G - h + 1, 1, h - 1); }
 }
 
 function treesInit(o, s){ o.t = 0; o.lean = 0; o.leaves = []; o.cool = 0; }
@@ -169,13 +194,14 @@ function treesTick(o, s){
   o.leaves = o.leaves.filter(l => l.y < PL_G - 1);
   if(s === 3) o.close = (o.close || 0) + ((plNear(o.x, 60) ? 1 : 0) - (o.close || 0)) * 0.03;   // they close ranks over him
 }
+function treesFront(o, s){ if(s === 3) plRedwood(o.x + 18, 126, -(o.close || 0) * 16, 18); }   // this one stands in front of him: he's seen through it
 function treesDraw(o, s){
   const L = PL_LEAF[s], tell = o.t > 0 && o.t < 30;
   if(s === 0){ plBush(o.x - 14, L, {lean: o.lean * 3}); plBroadleaf(o.x + 18, 32, L, o.lean * 3); }
   if(s === 1){ const go = o.t >= 30 && o.t < 90; plBush(o.x - 14, L, {lean: o.lean * 2, spread: go ? 1.6 : 1, shiver: tell || go}); plBroadleaf(o.x + 18, 32, L, o.lean * 2, tell ? plShake() : 0); }
   if(s === 2){ const k = o.t >= 30 && o.t < 70 ? Math.min(1, (o.t - 30) / 4) * (1 - Math.max(0, o.t - 50) / 20) : 0;
     plBush(o.x - 12, L, {h: 16, lean: o.lean * 3, shiver: tell, lash: k * 22}); plBush(o.x + 20, L, {h: 12, lean: o.lean * 3, shiver: tell}); }
-  if(s === 3){ const c = o.close || 0; plRedwood(o.x - 22, 120, c * 16); plRedwood(o.x + 22, 126, -c * 16); }
+  if(s === 3){ plIceWood(o.x - (PL_SW >> 1) + 1, PL_SW - 2, 7); plRedwood(o.x - 22, 120, (o.close || 0) * 16); }
   ctx.fillStyle = L[2]; for(const l of o.leaves) ctx.fillRect(Math.round(l.x), Math.round(l.y), 2, 1);
 }
 
@@ -188,7 +214,9 @@ function kindsDraw(f){ const lean = k => { const x = f.fx + 30 + k * PL_KW + 44;
   const cx = k => f.fx + 30 + k * PL_KW + 44;
   plBush(cx(0), PL_LEAF[0], {lean: lean(0)}); plSapling(cx(1), 18, PL_LEAF[1], lean(1));
   plBroadleaf(cx(2), 40, PL_LEAF[2], lean(2)); plConifer(cx(3), 58, PL_LEAF[3], lean(3));
-  if(cx(4) > camX - 30 && cx(4) < camX + VW + 30) plRedwood(cx(4), 140, lean(4), 24); }
+  plIceWood(f.fx + 30 + 4 * PL_KW, PL_KW - 2, 3); }
+function kindsFront(f){ const x = f.fx + 30 + 4 * PL_KW + 44;   // the glass redwood stands in front of him, so he's seen through it
+  if(x > camX - 60 && x < camX + VW + 60) plRedwood(x, 140, 0, 24); }
 
 // ── ROOTS: the planet's hands under the ground (never gold: gold roots are Immortal's) ──
 const PL_ROOT = ['#4a3020', '#2e1c10', '#160c06'], PL_THORN = '#a89880';
@@ -368,8 +396,8 @@ const PL_FAMS = [
   {kind: 'airborne', name: 'AIRBORNE', init: airborneInit, tick: airborneTick, draw: airborneDraw},
   {kind: 'rocks',    name: 'ROCKS',    init: rocksInit,    tick: rocksTick,    draw: rocksDraw},
   {kind: 'stones',   name: 'STONES: PEBBLE TO BOULDER', panel: true, w: 30 + 7 * PL_SPAN + 20, init: stonesInit, tick: stonesTick, draw: stonesDraw, back: stonesBack},
-  {kind: 'trees',    name: 'TREES',    init: treesInit,    tick: treesTick,    draw: treesDraw, sky: PL_G - 150},
-  {kind: 'kinds',    name: 'KINDS OF TREE', panel: true, w: 30 + PL_KINDS.length * PL_KW + 20, init: () => {}, tick: () => {}, draw: kindsDraw, back: kindsBack},
+  {kind: 'trees',    name: 'TREES',    init: treesInit,    tick: treesTick,    draw: treesDraw, front: treesFront, sky: PL_G - 150},
+  {kind: 'kinds',    name: 'KINDS OF TREE', panel: true, w: 30 + PL_KINDS.length * PL_KW + 20, init: () => {}, tick: () => {}, draw: kindsDraw, back: kindsBack, front: kindsFront},
   {kind: 'roots',    name: 'ROOTS',    init: rootsInit,    tick: rootsTick,    draw: rootsDraw},
   {kind: 'fungi',    name: 'FUNGI AND MOSS', init: fungiInit, tick: fungiTick, draw: fungiDraw},
   {kind: 'crystals', name: 'CRYSTALS', init: crystalsInit, tick: crystalsTick, draw: crystalsDraw},
@@ -399,5 +427,5 @@ for(const f of LF.fams) PG_SIGNS.push([f.fx + 14, f.name]);
   PG.play.drawWorld = function(){ world0.call(this); if(camX > LF_END + 20) return;
     for(const f of LF.fams){ if(!seen(f)) continue; if(f.panel){ f.back(f); f.draw(f); } else { plBack(f); for(const o of f.st) f.draw(o, o.s); } } };
   PG.play.drawWorldFront = function(){ if(front0) front0.call(this); if(camX > LF_END + 20) return;
-    for(const f of LF.fams) if(f.front && seen(f)) for(const o of f.st) f.front(o, o.s); };
+    for(const f of LF.fams) if(f.front && seen(f)){ if(f.panel) f.front(f); else for(const o of f.st) f.front(o, o.s); } };
 }
