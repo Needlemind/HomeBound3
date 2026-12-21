@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Character voices (instrumentation), consistent across the game even as the music changes: Barnes and Moon orchestral (Barnes piano, Moon flute); Immortal the psychedelic set; the Planet the natural set (wind, etc.). Jelly's voice open. New column in the bible's Character List. | Scott's |
 | 2026-12-21 | Bible Rule #1 reworded: "All Bible documentation changes are agreed with Scott before making amendments." The Still open line listing the four Proposed items removed (they stay Proposed where they sit). BIBLE.md now rebuilt from the doc's own Markdown export. | Scott's |
 | 2026-12-21 | Bible tidy-up: the planet as villain and no story text added to the Principles; section 3 ends on equality; quiet levels as the exception to escalation; section 9 marked Decided; the YOU ARE ALONE caution rewritten; Still open replaced with what's open now. Scott lets Claude edit the bible directly and edits it too; he is considering rewording Rule #1 to "All Bible documentation changes are agreed with Scott before making amendments". | Scott's |
 | 2026-12-21 | The road reconciled with act 3: act 1 ends at the glass river (third runaway); act 2 apart (Barnes down the river; Moon to the Frozen Sea, ending on the reveal); act 3 opens with the reunion at the river's mouth into the Ice Forest, together until Moon is pulled away; the final level's kite flies from the Cliff out over the Frozen Sea. Added to bible section 9. | Scott's |
