@@ -220,3 +220,11 @@ push him back forever: level design's job. Checkpoints: restart resumes at the n
 key areas; levels bigger now ("the tiled background thing" sorted).
 Raised: Immortal's helping roots must look unlike the planet's dark tendrils (her gold and warmth); her help could
 grow fainter as she weakens (a clue), never failing (Rule #3); the cap figure to tune in the Playground.
+
+## Interview: Gold Barnes (2026-12-21)
+
+Scott's answers: (1) he fears loss, not death: "100% right"; reckless with himself, careful only with Moon. (2) The
+gold is the link to the jellies, why Immortal can reach him, and why his own powers are gold. (3) His weakness:
+overcompensating.
+Raised: overcompensating for what? Proposed: for Jelly's absence, trying to be both parents, doing everything
+himself, which crowds Moon out of helping.
