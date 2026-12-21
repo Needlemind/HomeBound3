@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 5).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 6).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -53,7 +53,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 - **Moon slowed when hit alone (Decided).** **Proposed:** his colour dims until he recovers.
 - **Prodding (Decided).** Baby Moon prods a plant and it snaps. **Proposed:** the same snap, kept for every prod, so the player learns it once.
 
-**Open.** Barnes’s panic without words: shaking, sprinting, his helmet light flaring?
+**Decided.** Barnes’s panic, without words: his breath fogs the visor from the bottom up as it quickens, and clears when Moon is back. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s.
 
 *Playground: the Garden of Moods, one vine and one rock for each stage, set off by walking past.*
 
