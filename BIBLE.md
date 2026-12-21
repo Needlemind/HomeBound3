@@ -1,10 +1,10 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3472).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3480).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
-# Purpose
+# **Purpose**
 
 This is Scott’s document. It is the source of truth for all things relating to the sections below. If ever this Bible contradicts something that’s being worked on, check with Scott first. He reserves the right to change the content of the bible at any time, but the aim is to have no contradictions anywhere. The purpose of the bible is to keep everything consistent across the whole game.
 
@@ -18,7 +18,7 @@ Every item is **Decided** (by Scott), **Proposed**, or **Open**. History lives i
 
 The main components of this document are the sections below. These contain everything that needs to be standardised about the story. This is not relevant to the Engine of the game, or the Visual Dictionary of the game. Those entities will have their own documentation, kept outside of this one.
 
-*This document will only expand these sections (add new, remove existing, rename) when Scott changes it manually. THIS IS BIBLE RULE #1*
+*All Bible documentation changes are agreed with Scott before making amendments. THIS IS BIBLE RULE #1*
 
 ## 1. The Moral
 
@@ -40,15 +40,15 @@ The HOMEBOUND morals, game-by-game:
 
 - **A hit knocks Barnes back.** He never dies. The ways it plays out can vary, but it is always a knockback.
 - **Falls are put right inside the game,** never with a fade to black: Immortal helping him to help her, a root that lifts him back onto the high platform.
-- **Lost ground is capped.** He can't be pushed back forever; level design makes sure of it.
-- **Moon:** when they're together, he always comes back to Barnes. On his own, a hit slows him for a while.
+- **Lost ground is capped.** He can’t be pushed back forever; level design makes sure of it.
+- **Moon:** when they’re together, he always comes back to Barnes. On his own, a hit slows him for a while.
 - **No resets.** Nothing solved is undone.
 - **No air-loss levels.**
 - **Checkpoints** are where a restarted game resumes (the nearest one cleared), and where key areas can be play-tested without rerunning the whole level. They are never respawn points.
 
-**Proposed.** Immortal's helping roots look nothing like the planet's dark tendrils (her gold and warmth). As she weakens, her catches come slower and fainter, but never fail.
+**Proposed.** Immortal’s helping roots look nothing like the planet’s dark tendrils (her gold and warmth). As she weakens, her catches come slower and fainter, but never fail.
 
-**Decided.** “This is a consistent game world.” Across the many and varied levels within this game (hereafter **HB3**), there is a clear and consistent design philosophy. This is a singular, living, breathing world. It will be filled with sci-fi elements, fantastical situations, and drama - but it will have a feel that remains true, no matter how far we push our two main characters. THIS IS BIBLE RULE #4
+**Decided**. “This is a consistent game world.” Across the many and varied levels within this game (hereafter **HB3**), there is a clear and consistent design philosophy. This is a singular, living, breathing world. It will be filled with sci-fi elements, fantastical situations, and drama - but it will have a feel that remains true, no matter how far we push our two main characters. THIS IS BIBLE RULE #4
 
 **Decided.** “All new elements added to the game will be tested in the Playground first.” The Playground is a single level within the game, designed for testing and development only; all elements of the gaming world will be defined, designed, and delivered here first. From the basic building blocks, through distinct gaming mechanics, and even test versions of the Visual Dictionary. THIS IS BIBLE RULE #5
 
@@ -66,7 +66,7 @@ The HOMEBOUND morals, game-by-game:
 
 ## 3. The Protagonists
 
-**Decided.** Barnes and Moon. Moon is Jelly and Barnes’s son: the orange youngling who rode on the backpack at the end of HB2. He gets his own name and his own powers, and his own personality. Barnes, the spaceman, is also changed from HB2: his glass helmet is now gold, and as he progresses through the plot, he will gain a small collection of powers for himself.
+**Decided.** Barnes and Moon. Moon is Jelly and Barnes’s son: the orange youngling who rode on the backpack at the end of HB2. He gets his own name and his own powers, and his own personality. Barnes, the spaceman,  is also changed from HB2: his glass helmet is now gold, and as he progresses through the plot, he will gain a small collection of powers for himself.
 
 **Decided.** They start in the opposite place to where they end. Moon is the child, helpless, dependent on Barnes at the beginning. At the end Barnes is the father, helpless, and dependent on Moon; by the end of the final level they are equals. They carry each other.
 
@@ -97,22 +97,12 @@ The HOMEBOUND morals, game-by-game:
 ## 8. Character List
 
 | Name | Role | Details |
-|---|---|---|
-| Barnes | Protagonist | The main character for the whole game series, he has become linked with the ancient space jelly species. In this game he is going through the arc of father, learning to give his son the freedom he requires whilst also remaining responsible for him. **Decided.** Gold Barnes: **He fears loss, not death.** He has died and come back, so his own safety barely frightens him; losing Moon is all that does. Reckless with himself, careful only with Moon. **The gold is his link to the jellies.** It is why Immortal can reach him, and why the powers she gives him are gold. **His weakness: overcompensating, for Jelly's absence.** He tries to be both parents at once, and so does too much and shields too much, leaving Moon no room to help. |
-| Moon | Co-Protagonist | The small, orange coloured space-jelly, son of Jelly (star of HB2), who is compelled to visit this planet, enticed by Immortal, and suffers terrible things. |
+| --- | --- | --- |
+| Barnes | Protagonist | The main character for the whole game series, he has become linked with the ancient space jelly species. In this game he is going through the arc of father, learning to give his son the freedom he requires whilst also remaining responsible for him.<br>**Decided.** Gold Barnes:<br>• **He fears loss, not death.** He has died and come back, so his own safety barely frightens him; losing Moon is all that does. Reckless with himself, careful only with Moon.<br>• **The gold is his link to the jellies.** It is why Immortal can reach him, and why the powers she gives him are gold.<br>• **His weakness: overcompensating, for Jelly’s absence.** He tries to be both parents at once, and so does too much and shields too much, leaving Moon no room to help. |
+| Moon | Co-Protagonist | The small, orange coloured space-jelly, son of Jelly (star of HB2), who is compelled to visit this planet, enticed by Immortal, and suffers terrible things.<br>**Decided.** Moon’s arc: three stages, his ageing sped up by Immortal’s call.<br>• **Baby (act 1):** rides the backpack, pushes buttons, prods the native plants so they snap at him and Barnes. Can’t chute. Frustrated that he isn’t big or experienced enough to really help Barnes; hates being along for the ride. Runs away three times; the third time he doesn’t come back.<br>• **Child (act 2):** on his own path, with his own levels. Hops first, then climbs and glows. Skills unlike Jelly’s.<br>• **Teenager (act 3):** reunited with Barnes. Too big for the backpack (size is what breaks), so he follows Barnes and defends him, his own way. Flies, building to the kite.<br>**Proposed.** Prodding stops working because the plants learn. Moon chooses Barnes twice: in the frozen forest from need (Barnes is hurt, the call still pulling), and at the end freely (the call gone, no danger). |
 | Jelly | Vision (a comfort, not a confidant) | **Decided.** Moon’s mother, star of HB2. She appears twice as a vision, a ghost-visitor: to Moon in his first independent level, and to Barnes in his hour of need, when the final level opens entirely black and he is utterly alone. Nothing said between them; a brief scene with little for the player to do, the music selling the emotion. She floats there, a vision of love: a comfort, not a confidant. As Barnes comes round, light fills the gaps and she fades. The two visions look the same, or obviously meant to. New players see a jelly; returning players may see who she is. **Lore, never shown.** She stayed behind because it was her time to breed and ascend; she will become a Watcher. **Proposed.** Moon’s vision opens the same way as Barnes’s: black, then light filling in as she fades. |
 | Immortal | Victim (rescue the princess!) | Many hundreds of thousands of years old, crusty, slightly cantankerous but ultimately very grateful for being rescued. She has been trapped on this weird world for several millennia. Moon is the first jelly to respond (or even hear) her call for help. |
-| The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to give her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. **Decided.** It watches them all game: rocks twist to keep them in sight, plants turn as they pass. Its vines reach for them and pull back, as if scared, at first; they grow bolder; in the end the planet lets go. **Proposed.** The planet's dark tendrils and vines never look like Immortal's jelly tendrils: hers translucent, gold and glowing; the planet's dark, woody and thorned. |
-
-*Moon's row, continued (in the doc this sits inside Moon's Details cell):*
-
-**Decided.** Moon's arc: three stages, his ageing sped up by Immortal's call.
-
-- **Baby (act 1):** rides the backpack, pushes buttons, prods the native plants so they snap at him and Barnes. Can't chute. Frustrated that he isn't big or experienced enough to really help Barnes; hates being along for the ride. Runs away three times; the third time he doesn't come back.
-- **Child (act 2):** on his own path, with his own levels. Hops first, then climbs and glows. Skills unlike Jelly's.
-- **Teenager (act 3):** reunited with Barnes. Too big for the backpack (size is what breaks), so he follows Barnes and defends him, his own way. Flies, building to the kite.
-
-**Proposed.** Prodding stops working because the plants learn. Moon chooses Barnes twice: in the frozen forest from need (Barnes is hurt, the call still pulling), and at the end freely (the call gone, no danger).
+| The Planet | Environmental antagonist. | Not evil, just operating the way a good planet should, protect its ecosystem and ejecting foreign invaders. Immortal is the exception, the planet does not want to give her up. Why? Because Immortal, just by her very existence, spreads intelligence and sentience throughout the planet. There are no animals here, no creatures or critters, it’s all plants and rocks, snow, lakes, deserts. Now that they are able to think, they do not want to let that go. **Decided.** It watches them all game: rocks twist to keep them in sight, plants turn as they pass. Its vines reach for them and pull back, as if scared, at first; they grow bolder; in the end the planet lets go. **Proposed.** The planet’s dark tendrils and vines never look like Immortal’s jelly tendrils: hers translucent, gold and glowing; the planet’s dark, woody and thorned. |
 
 ## 9. The Three Act Structure
 
@@ -122,8 +112,8 @@ The HOMEBOUND morals, game-by-game:
 | --- | --- | --- |
 | 1 (baby Moon) | The field; the lake in its valley; up the moving mountains (stone giants fighting), sheltering inside, and down. Act 1 ends at the glass river: the third runaway. | With Barnes. |
 | 2 (apart) | Slowly down the glass river, alone. | His own levels, down the river to the edge of the Frozen Sea. He ages fast. His last level ends with the reveal: Immortal, vast beneath the ice. |
-| 3 (together, then apart) | Reunion at the river's mouth, where it opens into the Ice Forest. Together through the forest, firing on all cylinders. At its far edge the confrontation: Moon is pulled away towards the sea. | Returns a teenager. Pulled away: his final temptation. |
-| Final level | Alone in the black Ice Forest; Jelly's vision; light. Moon finds him. The kite, from the Cliff out over the Frozen Sea, to Immortal. | Finds Barnes; the kite; chooses his father. |
+| 3 (together, then apart) | Reunion at the river’s mouth, where it opens into the Ice Forest. Together through the forest, firing on all cylinders. At its far edge the confrontation: Moon is pulled away towards the sea. | Returns a teenager. Pulled away: his final temptation. |
+| Final level | Alone in the black Ice Forest; Jelly’s vision; light. Moon finds him. The kite, from the Cliff out over the Frozen Sea, to Immortal. | Finds Barnes; the kite; chooses his father. |
 
 Beginning:
 
@@ -139,7 +129,7 @@ Middle:
 
 End:
 
-**Decided.** Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
+**Decided.** Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player’s last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
 
 ## 10. Cautions
 
@@ -154,5 +144,3 @@ End:
 **Open.** The exact form of the planet’s last attack, between the Cliff and Immortal.
 
 **Open.** The cap on ground lost to one knockback or fall: a figure to tune in the Playground.
-
-**Open.** Four Proposed items await Scott: the plants learning (Moon’s row); Moon choosing Barnes twice, from need and then freely (Moon’s row); Moon’s vision opening like Barnes’s (Jelly’s row); Immortal’s roots unlike the planet’s tendrils, her catches fading as she weakens (under Rule #3, and the Planet’s row).
