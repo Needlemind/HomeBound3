@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Immortal escalates into view: a glow from the ground (only when she directly supports Barnes); then giant jelly tendrils in the background saving them (snaring a rogue plant, holding up a falling tree), seen by the player, not by Barnes; then the reveal, vast beneath the ice, unmoving. The planet watches: rocks twist, plants turn as they pass, constricting vines reach for them and pull back as if scared (early on). The Kestrel is grabbed by vines at the start and dragged underground; no way back until Immortal is freed, then the Kestrel is freed too. | Scott's |
 | 2026-12-21 | Barnes overcompensates for Jelly's absence, trying to be both parents. Gold Barnes added to his row in the bible's Character List. | Scott's |
 | 2026-12-21 | Gold Barnes: dying changed him; he no longer fears death, only loss (why the stake is separation). The gold is his link to the jellies, why Immortal can reach him, and why his powers are gold. His weakness: overcompensating. | Scott's |
 | 2026-12-20 | The rules of failure added to the bible under Rule #3. | Scott's, written in by Claude at his request |

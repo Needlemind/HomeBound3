@@ -242,3 +242,15 @@ Must understand, and how it's shown:
 
 May miss (layers for the attentive): the vision is Jelly; the planet as a child letting its parent go; the mirror of
 holding on; Barnes overcompensating for Jelly; the call speeding Moon's growth; Immortal's roots catching falls.
+
+Scott's answers on the gaps (2026-12-21): all three closed.
+1. Immortal, escalating: a glow from the ground (only when she directly supports Barnes); giant jelly tendrils in
+   the background as saviours (snaring a rogue plant, holding up a falling tree), seen by the player, not Barnes;
+   then the reveal, vast beneath the ice, unmoving.
+2. The planet watches: rocks twist unnaturally to keep them in sight; plants turn as they pass; constricting vines
+   reach and pull back as if slightly scared (early stages).
+3. The Kestrel: grabbed by vines at the start, wrapped, dragged underground. No way back until Immortal is freed;
+   then the Kestrel is freed too.
+Raised: Immortal's jelly tendrils against the planet's dark tendrils and vines must never be confused (Visual
+Dictionary); "saviours for Barnes and Jelly" read as "Barnes and Moon"; the vines' arc (scared, bold, letting go);
+the Kestrel's release to go into section 9's ending.
