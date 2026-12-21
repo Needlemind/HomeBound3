@@ -185,14 +185,14 @@ stays Immortal's. L in the Playground plays the sketch. A piece can say where it
 **The darkness** (`darkness`; Scott's, 2026-12-21: the last level of act 1). The planet's act 1 is the game's
 opening, cold but slightly cosy; this takes it and lets the darkness in. *dusk*: its bright notes cloud over one by one
 (A, E, D each go flat: F lydian into F minor) and its cycles keep turning, but the thought never comes (one lands a
-beat late). *quarrel*: Barnes's theme (cello, then horn, left) and Moon's (flute, right, quicker each time) argue over
+beat late). *quarrel*: Barnes's theme (cello, then piano, left) and Moon's (flute, right, quicker each time) argue over
 the planet's cycles and a quickening heartbeat on the timpani, the planet a little out of true under them. *gone*:
-Moon's theme breaks off after three notes; Barnes calls twice on the horn, the second further off, and nothing answers;
+Moon's theme breaks off after three notes; Barnes calls twice on the piano, the second further off, and nothing answers;
 the cycles stop one by one. *alone*: only wind, nearer now, until the game moves on. Still no B. N in the Playground.
 
 **Who plays whom** (Scott's, 2026-12-21). Each theme must be learned early, plainly, before it's varied. Barnes is the
-horn (the cello his shadow), in the left ear; Moon is the flute, in the right. They don't swap. The title introduces
-them: Barnes's theme whole on the horn, then Moon's answering on the flute: the duet the darkness turns into a quarrel.
+piano (the cello his shadow), in the left ear; Moon is the flute, in the right. They don't swap. The title introduces
+them: Barnes's theme whole on the piano, then Moon's answering on the flute: the duet the darkness turns into a quarrel.
 The game opens with both of them in a verdant field, no threat from the planet yet: their themes play there
 unhindered, Barnes a little hesitant, Moon rushing off (not far).
 

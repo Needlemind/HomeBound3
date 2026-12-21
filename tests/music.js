@@ -192,19 +192,19 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     const order = [...new Set(log.map(e => e.sec))], at56 = log.filter(e => e.sec === 'dusk' && e.beat === 56).map(e => e.inst);
     return { pk, order, noB: log.every(e => MUSIC.instruments[e.inst].synth === 'wind' || Math.round(e.m) % 12 !== 11),
       missed: ['harpL', 'glockC', 'bellsFar'].every(i => at56.includes(i)) && !at56.includes('iceStruck') && log.some(e => e.sec === 'dusk' && e.beat === 57 && e.inst === 'iceStruck'),
-      themes: ['cello', 'flute', 'horn'].every(i => log.some(e => e.sec === 'quarrel' && e.inst === i)),
+      themes: ['cello', 'flute', 'piano'].every(i => log.some(e => e.sec === 'quarrel' && e.inst === i)),
       aloneOnlyWind: log.filter(e => e.sec === 'alone').every(e => MUSIC.instruments[e.inst].synth === 'wind') };
   });
   check('darkness', Dk.order.join() === 'dusk,quarrel,gone,alone' && Dk.noB && Dk.missed && Dk.themes && Dk.aloneOnlyWind && Dk.pk < 1, Dk);
 
-  // ── the title introduces them: Barnes's theme whole on the horn (left) first, then Moon's on the flute (right) ──
+  // ── the title introduces them: Barnes's theme whole on the piano (left) first, then Moon's on the flute (right) ──
   const Ti = await p.evaluate(() => {
     const T = MUSIC.pieces.title.sections.open.tracks, first = i => Math.min(...T.filter(t => t.inst === i).flatMap(t => t.notes.map(n => n[0])));
-    const hornT = T.find(t => t.inst === 'horn'), fluteT = T.find(t => t.inst === 'flute');
-    return { hornFirst: first('horn'), fluteFirst: first('flute'), barnesWhole: hornT.notes.length === MUSIC.theme('barnes').length,
-      moonWhole: fluteT.notes.length === MUSIC.theme('moon').length, hornPan: hornT.pan, flutePan: fluteT.pan, piano: T.some(t => t.inst === 'piano') };
+    const pianoT = T.find(t => t.inst === 'piano'), fluteT = T.find(t => t.inst === 'flute');
+    return { pianoFirst: first('piano'), fluteFirst: first('flute'), barnesWhole: pianoT.notes.length === MUSIC.theme('barnes').length,
+      moonWhole: fluteT.notes.length === MUSIC.theme('moon').length, pianoPan: pianoT.pan, flutePan: fluteT.pan, horn: T.some(t => t.inst === 'horn') };
   });
-  check('titleIntroduces', Ti.hornFirst < Ti.fluteFirst && Ti.barnesWhole && Ti.moonWhole && Ti.hornPan < 0 && Ti.flutePan > 0 && !Ti.piano, Ti);
+  check('titleIntroduces', Ti.pianoFirst < Ti.fluteFirst && Ti.barnesWhole && Ti.moonWhole && Ti.pianoPan < 0 && Ti.flutePan > 0 && !Ti.horn, Ti);
 
   console.log(JSON.stringify(errs));
   await b.close();

@@ -346,7 +346,7 @@ MUSIC.piece('planet', {bpm: 168, beats: 4, key: 65, mode: 'lydian', start: 'act1
 // The planet's cosy cold goes wrong from inside. Its bright notes cloud over one by one (A to Ab, E to Eb, D to Db:
 // F lydian becomes F minor), and its cycles keep turning, but the thought never comes: they nearly land together and
 // one lands a beat late. Barnes's and Moon's themes argue over it, talking across each other, Moon's quicker and
-// higher. Then Moon's breaks off mid-phrase; Barnes calls, twice, and nothing answers; the cycles stop one by one.
+// higher. Then Moon's breaks off mid-phrase; Barnes calls, twice, on the piano, and nothing answers; the cycles stop one by one.
 // Then only wind, as he finds he's alone. Still no B: Immortal isn't known yet. The planet's slight drift under the
 // argument is its own palette, its unease. Sections: dusk, quarrel, gone, alone (loops: the wind until the game moves on).
 const DK_FLAT = [[16, 81, 80], [16, 69, 68], [28, 88, 87], [28, 76, 75], [40, 86, 85], [40, 74, 73]];   // [from, note, clouded]
@@ -365,16 +365,16 @@ MUSIC.piece('darkness', {bpm: 168, beats: 4, key: 65, mode: 'minor', start: 'dus
     {inst: 'drops', notes: PL_DROPS.filter(n => n[0] < 30).map(n => [n[0], n[1] === 93 ? 92 : n[1] === 100 ? 99 : n[1] === 98 ? 97 : n[1], n[2], n[3]])},
   ]},
   quarrel: {bars: 16, next: 'gone', drift: 0.12, driftOver: 'section', tracks: [   // (the themes argue; the planet uneasy under them)
-    {inst: 'wind', notes: [[0, 77, 64, 0.55]]},
-    {inst: 'wind2', notes: [[16, 80, 40, 0.35]]},
-    {inst: 'stringsLow', notes: [[0, 53, 32, 0.4], [0, 56, 32, 0.35], [32, 49, 32, 0.4], [32, 56, 32, 0.4]]},   // (F minor, then Db under it)
-    ...DK_CYC(0, 64, 2, 1, () => 0.4).map(t => ({...t, notes: dkCloud(t.notes, 64)})),
-    {inst: 'cello', pan: -0.45, notes: dkTheme('barnes', {key: 53, at: 0})},                         // Barnes, low, left
-    {inst: 'flute', pan: 0.5, notes: dkTheme('moon', {key: 77, at: 16})},                            // Moon, across him, right
-    {inst: 'horn', pan: -0.35, notes: dkTheme('barnes', {key: 53, at: 32}).map(n => [n[0], n[1], n[2], 0.85])},   // Barnes again, firmer
+    {inst: 'wind', notes: [[0, 77, 64, 0.4]]},
+    {inst: 'wind2', notes: [[16, 80, 40, 0.25]]},
+    {inst: 'stringsLow', notes: [[0, 53, 32, 0.28], [0, 56, 32, 0.25], [32, 49, 32, 0.28], [32, 56, 32, 0.28]]},   // (F minor, then Db under it)
+    ...DK_CYC(0, 64, 2, 1, () => 0.26).map(t => ({...t, notes: dkCloud(t.notes, 64)})),
+    {inst: 'cello', pan: -0.45, notes: dkTheme('barnes', {key: 53, at: 0}).map(n => [n[0], n[1], n[2], 0.65])},                         // Barnes, low, left
+    {inst: 'flute', pan: 0.5, notes: dkTheme('moon', {key: 77, at: 16}).map(n => [n[0], n[1], n[2], 1.05])},                            // Moon, across him, right
+    {inst: 'piano', pan: -0.4, notes: dkTheme('barnes', {key: 53, at: 32}).map(n => [n[0], n[1], n[2], 0.9])},   // Barnes again, firmer
     {inst: 'flute', pan: 0.5, notes: dkTheme('moon', {key: 77, speed: 1.5, at: 40}).map(n => [n[0], n[1], n[2], 0.9])},   // Moon, higher, quicker
     {inst: 'flute', pan: 0.4, notes: dkTheme('moon', {key: 77, speed: 1.5, at: 50}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.95])},   // (and again, cut short)
-    {inst: 'timpani', notes: [0, 8, 16, 24, 32, 36, 40, 44, 48, 50, 52, 54, 56, 58, 60, 62].map((b, i) => [b, 41, 1, 0.3 + i * 0.03])},   // (a heartbeat, quickening)
+    {inst: 'timpani', notes: [0, 8, 16, 24, 32, 36, 40, 44, 48, 50, 52, 54, 56, 58, 60, 62].map((b, i) => [b, 41, 1, 0.22 + i * 0.025])},   // (a heartbeat, quickening)
     {inst: 'roll', notes: [[56, 41, 8, 0.6]]},
   ]},
   gone: {bars: 12, next: 'alone', drift: 0, driftOver: 4, sting: 0.3, tracks: [   // (Moon's theme breaks off; Barnes calls; no answer)
@@ -383,8 +383,8 @@ MUSIC.piece('darkness', {bpm: 168, beats: 4, key: 65, mode: 'minor', start: 'dus
     {inst: 'flute', pan: 0.6, notes: dkTheme('moon', {key: 77, at: 0}).slice(0, 3).map((n, i) => [n[0], n[1], i === 2 ? 1.2 : n[2], 0.8])},   // (and he's gone)
     ...DK_CYC(0, 48, 2, 1, () => 0.35).map(t => ({...t, notes: dkCloud(t.notes, 64).filter(n => n[0] < DK_GONE[t.inst])})),
     {inst: 'stringsLow', notes: [[0, 53, 30, 0.35], [0, 56, 30, 0.3]]},
-    {inst: 'horn', pan: -0.3, notes: dkTheme('barnes', {key: 53, at: 12}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.75])},   // Barnes calls
-    {inst: 'horn', pan: -0.5, notes: dkTheme('barnes', {key: 53, at: 28}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.45])},   // again, further off
+    {inst: 'piano', pan: -0.35, notes: dkTheme('barnes', {key: 53, octave: 1, at: 12}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.7])},   // Barnes calls
+    {inst: 'piano', pan: -0.55, notes: dkTheme('barnes', {key: 53, octave: 1, at: 28}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.4])},   // again, further off
     {inst: 'sing', notes: [[40, 72, 1, 0.25]]},                                                  // (the ice, far away, and nothing else)
   ]},
   alone: {bars: 8, sting: 0.2, tracks: [   // only the wind
@@ -393,21 +393,21 @@ MUSIC.piece('darkness', {bpm: 168, beats: 4, key: 65, mode: 'minor', start: 'dus
   ]},
 }});
 
-// the title (Scott's, 2026-12-21): the two of them, introduced. Barnes's theme whole on the horn, left; Moon's answering
+// the title (Scott's, 2026-12-21): the two of them, introduced. Barnes's theme whole on the piano, left; Moon's answering
 // on the flute, right: a call and a reply, warm, in D major, nothing in the way. This is the duet the darkness turns
 // into a quarrel, so the player has to learn it here: each theme plain, on its own instrument, in its own ear.
-// (Barnes: horn, the cello his shadow, left. Moon: flute, right. They don't swap.)
+// (Barnes: piano, the cello his shadow, left. Moon: flute, right. They don't swap.)
 const TI_SP = 7 / 4;                                         // (the themes' eighths at a bar of 4 beats each 7)
 const TI_CH = ['D', 'Bm', 'D', 'G', 'Bm', 'A', 'D', 'A', 'D', 'D', 'A', 'D'];   // a bar each
 MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
   open: {bars: 12, tracks: [
-    {inst: 'strings', notes: TI_CH.flatMap((c, b) => SC.V[c].map(m => [b * 4, m - 12, 4, b < 2 || b > 9 ? 0.5 : 0.4]))},
-    {inst: 'cello', notes: TI_CH.map((c, b) => [b * 4, SC.root[c] + 12, 4, 0.45])},
+    {inst: 'strings', notes: TI_CH.flatMap((c, b) => SC.V[c].map(m => [b * 4, m - 12, 4, b < 2 || b > 10 ? 0.5 : 0.26]))},   // (under the themes, back)
+    {inst: 'cello', notes: TI_CH.map((c, b) => [b * 4, SC.root[c] + 12, 4, b < 2 || b > 10 ? 0.45 : 0.32])},
     {inst: 'bells', notes: [[0, 74, 4, 0.6], [4, 71, 4, 0.5], [40, 74, 4, 0.55], [44, 69, 4, 0.45]]},
-    {inst: 'horn', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 8, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.75])},   // Barnes, whole
-    {inst: 'flute', pan: 0.45, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 24, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.75])},   // Moon answers
+    {inst: 'piano', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 8, speed: TI_SP}).map(n => [n[0], n[1], n[2], 1.1])},   // Barnes, whole
+    {inst: 'flute', pan: 0.45, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 24, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.9])},   // Moon answers
     {inst: 'harp', pan: 0.55, notes: [[24, 'D'], [28, 'A']].flatMap(([at, c]) => SC[c].map((m, k) => [at + k * 0.5, m + 12, 1.5, 0.35]))},   // (light under him)
-    {inst: 'horn', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 32, speed: TI_SP}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.55])},   // Barnes again, softer: his first phrase
+    {inst: 'piano', pan: -0.4, notes: MUSIC.theme('barnes', {key: 62, at: 32, speed: TI_SP}).slice(0, 4).map(n => [n[0], n[1], n[2], 0.8])},   // Barnes again, softer: his first phrase
     {inst: 'flute', pan: 0.45, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 36, speed: TI_SP}).map(n => [n[0], n[1], n[2], 0.6])},   // and Moon, with him this time
     {inst: 'voicesOo', notes: [[40, 62, 8, 0.35], [40, 66, 8, 0.3]]},
   ]},
