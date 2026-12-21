@@ -183,6 +183,20 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
   });
   check('planetKey', K3.want === 'planet' && K3.sec === 'act1' && !K3.pending && K3.back === 'playgroundSynth', K3);   // (L: in and out; the zones leave it be)
 
+  // ── the darkness (act 1's last level): clouds over, the thought missed (one cycle a beat late), the themes argue,
+  // then only wind; no B (Immortal isn't known yet) ──
+  const Dk = await p.evaluate(async () => {
+    MUSIC.state.log = []; const buf = await MUSIC.render(76, [[0, () => MUSIC.play('darkness', { at: 'now' })]]);
+    const log = MUSIC.state.log.filter(e => e.inst && e.piece === 'darkness'); MUSIC.state.log = null;
+    const L = buf.getChannelData(0), R = buf.getChannelData(1); let pk = 0; for (let i = 0; i < L.length; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+    const order = [...new Set(log.map(e => e.sec))], at56 = log.filter(e => e.sec === 'dusk' && e.beat === 56).map(e => e.inst);
+    return { pk, order, noB: log.every(e => MUSIC.instruments[e.inst].synth === 'wind' || Math.round(e.m) % 12 !== 11),
+      missed: ['harpL', 'glockC', 'bellsFar'].every(i => at56.includes(i)) && !at56.includes('iceStruck') && log.some(e => e.sec === 'dusk' && e.beat === 57 && e.inst === 'iceStruck'),
+      themes: ['cello', 'flute', 'horn'].every(i => log.some(e => e.sec === 'quarrel' && e.inst === i)),
+      aloneOnlyWind: log.filter(e => e.sec === 'alone').every(e => MUSIC.instruments[e.inst].synth === 'wind') };
+  });
+  check('darkness', Dk.order.join() === 'dusk,quarrel,gone,alone' && Dk.noB && Dk.missed && Dk.themes && Dk.aloneOnlyWind && Dk.pk < 1, Dk);
+
   console.log(JSON.stringify(errs));
   await b.close();
 })();

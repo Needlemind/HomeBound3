@@ -182,6 +182,14 @@ whole, resolved on F). The psychedelic palette belongs to the planet (its senses
 stays Immortal's. L in the Playground plays the sketch. A piece can say where its cycles land together (see
 `plCycle` in `game/score.js`).
 
+**The darkness** (`darkness`; Scott's, 2026-12-21: the last level of act 1). The planet's act 1 is the game's
+opening, cold but slightly cosy; this takes it and lets the darkness in. *dusk*: its bright notes cloud over one by one
+(A, E, D each go flat: F lydian into F minor) and its cycles keep turning, but the thought never comes (one lands a
+beat late). *quarrel*: Barnes's theme (cello, then horn, left) and Moon's (flute, right, quicker each time) argue over
+the planet's cycles and a quickening heartbeat on the timpani, the planet a little out of true under them. *gone*:
+Moon's theme breaks off after three notes; Barnes calls twice on the horn, the second further off, and nothing answers;
+the cycles stop one by one. *alone*: only wind, nearer now, until the game moves on. Still no B. N in the Playground.
+
 **Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
 Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but
 they ask to be credited, and the game's credits should name them.
