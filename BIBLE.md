@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3491).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3492).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # **Purpose**
@@ -45,6 +45,8 @@ The HOMEBOUND morals, game-by-game:
 - **No resets.** Nothing solved is undone.
 - **No air-loss levels.**
 - **Checkpoints** are where a restarted game resumes (the nearest one cleared), and where key areas can be play-tested without rerunning the whole level. They are never respawn points.
+
+**Decided.** One knockback costs at most 48 pixels and never pushes him off his ledge. Nothing can hit him again for 1.5 seconds. Ground he has earned stays earned.
 
 **Proposed.** Immortal’s helping roots look nothing like the planet’s dark tendrils (her gold and warmth). As she weakens, her catches come slower and fainter, but never fail.
 
@@ -137,6 +139,8 @@ End:
 
 **Decided.** Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player’s last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
 
+**Decided.** The planet’s last attack is to hold on. Over Immortal, dark tendrils rise through the frozen waves and grab the tether and Barnes. Pulling against them fails. Only by letting out the line does Moon climb clear, and the planet sees a father let go. If Barnes is knocked loose, Moon catches him.
+
 ## 10. Cautions
 
 **Decided.**
@@ -144,9 +148,3 @@ End:
 - Moon is never a burden the player resents. No escort mission: he is loved, not managed, and there are light notes throughout.
 - Loneliness is shown, never told: no YOU ARE ALONE, no story text on screen.
 - Closed for good: all of HOMEBOUND 2’s loose threads (whose wreck, the makers, the sonar ping, the octopuses).
-
-## 11. Still open
-
-**Decided.** The planet’s last attack is to hold on. Over Immortal, dark tendrils rise through the frozen waves and grab the tether and Barnes. Pulling against them fails. Only by letting out the line does Moon climb clear, and the planet sees a father let go. If Barnes is knocked loose, Moon catches him.
-
-**Decided.** One knockback costs at most 48 pixels and never pushes him off his ledge. Nothing can hit him again for 1.5 seconds. Ground he has earned stays earned.

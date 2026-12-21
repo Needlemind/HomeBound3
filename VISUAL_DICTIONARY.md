@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 832).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 833).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -272,7 +272,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Planet life** *(noun)*. Everything that lives on the planet: plants, rocks, trees and the rest. No animals.
 
-**Decided.** The planet learns, so every family climbs the same four stages across the game. **Watching**: it notices him; it turns, twists and stirs, and does no harm. **Warning**: it shows what it could do; it twitches, reaches and stops short. **Striking**: it acts; it grabs, snaps and shoves, with the planet’s blue on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and takes the way from him, each family in its own way: only Crystals and Snappers block a path. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning. Decided: the planet learns family by family, not area by area. Each family is harmless when he first meets it, and strikes at a later meeting; the gap between the two varies, so it never becomes predictable. Its tell shows at the first meeting too, when nothing comes of it. The Blades are the first to strike, in the field’s second level, in grass he walked through unhurt in the first. Hunting waits for areas 6 and 7. Decided: one Hunting move for each family. Plants darken across the game, from green in the field to the planet’s blue-black in the ice forest: they go over to the planet as the game goes on (Decided).
+**Decided.** The planet learns, so every family climbs the same four stages across the game. **Watching**: it notices him; it turns, twists and stirs, and does no harm. **Warning**: it shows what it could do; it twitches, reaches and stops short. **Striking**: it acts; it grabs, snaps and shoves, with the planet’s blue on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and takes the way from him, each family in its own way: only Crystals and Snappers block a path. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning. Decided: the planet learns family by family, not area by area. Each family is harmless when he first meets it, and strikes at a later meeting; the gap between the two varies, so it never becomes predictable. Its tell shows at the first meeting too, when nothing comes of it. The Blades are the first to strike, in the field’s second level, in grass he walked through unhurt in the first. The Creepers are the one exception, an immediate danger: they take the Kestrel in the first level, then act scared of Barnes until they strike him. Hunting waits for areas 6 and 7. Decided: one Hunting move for each family. Plants darken across the game, from green in the field to the planet’s blue-black in the ice forest: they go over to the planet as the game goes on (Decided).
 
 **Decided.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
 
