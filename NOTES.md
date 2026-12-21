@@ -288,3 +288,10 @@ Bible at doc rev 3490. Carried into phase 2 (Visual Dictionary and Playground):
   crystal, rock arches), the Cliff. Mundane at first, twisting more as the game goes.
 - No in-world writing; level cards, the hint arrow and menus stay.
 - Open: the planet's last attack; the cap on lost ground; four Proposed items.
+
+## Phase 2: started 2026-12-21
+
+- Visual Dictionary doc: https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE (slug fd72c2b2-4b0c-4608-95b5-9d0f37bf57b5). Repo copy VISUAL_DICTIONARY.md, synced the same way as BIBLE.md.
+- Basics drafted (rev 3): the look in one line; scale; the three colour families; the planet's living language; the areas; the screen around the game. Every entry names a Playground spot.
+- Open, for Scott: screen size (320×200 or 384×216); Moon's orange vs Immortal's gold; Moon's act 2 glow; Barnes's panic; level cards.
+- Engine: Scott says the HB2 engine was optimised in another chat. Nothing like that is on any pushed HB2 branch (main ends at v1.0.2 and the play log, 2026-12-20). Waiting on Scott for where it lives before copying it into HB3's own engine/.

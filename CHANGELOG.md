@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | **Phase 2 begun.** The Visual Dictionary created as Scott's second Claude Doc (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE), its basics drafted, all Proposed or Open. Repo copy: VISUAL_DICTIONARY.md. | Claude's draft, for Scott |
 | 2026-12-21 | **Phase 1 (Story) signed off.** The bible at doc rev 3490 is the story of record. Phase 2 (the Visual Dictionary and the Playground) may begin. | Scott's |
 | 2026-12-21 | Jelly's voice: her HB2 tune (orchestral, strings). The two sets named, to stop drift: Immortal's psychedelic set (analogue synths, theremin, reversed and stretched sounds, glassy pads); the planet's natural set (wind, stone and wood percussion, creaking, ice cracking, glass chimes; no birdsong). Three families noted. The ending, heard: piano and flute together at the kite; the natural set calms; the psychedelic set swells, then falls away as Moon chooses Barnes, leaving piano and flute. | Scott's |
 | 2026-12-21 | Character voices (instrumentation), consistent across the game even as the music changes: Barnes and Moon orchestral (Barnes piano, Moon flute); Immortal the psychedelic set; the Planet the natural set (wind, etc.). Jelly's voice open. New column in the bible's Character List. | Scott's |

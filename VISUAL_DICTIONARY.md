@@ -1,0 +1,82 @@
+# HOMEBOUND 3: the Visual Dictionary
+
+> A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 3).
+> Don't edit this file; edit the doc, then copy it here. Copied word for word.
+
+## How this works
+
+This is Scott’s document: the look of HB3, in words, so it never drifts (Bible Rule #6). The bible says what happens; this says how it looks. Every item is **Decided** (by Scott), **Proposed**, or **Open**, as in the bible.
+
+**Proposed.** Every entry has a spot in the Playground (Bible Rule #5), named beside it, where Scott can see it on screen. Words change here first, then the Playground follows; anything that looks wrong on screen comes back here to be reworded. A copy lives in the repository as VISUAL\_DICTIONARY.md.
+
+## The look in one line
+
+**Proposed.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7). *Playground: the entrance, where one crisp rock sits beside one soft gold glow.*
+
+**Open.** The screen. HB2 draws at 320×200 (16:10) and scales it up three times. Phones and laptops are wider than that. I recommend 384×216 (16:9): the same pixel size, a little more world on each side, and no black bars on a phone. The alternative is to keep 320×200 so HB2 and HB3 match.
+
+## Scale
+
+**Proposed.** Barnes stays HB2’s size: 22 pixels tall, 10 wide. He is the ruler everything else is measured against.
+
+**Proposed.** Moon’s three sizes, set against Barnes:
+
+- **Baby (act 1):** about a third of his height, small enough to ride the backpack.
+- **Child (act 2):** about half his height, big enough to carry a level alone.
+- **Teenager (act 3):** close to his height. Too big for the backpack, and you see why at a glance.
+
+**Proposed.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit.
+
+*Playground: the Scale Line, the four of them standing side by side on flat ground.*
+
+## Colour: the three families
+
+**Proposed.** Three families, never mixed, so a player can tell friend from enemy by colour alone:
+
+- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon orange; Jelly as she was in HB2.
+- **Immortal: gold.** Translucent, glowing and warm. Gold belongs to her and to whatever she gives: Barnes’s helmet, his wings, his sword, his boots. Nothing else in the world is gold.
+- **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue.
+
+**Open.** Moon’s orange sits close to Immortal’s gold. As she pulls on him, that closeness could be the point (he is drifting towards her) or a muddle. I recommend a deeper, redder orange for Moon, so gold stays hers alone. What colour is Moon’s glow in act 2?
+
+*Playground: the Colour Wall, one swatch row per family, with each character standing in front of the other families’ colours.*
+
+## The planet’s living language
+
+Everything is alive (Bible Rule #8), so the planet acts through movement, never words.
+
+- **Watching (Decided in the bible).** Rocks twist to keep Barnes and Moon in sight. Plants turn as they pass. **Proposed:** slow and small at first, easy to miss on a first play.
+- **Reaching (Decided).** Vines reach and pull back, as if scared, then grow bolder. **Proposed:** three stages of the same vine: a twitch, a reach that stops short, then a grab.
+- **Knockback (Decided).** The planet expels; it doesn’t kill. **Proposed:** a vine or rock shoves him back, with a flash of the planet’s blue on the hit.
+- **Falls (Decided).** Immortal’s gold root catches him and puts him back, with no fade to black. **Proposed:** gold rises from below, so the rescue reads as hers, never the planet’s.
+- **Moon slowed when hit alone (Decided).** **Proposed:** his colour dims until he recovers.
+- **Prodding (Decided).** Baby Moon prods a plant and it snaps. **Proposed:** the same snap, kept for every prod, so the player learns it once.
+
+**Open.** Barnes’s panic without words: shaking, sprinting, his helmet light flaring?
+
+*Playground: the Garden of Moods, one vine and one rock for each stage, set off by walking past.*
+
+## The areas, from mundane to twisted
+
+**Proposed.** The road begins almost ordinary and twists further with every area, so a player always feels deeper in. Each line below is a first sketch.
+
+1. **The verdant field.** Almost Earth. Green, bright and calm; the only strangeness is the plants that turn.
+2. **The lake.** Still water and reflections; something under the surface.
+3. **The moving mountains.** Stone giants fighting: the land itself moves, slow and huge.
+4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in.
+5. **The glass river.** A desert of glass, light splitting into colours: where the road splits.
+6. **The Frozen Sea (Moon).** Wide, flat and empty. Where the kite flies.
+7. **The Ice Forest and the Cliff (Barnes).** Obsidian redwoods, crystal forms and rock arches. Creepy. The most twisted place in the game.
+
+*Playground: the Area Strip, a short run of ground and background for each area, side by side, so drift between them shows.*
+
+## The screen around the game
+
+**Decided in the bible.** No writing inside the world. The level cards, the hint arrow and the menus stay.
+
+**Proposed.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. No gold (that’s Immortal’s) and no cold blue (that’s the planet’s).
+
+**Open.** Do the level cards show the area’s name, a picture, or both?
+
+*Playground: the Frame Room, with a level card, the hint arrow and the pause menu, all shown over one area’s background.*
