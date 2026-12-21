@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The Glow Bench and the Colour Wall built in the Playground's Lookbook. Glow is now one engine function (engine/glow.js) with the four settings. | Scott's go-ahead; Claude's build |
+| 2026-12-21 | Visual Dictionary: every Proposed now Decided, with Scott's additions (the areas described; the family as precious metals, Jelly teal; the planet's blue deepening to inky blue-black; Immortal gold and white, highly detailed; pulse 0 to 1; knockback flash; level card letters and hint arrow in Immortal's colours; the Frame in Barnes's silver and bronze; god-rays). Doc rev 778. | Scott's |
 | 2026-12-21 | The Visual Dictionary is all dictionary, A to Z: a place for Scott and Claude to look up how the visuals work, kept consistent across the game, and a working practice for future games. Every section folded into entries, words and decisions unchanged. Glow: the settings table and "the planet never glows" Decided; pulse added as the fourth setting. Visual Dictionary rev 10. | Scott's |
 | 2026-12-21 | The Visual Dictionary becomes a real dictionary, A to Z. First entry, **Glow**: everything glows one way (added light), with three settings: size, colour, intensity. Settings per glow Proposed; pulse Open. Visual Dictionary rev 9. | Scott's; the table Claude's draft |
 | 2026-12-21 | Immortal is light, never paint: her gold is added to what's behind her, so it stays gold; painted see-through over the planet's blue it goes olive (seen on the Scale Line). Visual Dictionary rev 8. | Scott's |
