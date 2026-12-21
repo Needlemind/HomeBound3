@@ -41,3 +41,4 @@ MEASURING.md.
 | 2026-12-21 | Story kickoff | 12:30–15:12 | 167 | art | Phase 2, the Visual Dictionary: the screen stays 320x200, Moon's blood orange, Immortal's gold and glow, the Colour Wall, the Lookbook, the Frame, Barnes's gold glass helmet, his panic, Planet Life (session still running) |
 | 2026-12-21 | Act 1 planet music | 08:51–09:37, 10:13–10:35, 11:21–11:46, 12:50–13:13, 14:01–14:32 | 173 | music | The planet's act 1 and the darkness; the title as Barnes and Moon's duet; Barnes on the piano; the Playground pieces rebuilt to the themes; the acoustic guitars by hand; merged to main |
 | 2026-12-21 | Measuring | 15:10–15:20 | 15 | measuring | Scott's hour moved to music; the sessions since yesterday evening measured and logged |
+| 2026-12-21 | Scott | - | 30 | art | Scott's own time outside sessions: the Visual Dictionary doc, mostly, by Claude's reading (his estimate: 30 minutes) |
