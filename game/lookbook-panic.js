@@ -29,7 +29,10 @@ function pnTick(){
   S.panic = gone ? Math.min(1, S.panic + 1 / 300) : Math.max(0, S.panic - 1 / 90);
   const B = PN_BREATH, running = P.grnd && P.vx !== 0;
   const period = (B.calm + (B.panic - B.calm) * S.panic) * (running ? B.run : 1);
-  S.ph += 1 / period; if(S.ph >= 1){ S.ph -= 1; S.puff += B.puff * S.panic * (1 - S.fog); }   // a breath out
+  const was = S.ph; S.ph += 1 / period;
+  if(was < 0.5 && S.ph >= 0.5) pnBreathSound(S.panic, period, false);                       // a breath in, heard
+  if(S.ph >= 1){ S.ph -= 1; S.puff += B.puff * S.panic * (1 - S.fog); pnBreathSound(S.panic, period, true); }   // a breath out
+  pnDuck(S.panic);
   const step = S.puff * 0.15; S.puff -= step; S.fog = Math.min(1, S.fog + step);             // (the breath spreads over a few frames)
   S.fog *= 1 - B.clear;
   // searching: standing still, he looks one way, then the other, quicker as the panic grows
@@ -38,7 +41,19 @@ function pnTick(){
   else S.searchT = 0;
 }
 
-// his breath on the visor: from the bottom up, higher as the panic grows, pulsing with each quick breath
+// the music cuts out as the panic grows, leaving only his breathing in the helmet; it comes back with Moon
+let PNC_DUCK = 0, PNC_NOISE = null;
+function pnDuck(panic){ const d = Math.round(Math.min(1, panic * 1.6) * 20) / 20; if(d !== PNC_DUCK){ PNC_DUCK = d; MUSIC.duck(d); } }
+function pnBreathSound(panic, period, out){              // his breath, close inside the glass: filtered noise, quicker with the panic
+  const ac = MUSIC.context; if(!ac || panic < 0.05 || !MUSIC.state.on) return;
+  if(!PNC_NOISE){ PNC_NOISE = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = PNC_NOISE.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const t = ac.currentTime, len = Math.min(0.6, period / 60 * 0.45), src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = PNC_NOISE; f.type = 'bandpass'; f.frequency.value = out ? 900 : 1600; f.Q.value = 0.8;
+  const v = (out ? 0.22 : 0.12) * Math.min(1, panic * 1.3);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + len * 0.3); g.gain.linearRampToValueAtTime(0, t + len);
+  src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t, Math.random() * 0.3); src.stop(t + len + 0.05);
+}
+
 // the glass of his helmet in a frame: the pixels near its top that are glass or face, not the gold rim or the outline
 // (engine/hero.js's palette); and his mouth, the lowest, frontmost pixel of his face. Worked out once per frame image
 const PN_GLASS = new Set(['1', '2', '5', '6', 'e', 'x', 'w'].map(c => HERO_PAL[c])), PN_SKIN = new Set(['5', '6'].map(c => HERO_PAL[c]));
@@ -90,7 +105,10 @@ function pnDraw(){                                        // world space: Moon, 
 
 PG_SIGNS.push([LB_PN, 'PANIC']);
 { const tick0 = PG.play.tick, world0 = PG.play.drawWorld, fg0 = PG.play.drawFG, speed0 = PG.play.speed;
-  PG.play.tick = function(){ if(tick0) tick0.call(this); if(pnHere()) pnTick(); else { PN_STATE.panic = PN_STATE.fog = PN_STATE.puff = 0; PN_STATE.mx = PN_X + 30; PN_STATE.my = 280; } };
+  PG.play.tick = function(){ if(tick0) tick0.call(this); if(pnHere()) pnTick(); else { PN_STATE.panic = PN_STATE.fog = PN_STATE.puff = 0; PN_STATE.mx = PN_X + 30; PN_STATE.my = 280; if(PNC_DUCK) pnDuck(0); } };
+  const camX0 = PG.play.camX;                              // the camera hangs on him, close, unsteady with the panic, and stops looking ahead
+  PG.play.camX = function(){ const k = PN_STATE.panic; if(pnHere() && k > 0.05) return P.x - VW / 2 + P.w / 2 + Math.sin(frame * 0.045) * k * 3 + Math.sin(frame * 0.13) * k;
+    return camX0 ? camX0.call(this) : P.x - VW / 2 + P.w / 2 + VIS.cx; };
   PG.play.speed = function(){ const s = speed0 ? speed0.call(this) : 1; return PN_STATE.panic > 0.2 ? s * 1.06 : s; };   // a touch faster: not worth panicking for
   PG.play.drawWorld = function(){ world0.call(this); if(camX + VW > PN_X - 60 && camX < PN.end + 60) pnDraw(); };
   PG.play.drawFG = function(cx, cy){ if(fg0) fg0.call(this, cx, cy); pnFog(); };

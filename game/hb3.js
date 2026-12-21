@@ -17,12 +17,13 @@ Object.assign(GAME, {
     const ex = LEVEL.exit;
     if(ov(P.x, P.y, P.w, P.h, ex.x - 9, ex.y - 16, 18, 16)){
       gameover = true; win = true; overAt = frame; P.vx = 0;
-      burst(ex.x, ex.y - 8, '#ffd870', 24); SND.sfx('win');
+      burst(ex.x, ex.y - 8, FRM.silver[1], 24);   // silver sparks: the game's own colours, never Immortal's gold SND.sfx('win');
     }
   },
-  drawPickups(){                           // the way on: a post with a light
-    const ex = LEVEL.exit; ctx.fillStyle = '#ffd870'; ctx.fillRect(ex.x - 1, ex.y - 16, 2, 16);
-    if((frame >> 4) & 1){ ctx.fillStyle = '#fff4d0'; ctx.fillRect(ex.x - 2, ex.y - 18, 4, 3); }
+  drawPickups(){                           // the way on: a silver post with a bronze cap, its light blinking (the frame's colours)
+    const ex = LEVEL.exit; ctx.fillStyle = FRM.silver[2]; ctx.fillRect(ex.x - 1, ex.y - 16, 2, 16); ctx.fillStyle = FRM.silver[0]; ctx.fillRect(ex.x - 1, ex.y - 16, 1, 16);
+    ctx.fillStyle = FRM.bronze[1]; ctx.fillRect(ex.x - 2, ex.y - 18, 4, 3);
+    if((frame >> 4) & 1){ ctx.fillStyle = FRM.bronze[3]; ctx.fillRect(ex.x - 1, ex.y - 18, 2, 2); }
   },
   drawEnd(t){
     ctx.fillStyle = FRM.bg + '0.85)'; ctx.fillRect(60, 150, VW - 120, 25);

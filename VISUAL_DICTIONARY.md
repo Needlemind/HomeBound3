@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 824).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 826).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -194,6 +194,14 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 *Playground: the Garden of Moods.*
 
+**Kite** *(noun)*. How Moon carries Barnes in the final level: from the Cliff out over the Frozen Sea, to Immortal.
+
+**Decided.** Teenage Moon spreads himself wide and thin as a sail: his blood orange, with the light showing through him, thinnest at the edges. Barnes hangs below on a tether that is one of Moon’s own tentacles, and steers; Moon flies. As Barnes lets out the string, Moon climbs higher. No new material: everything in the kite is Moon.
+
+*See also:* Moon, Areas.
+
+*Playground: the Kite, a flight from the Cliff out over the Frozen Sea.*
+
 ## L
 
 **Level card** *(noun)*. The level’s name, shown as it begins.
@@ -236,7 +244,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Panic** *(noun)*. Barnes when Moon is gone.
 
-**Decided.** Barnes’s panic, without words: his breath fogs the visor from his mouth, filling it diagonally, and clears when Moon is back. Each breath adds a little fog and the glass always clears a little, so the faster he breathes, the more it fogs: most when he runs in full panic, never a white bowl. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s.
+**Decided.** Barnes’s panic, without words: his breath fogs the visor from his mouth, filling it diagonally, and clears when Moon is back. Each breath adds a little fog and the glass always clears a little, so the faster he breathes, the more it fogs: most when he runs in full panic, never a white bowl. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s. The music cuts out as the panic grows, leaving only his breathing in the helmet, quickening with it; the camera stops looking ahead and hangs on him, close and a little unsteady. Both come back with Moon (Decided).
 
 *See also:* Barnes.
 
@@ -337,6 +345,14 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 *See also:* Planet life, Prodding, Tell.
 
 *Playground: Planet Life, the Snappers ladder.*
+
+**Stone giants** *(noun)*. The moving mountains’ own: the land itself, fighting (area 3).
+
+**Decided.** Background only: huge, slow and hazy, fighting in the distance, bigger than the screen, and never close enough to touch. They are built of mountain granite, boulder on boulder, and the mountains’ air hazes them, more the further off they stand. A blow takes many seconds and ends in dust. The player may stop and watch. They are not Rocks.
+
+*See also:* Areas, Rocks, Scale.
+
+*Playground: the Stone giants, two of them fighting beyond the ground.*
 
 ## T
 
