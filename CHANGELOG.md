@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Planet Life: the plant ladders built (Turners, Snappers, Creepers, Puffers, Blades, Airborne, four stages each), first at the Playground's start | Claude, for Scott to react to |
+| 2026-12-21 | Visual Dictionary: Planet life, the plant families, Rocks, Trees, Roots, Fungi and moss, Crystals, Water weed and Tell added as Proposed | Claude, for Scott to decide |
 | 2026-12-21 | Panic's fog follows his breathing: each out-breath adds a little, the glass always clears a little, and breaths quicken with panic and more when running; so standing in full panic it clouds his mouth and lower face, running it thickens, and it never becomes a white bowl | Scott |
 | 2026-12-21 | Panic's fog comes from his mouth, a soft cloud that spreads up and back to fill the visor diagonally (not rows from the neck up), drawn at full screen resolution so its edge is soft, not square | Scott |
 | 2026-12-21 | Panic built as its own spot at the Lookbook's start (not on the Scale Line), on the player himself: Moon goes, the visor fogs from the bottom up, he searches, runs a touch faster; Moon back, it clears. Every Dictionary entry now has its Playground spot | Scott (ask), Claude (build) |

@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 787).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 790).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -30,6 +30,14 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 *Playground: the Area Strip, a short run of ground and background for each area, side by side, so drift between them shows.*
 
+**Airborne** *(noun)*. Planet life that flies: seeds with wings, like sycamore keys, spinning as they fall.
+
+**Proposed.** A dark woody seed with one or two papery wings, spinning. Its tell: the seed-head rattles and its keys lift before they let go. Watching: keys drift down and turn in the air towards him. Warning: a flurry spins down around him and lands just short. Striking: keys dive at him and knock him back. Hunting: a swarm rides the wind after him and settles to block a ledge or a gap.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Airborne ladder.*
+
 ## B
 
 **Barnes** *(noun)*. The spaceman: Moon’s father, and the player.
@@ -41,6 +49,14 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 *See also:* Gold, Panic, Scale.
 
 *Playground: the Scale Line.*
+
+**Blades** *(noun)*. Grasses and reeds.
+
+**Proposed.** Thin upright blades, green early in the game and blue-black late; in water, tall reeds. Their tell: they all lean one way, as if a wind had come. Watching: they part as he passes and close behind him. Warning: they stiffen and rattle; at the lake, reeds hide a shape. Striking: they snap flat to trip him or flick him back. Hunting: a wave ripples through the grass towards him.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Blades ladder.*
 
 **Blood orange** *(noun)*. Moon’s colour. See Moon.
 
@@ -59,6 +75,22 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 *See also:* Blue, Glow, Gold.
 
 *Playground: the Colour Wall, one swatch row per family, with each character standing in front of the other families’ colours.*
+
+**Creepers** *(noun)*. Vines and tendrils: the planet’s reach.
+
+**Proposed.** Dark, woody and thorned, as the planet is. Their stages are Reaching’s (Decided): a twitch, a reach that stops short, then a grab. Watching: they lie still and a tip lifts. Warning: they twitch, reach and stop short. Striking: they grab and shove. Hunting: they wrap and drag him under, as they did to the Kestrel, several at once out of the dark.
+
+*See also:* Planet life, Reaching.
+
+*Playground: Planet Life, the Creepers ladder.*
+
+**Crystals** *(noun)*. Living mineral: glass, ice and quartz that grows.
+
+**Proposed.** Clean and faceted, cool white to blue. They catch light but never give it (the planet never glows). Their tell: a crack runs through one with a high ring before it grows. Watching: their facets turn to catch him. Warning: they grow a little towards him, then stop. Striking: shards shoot out, and spikes push up underfoot. Hunting: they grow across gaps and seal the way behind him. Most at home at the glass river, the Frozen Sea and the ice forest.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Crystals ladder.*
 
 ## F
 
@@ -81,6 +113,14 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 *See also:* Level card, Screen.
 
 *Playground: the Frame Room, with a level card, the hint arrow and the pause menu, all shown over one area’s background.*
+
+**Fungi and moss** *(noun)*. Soft life: caps, mats and lichen.
+
+**Proposed.** Spongy, dull and damp: green early, blue-grey late. They take away footing; clouds are the Puffers’. Their tell: the mat ripples and the caps shiver. Watching: caps turn their gills to him. Warning: moss creeps towards his foot. Striking: a mat grows over a foothold or a ledge’s edge, so it slips or vanishes. Hunting: moss swallows a path and climbs the walls, closing the way.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Fungi and moss ladder.*
 
 ## G
 
@@ -214,6 +254,16 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 *Playground: the Garden of Moods, one vine and one rock for each stage, set off by walking past.*
 
+**Planet life** *(noun)*. Everything that lives on the planet: plants, rocks, trees and the rest. No animals.
+
+**Proposed.** The planet learns, so every family climbs the same four stages across the game. **Watching** (area 1): it notices him; it turns, twists and stirs, and does no harm. **Warning** (areas 2 and 3): it shows what it could do; it twitches, reaches and stops short. **Striking** (areas 4 and 5): it acts; it grabs, snaps and shoves, with the planet’s blue on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and closes the way. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning.
+
+**Proposed.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
+
+*See also:* Knockback, Planet, Tell.
+
+*Playground: Planet Life, a ladder per family, its four stages left to right, set off by walking past.*
+
 **Prodding** *(noun)*. Baby Moon poking the planet’s plants.
 
 **Decided in the bible.** Baby Moon prods a plant and it snaps.
@@ -223,6 +273,14 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 *See also:* Moon, Planet.
 
 *Playground: the Garden of Moods.*
+
+**Puffers** *(noun)*. Pod plants that burst.
+
+**Proposed.** Round pods on short stalks, dark, with seams. Their tell: the pod swells and its seams pale. Watching: the pods turn their seams to him. Warning: a small puff, harmless and short of him. Striking: a burst of spores, a dull cloud that blinds or slows him. Hunting: pods burst in a chain as he passes, one setting off the next.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Puffers ladder.*
 
 **Pulse** *(noun)*. See Glow.
 
@@ -237,6 +295,22 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 *See also:* Planet, Watching.
 
 *Playground: the Garden of Moods.*
+
+**Rocks** *(noun)*. The planet’s stone, from pebbles to boulders.
+
+**Proposed.** Five sizes: pebbles (a few pixels), small (shin-high), medium (waist-high, a step to climb), large (his height and more) and boulders (several times his height). One stone per area: field stone (grey-green, mossed), lake stone (smooth and dark, wet), mountain granite (grey, the giants’ flesh), cavern basalt (black-brown, veined), river glass (clear), sea rime (crusted with ice) and forest obsidian (black glass). Their tell: a grinding turn, and grit trickling. Watching: they twist to keep him in sight (Decided). Warning: pebbles skitter towards him and a rock rocks in place. Striking: rocks shift to shove him or roll into him, and a large one tips. Hunting: boulders roll after him and rocks gather into walls; at the top, the stone giants.
+
+*See also:* Planet life, Tell, Watching.
+
+*Playground: Planet Life, the Rocks ladder, each size in each stone.*
+
+**Roots** *(noun)*. The planet’s hands under the ground.
+
+**Proposed.** Thick, woody, dark and thorned, seen breaking the surface. Never gold: gold roots are Immortal’s (see Falls). Their tell: the ground bulges and cracks, and soil jumps. Watching: a ridge in the ground follows his steps from below. Warning: roots heave up just behind him. Striking: they burst up under him and throw him. Hunting: they tear the ground away, opening holes and pulling ledges down.
+
+*See also:* Falls, Planet life, Tell.
+
+*Playground: Planet Life, the Roots ladder.*
 
 ## S
 
@@ -256,6 +330,38 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 *Playground: the whole of it.*
 
+**Snappers** *(noun)*. Trap plants with jaws.
+
+**Proposed.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly towards him, like breathing. Warning: they snap shut in the air beside him; this is the snap Moon’s prodding sets off (Decided). Striking: they snap at him. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
+
+*See also:* Planet life, Prodding, Tell.
+
+*Playground: Planet Life, the Snappers ladder.*
+
+## T
+
+**Tell** *(noun)*. What planet life shows just before it acts.
+
+**Proposed.** Every family has one, and it is always visible, so a player always gets a warning. A tell is movement, never words. Families’ tells are given in their own entries.
+
+*See also:* Planet life.
+
+**Trees** *(noun)*. From bushes to giants.
+
+**Proposed.** Bushes (knee to waist high), saplings, broadleaf trees, conifers, and the obsidian redwoods of the ice forest. Their tell: the canopy shivers with no wind. Watching: branches lean towards him, and bushes turn. Warning: a bush rustles hard and spreads its branches, and a tree sheds leaves or needles. Striking: bushes lash out and branches swat. Hunting: trees close ranks and lean across the path; the glass redwoods distort whatever is behind them (area 7).
+
+*See also:* Areas, Planet life, Tell.
+
+*Playground: Planet Life, the Trees ladder, from a bush to a glass redwood.*
+
+**Turners** *(noun)*. Flower-headed watchers: the field’s plants that turn.
+
+**Proposed.** A head on a stalk. Their tell: their faces turn as one. Watching: they turn to follow him (Decided). Warning: once one really looks, its eye shows the planet’s blue. Striking: they raise the alarm: a ripple of turning and blue runs ahead of him, and what it reaches wakes sooner. Hunting: every plant ahead of him has already turned, before he arrives.
+
+*See also:* Planet life, Tell, Watching.
+
+*Playground: Planet Life, the Turners ladder.*
+
 ## W
 
 **Watching** *(noun)*. The planet keeping Barnes and Moon in sight.
@@ -267,6 +373,14 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 *See also:* Planet, Reaching.
 
 *Playground: the Garden of Moods.*
+
+**Water weed** *(noun)*. The lake’s: long ribbons under the surface.
+
+**Proposed.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and pull him down. Hunting: they rise above the surface and reach for the bank.
+
+*See also:* Planet life, Tell.
+
+*Playground: Planet Life, the Water weed ladder.*
 
 **White** *(noun)*. Shared: Immortal’s, and the cold world’s.
 

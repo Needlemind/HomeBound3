@@ -6,7 +6,7 @@
 
 // The Lookbook comes first (game/lookbook*.js, the Visual Dictionary's spots, newest first, so the latest is the
 // first thing found); this run follows it, PG_O pixels in. The Lookbook widens the level by PG_O.
-const PG_O = 4860;
+const PG_O = 6900;
 const PG = newLevel(1800, 400, {x: PG_O + 1760, y: 300});
 LEVEL = PG;                                   // (the builders below add to LEVEL)
 
