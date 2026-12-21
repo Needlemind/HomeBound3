@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The Garden of Moods built in the Playground's Lookbook: watching, reaching (twitch, stops short, grab), knockback with the blue flash, falls caught by Immortal's root, prodding, Moon dimming when hit alone. The Playground test now checks the grab never stops him and the root always puts him back. | Scott's go-ahead; Claude's build |
 | 2026-12-21 | Immortal's tendrils carry a thin warm-white highlight down their lit side, for character depth; it fades as a tendril thins. Her tendrils now tapered, drawn whole and added as light once. Visual Dictionary rev 783. | Scott's |
 | 2026-12-21 | Immortal's deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape. The only painted part of her. Shown on the Colour Wall (THE COLD: light alone, then with the edge). Visual Dictionary rev 782. | Scott's |
 | 2026-12-21 | Immortal is gold and white, but white is not hers alone: gold marks her; white is free for snow, ice and frost. (Proposed: her white warm and always light, with her gold; the world's cool, a surface.) The Colour Wall gains THE COLD. Visual Dictionary rev 781. | Scott's; the two whites Claude's proposal |
