@@ -42,11 +42,24 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     run(['ArrowRight'], 200); out.grab.gotPast = P.x > GM_X + 345;
     put(GM_PIT.x - 20, 270); run(['ArrowRight'], 40); out.fall = { caught: GM_STATE.rescue > 0 };
     run([], 140); out.fall.putBack = P.grnd && P.y + P.h <= 301 && P.x < GM_PIT.x;
+    // The grass (game/study-grass.js): level 1's leans and does nothing; level 2's leans the same, then strikes; he always
+    // gets through; stopping when it leans, or jumping the snap, avoids it
+    { const [m1, m2] = GR.meadows, G = out.grass = {}; let h = 0, told = 0;
+      const step = keys => { run(keys, 1); if (GM_STATE.flash === 14) h++; if (GR.meadows.some(m => m.patches.some(p => p.t === 2))) told++; };
+      put(m1.x0 - 30, 270); for (let t = 0; t < 400 && P.x < m1.x1 + 10; t++) step(['ArrowRight']);
+      G.level1 = { told, hits: h, through: P.x >= m1.x1 };
+      put(m2.x0 - 30, 270); h = told = 0; for (let t = 0; t < 900 && P.x < m2.x1; t++) step(['ArrowRight']);
+      G.level2 = { told, hits: h, through: P.x >= m2.x1 };
+      put(m2.x0 - 30, 270); h = told = 0; for (let t = 0; t < 400 && !told; t++) step(['ArrowRight']);
+      for (let t = 0; t < 90; t++) step([]); G.stopped = h;
+      put(m2.x0 - 30, 270); h = told = 0; for (let t = 0; t < 400 && !told; t++) step(['ArrowRight']);
+      for (let t = 0; t < 26; t++) step(['ArrowRight']); for (let t = 0; t < 30; t++) step(['ArrowRight', 'Space']); G.jumped = h; run([], 200); }
     // Lost Ground (game/study-lost-ground.js): one shove is capped; a shove never takes him off his ledge; the swarm
     // strikes again and again with no window, once with it; a fall into the hollow is lifted back to the last slab
     const hits = n => { let c = 0; for (let t = 0; t < n; t++){ run([], 1); if (GM_STATE.flash === 14) c++; } return c; };
-    put(LG_X + 100, 270); for (let t = 0; t < 200 && !LG_S.ruler; t++) run(['ArrowRight'], 1);
+    put(LG_X + 100, 270); LG_S.ruler = null; for (let t = 0; t < 200 && !LG_S.ruler; t++) run(['ArrowRight'], 1);
     out.lost = { shove: LG_S.ruler && Math.round(Math.abs(LG_S.ruler.to - LG_S.ruler.from)) };
+    { const at = LG_S.ruler.from, t0 = frame; for (let t = 0; t < 90 && P.x < at + 5; t++) run(['ArrowRight'], 1); out.lost.backIn = frame - t0; }   // (walks straight on, never caught where he was hit)
     put(LG.ledge.x + 6, LG.ledge.top - 30); run([], 200); for (let t = 0; t < 120 && !LG_S.shove; t++) run(['ArrowRight'], 1); run([], 60);
     out.lost.onLedge = P.grnd && P.y + P.h <= LG.ledge.top + 1 && P.x >= LG.ledge.x;
     put(LG.swarms[0].x0 + 30, 270); out.lost.noWindowHits = hits(240); out.lost.heldAtEarned = P.x >= LG_X + 540; run([], 300);
@@ -69,7 +82,8 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('view', r.view.taken && r.view.back, r.view);
   check('grab', r.grab.flashed && r.grab.shovedBack && r.grab.gotPast, r.grab);
   check('fall', r.fall.caught && r.fall.putBack, r.fall);
-  check('lostGround', r.lost.shove > 20 && r.lost.shove <= CAP_SHOVE + 1 && r.lost.onLedge && r.lost.noWindowHits >= 3 && r.lost.heldAtEarned && r.lost.windowHits === 1 && r.lost.caught && r.lost.backOnSlab, r.lost);
+  { const g = r.grass; check('grass', g.level1.told === 1 && g.level1.hits === 0 && g.level1.through && g.level2.told === 2 && g.level2.hits >= 1 && g.level2.through && g.stopped === 0 && g.jumped === 0, g); }
+  check('lostGround', r.lost.shove > 40 && r.lost.backIn < 60 && r.lost.shove <= CAP_SHOVE + 1 && r.lost.onLedge && r.lost.noWindowHits >= 3 && r.lost.heldAtEarned && r.lost.windowHits === 1 && r.lost.caught && r.lost.backOnSlab, r.lost);
   check('panic', r.panic.panicked && r.panic.searched && r.panic.calmed, r.panic);
   check('wayOn', r.wayOn.won, r.wayOn);
 

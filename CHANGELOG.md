@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The bible's two open items now Decided in its own words: the planet's last attack, and the cap on lost ground (rev 3491) | Scott agreed the wording; Claude made the change |
+| 2026-12-21 | The twelve families mapped across the 19 levels: first met, first strike, Hunting (LEVELS.md) | Claude's proposal |
+| 2026-12-21 | The grass built at the Playground's start: levels 1 and 2 side by side, the same lean, then the strike (game/study-grass.js). Fixed in Lost Ground: holding forward after a hit caught him for a moment where he'd been hit, and the ruler read 0 | Scott asked; Claude built |
 | 2026-12-21 | Barnes's panic look (fog, music cut, camera) is saved for the third runaway, at the end of act 1: "1.A this is what I meant" | Scott |
 | 2026-12-21 | The planet learns family by family, not area by area: each family is harmless at its first meeting and strikes at a later one. "Agreed. Every family, with variation." Replaces the pace by area for Watching, Warning and Striking; Hunting still waits for areas 6 and 7. Visual Dictionary changed (Areas, Planet life), rev 832 | Scott, on Claude's proposal |
 | 2026-12-21 | Decided changes go straight into the Visual Dictionary: "Don't just suggest the change, make the change. It's a living breathing document and as we work through it, I expect dozens of changes to take place." | Scott |

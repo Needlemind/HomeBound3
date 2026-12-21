@@ -39,6 +39,7 @@ for(const z of LG.swarms) Object.assign(z, {t: 0, cool: 0, keys: []});
 const LG_S = {win: 0, shove: null, ruler: null, support: null, earned: LG_X, stand: null, rescue: 0, from: null,
               best: 0, pend: null, lostPx: null, lostS: null};
 const lgIn = () => P.x > LB_LG - 40 && P.x < LG.end + 20;
+const lgCapOn = () => P.x > LB_GR - 40 && P.x < LG.end + 20;           // the cap itself runs in the grass too (game/study-grass.js)
 const lgMid = () => P.x + P.w / 2;
 
 // what he's standing on, and how far it runs: every collider at the same height, touching, counts as one ledge
@@ -62,7 +63,7 @@ function lgHit(srcX, windowOn){
   const away = srcX >= lgMid() ? -1 : 1, sup = S.support || {a: -1e9, b: 1e9};
   const lo = away < 0 ? Math.max(P.x - CAP.shove, sup.a, S.earned) : P.x;
   const hi = away > 0 ? Math.min(P.x + CAP.shove, sup.b - P.w) : P.x;
-  S.shove = {lo, hi, from: P.x, t: 0};
+  S.shove = {lo, hi, from: P.x, to: P.x, away, t: 0};
   P.push = Math.ceil(CAP.shove / 3.2) + 1; P.pushV = 3.2 * away; P.vy = -2.6; P.grnd = false;
   GM_STATE.flash = 14; SND.sfx('drop');
   S.win = windowOn ? CAP.window : 0; P.inv = S.win;                               // (the window shown as HB2's flicker: for Scott)
@@ -146,9 +147,10 @@ function lgTick(){
     for(const m of LG.marks) if(P.x >= m && m > S.earned) S.earned = m;
     if(lgMid() > LG_X + 960 && lgMid() < LG.end && S.support && S.support.top <= 270 && !S.rescue)
       S.stand = {x: Math.max(S.support.a, Math.min(S.support.b - P.w, P.x)), top: S.support.top}; }
-  if(P.x < LG_X - 10){ S.earned = LG_X; S.stand = null; S.best = 0; }               // (walked back to the start: begin again)
-  if(S.shove && ++S.shove.t > 2 && P.grnd && P.push === 0 && Math.abs(P.vx) < 0.08){   // (held until he's stopped sliding)
-    S.ruler = {from: S.shove.from, to: P.x, y: P.y + P.h, t: frame}; S.shove = null; }
+  if(P.x < LG_X - 10){ S.earned = P.x < LB_LG ? 0 : LB_LG; S.stand = null; S.best = 0; }               // (walked back to the start: begin again)
+  if(S.shove){ const h = S.shove; h.t++; h.to = h.away < 0 ? Math.min(h.to, P.x) : Math.max(h.to, P.x);
+    // over once he has landed and stopped sliding, or is walking back the other way (else the clamp would catch him)
+    if(h.t > 2 && P.grnd && P.push === 0 && P.vx * h.away < 0.08){ S.ruler = {from: h.from, to: h.to, y: P.y + P.h, t: frame}; S.shove = null; } }
   if(!S.pend) S.best = Math.max(S.best, P.x);
   else { S.pend.min = Math.min(S.pend.min, P.x);
     if(P.x >= S.pend.best){ S.lostPx = Math.round(S.pend.best - S.pend.min); S.lostS = (frame - S.pend.t) / 60; S.pend = null; } }
@@ -160,7 +162,7 @@ function lgDraw(){
   for(const v of LG_VINES) lgVineDraw(v);
   for(const z of LG.swarms) lgSwarmDraw(z);
   const r = LG_S.ruler;
-  if(r && frame - r.t < 300){ const a = Math.min(r.from, r.to) + P.w / 2, b = Math.max(r.from, r.to) + P.w / 2, y = r.y + 3, n = String(Math.round(b - a));
+  if(r && r.from > LB_LG && frame - r.t < 300){ const a = Math.min(r.from, r.to) + P.w / 2, b = Math.max(r.from, r.to) + P.w / 2, y = r.y + 3, n = String(Math.round(b - a));
     ctx.fillStyle = '#cfe4ff'; ctx.fillRect(Math.round(a), y, Math.round(b - a) + 1, 1); ctx.fillRect(Math.round(a), y - 2, 1, 5); ctx.fillRect(Math.round(b), y - 2, 1, 5);
     px(n, Math.round((a + b) / 2 - textW(n) / 2), y + 3, '#cfe4ff'); }
   for(const [x, t] of [[LG_X + 120, 'SHOVE'], [LG.ledge.x + 90, 'LEDGE'], ...LG.swarms.map(z => [(z.x0 + z.x1) / 2, z.label]), [LG_X + 1100, 'EARNED']])
@@ -176,7 +178,7 @@ function lgHUD(){
 PG_SIGNS.push([LB_LG, 'LOST GROUND']);
 { const tick0 = PG.play.tick, hold0 = PG.play.hold, step0 = PG.play.beforeStep, world0 = PG.play.drawWorld,
         front0 = PG.play.drawWorldFront, hud0 = PG.play.drawHUD, key0 = PG.play.key;
-  PG.play.tick = function(){ if(tick0) tick0.call(this); if(lgIn() || LG_S.rescue) lgTick(); };
+  PG.play.tick = function(){ if(tick0) tick0.call(this); if(lgCapOn() || LG_S.rescue) lgTick(); };
   PG.play.hold = function(){ return LG_S.rescue > 0 || (hold0 ? hold0.call(this) : false); };
   PG.play.beforeStep = function(){ if(step0) step0.call(this); lgBeforeStep(); };
   PG.play.drawWorld = function(){ world0.call(this); if(camX < LG.end + 20) lgDraw(); };

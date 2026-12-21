@@ -6,8 +6,9 @@
 
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
-const LB_LG = 80, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
-const LB_IF = 1320, LB_GT = 1940, LB_KT = 2360, LB_PL = 2680, LB_PN = 8300, LB_AS = 8700, LB_FR = 10320, LB_GM = 10740, LB_CW = 11510, LB_GB = 12220, LB_SL = 12660;
+const LB_GR = 80, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
+const LB_LG = 840, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
+const LB_IF = 2080, LB_GT = 2700, LB_KT = 3120, LB_PL = 3440, LB_PN = 9060, LB_AS = 9460, LB_FR = 11080, LB_GM = 11500, LB_CW = 12270, LB_GB = 12980, LB_SL = 13420;
                                                                          // the Ice Forest (game/lookbook-ice.js), the Stone giants and the Kite
                                                                          // (game/lookbook-sights.js), Planet Life (game/lookbook-life.js), Panic (game/lookbook-panic.js),
                                                                          // the Area Strip (game/lookbook-areas.js),

@@ -10,38 +10,61 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | | **Act 1: baby Moon, on the pack** | | | |
 | 1 | Field 1 | **Watching** | **The planet drags the Kestrel underground. The first runaway, easily found. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons** |
 | 2 | Field 2 | **Blades strike** | **The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back. | **The first knockback** |
-| 3 | Field 3 | Snappers strike | Moon prods a plant and it snaps at them both. A glow comes up from the ground: Immortal's first help. | **Moon's prodding; speed boots** |
-| 4 | Lake 1 | Water weed warns | Down into the valley. Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
-| 5 | Lake 2 | Water weed strikes | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
-| 6 | Lake 3 | Creepers warn | Out of the valley, the mountains ahead. One of them moves. Vines reach, and pull back as if scared. | Boots and prodding together |
+| 3 | Field 3 | Snappers snap, but only when Moon prods them | Moon prods a plant and it snaps at them both. A glow comes up from the ground: Immortal's first help. | **Moon's prodding; speed boots** |
+| 4 | Lake 1 | Water weed met | Down into the valley. Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
+| 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
+| 6 | Lake 3 | Snappers strike, unprovoked | Out of the valley, the mountains ahead. One of them moves. The jaws that only ever snapped for Moon now snap by themselves. | Boots and prodding together |
 | 7 | Mountains, up 1 | Rocks strike | **The stone giants fight in the background.** Each blow shakes the path. | Ground that moves |
-| 8 | Mountains, up 2 | Creepers strike | Higher, and the path is breaking. The vines aren't scared any more. A giant gold tendril holds up falling rock: the player sees it, Barnes doesn't. | Long climbs; her root as the catch |
-| 9 | **The shelter (one level)** | Nothing strikes | A warm, still night. Then **the second runaway, in the dark.** Barnes finds him by the flute, near a faint gold leaking through the rock. | Finding Moon by ear |
-| 10 | Mountains, down | Roots strike | **Down to the glass river. The third runaway: he doesn't come back. Barnes panics.** | Everything so far, at speed |
+| 8 | Mountains, up 2 | Creepers and Airborne strike | Higher, and the path is breaking. The vines aren't scared any more. A giant gold tendril holds up falling rock: the player sees it, Barnes doesn't. | Long climbs; her root as the catch |
+| 9 | **The shelter (one level)** | Nothing strikes; Fungi and moss met | A warm, still night. Then **the second runaway, in the dark.** Barnes finds him by the flute, near a faint gold leaking through the rock. | Finding Moon by ear |
+| 10 | Mountains, down | Roots strike; Turners raise the alarm | **Down to the glass river. The third runaway: he doesn't come back. Barnes panics.** | Everything so far, at speed |
 | | **Act 2: apart** | | | |
-| 11 | River 1 (Barnes) | **Striking** | **Alone.** The pack is empty and nobody pushes the buttons. | Old puzzles, without Moon |
-| 12 | Moon 1 | Striking | **Jelly's vision**, then the river through a child's eyes. | **Hops** |
-| 13 | River 2 (Barnes) | **Striking** | The glass closes in on him. | **Sword of flame** |
-| 14 | Moon 2 (the Frozen Sea's edge) | **Hunting** | He grows fast. **Ends on the reveal: Immortal, vast beneath the ice.** | **Climbs, glows** |
-| 15 | River 3 (Barnes) | **Striking** | The player knows what's waiting. Barnes doesn't. The river opens out. | Sword and boots together |
+| 11 | River 1 (Barnes) | Puffers strike; Crystals met | **Alone.** The pack is empty and nobody pushes the buttons. | Old puzzles, without Moon |
+| 12 | Moon 1 | Nothing new | **Jelly's vision**, then the river through a child's eyes. | **Hops** |
+| 13 | River 2 (Barnes) | Crystals strike | The glass closes in on him. | **Sword of flame** |
+| 14 | Moon 2 (the Frozen Sea's edge) | **Hunting**: Water weed | He grows fast. **Ends on the reveal: Immortal, vast beneath the ice.** | **Climbs, glows** |
+| 15 | River 3 (Barnes) | Fungi and moss strike | The player knows what's waiting. Barnes doesn't. The river opens out. | Sword and boots together |
 | | **Act 3: together, then apart** | | | |
-| 16 | Forest 1 | **Hunting** | **The reunion at the river's mouth. He left a baby; he meets a teenager, too big for the pack.** | **Moon follows, and defends his own way** |
-| 17 | Forest 2 | **Hunting** | **Firing on all cylinders.** The happiest level in the most frightening place. | **Golden wings** |
-| 18 | Forest 3, to the far edge | **Hunting** | **Moon is pulled away towards the sea.** Barnes flies after him. **The wings fail, and then he falls.** Immortal's root is too faint to do more than slow him. | Losing the wings, in play |
+| 16 | Forest 1 | **Hunting**: Turners. Trees strike | **The reunion at the river's mouth. He left a baby; he meets a teenager, too big for the pack.** | **Moon follows, and defends his own way** |
+| 17 | Forest 2 | **Hunting**: Blades, Snappers, Puffers | **Firing on all cylinders.** The happiest level in the most frightening place. | **Golden wings** |
+| 18 | Forest 3, to the far edge | **Hunting**: Trees, Roots, Rocks, Fungi and moss | **Moon is pulled away towards the sea.** Barnes flies after him. **The wings fail, and then he falls.** Immortal's root is too faint to do more than slow him. | Losing the wings, in play |
 | | **The final level** | | | |
-| 19 | The black forest, the Cliff, the Frozen Sea | **Hunting** | **Black and alone; Jelly's vision; light. Moon finds him. The kite. The planet holds on, and Barnes lets out the line. Immortal rises. Moon chooses his father, and the player catches him.** | **The kite; Moon as the catcher** |
+| 19 | The black forest, the Cliff, the Frozen Sea | **Hunting**: Airborne, Crystals, Creepers | **Black and alone; Jelly's vision; light. Moon finds him. The kite. The planet holds on, and Barnes lets out the line. Immortal rises. Moon chooses his father, and the player catches him.** | **The kite; Moon as the catcher** |
 
 ## How the planet learns
 
 **Decided: every family is met harmless first, and strikes at a later meeting, with the gap between the two varied** so
 it never becomes predictable. The planet learns family by family, instead of a whole area at once, and the player learns
 to distrust whatever was safe last time. The tell never lies: it's shown the first time too, when it means nothing yet.
-(Visual Dictionary: Planet life.) Which family turns where, in the table above, is still a proposal.
+(Visual Dictionary: Planet life.) The map below is a proposal.
+
+## The families, mapped (proposed; bold is Decided)
+
+| Family | First met | Strikes | Gap | Hunts | How the meeting plays |
+|---|---|---|---|---|---|
+| Blades | **1** | **2** | 1 | 17 | **He walks through unhurt; then the same grass strikes.** Quiet again for the rest of the field |
+| Water weed | 4 | 5 | 1 | 14 | Brushes his legs, then pulls him under. Forgotten until it rises for Moon at the sea's edge |
+| Crystals | 11 | 13 | 2 | 19 | The prettiest thing on the river, turning to catch him |
+| Roots | 6 | 10 | 4 | 18 | A ridge in the ground follows his steps |
+| Snappers | 1 | 6 | 5 | 17 | Jaws opening and closing like breathing. From level 3 they snap when Moon prods, so he takes the blame |
+| Puffers | 6 | 11 | 5 | 17 | Small, harmless puffs. The first burst blinds him when he has nobody with him |
+| Rocks | 1 | 7 | 6 | 18 | They twist to watch him: odd, never dangerous |
+| Airborne | 2 | 8 | 6 | 19 | Pretty keys spinning down in the field; then they dive at him on a high ledge |
+| Fungi and moss | 9 | 15 | 6 | 18 | Soft and welcoming in the shelter; on the glass it takes his footing |
+| Creepers | 1 | 8 | 7 | 19 | The broken promise: they take the Kestrel, then act scared of him for six levels |
+| Turners | 1 | 10 | 9 | 16 | The flowers nobody notices any more, until they raise the alarm as Moon runs |
+| Trees | 3 | 16 | 13 | 18 | Branches lean as he passes. Gone for most of the game, then the forest |
+
+- **No new strikes in levels 3, 4, 9, 12 and 14.** The planet goes quiet straight after the grass, so the player wonders if
+  it was a one-off.
+- **Each family hunts in one level only.** The Creepers hunt last: they took the Kestrel in level 1, and they are the
+  planet holding on in level 19.
+- **The Creepers break the rule on purpose.** Their first meeting isn't harmless, but it's the ship they take, not him.
 
 ## Problems to solve
 
-1. **The gaps aren't varied enough yet.** In the table most families strike a level or two after they first appear, and
-   some first meetings (Snappers, Rocks, Roots, Crystals) aren't placed. Next: a map of both meetings for every family.
+1. **Level 18 is crowded:** four families hunt in it, in the level that also has to carry Moon being pulled away and the
+   wings failing. Levels 8 and 10 have two new strikes each. Something may have to move.
 2. **The second and third runaways are one level apart.** Proposed: make them opposites. The second is quiet, dark and
    close by; the third is loud, bright and far. For Scott's review. **Barnes's panic look (fog, music cut, camera) is
    saved for the third** (level 10, the end of act 1).

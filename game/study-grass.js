@@ -1,0 +1,55 @@
+// ═══ Phase 3 study: the grass (the planet's first attack) ═══
+// Scott, 2026-12-21: "Level 2 is where the first [attacks] should happen. Almost unexpectedly. Perhaps a blades attack,
+// where he's walked through the grass unhurt in the previous level." Two meadows, one after the other, drawn exactly
+// alike. In both the grass parts round him, and in both a patch ahead leans one way as if a wind had come (the Blades'
+// tell, with the planet's low sound).
+//   LEVEL 1   it leans, holds, and stands up again. Nothing comes of it
+//   LEVEL 2   it leans just the same, then snaps flat and flicks him back (the Lost Ground cap: lgHit). A second patch
+//             further on does it again, for the player who now knows. Stopping short, or jumping the snap, avoids it
+// A patch is spent once it has moved; walk back out of the meadow's near end and it's ready again. A study, not art.
+
+const GR = {tell: 40, reach: [16, 100], ground: 300,                       // frames of lean; the patch, from him, in px
+  meadows: [{x0: LB_GR + 40, x1: LB_GR + 320, label: 'LEVEL 1', strikes: false, at: [130]},
+            {x0: LB_GR + 380, x1: LB_GR + 730, label: 'LEVEL 2', strikes: true, at: [110, 240]}]};
+for(const m of GR.meadows){
+  m.patches = m.at.map(at => ({x: m.x0 + at, t: 0, spent: false, a: 0, b: 0, dir: 1}));
+  m.blades = [];
+  for(let x = m.x0; x < m.x1; x += 2) m.blades.push({x: x + (hash2(x, 3) * 2 | 0), h: 9 + (hash2(3, x) * 8 | 0), lean: 0, front: hash2(x, 7) < 0.4});
+}
+const grMid = () => P.x + P.w / 2, grLow = () => P.y + P.h > GR.ground - 6;   // (in the grass, not over it)
+
+function grTick(m){
+  if(P.x < m.x0 - 12) for(const p of m.patches){ p.spent = false; p.t = 0; }
+  for(const p of m.patches){
+    if(!p.spent && !p.t && P.grnd && grMid() > p.x && grMid() < m.x1){
+      p.t = 1; p.spent = true; p.dir = 1; p.a = grMid() + GR.reach[0]; p.b = Math.min(m.x1, grMid() + GR.reach[1]); plTell(); }
+    if(p.t){ p.t++;
+      if(m.strikes && p.t === GR.tell + 2 && grMid() > p.a && grMid() < p.b && grLow()) lgHit(grMid() + (P.vx || P.dir), true);
+      if(p.t > GR.tell + 50) p.t = 0; } }
+  for(const b of m.blades){
+    const p = m.patches.find(p => p.t && b.x > p.a && b.x < p.b), d = grMid() - b.x;
+    let want = Math.sin(frame / 40 + b.x * 0.06) * 0.8, k = 0.12;
+    if(Math.abs(d) < 8 && grLow()){ want = -Math.sign(d) * 4; k = 0.25; }                                  // it parts as he passes
+    if(p && p.t < GR.tell){ want = p.dir * 4; k = 0.2; }                                                    // the tell: the same both times
+    else if(p && m.strikes && p.t < GR.tell + 16){ want = -p.dir * 11; k = 0.7; }                          // the snap, back at him
+    b.lean += (want - b.lean) * k; b.hit = !!(p && m.strikes && p.t >= GR.tell && p.t < GR.tell + 16); }
+}
+function grBlades(m, front){
+  const L = PL_LEAF[0];
+  for(const b of m.blades){ if(b.front !== front) continue;
+    const top = GR.ground - 1 - b.h + Math.abs(b.lean) * 0.6;
+    plLine(b.x, GR.ground - 1, Math.round(b.x + b.lean), Math.round(top), b.hit ? COL.blue[0] : front ? L[1] : L[0]);
+    ctx.fillStyle = b.hit ? COL.blue[0] : L[2]; ctx.fillRect(Math.round(b.x + b.lean), Math.round(top), 1, 1); }
+}
+const grSeen = () => camX < LB_GR + LB_GR_W + 20;
+
+PG_SIGNS.push([LB_GR + 40, 'THE GRASS']);
+{ const tick0 = PG.play.tick, world0 = PG.play.drawWorld, front0 = PG.play.drawWorldFront;
+  PG.play.tick = function(){ if(tick0) tick0.call(this); if(P.x < LB_GR + LB_GR_W + 40) for(const m of GR.meadows) grTick(m); };
+  PG.play.drawWorld = function(){ world0.call(this); if(!grSeen()) return;
+    for(const m of GR.meadows){
+      ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(m.x0 - 6, GR.ground, m.x1 - m.x0 + 12, 4);                 // turf
+      ctx.fillStyle = PL_LEAF[0][1]; ctx.fillRect(m.x0 - 6, GR.ground, m.x1 - m.x0 + 12, 1);
+      grBlades(m, false); px(m.label, Math.round((m.x0 + m.x1 - textW(m.label)) / 2), GR.ground + 12, '#8aa8d0'); } };
+  PG.play.drawWorldFront = function(){ if(front0) front0.call(this); if(grSeen()) for(const m of GR.meadows) grBlades(m, true); };
+}

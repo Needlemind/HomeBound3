@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3490).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3491).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # **Purpose**
@@ -147,6 +147,6 @@ End:
 
 ## 11. Still open
 
-**Open.** The exact form of the planet’s last attack, between the Cliff and Immortal.
+**Decided.** The planet’s last attack is to hold on. Over Immortal, dark tendrils rise through the frozen waves and grab the tether and Barnes. Pulling against them fails. Only by letting out the line does Moon climb clear, and the planet sees a father let go. If Barnes is knocked loose, Moon catches him.
 
-**Open.** The cap on ground lost to one knockback or fall: a figure to tune in the Playground.
+**Decided.** One knockback costs at most 48 pixels and never pushes him off his ledge. Nothing can hit him again for 1.5 seconds. Ground he has earned stays earned.
