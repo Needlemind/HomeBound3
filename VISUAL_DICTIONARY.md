@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 790).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 797).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -348,7 +348,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Trees** *(noun)*. From bushes to giants.
 
-**Proposed.** Bushes (knee to waist high), saplings, broadleaf trees, conifers, and the obsidian redwoods of the ice forest. Their tell: the canopy shivers with no wind. Watching: branches lean towards him, and bushes turn. Warning: a bush rustles hard and spreads its branches, and a tree sheds leaves or needles. Striking: bushes lash out and branches swat. Hunting: trees close ranks and lean across the path; the glass redwoods distort whatever is behind them (area 7).
+**Proposed.** Bushes (knee to waist high), saplings, broadleaf trees, conifers, and the obsidian redwoods of the ice forest. Their tell: the canopy shivers with no wind. Watching: branches lean towards him, and bushes turn. Warning: a bush rustles hard and spreads its branches, and a tree sheds leaves or needles. Striking: bushes lash out and branches swat. Hunting: trees close ranks and lean across the path; the glass redwoods refract whatever is behind them as real glass does (area 7): each trunk is a rod of smoked glass, so the world behind it shows inside, flipped and narrowed, and Barnes passing behind one is seen in it walking the other way; the rims go dark, it is smokiest where it is thickest, and it catches the sky’s light down its lit side but gives none.
 
 *See also:* Areas, Planet life, Tell.
 
