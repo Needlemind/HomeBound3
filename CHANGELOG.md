@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Barnes recoloured ahead of the art pass: his glass helmet gold (a gold rim and glint over dark glass; gold-tinted glass read as hair beside his face), and his suit's HB2 orange trim (chest panel, gloves, boots) now bronze, so he is silver and bronze | Scott |
 | 2026-12-21 | The title screen counts as a menu: HOMEBOUND 3 in Barnes's silver on a bronze shadow, its subtitle in bronze; the planet behind it stays the world's blue | Scott |
 | 2026-12-21 | The Frame's colours put into the game: every menu (pause, passwords, level select, headings, boxes) and the toast in Barnes's silver and bronze; the hint arrow in Immortal's gold and white with her deep gold edge; the end card's level name in her gold. The title screen, the way-on post and the win burst not yet changed | Scott |
 | 2026-12-21 | The Playground reversed: the Lookbook spots now come first, newest first (Frame Room, Garden of Moods, Colour Wall, Glow Bench, Scale Line), and the Playground's original run (ground to the way on) follows them | Scott |

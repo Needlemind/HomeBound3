@@ -1,12 +1,14 @@
 // Hero sprite generator: hand-drawn head/torso + posed limbs, auto-outlined.
 const HERO_PAL = {
   k:'#0c0a14',
-  1:'#0a1a30', 2:'#143656', 3:'#2a6a94', 4:'#6ac4e8', w:'#f4fcff', x:'#a8e4f6',
+  // his glass helmet, now gold (the bible): the tie to Immortal. Dark glass with a gold tint (brighter, it read as hair beside his face), a gold rim, a pale gold reflection
+  1:'#120c06', 2:'#2a2014', 3:'#c89030', 4:'#ffd060', w:'#fff8ec', x:'#ffe8a0',
   5:'#8a5e50', 6:'#d0987e', e:'#120c18',
   a:'#687286', b:'#a8b2c4', c:'#e2e8f2',
   A:'#3c4456', B:'#5e687c', C:'#848ea4',
-  o:'#b0481a', O:'#f0842a', y:'#ffc060',
-  r:'#5e2a10', R:'#8e4418',
+  // the suit's trim (chest panel, gloves, boots), HB2's orange now bronze: the family's silver and bronze (Visual Dictionary: Colour)
+  o:'#a0662a', O:'#cd8a3c', y:'#e8c08a',
+  r:'#6a3e18', R:'#8a5424',
   q:'#262c3c', m:'#6a7890', n:'#b8c8d8',
   p:'#485266', P:'#7a86a0', l:'#5aff8a',
 };
