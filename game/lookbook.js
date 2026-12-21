@@ -6,7 +6,8 @@
 
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
-const LB_IF = 80, LB_GT = 700, LB_KT = 1120, LB_PL = 1440, LB_PN = 7060, LB_AS = 7460, LB_FR = 9080, LB_GM = 9500, LB_CW = 10270, LB_GB = 10980, LB_SL = 11420;
+const LB_LG = 80, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
+const LB_IF = 1320, LB_GT = 1940, LB_KT = 2360, LB_PL = 2680, LB_PN = 8300, LB_AS = 8700, LB_FR = 10320, LB_GM = 10740, LB_CW = 11510, LB_GB = 12220, LB_SL = 12660;
                                                                          // the Ice Forest (game/lookbook-ice.js), the Stone giants and the Kite
                                                                          // (game/lookbook-sights.js), Planet Life (game/lookbook-life.js), Panic (game/lookbook-panic.js),
                                                                          // the Area Strip (game/lookbook-areas.js),
@@ -15,7 +16,8 @@ const LB_IF = 80, LB_GT = 700, LB_KT = 1120, LB_PL = 1440, LB_PN = 7060, LB_AS =
                                                                          // Colour Wall, the Glow Bench, the Scale Line
 PG.w += PG_O;
 const GM_X = LB_GM + 30, GM_PIT = {x: GM_X + 390, w: 24, floor: 392};   // the Garden, and its pit (Visual Dictionary: Falls)
-LEVEL = PG; solid(0, 300, GM_PIT.x, 100); solid(GM_PIT.x, GM_PIT.floor, GM_PIT.w, 400 - GM_PIT.floor);
+LEVEL = PG; solid(0, 300, LB_LG, 100); solid(LB_LG + LB_LG_W, 300, GM_PIT.x - LB_LG - LB_LG_W, 100);   // (the studies build their own ground)
+solid(GM_PIT.x, GM_PIT.floor, GM_PIT.w, 400 - GM_PIT.floor);
 solid(GM_PIT.x + GM_PIT.w, 300, PG_O - GM_PIT.x - GM_PIT.w, 100); LEVEL = null;
 PG.colliders = [...PG.solids, ...PG.plats];
 

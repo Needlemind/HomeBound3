@@ -42,6 +42,17 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     run(['ArrowRight'], 200); out.grab.gotPast = P.x > GM_X + 345;
     put(GM_PIT.x - 20, 270); run(['ArrowRight'], 40); out.fall = { caught: GM_STATE.rescue > 0 };
     run([], 140); out.fall.putBack = P.grnd && P.y + P.h <= 301 && P.x < GM_PIT.x;
+    // Lost Ground (game/study-lost-ground.js): one shove is capped; a shove never takes him off his ledge; the swarm
+    // strikes again and again with no window, once with it; a fall into the hollow is lifted back to the last slab
+    const hits = n => { let c = 0; for (let t = 0; t < n; t++){ run([], 1); if (GM_STATE.flash === 14) c++; } return c; };
+    put(LG_X + 100, 270); for (let t = 0; t < 200 && !LG_S.ruler; t++) run(['ArrowRight'], 1);
+    out.lost = { shove: LG_S.ruler && Math.round(Math.abs(LG_S.ruler.to - LG_S.ruler.from)) };
+    put(LG.ledge.x + 6, LG.ledge.top - 30); run([], 200); for (let t = 0; t < 120 && !LG_S.shove; t++) run(['ArrowRight'], 1); run([], 60);
+    out.lost.onLedge = P.grnd && P.y + P.h <= LG.ledge.top + 1 && P.x >= LG.ledge.x;
+    put(LG.swarms[0].x0 + 30, 270); out.lost.noWindowHits = hits(240); out.lost.heldAtEarned = P.x >= LG_X + 540; run([], 300);
+    put(LG.swarms[1].x0 + 30, 270); out.lost.windowHits = hits(240); run([], 300);
+    put(LG_X + 1100, 180); run([], 30); run(['ArrowRight'], 45); run([], 30); out.lost.caught = LG_S.rescue > 0;
+    run([], 140); out.lost.backOnSlab = P.grnd && P.y + P.h <= 211 && P.x >= LG_X + 1088 && P.x <= LG_X + 1130;
     // Panic (game/lookbook-panic.js): with Moon gone he fogs up and searches; with Moon back it clears
     put(PN.gone + 10, 270); let flips = 0, d = P.dir; for (let t = 0; t < 300; t++){ run([], 1); if (P.dir !== d){ flips++; d = P.dir; } }
     out.panic = { panicked: PN_STATE.panic > 0.9, searched: flips >= 4 };
@@ -50,6 +61,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     return out;
   });
   await shot('end');
+  const CAP_SHOVE = 48;
   check('ledges', r.ledges.onLedge && r.ledges.droppedThrough, r.ledges);
   check('crawl', r.crawl.standingStopped && r.crawl.crawledThrough, r.crawl);
   check('hide', r.hide.hidden, r.hide);
@@ -57,6 +69,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('view', r.view.taken && r.view.back, r.view);
   check('grab', r.grab.flashed && r.grab.shovedBack && r.grab.gotPast, r.grab);
   check('fall', r.fall.caught && r.fall.putBack, r.fall);
+  check('lostGround', r.lost.shove > 20 && r.lost.shove <= CAP_SHOVE + 1 && r.lost.onLedge && r.lost.noWindowHits >= 3 && r.lost.heldAtEarned && r.lost.windowHits === 1 && r.lost.caught && r.lost.backOnSlab, r.lost);
   check('panic', r.panic.panicked && r.panic.searched && r.panic.calmed, r.panic);
   check('wayOn', r.wayOn.won, r.wayOn);
 
