@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 784).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 785).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -36,7 +36,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** Barnes stays HB2’s size: 22 pixels tall, 10 wide. He is the ruler everything else is measured against.
 
-**Decided in the bible.** His suit as in HB2, with his glass helmet now gold.
+**Decided in the bible.** His suit as in HB2, with his glass helmet now gold. The glass itself is gold-tinted, with a gold rim and a pale gold glint, and his face, seen through it, takes the tint. His suit is silver, its trim (chest panel, gloves, boots) bronze.
 
 *See also:* Gold, Panic, Scale.
 
