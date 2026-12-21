@@ -57,6 +57,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `score.js` | **The score**: the instruments, Barnes's and Moon's themes, the stingers, the title piece and the Playground's test piece, and where in the Playground each section plays |
 | `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Painted in tiles (`pgPaint`). Placeholder colours until the Visual Dictionary |
 | `telemetry.js` | **The play log** (MEASURING.md): `TELE`, anonymous rows to HB3's Google Sheet, fed by `TL()`; off until `LOG_URL` is set, in tests, and with `?nolog`. Loaded before `hb3.js`. `GAME.hero()` and `GAME.logState()`, if the game sets them, say who's played and the game's state |
+| `lookbook.js` | **The Lookbook**: the Visual Dictionary's spots, extending the Playground past the VIEW (the way on moves to their end). So far the Scale Line: Moon at three sizes (studies drawn in code, blood orange), Barnes, and Immortal's bell as added light (`'lighter'`: translucent gold painted over the planet's blue goes olive). Studies, not the art |
 | `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
 
 ## How a frame runs, and where the game plugs in

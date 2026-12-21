@@ -34,7 +34,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     put(722, 270); run(['ArrowDown'], 10); out.hide = { hidden: isHidden() }; run([], 10);
     put(842, 300); run(['ArrowRight'], 60); out.pool = { wet: !!P.wet, y: Math.round(P.y) };
     put(1335, 270); run([], 220); out.view = { taken: VIS.k > 0.5 }; run(['ArrowRight'], 60); out.view.back = VIS.k < 0.5;
-    put(1600, 270); run(['ArrowRight'], 200); out.wayOn = { won: win };
+    put(PG.exit.x - 160, 270); run(['ArrowRight'], 200); out.wayOn = { won: win };
     return out;
   });
   await shot('end');
