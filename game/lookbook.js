@@ -6,7 +6,7 @@
 
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
-const LB_PL = 80, LB_PN = 2120, LB_AS = 2520, LB_FR = 4140, LB_GM = 4560, LB_CW = 5330, LB_GB = 6040, LB_SL = 6480;
+const LB_PL = 80, LB_PN = 5700, LB_AS = 6100, LB_FR = 7720, LB_GM = 8140, LB_CW = 8910, LB_GB = 9620, LB_SL = 10060;
                                                                          // Planet Life (game/lookbook-life.js), Panic (game/lookbook-panic.js),
                                                                          // the Area Strip (game/lookbook-areas.js),
                                                                          // the Frame Room (game/lookbook-frame.js), the

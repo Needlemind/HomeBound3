@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Planet Life: the rest of the ladders built (Rocks, Trees, Roots, Fungi and moss, Crystals, Water weed), with every stone in every size and every kind of tree; the Lookbook's later spots and the original run moved along to make room | Claude, for Scott to react to |
 | 2026-12-21 | Planet Life: the plant ladders built (Turners, Snappers, Creepers, Puffers, Blades, Airborne, four stages each), first at the Playground's start | Claude, for Scott to react to |
 | 2026-12-21 | Visual Dictionary: Planet life, the plant families, Rocks, Trees, Roots, Fungi and moss, Crystals, Water weed and Tell added as Proposed | Claude, for Scott to decide |
 | 2026-12-21 | Panic's fog follows his breathing: each out-breath adds a little, the glass always clears a little, and breaths quicken with panic and more when running; so standing in full panic it clouds his mouth and lower face, running it thickens, and it never becomes a white bowl | Scott |

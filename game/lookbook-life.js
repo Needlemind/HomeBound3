@@ -3,7 +3,8 @@
 // to right, WATCHING, WARNING, STRIKING, HUNTING, each set off by walking past. Behind each stage, the ground and sky of
 // the areas it belongs to (the Area Strip's), so the drift shows too. Every family shows its tell before it acts.
 // Studies of how each looks, warns and escalates, not the art (phase 4), and not yet what each can do (phase 3).
-// So far: the plants (Turners, Snappers, Creepers, Puffers, Blades, Airborne).
+// Here, the plants (Turners, Snappers, Creepers, Puffers, Blades, Airborne); the rest of the planet, and the ladders' layout,
+// are in lookbook-land.js.
 
 const PL_X = LB_PL + 20, PL_FW = 330, PL_SX = 52, PL_SW = 74, PL_G = 300;   // start, a family's width, its first stage, a stage's width
 const PL_STAGES = ['WATCHING', 'WARNING', 'STRIKING', 'HUNTING'], PL_AREA = [0, 1, 3, 6];   // each stage's area (Planet life): the
@@ -160,34 +161,4 @@ function airborneDraw(o, s){
   for(const k of o.k){ const wx = Math.cos(k.a) * 4, wy = Math.sin(k.a) * 1.5;            // a key: a seed and its wing, spinning
     plLine(Math.round(k.x + 1), Math.round(k.y + 1), Math.round(k.x + 1 + wx), Math.round(k.y + 1 - wy), '#c8b890');
     ctx.fillStyle = s >= 2 && !k.landed ? '#6aa8ff' : '#4a3a20'; ctx.fillRect(Math.round(k.x), Math.round(k.y), 2, 2); }
-}
-
-// ── the ladders ──
-const PL_FAMS = [
-  {kind: 'turners',  name: 'TURNERS',  init: turnersInit,  tick: turnersTick,  draw: turnersDraw},
-  {kind: 'snappers', name: 'SNAPPERS', init: snappersInit, tick: snappersTick, draw: snappersDraw},
-  {kind: 'creepers', name: 'CREEPERS', init: creepersInit, tick: creepersTick, draw: creepersDraw},
-  {kind: 'puffers',  name: 'PUFFERS',  init: puffersInit,  tick: puffersTick,  draw: puffersDraw, front: puffersFront},
-  {kind: 'blades',   name: 'BLADES',   init: bladesInit,   tick: bladesTick,   draw: bladesDraw},
-  {kind: 'airborne', name: 'AIRBORNE', init: airborneInit, tick: airborneTick, draw: airborneDraw},
-];
-const LF = {fams: PL_FAMS.map((F, i) => { const fx = PL_X + i * PL_FW;
-  return {...F, fx, st: PL_STAGES.map((_, s) => { const o = {x: fx + PL_SX + s * PL_SW, s, cool: 0}; F.init(o, s); return o; })}; })};
-const LF_END = PL_X + PL_FAMS.length * PL_FW;
-
-function plBack(f){                                        // each stage stands on its areas' ground, under its areas' sky
-  f.st.forEach((o, s) => { const i = PL_AREA[s], x = o.x - (PL_SW >> 1) + 1;
-    asBand(x, PL_SW - 2, 236, PL_G, asSky(i)); asBand(x, PL_SW - 2, PL_G, PL_G + 12, AREAS[i].ground);
-    px(PL_STAGES[s], o.x - (textW(PL_STAGES[s]) >> 1), PL_G + 16, '#8aa8d0'); });
-}
-PG_SIGNS.push([LB_PL, 'PLANET LIFE']);
-for(const f of LF.fams) PG_SIGNS.push([f.fx + 14, f.name]);
-{ const tick0 = PG.play.tick, world0 = PG.play.drawWorld, front0 = PG.play.drawWorldFront, speed0 = PG.play.speed;
-  const near = f => Math.abs(P.x - f.fx - PL_FW / 2) < PL_FW;
-  PG.play.tick = function(){ if(tick0) tick0.call(this); if(P.x < LF_END + 40) for(const f of LF.fams) if(near(f)) for(const o of f.st){ if(o.cool > 0) o.cool--; f.tick(o, o.s); } };
-  PG.play.speed = function(){ const sp = speed0 ? speed0.call(this) : 1; return P.x < LF_END && plCloudOn() ? sp * 0.6 : sp; };   // spores slow him
-  PG.play.drawWorld = function(){ world0.call(this); if(camX > LF_END + 20) return;
-    for(const f of LF.fams){ if(f.fx > camX + VW || f.fx + PL_FW < camX) continue; plBack(f); for(const o of f.st) f.draw(o, o.s); } };
-  PG.play.drawWorldFront = function(){ if(front0) front0.call(this); if(camX > LF_END + 20) return;
-    for(const f of LF.fams) if(f.front && !(f.fx > camX + VW || f.fx + PL_FW < camX)) for(const o of f.st) f.front(o, o.s); };
 }
