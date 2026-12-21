@@ -4,9 +4,9 @@
 // after the VIEW, and the way on moves to their end. Everything drawn here is a study (sizes and colours), not the
 // art: the art pass is phase 4.
 
-const LB_X = 1800, LB_W = 2320;                // where the Lookbook starts, and how wide it is so far:
+const LB_X = 1800, LB_W = 2800;                // where the Lookbook starts, and how wide it is so far:
                                                // the Scale Line 1800, the Glow Bench 2220, the Colour Wall 2660,
-                                               // the Garden of Moods 3400 (game/lookbook-garden.js)
+                                               // the Garden of Moods 3400 (game/lookbook-garden.js), the Frame Room 4160 (game/lookbook-frame.js)
 PG.w += LB_W;
 const GM_X = LB_X + 1600, GM_PIT = {x: GM_X + 390, w: 24, floor: 392};   // the Garden, and its pit (Visual Dictionary: Falls)
 LEVEL = PG; solid(LB_X, 300, GM_PIT.x - LB_X, 100); solid(GM_PIT.x, GM_PIT.floor, GM_PIT.w, 400 - GM_PIT.floor);
