@@ -1,0 +1,227 @@
+# The engine
+
+How HOMEBOUND 3 is built, for whoever works on the code next. The bible (BIBLE.md) is the story's authority and
+says nothing about code; this is the code's. Where the two disagree, the bible wins and this changes.
+
+## Where it came from
+
+- `engine/` was copied whole from **HOMEBOUND 2 v1.0.1** (repository `Needlemind/HomeBound2`, commit `24d017d`),
+  which had it from **HOMEBOUND v1.0.6** (`Needlemind/Homebound`, commit `183eb24`). Its first commit here is that
+  copy, unchanged, so every change since can be read against it.
+- **The games don't share code** (Scott's, 2026-12-20, as HB2 chose before). HOMEBOUND 2 is finished and stays as it
+  is; this copy is free to change in any way HOMEBOUND 3 needs, with no duty to keep HB2 playing. The cost: a bug in
+  code both copied gets fixed in both, if HB2 is still being fixed.
+- HB2's `ARCHITECTURE.md` describes every part in full, with the worked examples of its levels. It is the reference
+  for anything this note leaves short.
+
+## The shape of it
+
+- **No build step and no libraries.** `index.html` loads plain `<script>` files in a fixed order: `engine/` first,
+  then `game/`. They share globals, so the order matters.
+- **No asset files, but the orchestra.** Every sprite, background and sound effect is made in code. Backgrounds and
+  terrain are painted once per level into offscreen canvases (`build()` in a level's `LEVELS` entry), then copied to
+  the screen. The one exception is the music's recorded instruments (`samples/`, about 3MB), which are packed as
+  `.js` files so the game still runs straight from the files on disk, with no server.
+- **320×200, scaled up with crisp pixels** (`VW`, `VH`, `SCALE` in `engine/core.js`). Text is a built-in pixel font
+  (`px`, `pxc`, `pxs`, `textW`).
+- **60 frames a second, one loop**: `loop()` → `update()` → `draw()`. Time is counted in frames (`frame`).
+- **The engine never asks which level it is in.** Each level carries a behaviour, `L.play`, a set of optional hooks
+  the frame calls at fixed points; game-wide hooks live on `GAME`; powers plug in through `defineAbility()`.
+
+## Files
+
+### `engine/`
+| File | What it does |
+|---|---|
+| `paint.js` | Painting helpers: ordered dithering (`BAYER`, `ramp`), seeded randomness (`rng`, `hash2`, `noise2`), the `Pix` pixel buffer |
+| `terrain.js` | **Terrain in tiles**: `tiledTerrain(L, paint)` paints a level's terrain 256px at a time as the camera comes near, ahead of it a tile a frame, and lets far tiles go (40 at most, 10MB). `paint(T, x0, y0, x1, y1)` must paint from the place alone (`hash2`, not `rng`). A plain canvas still works |
+| `level.js` | `newLevel()` and the builders `solid`, `plat`, `wall`, `orbRow`; `WW`, `WH`, `LEVEL`; `TL()`, the safe hook into a play log (does nothing without one) |
+| `hero.js` | The spaceman, drawn in code: 26×31 frames, poses for standing, running, jumping, falling, hanging, diving, sinking, crouching, crawling and carrying (`c_`). A pose's `head: [dx, dy]` shifts the helmet. `buildHeroSprites(pack)` dresses him |
+| `core.js` | Screen and font, `plot`/`line`, the state (`P`, `frame`, `camX`…), `LEVELS`/`GAME`/`MODES`, `loadLevel`, `reset`, `beginLevel`, `startAt`, `advance`, toasts, particles, rain, `update()`, `draw()`, the loop |
+| `abilities.js` | `defineAbility()` and the hooks a power can answer (listed at its top) |
+| `save.js` | `SAVE` (localStorage under `GAME.id`), the furthest level reached, and `PROGRESS`: `gainPower`, `hasPower`, `areaState` |
+| `player.js` | Collisions (`step`), walking, running, jumping, crouching and hiding (`L.hides`, `isHidden()`), slopes, wading (`movePlayer`), `drawPlayer`, `playerFrame` |
+| `input.js` | Keys (`K`), the touch pads, the wheel, locking a phone's page to the game, tap-to-crouch |
+| `water.js` | A level's water (`L.water`): the dark below, the surface line, air pockets, reflections, bubbles, its colours (`L.waterLook`) |
+| `lighting.js` | Darkness and the head torch |
+| `depth.js` | Depth: `depthLayer(z, fn)` softens, hazes and paces a layer for its distance; focus pulls; baked blurs. Costs nothing in a level without `LEVEL.depth` |
+| `vistas.js` | Views: stand still on a spot and the camera drifts out, bars close in, the music ducks. Each spot can carry `lines`; HB3 shows no story text, so its spots carry none (`lines: []`) |
+| `menus.js` | Password screen and list, pause menu, the level select (with test starts), menu headings |
+| `bridges.js` | Scenes between levels |
+| `music.js` | **The music** (`MUSIC`): instruments, recorded and made, pieces in sections, changes on the beat or bar, stingers, leitmotifs. See The music, below |
+
+### `game/`
+| File | What it is |
+|---|---|
+| `sound.js` | `SND`, answered by the music: a level's song, its sections following him through the level (`LEVEL.music`), stingers for effects the score names. Other sound effects and rain are still silent |
+| `score.js` | **The score**: the instruments, Barnes's and Moon's themes, the stingers, the title piece and the Playground's test piece, and where in the Playground each section plays |
+| `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Painted in tiles (`pgPaint`). Placeholder colours until the Visual Dictionary |
+| `telemetry.js` | **The play log** (MEASURING.md): `TELE`, anonymous rows to HB3's Google Sheet, fed by `TL()`; off until `LOG_URL` is set, in tests, and with `?nolog`. Loaded before `hb3.js`. `GAME.hero()` and `GAME.logState()`, if the game sets them, say who's played and the game's state |
+| `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
+
+## How a frame runs, and where the game plugs in
+
+`update()`, in order (bold: where the level or the game gets a say):
+1. The play log ticks; rain is set.
+2. Full-screen modes (`MODES`: scenes, bridges), then title, password and level select, run instead and return.
+3. Particles and toasts, then the level's **`tick()`** (runs after the level ends too: endings play out here), then **`GAME.tick()`**.
+4. Level over: stop. **`hold()`** true also stops the frame (scenes, respawns).
+5. He moves: the level's **`move()`**, or the engine's `movePlayer()`, which asks the level for **`speed`**,
+   **`onIce`**, **`wind`**, **`downTaken`**, **`beforeStep`**, and every ability in turn.
+6. The camera follows (**`camX()`**, **`camY()`**; views pull it out), then **`camera()`** has the last word.
+7. The level's own world: **`update()`**; true stops the frame.
+8. **`GAME.goal()`**: reaching the way on.
+
+`draw()`, back to front: `preDraw` → `drawBackground` → water (back) → terrain (or `drawTerrain`) → in world space
+`GAME.drawPickups`, particles, `drawWorld`, abilities' `drawBack`, the player, `drawFront`, view marks,
+`drawWorldFront` → in screen space `drawFG`, `drawLight`, `drawGlow`, water (front), `drawWeather`,
+`GAME.drawBanners`, the guide arrow (`GAME.guide()`), `GAME.drawHUD`, the level's `drawHUD`, the toast,
+`drawCaption`, the view's bars, the pause button, `drawOverlay`, the pause menu, `drawTop`, `GAME.drawTop`, and once
+the level is over, `GAME.drawEnd(t)`.
+
+Other level hooks: `start(L)`, `key(e)`, `restart()`, `final`, `hideHUD()`, `hidePlayer()`, `hideToast()`,
+`hidePauseBtn()`, `endDelay()`, `jumpLabel()`. Game hooks: `id`, `titleSong`, `plannedLevels`, `testPlay`,
+`opening()`, `newRun(n)`, `onBeginLevel(n)`, `onReset()`, `onPlayerReset()`, `drawTitle(t)` (**required**),
+`menuBackdrop(t)`, `menuBars(t)`, `titleKey(e)`, `titleTap(p)`, `password(word)`, `morePasswords(i, rows)`,
+`heroSprites()`, `vistaHint`. A `LEVELS` entry: `L`, `num`, `name`, `hint`, `password`, `song`, `bridge`, `vistas`,
+`build()`, `noJukebox`, `testStarts`.
+
+What the engine needs from the game: `LEVELS` with one level or more, `GAME.drawTitle`, and an `SND` with `start`,
+`sfx`, `setSong`, `rain`, `duck` and `toggleMusic`.
+
+Key globals: `P` (the player), `K` (keys held), `LEVEL`, `CUR` (its `LEVELS` entry), `lv`, `mode`, `paused`,
+`gameover`, `win`, `frame`, `camX`/`camY`.
+
+## The music
+
+Scott's brief (2026-12-20): sweeping and cinematic, leaving the Amiga behind; nearest inspiration *Tubular Bells II*.
+His choices: a **hybrid** sound (recorded orchestra and made instruments together), and music that **changes on the
+beat**, with **stingers** and **leitmotifs**. Not intensity layers.
+
+**Instruments.** Recorded: piano, harp, violins, cello, horns, flute, glockenspiel, tubular bells, timpani (struck and
+rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (made by `tools/samples.py`). Its
+percussion is a kit, `samples/perc.js` (made by `tools/drums.py`): marching snare and rimshot, tenor drums, a giant
+drum, bass drum, crash cymbals, a cymbal swell, shaker. A kit's drums are note numbers, played as recorded: the take
+nearest the velocity's strength, a different take each hit, and softer than its recording a little darker. A few notes
+of each are recorded; the rest are repitched from the nearest, and held notes loop. Made in code: a plucked string
+(acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain (and `grit`, a tight distortion beside its smooth one), voices on *ah* or *oo*, a
+bass, a pad, and the pulse under the kit: a kick and hi-hats. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
+
+**Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
+velocity]`. A track can set its own `pan`, `late` (seconds) and `detune` (cents): Oldfield's two players, one
+in each ear, on the same part or a harmony of it, are two tracks a few ms and cents apart. The game asks for a section; it changes **on the next bar line** (or beat, or the section's end) and the
+notes still sounding fade, not cut. **Stingers** are short phrases written in scale degrees, so they play in the key
+of whatever's playing, on its next beat. **Leitmotifs** are themes in degrees too: `MUSIC.theme('barnes', {key,
+mode})` gives the notes in any key, for any track; a stinger can quote one. The header of `engine/music.js` has the
+full notation.
+
+**Time** is the audio clock's, not the frames': notes are queued 0.2s ahead, so a slow frame never makes the music
+stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
+at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
+
+**The Playground test piece** (`game/score.js`): D major, 7/8, one piano figure throughout. *dawn* (the piano alone)
+grows into *walk* (bass, harp, a shaker, a guitar doubling the piano in the other ear, a soft kick with the theme, then Barnes's theme on flute, left, and
+mandolin, right) on the ground and ledges; *under* (B minor, hushed) in the crawlway and the hollow, a low harp chord
+when he hides; *water* (strings, voices, Moon's theme on two flutes a third apart, one each side) in the pool, a harp
+ripple when he goes in; *view* (Barnes's theme on horns left and cellos right, bells, timpani, voices, then two
+electric guitars, double-tracked; the drums at full weight, a snare roll and a cymbal swell landing as the guitars
+come in) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
+engine, not the game's music.
+
+**Credits.** The recorded instruments are from *VS Chamber Orchestra: Community Edition* by Versilian Studios (Sam
+Gossner, Simon Dalzell, Elan Hickler), released CC0; its piano is Simon Dalzell's (Ivy Audio). CC0 asks nothing, but
+they ask to be credited, and the game's credits should name them.
+
+## Changed since the copy
+
+- **HOMEBOUND 2's story taken out** (2026-12-20): the heavenly voice and the old voice (`vistas.js`), since HB3
+  puts no story voice on screen; the Garden's carrying poses (`hero.js`).
+- **Terrain in tiles** (2026-12-20, Scott's go-ahead): `engine/terrain.js`, above. A level larger than HB2's Lost City
+  (16000×4800, 293MB as one canvas) runs in 10MB at most, its worst frame 6ms while the camera climbs fast. The
+  Playground is painted in tiles, the same picture as painted whole, pixel for pixel. `paint.js`'s `hex()` now reads
+  each colour once (painting reads the same few thousands of times).
+- **Optimised** (2026-12-20, Scott's: the base engine smooth before it's changed). Measured first, on HB2's twelve
+  levels and the Playground (headless Chromium, the canvas flushed every frame so each frame pays its own cost):
+  `update()` costs under 0.2ms a frame, and the engine's own drawing little. The heavy frames (16 to 20ms) were HB2's
+  level art, painted dot by dot every frame; none of it came across. What changed:
+  - **The frame loop** (`core.js` `loop()`): a refresh within 3ms of a 60th of a second counts as exactly one update,
+    within 1ms of a 120th as half, and nothing is drawn unless something was updated. Before, at 60 Hz a quarter of
+    refreshes held the picture and the next jumped two steps (about 1,700 hitches a minute); now none. At 120 Hz
+    half the draws repainted an unchanged picture; now none. Other rates (50, 75, 144, 30 Hz) keep real time.
+    `tests/loop.js` checks every display.
+  - **Text** (`px`, `pxs`, `textW`): each letter parsed once (`glyph()`), and on whole pixels each row's lit run drawn
+    as one rectangle: about a third less time a line.
+  - **Water's surface** (`water.js`): drawn in runs of one colour and height, not pixel by pixel.
+  - All three proved by parity: the Playground identical in every scenario, and the same text and water changes on a
+    copy of HOMEBOUND 2: its twelve levels identical too.
+  - The Playground's own sky, painted once instead of every frame: its frame from 7.2ms to 1.0ms.
+
+## Painting levels so they stay smooth
+
+What the measuring showed, as a rule for every level: **paint once, copy every frame.** Anything that doesn't change
+from frame to frame (skies, far scenery, glows that only drift) is painted into a canvas when the level is built, or
+the first time it's needed, and copied with `drawImage`. A loop of `fillRect` or `plot` over the screen every frame
+is where HB2's slow levels spent their time (the Lost City's glow, the Garden's bokeh). Depth's baked layers
+(`depthLayer(z, fn, {baked: true})`) do this for pictures that blur.
+
+## Left behind in HOMEBOUND 2, on purpose
+
+Borrow from there when a level needs it; never copy HB2's `game/` whole.
+- **The sound**: the synthesiser and sequencer (`game/audio.js`), the songs (`game/score.js`). HB3 wants a
+  sweeping, cinematic sound, not the Amiga's, and has its own (`engine/music.js`). HB2's sound effects are the
+  place to start when HB3's are made.
+- **The level kit** (`game/kit.js`): shoals, weed to hide in, footsteps by ground, spouts, stones and sockets, the
+  seal and seesaw puzzles. Patterns worth taking one at a time, when a level needs one.
+
+- **The tests' tools**: `parity.js` (before and after a change that should alter nothing, frame for frame) and
+  `reach.js` (every move from every spot: where a player can get stuck). Both are the next tests to bring across.
+- Jelly, her chute (the worked example of an ability: `game/jelly.js`), the title, the jukebox, the cards.
+
+## Still open
+
+The order of work after this (from the engine breakdown, 2026-12-20):
+1. **Two playable bodies.** Moon is playable in a couple of levels (Scott's, 2026-12-20), so the engine must carry a
+   second character: his own sprite, size, physics and abilities. Today everything assumes one player, `P`, drawn
+   as the spaceman. The biggest change, and the one the story leans on. Prove it in the Playground first.
+2. **The tether**: the kite, Barnes steering and Moon flying. Then **enemy families**. Each in the Playground first.
+3. **The screen: keep 320×200 or grow it.** Open (Scott's: HB3 should feel like an evolution while the code stays
+   efficient). A larger canvas touches every piece of art and the menus; depth already reaches past pixel art
+   (Bible Rule #7) without it.
+4. **The sound.** The music engine is in (The music, below). Still to do: the real themes and each level's music,
+   sound effects (silent but for the stingers), rain.
+5. **The gold helmet** (bible section 3): the helmet's colours in `hero.js`'s palette.
+6. **Pickups and score**: the engine still keeps `orbs`, `score`, `unlocked` and `nagAt`, HOMEBOUND 1's. Take them out
+   once nothing needs them.
+
+## Testing
+
+`tests/` holds Playwright scripts that load the real game in headless Chromium and drive its frames directly.
+- `playground.js`: the title draws; each stretch of the Playground works (ledges up and dropped through; the crawlway
+  stops him standing and lets him through crouched; hidden in the hollow; wet in the pool; the view taken and given
+  back; the way on reached); random play throws nothing. Run it after any code change: `node tests/playground.js`.
+  Passing: every line `PASS`, the last `[]`.
+
+- `parity.js`: for a change that should alter nothing (a tidy-up, an optimisation): record before, record after,
+  compare. `node tests/parity.js tests/out/before.json` on the old code, `.../after.json` on the new, then
+  `node tests/parity.js --compare tests/out/before.json tests/out/after.json`. Passing: `ALL SCENARIOS IDENTICAL`.
+  It plays the Playground's stretches, the title, the password screen, the level select, the pause menu and the
+  end, and keeps a trace of the state and a hash of the screen. Add scenarios as levels and mechanics arrive.
+- `loop.js`: the frame loop against displays at 60 Hz, a little off it, with a jittery clock, 120, 144, 75, 50 and
+  30 Hz. Run it after any change to `loop()`. Passing: every line `PASS`.
+
+- `terrain.js`: tiled terrain: the Playground in tiles the same picture as painted whole at 300 camera places; a level
+  bigger than the Lost City walked and climbed through, its tiles under the limit and every frame under 16.7ms.
+  Run it after any change to `engine/terrain.js`. Passing: every line `PASS`.
+
+- `music.js`: the music. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
+  changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; wide in stereo; the drums play where they're written
+  (none underground), every hit on the beat; the piece builds. In the game:
+  the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
+  listen to. Run it after any change to the music or the score. Passing: every line `PASS`, the last `[]`.
+
+- `log.js`: the play log (`game/telemetry.js`, MEASURING.md): off in tests, with `?nolog` and with no address; its
+  rows, posted to a stand-in (nothing reaches a sheet), checked one by one, and nothing personal in them. Run it after
+  any change to the play log or to what it reads (`mode`, `CUR`, `P`, `frame`, `gameover`, `paused`, `testRun`,
+  `VIS`, `K`). Passing: every line `PASS`, the last `[]`.
+
+Screenshots and traces go to `tests/out/`, which git ignores.

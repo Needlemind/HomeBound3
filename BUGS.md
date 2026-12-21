@@ -1,0 +1,46 @@
+# Bugs
+
+Every bug found and fixed, one row each, kept as we go. It feeds the report (`node tools/stats.js`; MEASURING.md
+says how the game is measured). Carried from HOMEBOUND 2, where it began; here it starts on day one, not halfway.
+
+## What counts
+
+- **A bug** is the game doing something other than what was meant: what the bible, ENGINE.md or a test says, or
+  what plainly should happen (a crash, a trap, a song that won't start, a hitch in the frame).
+- **A trap is always a bug**, whatever caused it: Bible Rule #3 says the player can never get stuck.
+- **Not a bug**: a change of mind, tuning that was always going to come from playtesting, or new work. Those go in
+  CHANGELOG.md. A contradiction in the story is not a bug either: it goes to NOTES.md as a tension, for Scott.
+- **Only once it got out**: a slip counts once it was committed or published to the Workbench. One caught while
+  writing, before anyone else could see it, doesn't.
+- **One bug, one row**, even when several are fixed in one commit. Several symptoms of one cause are one bug.
+
+## How to log one
+
+The row goes in **the same commit as the fix**, so `git blame` on the row finds the fix.
+
+| Column | What goes in it |
+|---|---|
+| Date | The day it was fixed |
+| Found by | `Scott` (playing it), `Claude` (spotted it), `a player` (the play log, or a tester's word), or `test: <script>` (a test failed) |
+| Part | `engine`, `game`, `music` or `tests` (where the fix went; more than one: the main one) |
+| Level | Where it showed: a level's name, `Playground`, or `all` |
+| What was wrong | One line, as a player would see it where possible |
+
+A bug found and not yet fixed: put `open` in Date, and the day when it's fixed. An open bug that's a trap goes at
+the top of the next session's work.
+
+## The log
+
+| Date | Found by | Part | Level | What was wrong |
+|---|---|---|---|---|
+
+## Recovered from history
+
+Bugs from before this log began (2026-12-20), rebuilt from the commit messages. Counted separately in the report
+because they're a reconstruction, not a record. A "?" after the finder is a best reading: the history doesn't say.
+The commit is in brackets.
+
+| Date | Found by | Part | Level | What was wrong |
+|---|---|---|---|---|
+| 2026-12-20 | Claude | engine | all | At 60 Hz a quarter of the screen's refreshes held the picture and the next jumped two steps (about 1,670 hitches a minute): the frame loop, as inherited from HOMEBOUND 2 (053e274) |
+| 2026-12-20 | Scott? | music | Playground | Repeated plucked notes clicked (each pick started at full volume; now it fades in over 2ms) (f517651) |
