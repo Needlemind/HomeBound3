@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The wings fail in level 18, and then he falls. "Fail before the fall. Level 18 is a good choice." | Scott |
+| 2026-12-21 | The planet's first attack comes in level 2, not the shelter: "Definitely need to bring it forward. I was wrong before... Almost unexpectedly. Perhaps a blades attack, where he's walked through the grass unhurt in the previous level." Changes the pace through areas 1 to 3; the Visual Dictionary still has the old pace | Scott |
 | 2026-12-21 | The road drafted level by level (LEVELS.md), 19 levels, for Scott to pull apart | Claude's draft |
 | 2026-12-21 | The cap on lost ground is settled, having been tried in the Playground: "48px and 1.5 seconds feels right." | Scott |
 | 2026-12-21 | The second runaway is "In the mountain shelter (in the dark)." | Scott |

@@ -364,3 +364,15 @@ So: the shelter is one level (19 in all); Moon's levels woven through the glass 
 shelter (Claude had proposed the lake; retired). The cap is settled. Still open: how the window looks (HB2's flicker,
 or the blue flash fading across it).
 The road drafted from this in LEVELS.md, with the problems it raises.
+
+## Interview: the first attack, the panic look, the wings (2026-12-21)
+
+Scott's answers:
+"1. Definitely need to bring it forward. I was wrong before. Level 2 is where the first tracks should happen. Almost
+unexpectedly. Perhaps a blades attack, where he's walked through the grass unhurt in the previous level.
+2. That should be fine. But let me see it first. I'll review the levels.md. I agree that saving the fog for Act 3 is good.
+3. Fail before the fall. Level 18 is a good choice."
+Read as: "tracks" = attacks; the wings fail, and that is why he falls.
+To confirm: Claude had offered the fog for the third runaway (end of act 1); Scott wrote "Act 3".
+Retired: the planet's first unprovoked strike in the shelter; the shelter now has no strikes.
+Proposed: each family is met harmless first and strikes the next time, so the planet learns family by family.
