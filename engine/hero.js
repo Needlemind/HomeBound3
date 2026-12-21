@@ -1,9 +1,11 @@
 // Hero sprite generator: hand-drawn head/torso + posed limbs, auto-outlined.
 const HERO_PAL = {
   k:'#0c0a14',
-  // his glass helmet, now gold (the bible): the tie to Immortal. Dark glass with a gold tint (brighter, it read as hair beside his face), a gold rim, a pale gold reflection
-  1:'#120c06', 2:'#2a2014', 3:'#c89030', 4:'#ffd060', w:'#fff8ec', x:'#ffe8a0',
-  5:'#8a5e50', 6:'#d0987e', e:'#120c18',
+  // his glass helmet, now gold (the bible): the tie to Immortal. Gold-tinted glass, a gold rim and a pale gold glint; his
+  // face is seen through the glass, so it takes the tint too (untinted, the gold glass read as hair). Scott trying this one;
+  // the other was a gold rim over dark glass: 1:'#120c06', 2:'#2a2014', and the face 5:'#8a5e50', 6:'#d0987e'
+  1:'#5a3e12', 2:'#a07828', 3:'#c89030', 4:'#ffd060', w:'#fff8ec', x:'#ffe8a0',
+  5:'#8a5a2a', 6:'#d8a868', e:'#120c18',
   a:'#687286', b:'#a8b2c4', c:'#e2e8f2',
   A:'#3c4456', B:'#5e687c', C:'#848ea4',
   // the suit's trim (chest panel, gloves, boots), HB2's orange now bronze: the family's silver and bronze (Visual Dictionary: Colour)
