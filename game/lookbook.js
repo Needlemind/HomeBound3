@@ -4,7 +4,7 @@
 // after the VIEW, and the way on moves to their end. Everything drawn here is a study (sizes and colours), not the
 // art: the art pass is phase 4.
 
-const LB_X = 1800, LB_W = 1400;                // where the Lookbook starts, and how wide it is so far:
+const LB_X = 1800, LB_W = 1540;                // where the Lookbook starts, and how wide it is so far:
                                                // the Scale Line 1800, the Glow Bench 2220, the Colour Wall 2660
 PG.w += LB_W;
 LEVEL = PG; solid(LB_X, 300, LB_W, 100); LEVEL = null;
@@ -77,7 +77,8 @@ const COL = {
   moon: MOON_PAL.slice(1),                              // blood orange
   jelly: ['#1a8a80', '#4ae0c4', '#a8fff0'],             // teal, as in HB2 (HB2's game/jelly.js)
   gold: ['#c89030', '#ffd060', '#ffe8a0'],              // Immortal: gold and white
-  white: ['#fff8ec'],
+  white: ['#fff8ec'],                                   // her white: warm, a touch of cream, always light
+  cold: ['#a8c8e8', '#cfe4ff', '#eef6ff'],              // the world's white: cool, a touch of blue, a surface (snow, ice, frost)
   wood: ['#1a1210', '#2a1c14', '#3e2a1c'],              // the planet: dark, woody, thorned
   blue: ['#2e5c9a', '#1a3a6a', '#0a1428', '#04060e'],   // its hostile blue, deepening through the game to inky blue-black
 };
@@ -114,12 +115,16 @@ function lbGlowBench(){
 
 // ── the Colour Wall (Visual Dictionary: Colour) ──
 // A board of swatches per family, and in front of each board a character from another family, to see that they
-// never mix: Immortal's tendril before the family's colours, Moon before Immortal's gold, Barnes before the planet's.
+// never mix: Immortal's tendril before the family's colours, Moon before Immortal's gold, Barnes before the planet's;
+// and THE COLD: the world's cool white, with her gold and warm white shining over it.
 const LB_WALL = {x: LB_X + 940, top: 206, ground: 300, board: 110, gap: 24};
 const BOARDS = [
   {name: 'FAMILY', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.silver, 1 - (r - y) / (g - y), x, r); ctx.fillRect(x, r, w, 1); } }, rows: [['SILVER', COL.silver], ['BRONZE', COL.bronze], ['HELMET', COL.helmet], ['MOON', COL.moon], ['JELLY', COL.jelly]]},
   {name: 'IMMORTAL', under(x, y, w, g){ ctx.fillStyle = '#05060a'; ctx.fillRect(x, y, w, g - y);
     for(let k = 0; k < 3; k++) glow(x + w * (k + 1) / 4, g - 20, {size: 30, colour: k === 1 ? COL.white[0] : COL.gold[1], intensity: 0.55, pulse: 0.12}, k); }, rows: [['GOLD', COL.gold], ['WHITE', COL.white]]},
+  {name: 'THE COLD', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.cold, 1 - (r - y) / (g - y), x, r); ctx.fillRect(x, r, w, 1); }
+    glow(x + (w >> 1), g - 26, {size: 22, colour: COL.gold[1], intensity: 0.6, pulse: 0.12}); glow(x + (w >> 1), g - 26, {size: 7, colour: COL.white[0], intensity: 0.8, pulse: 0.12}); },
+   rows: [['SNOW', COL.cold]]},
   {name: 'PLANET', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.blue, (r - y) / (g - y) * 0.999, x, r); ctx.fillRect(x, r, w, 1); } }, rows: [['WOOD', COL.wood], ['BLUE', COL.blue]]},
 ];
 function lbColourWall(){
@@ -133,7 +138,7 @@ function lbColourWall(){
     B.under(bx, top + B.rows.length * (rowH + 3) + 4, board, ground);   // the family's colour, down to the ground: what the character stands before
   });
   // the characters, each before another family's board
-  const fx = x + (board >> 1), ix = x + board + gap + (board >> 1), plx = x + 2 * (board + gap) + (board >> 1);
+  const fx = x + (board >> 1), ix = x + board + gap + (board >> 1), plx = x + 3 * (board + gap) + (board >> 1);
   ctx.strokeStyle = COL.gold[2]; ctx.lineWidth = 1; ctx.beginPath();                                    // Immortal's tendril before the family
   for(let t = 0; t <= 1.001; t += 0.05){ const tx = fx + Math.sin(t * 6 + frame / 50) * 5, ty = ground - t * 50; t ? ctx.lineTo(tx, ty) : ctx.moveTo(tx, ty); }
   ctx.stroke(); glow(fx, ground - 50, {size: 12, colour: COL.gold[1], intensity: 0.6, pulse: 0.12});

@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Immortal is gold and white, but white is not hers alone: gold marks her; white is free for snow, ice and frost. (Proposed: her white warm and always light, with her gold; the world's cool, a surface.) The Colour Wall gains THE COLD. Visual Dictionary rev 781. | Scott's; the two whites Claude's proposal |
 | 2026-12-21 | Frame: the menus in Barnes's silver and bronze; the level cards and the hint arrow are Immortal's guidance, in her gold and white. Visual Dictionary rev 779. | Scott's |
 | 2026-12-21 | The Glow Bench and the Colour Wall built in the Playground's Lookbook. Glow is now one engine function (engine/glow.js) with the four settings. | Scott's go-ahead; Claude's build |
 | 2026-12-21 | Visual Dictionary: every Proposed now Decided, with Scott's additions (the areas described; the family as precious metals, Jelly teal; the planet's blue deepening to inky blue-black; Immortal gold and white, highly detailed; pulse 0 to 1; knockback flash; level card letters and hint arrow in Immortal's colours; the Frame in Barnes's silver and bronze; god-rays). Doc rev 778. | Scott's |

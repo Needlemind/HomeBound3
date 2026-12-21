@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 779).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 781).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -110,7 +110,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Gold** *(noun)*. Immortal’s colour.
 
-**Decided.** Gold is Immortal’s alone. It belongs to her and to whatever she gives: Barnes’s helmet, his wings, his sword, his boots. Nothing else in the world is gold.
+**Decided.** Gold is Immortal’s alone. It belongs to her and to whatever she gives: Barnes’s helmet, his wings, his sword, his boots. Nothing else in the world is gold. Her white is not hers alone: see White.
 
 *See also:* Colour, Glow, Immortal.
 
@@ -267,3 +267,13 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 *See also:* Planet, Reaching.
 
 *Playground: the Garden of Moods.*
+
+**White** *(noun)*. Shared: Immortal’s, and the cold world’s.
+
+**Decided.** Immortal is gold and white, but white is not hers alone. Gold is what marks her; white is free for snow, ice and frost.
+
+**Proposed.** The two whites never look alike. Immortal’s is warm (a touch of cream), always light, and always comes with her gold: the white-hot heart of a gold glow, never white on its own. The world’s is cool (a touch of blue), and is a surface, not a light: snow and ice are painted, never glowing. So white with gold is her; white with blue is the cold.
+
+*See also:* Gold, Immortal, Glow.
+
+*Playground: the Colour Wall, her warm white beside the world’s cold white.*
