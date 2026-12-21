@@ -445,6 +445,7 @@ MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
 
 // ── the levels' cues: where in a level each section belongs (game/sound.js follows them) ──
 // [from x, section, sections that may go on playing there]
-PG.music = [[0, 'walk', ['dawn']], [440, 'under'], [790, 'water'], [1220, 'view']];
+const PG_RUN = typeof PG_O === 'undefined' ? 0 : PG_O;   // (the original run starts this far in: the Lookbook comes first)
+PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'water'], [PG_RUN + 1220, 'view']];
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
 const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon']};

@@ -108,14 +108,15 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     const want = () => { const M = MUSIC.state; return M.pending && M.pending.section || M.sec; };
     const at = (x, y) => { P.x = x; P.y = y; P.vx = P.vy = 0; run([], 5); return want(); };
     const out = { song: MUSIC.state.piece && MUSIC.state.piece.name, running: MUSIC.context.state };
-    out.ground = at(40, 270); out.crawl = at(500, 280); out.hollow = at(722, 270);
+    const O = typeof PG_O === 'undefined' ? 0 : PG_O;   // (the run, past the Lookbook)
+    out.lookbook = at(40, 270); out.ground = at(O + 40, 270); out.crawl = at(O + 500, 280); out.hollow = at(O + 722, 270);
     const before = MUSIC.state.stings.length; run(['ArrowDown'], 10); out.hushQueued = MUSIC.state.stings.some(s => s.name === 'hush') || MUSIC.state.stings.length > before;
-    run([], 5); out.pool = at(900, 300); out.view = at(1300, 270); out.back = at(100, 270);
+    run([], 5); out.pool = at(O + 900, 300); out.view = at(O + 1300, 270); out.back = at(O + 100, 270);
     document.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyV' })); document.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyV' }));
     out.switchedTo = SND.want; out.switchWaits = MUSIC.state.pending && MUSIC.state.pending.piece && MUSIC.state.pending.piece.name;
     return out;
   });
-  check('followsHim', G.song === 'playground' && G.ground !== 'under' && G.crawl === 'under' && G.hollow === 'under' && G.hushQueued
+  check('followsHim', G.song === 'playground' && G.lookbook !== 'under' && G.ground !== 'under' && G.crawl === 'under' && G.hollow === 'under' && G.hushQueued
     && G.pool === 'water' && G.view === 'view' && (G.back === 'walk' || G.back === 'dawn')
     && G.switchedTo === 'playgroundSynth' && G.switchWaits === 'playgroundSynth', G);   // (V: the synth version, from the next bar)
 
@@ -178,7 +179,7 @@ const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PAS
     const run = n => { for (let t = 0; t < n; t++){ for (const k in K) K[k] = false; update(); } };
     key('KeyL'); const out = { want: SND.want };
     for (let i = 0; i < 60 && !(MUSIC.state.piece && MUSIC.state.piece.name === 'planet'); i++) await new Promise(r => setTimeout(r, 100));
-    P.x = 900; P.y = 300; run(10); out.sec = MUSIC.state.sec; out.pending = MUSIC.state.pending && MUSIC.state.pending.section;   // (in the pool's zone)
+    P.x = (typeof PG_O === 'undefined' ? 0 : PG_O) + 900; P.y = 300; run(10); out.sec = MUSIC.state.sec; out.pending = MUSIC.state.pending && MUSIC.state.pending.section;   // (in the pool's zone)
     key('KeyL'); out.back = SND.want; return out;
   });
   check('planetKey', K3.want === 'planet' && K3.sec === 'act1' && !K3.pending && K3.back === 'playgroundSynth', K3);   // (L: in and out; the zones leave it be)
