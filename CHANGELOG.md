@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Barnes overcompensates for Jelly's absence, trying to be both parents. Gold Barnes added to his row in the bible's Character List. | Scott's |
 | 2026-12-21 | Gold Barnes: dying changed him; he no longer fears death, only loss (why the stake is separation). The gold is his link to the jellies, why Immortal can reach him, and why his powers are gold. His weakness: overcompensating. | Scott's |
 | 2026-12-20 | The rules of failure added to the bible under Rule #3. | Scott's, written in by Claude at his request |
 | 2026-12-20 | Falls: put back in-game, never a fade to black (e.g. Immortal helping him help her: a root lifts him back to the high platform). Knockback can't push him back forever; level design caps it. Checkpoints: where a restarted game resumes (the nearest cleared), and test jumps into key areas; levels will be bigger. | Scott's |

@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-20 (doc rev 3461).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3462).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -92,7 +92,7 @@ The HOMEBOUND morals, game-by-game:
 
 | Name | Role | Details |
 |---|---|---|
-| Barnes | Protagonist | The main character for the whole game series, he has become linked with the ancient space jelly species. In this game he is going through the arc of father, learning to give his son the freedom he requires whilst also remaining responsible for him. |
+| Barnes | Protagonist | The main character for the whole game series, he has become linked with the ancient space jelly species. In this game he is going through the arc of father, learning to give his son the freedom he requires whilst also remaining responsible for him. **Decided.** Gold Barnes: **He fears loss, not death.** He has died and come back, so his own safety barely frightens him; losing Moon is all that does. Reckless with himself, careful only with Moon. **The gold is his link to the jellies.** It is why Immortal can reach him, and why the powers she gives him are gold. **His weakness: overcompensating, for Jelly's absence.** He tries to be both parents at once, and so does too much and shields too much, leaving Moon no room to help. |
 | Moon | Co-Protagonist | The small, orange coloured space-jelly, son of Jelly (star of HB2), who is compelled to visit this planet, enticed by Immortal, and suffers terrible things. |
 | Jelly | Vision (a comfort, not a confidant) | **Decided.** Moon’s mother, star of HB2. She appears twice as a vision, a ghost-visitor: to Moon in his first independent level, and to Barnes in his hour of need, when the final level opens entirely black and he is utterly alone. Nothing said between them; a brief scene with little for the player to do, the music selling the emotion. She floats there, a vision of love: a comfort, not a confidant. As Barnes comes round, light fills the gaps and she fades. The two visions look the same, or obviously meant to. New players see a jelly; returning players may see who she is. **Lore, never shown.** She stayed behind because it was her time to breed and ascend; she will become a Watcher. **Proposed.** Moon’s vision opens the same way as Barnes’s: black, then light filling in as she fades. |
 | Immortal | Victim (rescue the princess!) | Many hundreds of thousands of years old, crusty, slightly cantankerous but ultimately very grateful for being rescued. She has been trapped on this weird world for several millennia. Moon is the first jelly to respond (or even hear) her call for help. |
