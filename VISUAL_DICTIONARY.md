@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 4).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 5).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -34,11 +34,11 @@ This is Scott’s document: the look of HB3, in words, so it never drifts (Bible
 
 **Proposed.** Three families, never mixed, so a player can tell friend from enemy by colour alone:
 
-- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon orange; Jelly as she was in HB2.
+- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon a deep, red blood orange; Jelly as she was in HB2.
 - **Immortal: gold.** Translucent, glowing and warm. Gold belongs to her and to whatever she gives: Barnes’s helmet, his wings, his sword, his boots. Nothing else in the world is gold.
 - **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue.
 
-**Open.** Moon’s orange sits close to Immortal’s gold. As she pulls on him, that closeness could be the point (he is drifting towards her) or a muddle. I recommend a deeper, redder orange for Moon, so gold stays hers alone. What colour is Moon’s glow in act 2?
+**Decided.** Moon is a deep, red blood orange, never near gold. His glow in act 2 stays at that deep, red end of orange: the first light in the game that isn’t Immortal’s. Gold is Immortal’s alone.
 
 *Playground: the Colour Wall, one swatch row per family, with each character standing in front of the other families’ colours.*
 

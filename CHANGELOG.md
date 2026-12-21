@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Moon is a deep, red blood orange, never near gold; his act 2 glow stays at that deep, red end of orange. Gold is Immortal's alone. Visual Dictionary rev 5. | Scott's |
 | 2026-12-21 | The screen stays 320×200, as HB2. 16:9 tested on phones in landscape: the side buttons leave a gap narrower than 16:10, so a wider screen only shrinks Barnes, and on a small phone runs under the buttons. Visual Dictionary rev 4. | Scott's |
 | 2026-12-21 | **Phase 2 begun.** The Visual Dictionary created as Scott's second Claude Doc (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE), its basics drafted, all Proposed or Open. Repo copy: VISUAL_DICTIONARY.md. | Claude's draft, for Scott |
 | 2026-12-21 | **Phase 1 (Story) signed off.** The bible at doc rev 3490 is the story of record. Phase 2 (the Visual Dictionary and the Playground) may begin. | Scott's |
