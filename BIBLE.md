@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3468).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3472).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -58,13 +58,17 @@ The HOMEBOUND morals, game-by-game:
 
 **Decided.** “There’s no magic in this game, everything is alive.” Every impossible thing has a living source: the planet’s mind comes from Immortal; Barnes’s powers are her energy, in gold; Jelly’s vision comes from her bond with them. THIS IS BIBLE RULE #8
 
+**Decided.** The villain of HB3 is the planet itself. Not a creature nor character: the actual world they’re on is out to get them. Whatever they overcome, the planet brings.
+
+**Decided.** No story text on screen: no in-world writing, no “Barnes says...”, no voice floating in from somewhere. Loneliness, and everything else, is shown, not told. The game keeps its level cards, hints (the hint arrow) and menus.
+
 **Decided.** Barnes IS Moon’s father, and whilst he’s brand new to this role, the spaceman learns fast. Moon, on the other hand, has no idea how to be a decent son. This tension will propel the story forward. They will learn together.
 
 ## 3. The Protagonists
 
 **Decided.** Barnes and Moon. Moon is Jelly and Barnes’s son: the orange youngling who rode on the backpack at the end of HB2. He gets his own name and his own powers, and his own personality. Barnes, the spaceman, is also changed from HB2: his glass helmet is now gold, and as he progresses through the plot, he will gain a small collection of powers for himself.
 
-**Decided.** They start in the opposite place to where they end. Moon is the child, helpless, dependent on Barnes at the beginning. At the end Barnes is the father, helpless, and dependent on Moon. They carry each other.
+**Decided.** They start in the opposite place to where they end. Moon is the child, helpless, dependent on Barnes at the beginning. At the end Barnes is the father, helpless, and dependent on Moon; by the end of the final level they are equals. They carry each other.
 
 ## 4. Where It Begins
 
@@ -80,7 +84,7 @@ The HOMEBOUND morals, game-by-game:
 
 **Decided.** Enemy types are consistent across the game, with family groups of enemies sharing traits and abilities, even if their prowess with those abilities starts low and increases as the overall difficulty increases.
 
-**Decided.** Everything escalates, and never feels like dull repetition: level size, level difficulty, puzzle difficulty, enemy intelligence.
+**Decided.** Everything escalates, and never feels like dull repetition: level size, level difficulty, puzzle difficulty, enemy intelligence. The exception is the quiet levels, such as the shelter inside the mountain, where the simplest moment can be the most memorable.
 
 ## 6. The Stakes
 
@@ -123,28 +127,32 @@ The HOMEBOUND morals, game-by-game:
 
 Beginning:
 
-Arriving on the nameless planet, there are hints from the earliest moment that there’s a battle going on here. The planet keeping Immortal down, Immortal trying her hardest to escape.
+**Decided.** Arriving on the nameless planet, there are hints from the earliest moment that there’s a battle going on here. The planet keeping Immortal down, Immortal trying her hardest to escape.
 
 **Decided.** On arrival the planet takes the Kestrel: vines grab it, wrap it and drag it underground. There is no way back for Barnes and Moon until Immortal is freed. From the first moments the planet watches them: rocks twist unnaturally to keep them in sight, plants turn as they pass, and constricting vines reach for them and pull back, as if slightly scared.
 
 Middle:
 
-The journey. Barnes and Moon are on their own paths. Barnes is the main player controlled character, but Moon will get a smattering of his own levels. For story purposes, but under player control.
+**Decided.** The journey. Barnes and Moon are on their own paths. Barnes is the main player controlled character, but Moon will get a smattering of his own levels. For story purposes, but under player control.
 
 **Decided.** Immortal comes into view in three steps across the game. First, a glow coming up from the ground, only when she is directly supporting Barnes. Then giant jelly tendrils in the background, saving Barnes and Moon (snaring a rogue plant, holding up a falling tree): the player sees them, Barnes does not. Finally the reveal: Immortal, vast beneath the ice, unmoving.
 
 End:
 
-Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
+**Decided.** Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own; its vines give back the Kestrel. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player's last action is to catch him. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
 
 ## 10. Cautions
 
 **Decided.**
 
 - Moon is never a burden the player resents. No escort mission: he is loved, not managed, and there are light notes throughout.
-- YOU ARE ALONE is used only on purpose.
+- Loneliness is shown, never told: no YOU ARE ALONE, no story text on screen.
 - Closed for good: all of HOMEBOUND 2’s loose threads (whose wreck, the makers, the sonar ping, the octopuses).
 
 ## 11. Still open
 
-In the order we’ll take them: Moon’s stages and powers, and which of Barnes’s solutions each stage breaks; the blue planet’s secret, when the player learns it, and its areas; Gold Barnes; Jelly; what a player must understand by the end; the rules of failure; what “more fantastical” means.
+**Open.** The exact form of the planet’s last attack, between the Cliff and Immortal.
+
+**Open.** The cap on ground lost to one knockback or fall: a figure to tune in the Playground.
+
+**Open.** Four Proposed items await Scott: the plants learning (Moon’s row); Moon choosing Barnes twice, from need and then freely (Moon’s row); Moon’s vision opening like Barnes’s (Jelly’s row); Immortal’s roots unlike the planet’s tendrils, her catches fading as she weakens (under Rule #3, and the Planet’s row).
