@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 7).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 8).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -39,6 +39,8 @@ This is Scott’s document: the look of HB3, in words, so it never drifts (Bible
 - **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue.
 
 **Decided.** Moon is a deep, red blood orange, never near gold. His glow in act 2 stays at that deep, red end of orange: the first light in the game that isn’t Immortal’s. Gold is Immortal’s alone.
+
+**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over the planet’s blue she turns a muddy olive (seen on the Scale Line). *Playground: the Scale Line, her bell behind the line.*
 
 *Playground: the Colour Wall, one swatch row per family, with each character standing in front of the other families’ colours.*
 
