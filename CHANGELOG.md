@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The Visual Dictionary is all dictionary, A to Z: a place for Scott and Claude to look up how the visuals work, kept consistent across the game, and a working practice for future games. Every section folded into entries, words and decisions unchanged. Glow: the settings table and "the planet never glows" Decided; pulse added as the fourth setting. Visual Dictionary rev 10. | Scott's |
 | 2026-12-21 | The Visual Dictionary becomes a real dictionary, A to Z. First entry, **Glow**: everything glows one way (added light), with three settings: size, colour, intensity. Settings per glow Proposed; pulse Open. Visual Dictionary rev 9. | Scott's; the table Claude's draft |
 | 2026-12-21 | Immortal is light, never paint: her gold is added to what's behind her, so it stays gold; painted see-through over the planet's blue it goes olive (seen on the Scale Line). Visual Dictionary rev 8. | Scott's |
 | 2026-12-21 | The Playground's first Lookbook spot, the Scale Line: Moon at three sizes, Barnes, and a slice of Immortal, at the Playground's end. Studies for size, not the art. | Scott's go-ahead; Claude's build |

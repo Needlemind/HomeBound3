@@ -1,65 +1,22 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 9).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 10).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
 
 This is Scott’s document: the look of HB3, in words, so it never drifts (Bible Rule #6). The bible says what happens; this says how it looks. Every item is **Decided** (by Scott), **Proposed**, or **Open**, as in the bible.
 
-**Proposed.** Every entry has a spot in the Playground (Bible Rule #5), named beside it, where Scott can see it on screen. Words change here first, then the Playground follows; anything that looks wrong on screen comes back here to be reworded. A copy lives in the repository as VISUAL\_DICTIONARY.md.
+**Decided.** It is a dictionary, A to Z: the place for Scott and Claude to look up how the visuals are meant to work, so they stay consistent across the whole game. It is also a working practice to carry into future games.
 
-## The look in one line
+**Decided.** Every entry has a spot in the Playground (Bible Rule #5), named at its end, where it can be seen on screen. Words change here first, then the Playground follows; anything that looks wrong on screen comes back here to be reworded. A copy lives in the repository as VISUAL\_DICTIONARY.md.
 
-**Proposed.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7). *Playground: the entrance, where one crisp rock sits beside one soft gold glow.*
+An entry gives the word, what it is, then what is Decided, Proposed or Open, then *See also*, then its Playground spot. A word with nothing of its own points to the entry that holds it.
 
-**Decided.** The screen stays 320×200, as in HB2. On a phone in landscape the buttons sit either side of the game, and the gap between them is narrower than 16:10. A wider 16:9 screen would only shrink Barnes there, and on a small phone it would run under the buttons.
+## A
 
-## Scale
-
-**Proposed.** Barnes stays HB2’s size: 22 pixels tall, 10 wide. He is the ruler everything else is measured against.
-
-**Proposed.** Moon’s three sizes, set against Barnes:
-
-- **Baby (act 1):** about a third of his height, small enough to ride the backpack.
-- **Child (act 2):** about half his height, big enough to carry a level alone.
-- **Teenager (act 3):** close to his height. Too big for the backpack, and you see why at a glance.
-
-**Proposed.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit.
-
-*Playground: the Scale Line, the four of them standing side by side on flat ground.*
-
-## Colour: the three families
-
-**Proposed.** Three families, never mixed, so a player can tell friend from enemy by colour alone:
-
-- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon a deep, red blood orange; Jelly as she was in HB2.
-- **Immortal: gold.** Translucent, glowing and warm. Gold belongs to her and to whatever she gives: Barnes’s helmet, his wings, his sword, his boots. Nothing else in the world is gold.
-- **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue.
-
-**Decided.** Moon is a deep, red blood orange, never near gold. His glow in act 2 stays at that deep, red end of orange: the first light in the game that isn’t Immortal’s. Gold is Immortal’s alone.
-
-**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over the planet’s blue she turns a muddy olive (seen on the Scale Line). *Playground: the Scale Line, her bell behind the line.*
-
-*Playground: the Colour Wall, one swatch row per family, with each character standing in front of the other families’ colours.*
-
-## The planet’s living language
-
-Everything is alive (Bible Rule #8), so the planet acts through movement, never words.
-
-- **Watching (Decided in the bible).** Rocks twist to keep Barnes and Moon in sight. Plants turn as they pass. **Proposed:** slow and small at first, easy to miss on a first play.
-- **Reaching (Decided).** Vines reach and pull back, as if scared, then grow bolder. **Proposed:** three stages of the same vine: a twitch, a reach that stops short, then a grab.
-- **Knockback (Decided).** The planet expels; it doesn’t kill. **Proposed:** a vine or rock shoves him back, with a flash of the planet’s blue on the hit.
-- **Falls (Decided).** Immortal’s gold root catches him and puts him back, with no fade to black. **Proposed:** gold rises from below, so the rescue reads as hers, never the planet’s.
-- **Moon slowed when hit alone (Decided).** **Proposed:** his colour dims until he recovers.
-- **Prodding (Decided).** Baby Moon prods a plant and it snaps. **Proposed:** the same snap, kept for every prod, so the player learns it once.
-
-**Decided.** Barnes’s panic, without words: his breath fogs the visor from the bottom up as it quickens, and clears when Moon is back. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s.
-
-*Playground: the Garden of Moods, one vine and one rock for each stage, set off by walking past.*
-
-## The areas, from mundane to twisted
+**Areas** *(noun)*. The places the road runs through, in order.
 
 **Proposed.** The road begins almost ordinary and twists further with every area, so a player always feels deeper in. Each line below is a first sketch.
 
@@ -73,29 +30,70 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 *Playground: the Area Strip, a short run of ground and background for each area, side by side, so drift between them shows.*
 
-## The screen around the game
+## B
+
+**Barnes** *(noun)*. The spaceman: Moon’s father, and the player.
+
+**Proposed.** Barnes stays HB2’s size: 22 pixels tall, 10 wide. He is the ruler everything else is measured against.
+
+**Decided in the bible.** His suit as in HB2, with his glass helmet now gold.
+
+*See also:* Gold, Panic, Scale.
+
+*Playground: the Scale Line.*
+
+**Blood orange** *(noun)*. Moon’s colour. See Moon.
+
+**Blue** *(noun)*. The planet’s hostility. See Planet.
+
+## C
+
+**Colour** *(noun)*. How HB3 tells friend from enemy.
+
+**Proposed.** Three families, never mixed, so a player can tell friend from enemy by colour alone:
+
+- **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon a deep, red blood orange; Jelly as she was in HB2.
+- **Immortal: gold.** Translucent, glowing and warm.
+- **The planet: dark, with a cold blue.** Its vines and tendrils are dark, woody and thorned. The blue is its hostility (what reaches, grabs and pushes), not its landscape. A green field is still green, but whatever in it turns against you shows the blue.
+
+*See also:* Blue, Glow, Gold.
+
+*Playground: the Colour Wall, one swatch row per family, with each character standing in front of the other families’ colours.*
+
+## F
+
+**Falls** *(noun)*. Barnes dropping from somewhere he can’t climb back to.
+
+**Decided in the bible.** Immortal’s gold root catches him and puts him back, with no fade to black.
+
+**Proposed.** Gold rises from below, so the rescue reads as hers, never the planet’s.
+
+*See also:* Gold, Knockback.
+
+*Playground: the Garden of Moods.*
+
+**Frame** *(noun)*. Everything on screen that isn’t the world: the level cards, the hint arrow and the menus.
 
 **Decided in the bible.** No writing inside the world. The level cards, the hint arrow and the menus stay.
 
 **Proposed.** They use the family’s look: HB2’s pixel font, carried over, and plain warm colours. No gold (that’s Immortal’s) and no cold blue (that’s the planet’s).
 
-**Decided.** A level card is the level’s name over its own opening view. The first frame of the world holds still, the name fades in over it, then out as play begins. There’s no separate card screen and no painted picture: the world is the picture. The name sits on the screen, never in the world.
+*See also:* Level card, Screen.
 
 *Playground: the Frame Room, with a level card, the hint arrow and the pause menu, all shown over one area’s background.*
 
-## The dictionary, A to Z
-
-### G
+## G
 
 **Glow** *(noun)*. Light given off by something alive.
 
-**Decided.** Everything in HB3 glows the same way: as light added to whatever is behind it, never painted on (as for Immortal, under Colour). Only three settings change from one glow to the next:
+**Decided.** Everything in HB3 glows the same way: as light added to whatever is behind it, never painted on (see Immortal). Only four settings change from one glow to the next:
 
 - **Size:** how far the light reaches, in pixels, from the thing glowing.
 - **Colour:** the light’s colour, from the glowing thing’s own family.
 - **Intensity:** how bright it is at its heart, from 0 (none) to 1 (as bright as the game allows).
+- **Pulse:** how the glow breathes, swelling and easing. Living things breathe: slow for Immortal, quick for Moon when he’s scared.
 
-**Proposed.** The glows so far, and their settings:
+**Decided.** The glows so far, and their settings:
 
 | Who | Size | Colour | Intensity |
 | --- | --- | --- | --- |
@@ -104,8 +102,168 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 | Moon (act 2 on) | About his own width | Deep, red blood orange | Soft; brighter as he grows |
 | Jelly’s vision | Fills the black as she fades | Her HB2 colours | Rises as the light fills in |
 
-**Proposed.** The planet never glows. It is dark; its blue is the colour of what attacks, never a light. Light is always a friend.
+**Decided.** The planet never glows. It is dark; its blue is the colour of what attacks, never a light. Light is always a friend.
 
-**Open.** A fourth setting: pulse. Living things breathe, so a glow could swell and ease (slow for Immortal, quick for Moon when he’s scared). I recommend adding it.
+*See also:* Colour, Gold, Immortal, Moon.
 
 *Playground: the Glow Bench, every glow side by side, each shown over the field’s green and over the planet’s blue.*
+
+**Gold** *(noun)*. Immortal’s colour.
+
+**Decided.** Gold is Immortal’s alone. It belongs to her and to whatever she gives: Barnes’s helmet, his wings, his sword, his boots. Nothing else in the world is gold.
+
+*See also:* Colour, Glow, Immortal.
+
+*Playground: the Colour Wall.*
+
+## H
+
+**Hint arrow** *(noun)*. See Frame.
+
+## I
+
+**Immortal** *(noun)*. The ancient space jelly trapped beneath the ice.
+
+**Proposed.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit.
+
+**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over the planet’s blue she turns a muddy olive (seen on the Scale Line).
+
+*See also:* Glow, Gold, Scale.
+
+*Playground: the Scale Line, her bell behind the line.*
+
+## J
+
+**Jelly** *(noun)*. Moon’s mother, seen only as a vision.
+
+**Proposed.** As she was in HB2.
+
+*See also:* Glow.
+
+*Playground: the Glow Bench.*
+
+## K
+
+**Knockback** *(noun)*. What a hit does: the planet pushing Barnes away.
+
+**Decided in the bible.** The planet expels; it doesn’t kill.
+
+**Proposed.** A vine or rock shoves him back, with a flash of the planet’s blue on the hit.
+
+*See also:* Falls, Planet.
+
+*Playground: the Garden of Moods.*
+
+## L
+
+**Level card** *(noun)*. The level’s name, shown as it begins.
+
+**Decided.** A level card is the level’s name over its own opening view. The first frame of the world holds still, the name fades in over it, then out as play begins. There’s no separate card screen and no painted picture: the world is the picture. The name sits on the screen, never in the world.
+
+*See also:* Frame.
+
+*Playground: the Frame Room.*
+
+**Look, the** *(noun)*. HB3’s look, in one line.
+
+**Proposed.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7).
+
+*See also:* Glow.
+
+*Playground: the entrance, where one crisp rock sits beside one soft gold glow.*
+
+## M
+
+**Menus** *(noun)*. See Frame.
+
+**Moon** *(noun)*. Barnes’s son: a young space jelly, growing up fast.
+
+**Decided.** Moon is a deep, red blood orange, never near gold. His glow in act 2 stays at that deep, red end of orange: the first light in the game that isn’t Immortal’s.
+
+**Proposed.** Moon’s three sizes, set against Barnes:
+
+- **Baby (act 1):** about a third of his height, small enough to ride the backpack.
+- **Child (act 2):** about half his height, big enough to carry a level alone.
+- **Teenager (act 3):** close to his height. Too big for the backpack, and you see why at a glance.
+
+**Decided in the bible.** Moon is slowed when he’s hit alone. **Proposed:** his colour dims until he recovers.
+
+*See also:* Glow, Prodding, Scale.
+
+*Playground: the Scale Line.*
+
+## P
+
+**Panic** *(noun)*. Barnes when Moon is gone.
+
+**Decided.** Barnes’s panic, without words: his breath fogs the visor from the bottom up as it quickens, and clears when Moon is back. Standing, he searches left and right instead of idling; running, he goes a touch faster, too little to be worth panicking for. Never a gold flare: gold is Immortal’s.
+
+*See also:* Barnes.
+
+*Playground: the Scale Line, the still Barnes panicking when baby Moon drifts out of sight.*
+
+**Planet, the** *(noun)*. The villain: the living world itself.
+
+Everything is alive (Bible Rule #8), so the planet acts through movement, never words.
+
+**Proposed.** Dark, with a cold blue: see Colour.
+
+**Decided.** The planet never glows.
+
+*See also:* Blue, Falls, Knockback, Prodding, Reaching, Watching.
+
+*Playground: the Garden of Moods, one vine and one rock for each stage, set off by walking past.*
+
+**Prodding** *(noun)*. Baby Moon poking the planet’s plants.
+
+**Decided in the bible.** Baby Moon prods a plant and it snaps.
+
+**Proposed.** The same snap, kept for every prod, so the player learns it once.
+
+*See also:* Moon, Planet.
+
+*Playground: the Garden of Moods.*
+
+**Pulse** *(noun)*. See Glow.
+
+## R
+
+**Reaching** *(noun)*. The planet’s vines going for Barnes and Moon.
+
+**Decided in the bible.** Vines reach and pull back, as if scared, then grow bolder.
+
+**Proposed.** Three stages of the same vine: a twitch, a reach that stops short, then a grab.
+
+*See also:* Planet, Watching.
+
+*Playground: the Garden of Moods.*
+
+## S
+
+**Scale** *(noun)*. How big things are against each other.
+
+**Proposed.** Barnes is the ruler; Moon has three sizes against him; Immortal is bigger than the screen. The details are under each.
+
+*See also:* Barnes, Immortal, Moon.
+
+*Playground: the Scale Line, the four of them standing side by side on flat ground.*
+
+**Screen** *(noun)*. The size of the picture the game draws.
+
+**Decided.** The screen stays 320×200, as in HB2. On a phone in landscape the buttons sit either side of the game, and the gap between them is narrower than 16:10. A wider 16:9 screen would only shrink Barnes there, and on a small phone it would run under the buttons.
+
+*See also:* Frame.
+
+*Playground: the whole of it.*
+
+## W
+
+**Watching** *(noun)*. The planet keeping Barnes and Moon in sight.
+
+**Decided in the bible.** Rocks twist to keep Barnes and Moon in sight. Plants turn as they pass.
+
+**Proposed.** Slow and small at first, easy to miss on a first play.
+
+*See also:* Planet, Reaching.
+
+*Playground: the Garden of Moods.*
