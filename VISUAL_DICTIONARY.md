@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 826).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 827).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -161,6 +161,14 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 **Hint arrow** *(noun)*. See Frame. The arrow itself should be drawn in Immortal’s colour range.
 
 ## I
+
+**Ice Forest** *(noun)*. The forest of the last area and the final level. It has obsidian glass redwoods, crystal forms and rock arches under snow. Barnes is left alone here, and Moon finds him.
+
+**Decided.** Scott’s reference, for the vibe only (“Obviously don’t replicate this exactly but the vibe is what I’m after”): still, ordered and silent; tall columns cut off by the top of the screen; snow in heavy rounded lumps with the dark showing underneath; a slate sky with a few stars; long low shadows across the snow; stippled edges. The stillness is what makes it creepy. The forest looks too quiet and too perfect, and the twist comes from the planet moving inside it. The needles under the snow are the planet’s blue-black, so the forest is slate, black and cool white (the world’s white, never Immortal’s). The light is the planet’s sun: “The planet still orbits a sun, so there would be sunlight. Low angled would work well for atmosphere.” It comes in low from the left, so every shadow, his included, lies long to the right. The obsidian redwoods stay real glass, and their lit side catches the light in hard, flat stripes rather than a soft sheen.
+
+*See also:* Areas, Trees, Crystals, Kite.
+
+*Playground:* the Ice Forest, the first spot after the entrance.
 
 **Immortal** *(noun)*. The ancient space jelly trapped beneath the ice.
 

@@ -147,25 +147,43 @@ function plRay(u, R){                                     // where a ray through
   const exit = R * Math.sin(2 * tp - th), out = exit - Math.sign(u) * PL_GLASS.depth * R * Math.tan(Math.min(Math.abs(dev), 1.25));
   return {x: out, len: 2 * R * Math.cos(tp)};             // (len: the glass it crossed)
 }
-function plRedwood(x, H, lean = 0, bw = 16){
+// One row of the rod, by its width: where each column looks (from the row's left edge) and its skin: the smoke of the glass
+// it crossed, the dark of the grazing rims and the stripes of caught light, put together into one strip of pixels.
+const PL_GROW = new Map();
+function plGlassRow(w){
+  let c = PL_GROW.get(w); if(c) return c;
+  const G = PL_GLASS, R = w / 2, [tr, tg, tb] = G.tint, s0 = [], s1 = [], skin = document.createElement('canvas'); skin.width = w; skin.height = 1;
+  const sg = skin.getContext('2d'), id = sg.createImageData(w, 1);
+  for(let i = 0; i < w; i++){ const dx = i + 0.5 - R, u = plClamp(dx / R, -0.995, 0.995);
+    const a = plRay(plClamp((dx - 0.5) / R, -0.995, 0.995), R), b = plRay(plClamp((dx + 0.5) / R, -0.995, 0.995), R), cc = plRay(u, R);
+    s0[i] = Math.min(a.x, b.x); s1[i] = Math.max(a.x, b.x) + 0.25;
+    const rim = Math.max(0, (Math.abs(u) - 0.8) / 0.2), a1 = Math.min(0.95, 1 - Math.exp(-G.smoke * cc.len) + rim * rim * 0.85);
+    const a2 = u > -0.74 && u < -0.5 ? 0.55 : u > -0.88 && u < -0.81 ? 0.4 : u > 0.7 && u < 0.76 ? 0.16 : 0;   // the light, caught in hard
+    const A = a2 + a1 * (1 - a2), mix = (S, T) => Math.round((S * a2 + T * a1 * (1 - a2)) / A);                // flat stripes (Decided)
+    id.data.set([mix(214, tr), mix(226, tg), mix(250, tb), Math.round(A * 255)], i * 4); }
+  sg.putImageData(id, 0, 0); c = {s0, s1, skin}; PL_GROW.set(w, c); return c;
+}
+function plRedwood(x, H, lean = 0, bw = 16, o = {}){                      // o: taper (how much it narrows up), snow
   const m = ctx.getTransform(), G = PL_GLASS, reach = bw * (G.depth + 1), x0 = Math.floor(x - Math.abs(lean) - reach), y0 = PL_G - H - 16;
   const x1 = Math.ceil(x + Math.abs(lean) + reach);
   const sx = Math.round(m.a * x0 + m.e), sy = Math.round(m.d * y0 + m.f), sw = Math.round(m.a * (x1 - x0)), shh = Math.round(m.d * (H + 16));
   if(PL_GL.width < sw || PL_GL.height < shh){ PL_GL.width = Math.max(PL_GL.width, sw); PL_GL.height = Math.max(PL_GL.height, shh); }
   PL_GG.clearRect(0, 0, PL_GL.width, PL_GL.height); PL_GG.drawImage(ctx.canvas, sx, sy, sw, shh, 0, 0, sw, shh);
-  const [tr, tg, tb] = G.tint;
-  for(let y = 0; y < H; y += G.band){ const k = y / H, wy = PL_G - y - G.band;
-    const w = Math.max(3, Math.round(bw * (1 - k * 0.8) + (y < 6 ? (6 - y) * bw / 16 : 0))), R = w / 2, cx = x + lean * k * k, left = Math.round(cx - R);
-    for(let i = 0; i < w; i++){ const dx = left + i + 0.5 - cx, u = plClamp(dx / R, -0.995, 0.995);
-      const a = plRay(plClamp((dx - 0.5) / R, -0.995, 0.995), R), b = plRay(plClamp((dx + 0.5) / R, -0.995, 0.995), R), c = plRay(u, R);
-      const s0 = Math.min(a.x, b.x), s1 = Math.max(a.x, b.x) + 0.25;                   // the strip of the world this column shows
-      ctx.drawImage(PL_GL, (cx + s0 - x0) * m.a, (wy - y0) * m.d, Math.max(1, (s1 - s0) * m.a), G.band * m.d, left + i, wy, 1, G.band);
-      const smoke = 1 - Math.exp(-G.smoke * c.len), rim = Math.max(0, (Math.abs(u) - 0.8) / 0.2);   // the glass it crossed; grazing at the rims
-      ctx.fillStyle = `rgba(${tr},${tg},${tb},${Math.min(0.95, smoke + rim * rim * 0.85)})`; ctx.fillRect(left + i, wy, 1, G.band);
-      const sheen = Math.max(0, 1 - Math.abs(u + 0.5) * 6) * 0.65 + Math.max(0, 1 - Math.abs(u - 0.78) * 8) * 0.22;   // the sky, caught
-      if(sheen > 0.05){ ctx.fillStyle = `rgba(214,226,250,${sheen})`; ctx.fillRect(left + i, wy, 1, G.band); } } }
+  const tp = o.taper === undefined ? 0.8 : o.taper;
+  for(let y = 0; y < H; y += G.band){ const k = y / H, wy = PL_G - y - G.band; if(wy + G.band < camY - 2) break;   // (above the screen: done)
+    const w = Math.max(3, Math.round(bw * (1 - k * tp) + (y < 6 ? (6 - y) * bw / 16 : 0))), R = w / 2, cx = x + lean * k * k, left = Math.round(cx - R);
+    const col = plGlassRow(w);                                                       // (worked out once for each width)
+    for(let i = 0; i < w; i++){ const s0 = col.s0[i] + (left - cx + R), s1 = col.s1[i] + (left - cx + R);   // the strip of the world this column shows
+      ctx.drawImage(PL_GL, (cx + s0 - x0) * m.a, (wy - y0) * m.d, Math.max(1, (s1 - s0) * m.a), G.band * m.d, left + i, wy, 1, G.band); }
+    ctx.drawImage(col.skin, left, wy, w, G.band); }                                  // the smoke, the dark rims, the stripes of light
   for(let b = 0; b < 11; b++){ const k = 0.5 + b * 0.045, by = PL_G - 1 - Math.round(H * k), bx = Math.round(x + lean * k * k), side = b & 1 ? 1 : -1, len = Math.round((4 + (10 - b)) * bw / 16);   // glass boughs
-    plLine(bx + side * 2, by, bx + side * len, by + 2, 'rgba(30,30,48,0.8)'); ctx.fillStyle = 'rgba(214,226,250,0.7)'; ctx.fillRect(bx + side * len, by + 2, 1, 1); }
+    plLine(bx + side * 2, by, bx + side * len, by + 2, 'rgba(30,30,48,0.8)'); ctx.fillStyle = 'rgba(214,226,250,0.7)'; ctx.fillRect(bx + side * len, by + 2, 1, 1);
+    if(o.snow) for(let j = 2; j <= len; j++){ const sy = by + Math.round(2 * j / len) - 1;                       // snow along the bough, lit from the left
+      ctx.fillStyle = j < len * 0.5 ? '#f2f6fc' : '#c2cee0'; ctx.fillRect(bx + side * j, sy - (j > 3 && j < len - 1 ? 1 : 0), 1, j > 3 && j < len - 1 ? 2 : 1); } }
+  if(o.snow){ const dw = Math.round(bw * 0.95);                                                                  // the drift banked at its foot,
+    for(let i = -dw; i <= dw; i++){ const k = i / dw, h = Math.round((1 - k * k) * bw * 0.4 + (i < 0 ? Math.sin((1 + k) * Math.PI) * bw * 0.25 : 0));             // a little more up its
+      for(let j = 0; j < h; j++){ if(j === h - 1 && hash2(i, j) < 0.4) continue;                                                       // sunward side
+        ctx.fillStyle = IF_SNOW[Math.max(0, Math.min(4, Math.round(1 + k * 1.6 + (hash2(i * 3, j) - 0.5))))]; ctx.fillRect(Math.round(x) + i, PL_G - 1 - j, 1, 1); } } }
 }
 function plIceWood(x0, w, seed){                          // the ice forest behind: far trunks and a cliff, something for the glass to bend
   for(let i = 0; i < w; i += 7 + ((hash2(i, seed) * 9) | 0)){ const tw = 2 + ((hash2(seed, i) * 4) | 0), far = hash2(i * 3, seed) < 0.5;
