@@ -50,9 +50,8 @@ function lbImmortal(){
   g.addColorStop(0, 'rgba(255,208,96,0)'); g.addColorStop(0.8, 'rgba(150,100,20,0.35)'); g.addColorStop(1, 'rgba(220,160,50,0.7)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ix, iy, ir, Math.PI, 2 * Math.PI); ctx.fill();
   ctx.strokeStyle = 'rgba(255,224,138,0.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ix, iy, ir, Math.PI * 1.12, Math.PI * 1.62); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,214,110,0.55)'; ctx.lineWidth = 2; ctx.beginPath();
-  for(let t = 0; t <= 1.001; t += 0.05){ const tx = x + 158 + Math.sin(t * 5 + frame / 50) * 6, ty = ground - t * 70; t ? ctx.lineTo(tx, ty) : ctx.moveTo(tx, ty); }
-  ctx.stroke(); ctx.restore();
+  ctx.restore();
+  lbTendril(x + 158, ground, 70, false, 6, 5);
 }
 function lbScaleLine(){
   const {x, ground} = LB_SCALE, bob = Math.round(Math.sin(frame / 40));
@@ -120,13 +119,25 @@ function lbGlowBench(){
 // and THE COLD: the world's cool white, with her gold and warm white shining over it.
 const LB_WALL = {x: LB_X + 940, top: 206, ground: 300, board: 110, gap: 24};
 // one of Immortal's tendrils rising from the ground at x, h tall: light, and over pale ground her deep gold edge under it
-function lbTendril(x, g, h, edge){
-  const path = new Path2D();
-  for(let t = 0; t <= 1.001; t += 0.05){ const tx = x + Math.sin(t * 6 + frame / 50) * 4, ty = g - t * h; t ? path.lineTo(tx, ty) : path.moveTo(tx, ty); }
-  if(edge){ ctx.strokeStyle = COL.edge; ctx.lineWidth = 3; ctx.stroke(path); }
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = COL.gold[1]; ctx.lineWidth = 1; ctx.stroke(path); ctx.restore();
-  const tip = {x: x + Math.sin(6 + frame / 50) * 4, y: g - h};
-  glow(tip.x, tip.y, {size: 16, colour: COL.gold[1], intensity: 0.6, pulse: 0.12}); glow(tip.x, tip.y, {size: 5, colour: COL.white[0], intensity: 0.8, pulse: 0.12});
+const LB_TCV = document.createElement('canvas'), LB_TG = LB_TCV.getContext('2d');   // a scratch layer: the tendril is drawn
+                                                                                  // whole here, then added as light once
+function lbTendril(x, g, h, edge, sway = 4, wave = 6){
+  // tapered: 3px at the root to 1px at the tip, a warm gold body. A thin warm-white highlight runs down her lit side
+  // (the left), for character depth: she reads as round, a living thing, not a line (Visual Dictionary: Immortal).
+  // Over pale ground her deep gold edge goes under it all, painted
+  const pad = 4, W = sway * 2 + pad * 2 + 4, H = h + pad * 2, ox = x - W / 2, oy = g - h - pad, pts = [];
+  for(let t = 0; t <= 1.001; t += 0.05) pts.push([x - ox + Math.sin(t * wave + frame / 50) * sway, g - oy - t * h, 3 - 2 * t]);
+  const run = (G, dx, wAdd, col, minW = 0) => { G.strokeStyle = col; G.lineCap = 'round';
+    for(let k = 1; k < pts.length; k++){ const [ax, ay, w] = pts[k - 1], [bx, by] = pts[k]; if(w < minW) break;
+      G.lineWidth = w + wAdd; G.beginPath(); G.moveTo(ax + dx, ay); G.lineTo(bx + dx, by); G.stroke(); } };
+  if(edge){ ctx.save(); ctx.translate(ox, oy); run(ctx, 0, 2, COL.edge); ctx.restore(); }
+  if(LB_TCV.width < W || LB_TCV.height < H){ LB_TCV.width = Math.max(LB_TCV.width, W); LB_TCV.height = Math.max(LB_TCV.height, H); }
+  LB_TG.clearRect(0, 0, LB_TCV.width, LB_TCV.height);
+  run(LB_TG, 0, 0, COL.gold[0]); run(LB_TG, 0.5, -1, COL.gold[1]);                 // body: deep gold, brighter toward the light
+  run(LB_TG, -1, -2, COL.white[0], 1.8);                                           // the highlight, down her lit side, until she thins
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(LB_TCV, ox, oy); ctx.restore();
+  const [tx, ty] = pts[pts.length - 1];
+  glow(tx + ox, ty + oy, {size: 16, colour: COL.gold[1], intensity: 0.6, pulse: 0.12}); glow(tx + ox, ty + oy, {size: 5, colour: COL.white[0], intensity: 0.8, pulse: 0.12});
 }
 const BOARDS = [
   {name: 'FAMILY', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.silver, 1 - (r - y) / (g - y), x, r); ctx.fillRect(x, r, w, 1); } }, rows: [['SILVER', COL.silver], ['BRONZE', COL.bronze], ['HELMET', COL.helmet], ['MOON', COL.moon], ['JELLY', COL.jelly]]},
@@ -151,9 +162,7 @@ function lbColourWall(){
   });
   // the characters, each before another family's board
   const fx = x + (board >> 1), ix = x + board + gap + (board >> 1), plx = x + 3 * (board + gap) + (board >> 1);
-  ctx.strokeStyle = COL.gold[2]; ctx.lineWidth = 1; ctx.beginPath();                                    // Immortal's tendril before the family
-  for(let t = 0; t <= 1.001; t += 0.05){ const tx = fx + Math.sin(t * 6 + frame / 50) * 5, ty = ground - t * 50; t ? ctx.lineTo(tx, ty) : ctx.moveTo(tx, ty); }
-  ctx.stroke(); glow(fx, ground - 50, {size: 12, colour: COL.gold[1], intensity: 0.6, pulse: 0.12});
+  lbTendril(fx, ground, 50, false, 5);                                                                    // Immortal's tendril before the family
   const m = MOON_SPR[2]; ctx.drawImage(m, ix - (m.width >> 1), ground - m.height - 2);                 // Moon before Immortal's gold
   ctx.drawImage(HERO.idleR, plx - 12, ground - STAND_H - 8);                                            // Barnes before the planet
 }
