@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 8).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 9).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -82,3 +82,30 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 **Decided.** A level card is the level’s name over its own opening view. The first frame of the world holds still, the name fades in over it, then out as play begins. There’s no separate card screen and no painted picture: the world is the picture. The name sits on the screen, never in the world.
 
 *Playground: the Frame Room, with a level card, the hint arrow and the pause menu, all shown over one area’s background.*
+
+## The dictionary, A to Z
+
+### G
+
+**Glow** *(noun)*. Light given off by something alive.
+
+**Decided.** Everything in HB3 glows the same way: as light added to whatever is behind it, never painted on (as for Immortal, under Colour). Only three settings change from one glow to the next:
+
+- **Size:** how far the light reaches, in pixels, from the thing glowing.
+- **Colour:** the light’s colour, from the glowing thing’s own family.
+- **Intensity:** how bright it is at its heart, from 0 (none) to 1 (as bright as the game allows).
+
+**Proposed.** The glows so far, and their settings:
+
+| Who | Size | Colour | Intensity |
+| --- | --- | --- | --- |
+| Immortal | Beyond the screen | Gold | Low at first, rising through the game as she comes into view |
+| Barnes’s powers (wings, sword, boots) | Close: a few pixels around each | Gold (hers) | Bright while a power is used |
+| Moon (act 2 on) | About his own width | Deep, red blood orange | Soft; brighter as he grows |
+| Jelly’s vision | Fills the black as she fades | Her HB2 colours | Rises as the light fills in |
+
+**Proposed.** The planet never glows. It is dark; its blue is the colour of what attacks, never a light. Light is always a friend.
+
+**Open.** A fourth setting: pulse. Living things breathe, so a glow could swell and ease (slow for Immortal, quick for Moon when he’s scared). I recommend adding it.
+
+*Playground: the Glow Bench, every glow side by side, each shown over the field’s green and over the planet’s blue.*

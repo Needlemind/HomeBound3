@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The Visual Dictionary becomes a real dictionary, A to Z. First entry, **Glow**: everything glows one way (added light), with three settings: size, colour, intensity. Settings per glow Proposed; pulse Open. Visual Dictionary rev 9. | Scott's; the table Claude's draft |
 | 2026-12-21 | Immortal is light, never paint: her gold is added to what's behind her, so it stays gold; painted see-through over the planet's blue it goes olive (seen on the Scale Line). Visual Dictionary rev 8. | Scott's |
 | 2026-12-21 | The Playground's first Lookbook spot, the Scale Line: Moon at three sizes, Barnes, and a slice of Immortal, at the Playground's end. Studies for size, not the art. | Scott's go-ahead; Claude's build |
 | 2026-12-21 | Level cards: the level's name over its own opening view (first frame held, the name fades in, then out as play begins). No separate card screen, no painted picture. Visual Dictionary rev 7. | Scott's |
