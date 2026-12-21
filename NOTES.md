@@ -339,3 +339,20 @@ can't be hit (recommended: the window, learned once, as HB2 did).
 
 Scott's answers: "Agree with your recommendation here though I would like to see it in action to be sure."
 So: A, with the window; Decided in principle, the figures tuned in the Playground (the Lost Ground spot).
+
+## Interview: Barnes's powers and how many levels (2026-12-21)
+
+Raised (Claude): the brief feared that wings before the kite make the kite pointless. The bible already has his
+borrowed powers spent in the final level, so wings lent late in act 3 that fail in the Ice Forest set the kite up: Moon
+gives back the flight his father has just lost. Proposed order: speed boots (act 1), sword of flame (act 2, alone),
+golden wings (late act 3). Proposed count: three levels per Barnes area, two per Moon area, one final level.
+
+Scott's answers: 1 (wings before the kite, then lost): "Agreed." 2 (the order): "Agreed." 3: "Three for each Barnes
+area, only 1 for each of the Moon levels (they're side missions by design, to make the player feel Barnes's absence,
+just as Moon feels it, but that effect wears off if not handled promptly."
+
+Count, as Claude reads it: six Barnes areas (field, lake, moving mountains, inside the mountains, glass river, Ice
+Forest) at three each = 18; Moon two (down the river, the Frozen Sea's edge); the final level: 21. (Claude's "roughly
+18-20" in chat was added up wrong.)
+Raised, Proposed: inside the mountains is the quiet level, so one level there, not three (19 in all); Moon's two levels
+set between the glass river's three, so neither is away for long.
