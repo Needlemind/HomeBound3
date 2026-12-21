@@ -33,11 +33,13 @@ Object.assign(GAME, {
     ctx.fillStyle = '#02040c'; ctx.fillRect(0, 0, VW, VH);
     for(let i = 0; i < 60; i++){ ctx.fillStyle = (t + i * 11) % 120 < 5 ? '#ffffff' : '#3a4a70'; ctx.fillRect((i * 97) % VW, (i * 37) % VH, 1, 1); }
     ctx.fillStyle = '#16305a'; ctx.beginPath(); ctx.arc(VW / 2, VH + 150, 230, 0, 7); ctx.fill();   // the blue planet's rim
-    const title = 'HOMEBOUND 3', s = 3; pxs(title, (VW - textW(title) * s) >> 1, 40, s, ['#fff4d0', '#ffe08a', '#ffd060', '#e8b040', '#c89030']);
-    pxc('THE PLAYGROUND', 66, '#8aa8d0');
+    // the title is a menu: Barnes's silver lettering on a bronze shadow (Visual Dictionary: Frame); the planet behind is the world's
+    const title = 'HOMEBOUND 3', s = 3, tx = (VW - textW(title) * s) >> 1;
+    pxs(title, tx + 1, 41, s, FRM.bronze.slice(0, 3).reverse().concat(FRM.bronze[0], FRM.bronze[0])); pxs(title, tx, 40, s, FRM.silver);
+    pxc('THE PLAYGROUND', 66, FRM.bronze[2]);
     ctx.drawImage(HERO.idleR, (VW - HW) >> 1, 96);
-    if((t >> 5) & 1) pxc(TOUCH ? 'TAP TO START' : 'SPACE TO START', 140, '#ffffff');
-    pxc('T  TEST PLAY     P  PASSWORD', 160, '#5a6a90');
+    if((t >> 5) & 1) pxc(TOUCH ? 'TAP TO START' : 'SPACE TO START', 140, FRM.text);
+    pxc('T  TEST PLAY     P  PASSWORD', 160, FRM.help);
   },
 });
 

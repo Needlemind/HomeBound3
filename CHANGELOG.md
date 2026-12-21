@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The title screen counts as a menu: HOMEBOUND 3 in Barnes's silver on a bronze shadow, its subtitle in bronze; the planet behind it stays the world's blue | Scott |
 | 2026-12-21 | The Frame's colours put into the game: every menu (pause, passwords, level select, headings, boxes) and the toast in Barnes's silver and bronze; the hint arrow in Immortal's gold and white with her deep gold edge; the end card's level name in her gold. The title screen, the way-on post and the win burst not yet changed | Scott |
 | 2026-12-21 | The Playground reversed: the Lookbook spots now come first, newest first (Frame Room, Garden of Moods, Colour Wall, Glow Bench, Scale Line), and the Playground's original run (ground to the way on) follows them | Scott |
 | 2026-12-21 | The Frame Room built in the Playground's Lookbook: the level card (name over the verdant field, gold and white, fading in and out), Immortal's hint arrow beside today's, and the pause menu in silver and bronze. Studies only; the game's own menus unchanged for now | Scott (ask), Claude (build) |
