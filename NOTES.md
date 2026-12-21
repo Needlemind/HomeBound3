@@ -263,3 +263,14 @@ spells. The areas: start seemingly mundane (they land in a verdant field, rollin
 twist, more pronounced as the game goes: a desert of glass; mountainous regions where the mountains don't stand
 still; the frozen forest of crystal forms, vast curving rock arches, obsidian glass shaped like giant redwoods.
 Raised: "no written language" against level cards and hints (in-world only?); the full road of areas in order.
+
+Scott's road (2026-12-21): the field; the lake (in a valley, watering the fields); up the moving mountains ("almost
+like stone giants fighting"), perhaps sheltering inside, and down; the glass river (better than a desert), where
+they split. Moon: down the river to the edge of the Frozen Sea, where Immortal is trapped (his own levels).
+Barnes: slower, down the river to the Ice Forest and the Cliff. Moon returns to the bottom of the Cliff. Reunion,
+Immortal saved, the Kestrel unleashed. Several levels per area. In-world writing out; level cards, the hint arrow
+and menus stay.
+Raised: this puts the reunion at the very end, against the earlier decision (act 3 opens with the reunion, together
+until Moon is pulled away; the final level opens with Barnes alone). Proposed reconciliation below in chat. Also:
+Moon nearest Immortal ages fastest, so he returns a teenager; the reveal could close Moon's act 2; the stone giants
+must read as rock, not creatures; the mountain shelter as a quiet level.
