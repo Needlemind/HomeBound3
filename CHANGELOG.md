@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Immortal's deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape. The only painted part of her. Shown on the Colour Wall (THE COLD: light alone, then with the edge). Visual Dictionary rev 782. | Scott's |
 | 2026-12-21 | Immortal is gold and white, but white is not hers alone: gold marks her; white is free for snow, ice and frost. (Proposed: her white warm and always light, with her gold; the world's cool, a surface.) The Colour Wall gains THE COLD. Visual Dictionary rev 781. | Scott's; the two whites Claude's proposal |
 | 2026-12-21 | Frame: the menus in Barnes's silver and bronze; the level cards and the hint arrow are Immortal's guidance, in her gold and white. Visual Dictionary rev 779. | Scott's |
 | 2026-12-21 | The Glow Bench and the Colour Wall built in the Playground's Lookbook. Glow is now one engine function (engine/glow.js) with the four settings. | Scott's go-ahead; Claude's build |

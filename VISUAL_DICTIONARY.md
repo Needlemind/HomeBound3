@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 781).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 782).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -126,7 +126,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit. Any time we see her though, she is highly detailed. And ancient being, and she looks it.
 
-**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over the planet’s blue she turns a muddy olive (seen on the Scale Line).
+**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over the planet’s blue she turns a muddy olive (seen on the Scale Line). The one exception is her deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape so she still reads. It is the only part of her that is painted.
 
 *See also:* Glow, Gold, Scale.
 

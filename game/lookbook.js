@@ -4,7 +4,7 @@
 // after the VIEW, and the way on moves to their end. Everything drawn here is a study (sizes and colours), not the
 // art: the art pass is phase 4.
 
-const LB_X = 1800, LB_W = 1540;                // where the Lookbook starts, and how wide it is so far:
+const LB_X = 1800, LB_W = 1620;                // where the Lookbook starts, and how wide it is so far:
                                                // the Scale Line 1800, the Glow Bench 2220, the Colour Wall 2660
 PG.w += LB_W;
 LEVEL = PG; solid(LB_X, 300, LB_W, 100); LEVEL = null;
@@ -77,6 +77,7 @@ const COL = {
   moon: MOON_PAL.slice(1),                              // blood orange
   jelly: ['#1a8a80', '#4ae0c4', '#a8fff0'],             // teal, as in HB2 (HB2's game/jelly.js)
   gold: ['#c89030', '#ffd060', '#ffe8a0'],              // Immortal: gold and white
+  edge: '#6a3a08',                                      // her deep gold edge: over pale ground only, the one painted part of her
   white: ['#fff8ec'],                                   // her white: warm, a touch of cream, always light
   cold: ['#a8c8e8', '#cfe4ff', '#eef6ff'],              // the world's white: cool, a touch of blue, a surface (snow, ice, frost)
   wood: ['#1a1210', '#2a1c14', '#3e2a1c'],              // the planet: dark, woody, thorned
@@ -118,12 +119,23 @@ function lbGlowBench(){
 // never mix: Immortal's tendril before the family's colours, Moon before Immortal's gold, Barnes before the planet's;
 // and THE COLD: the world's cool white, with her gold and warm white shining over it.
 const LB_WALL = {x: LB_X + 940, top: 206, ground: 300, board: 110, gap: 24};
+// one of Immortal's tendrils rising from the ground at x, h tall: light, and over pale ground her deep gold edge under it
+function lbTendril(x, g, h, edge){
+  const path = new Path2D();
+  for(let t = 0; t <= 1.001; t += 0.05){ const tx = x + Math.sin(t * 6 + frame / 50) * 4, ty = g - t * h; t ? path.lineTo(tx, ty) : path.moveTo(tx, ty); }
+  if(edge){ ctx.strokeStyle = COL.edge; ctx.lineWidth = 3; ctx.stroke(path); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = COL.gold[1]; ctx.lineWidth = 1; ctx.stroke(path); ctx.restore();
+  const tip = {x: x + Math.sin(6 + frame / 50) * 4, y: g - h};
+  glow(tip.x, tip.y, {size: 16, colour: COL.gold[1], intensity: 0.6, pulse: 0.12}); glow(tip.x, tip.y, {size: 5, colour: COL.white[0], intensity: 0.8, pulse: 0.12});
+}
 const BOARDS = [
   {name: 'FAMILY', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.silver, 1 - (r - y) / (g - y), x, r); ctx.fillRect(x, r, w, 1); } }, rows: [['SILVER', COL.silver], ['BRONZE', COL.bronze], ['HELMET', COL.helmet], ['MOON', COL.moon], ['JELLY', COL.jelly]]},
   {name: 'IMMORTAL', under(x, y, w, g){ ctx.fillStyle = '#05060a'; ctx.fillRect(x, y, w, g - y);
-    for(let k = 0; k < 3; k++) glow(x + w * (k + 1) / 4, g - 20, {size: 30, colour: k === 1 ? COL.white[0] : COL.gold[1], intensity: 0.55, pulse: 0.12}, k); }, rows: [['GOLD', COL.gold], ['WHITE', COL.white]]},
+    for(let k = 0; k < 3; k++) glow(x + w * (k + 1) / 4, g - 20, {size: 30, colour: k === 1 ? COL.white[0] : COL.gold[1], intensity: 0.55, pulse: 0.12}, k); }, rows: [['GOLD', COL.gold], ['WHITE', COL.white], ['EDGE', [COL.edge]]]},
   {name: 'THE COLD', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.cold, 1 - (r - y) / (g - y), x, r); ctx.fillRect(x, r, w, 1); }
-    glow(x + (w >> 1), g - 26, {size: 22, colour: COL.gold[1], intensity: 0.6, pulse: 0.12}); glow(x + (w >> 1), g - 26, {size: 7, colour: COL.white[0], intensity: 0.8, pulse: 0.12}); },
+    // her tendril over the snow twice: as light alone (it all but vanishes), then with her deep gold edge (Decided)
+    lbTendril(x + w * 0.28, g, 44, false); lbTendril(x + w * 0.72, g, 44, true);
+    px('LIGHT', x + w * 0.28 - (textW('LIGHT') >> 1), y + 2, '#4a6e9a'); px('EDGE', x + w * 0.72 - (textW('EDGE') >> 1), y + 2, '#4a6e9a'); },
    rows: [['SNOW', COL.cold]]},
   {name: 'PLANET', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.blue, (r - y) / (g - y) * 0.999, x, r); ctx.fillRect(x, r, w, 1); } }, rows: [['WOOD', COL.wood], ['BLUE', COL.blue]]},
 ];
