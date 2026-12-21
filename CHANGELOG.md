@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Bible Rule #8: "There's no magic in this game, everything is alive." Out: dragons and all creatures; other humans or humanoids; technology beyond what Barnes brings; written and verbal language; spells. The areas start seemingly mundane (a verdant field, rolling hills, idyllic music) and twist more as the game goes: a desert of glass, mountains that don't stand still; the frozen forest of crystal forms, vast curving rock arches and obsidian glass shaped like giant redwoods. Creepy. | Scott's |
 | 2026-12-21 | Bible: the Kestrel taken (Beginning) and given back (End); Immortal's three steps into view (Middle); the planet watching, in its Character List row. | Scott's, written in by Claude at his request |
 | 2026-12-21 | Immortal escalates into view: a glow from the ground (only when she directly supports Barnes); then giant jelly tendrils in the background saving them (snaring a rogue plant, holding up a falling tree), seen by the player, not by Barnes; then the reveal, vast beneath the ice, unmoving. The planet watches: rocks twist, plants turn as they pass, constricting vines reach for them and pull back as if scared (early on). The Kestrel is grabbed by vines at the start and dragged underground; no way back until Immortal is freed, then the Kestrel is freed too. | Scott's |
 | 2026-12-21 | Barnes overcompensates for Jelly's absence, trying to be both parents. Gold Barnes added to his row in the bible's Character List. | Scott's |

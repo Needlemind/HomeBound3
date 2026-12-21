@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3465).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-21 (doc rev 3466).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # Purpose
@@ -55,6 +55,8 @@ The HOMEBOUND morals, game-by-game:
 **Decided.** “A clear, unified design ethic across the whole game.” From starting menus, through level design, background layers, and down to intricate details that players may not notice at first but will certainly feel every time they play. The look of this game is locked in and tight. To do this, there will be a Visual Dictionary that describes in good enough detail exactly what the guiding set design principles are. THIS IS BIBLE RULE #6
 
 **Decided.** “Inspired by pixel art, not constrained by it.” The game should retain its Amiga-inspired roots, but HB3 is not constrained to working purely in pixel-style graphics. HB2 already pushed some of this, HB3 goes further. THIS IS BIBLE RULE #7
+
+**Decided.** “There’s no magic in this game, everything is alive.” Every impossible thing has a living source: the planet’s mind comes from Immortal; Barnes’s powers are her energy, in gold; Jelly’s vision comes from her bond with them. THIS IS BIBLE RULE #8
 
 **Decided.** Barnes IS Moon’s father, and whilst he’s brand new to this role, the spaceman learns fast. Moon, on the other hand, has no idea how to be a decent son. This tension will propel the story forward. They will learn together.
 

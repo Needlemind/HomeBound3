@@ -254,3 +254,12 @@ Scott's answers on the gaps (2026-12-21): all three closed.
 Raised: Immortal's jelly tendrils against the planet's dark tendrils and vines must never be confused (Visual
 Dictionary); "saviours for Barnes and Jelly" read as "Barnes and Moon"; the vines' arc (scared, bold, letting go);
 the Kestrel's release to go into section 9's ending.
+
+## Interview: more fantastical (2026-12-21)
+
+Scott's answers: Rule #8, "There's no magic in this game, everything is alive" (added to the bible). Out: dragons,
+any creatures at all, other humans or humanoids, technology beyond what Barnes brings, written and verbal language,
+spells. The areas: start seemingly mundane (they land in a verdant field, rolling hills, idyllic music), then
+twist, more pronounced as the game goes: a desert of glass; mountainous regions where the mountains don't stand
+still; the frozen forest of crystal forms, vast curving rock arches, obsidian glass shaped like giant redwoods.
+Raised: "no written language" against level cards and hints (in-world only?); the full road of areas in order.
