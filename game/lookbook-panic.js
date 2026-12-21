@@ -7,7 +7,6 @@
 const PN_X = LB_PN + 20, PN = {gone: PN_X + 110, back: PN_X + 270, end: PN_X + 340, ground: 300};
 const PN_STATE = {mx: PN_X + 30, my: 280, panic: 0, searchT: 0, wasGone: false};
 const PN_FOG = 'rgba(226,236,246,';
-const PN_CV = document.createElement('canvas'), PN_G = PN_CV.getContext('2d');   // a scratch layer: his frame, fogged
 const PN_TOP = new WeakMap();                                                    // each frame's helmet glass (pnMask)
 
 const pnHere = () => P.x > PN_X - 40 && P.x < PN.end + 40;
@@ -30,35 +29,46 @@ function pnTick(){
 }
 
 // his breath on the visor: from the bottom up, higher as the panic grows, pulsing with each quick breath
-// the glass of his helmet in a frame: the pixels in its top eight rows that are glass or face, not the gold rim or
-// the outline (engine/hero.js's palette), worked out once per frame image
-const PN_GLASS = new Set(['1', '2', '5', '6', 'e', 'x', 'w'].map(c => HERO_PAL[c]));
+// the glass of his helmet in a frame: the pixels near its top that are glass or face, not the gold rim or the outline
+// (engine/hero.js's palette); and his mouth, the lowest, frontmost pixel of his face. Worked out once per frame image
+const PN_GLASS = new Set(['1', '2', '5', '6', 'e', 'x', 'w'].map(c => HERO_PAL[c])), PN_SKIN = new Set(['5', '6'].map(c => HERO_PAL[c]));
 function pnMask(img){
   const g = img.getContext('2d'), w = img.width, h = img.height, d = g.getImageData(0, 0, w, h).data;
   let top = 5; outer: for(let y = 0; y < h; y++) for(let x = 0; x < w; x++) if(d[(y * w + x) * 4 + 3]){ top = y; break outer; }
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const mg = cv.getContext('2d'); mg.fillStyle = '#fff';
-  const hx = v => v.toString(16).padStart(2, '0');
-  for(let y = top; y < top + 8 && y < h; y++) for(let x = 0; x < w; x++){ const i = (y * w + x) * 4; if(!d[i + 3]) continue;
-    if(PN_GLASS.has('#' + hx(d[i]) + hx(d[i + 1]) + hx(d[i + 2]))) mg.fillRect(x, y, 1, 1); }
-  return {cv, top};
+  const hx = v => v.toString(16).padStart(2, '0'), skin = [];
+  let gx = 0, gn = 0;
+  for(let y = top; y < top + 10 && y < h; y++) for(let x = 0; x < w; x++){ const i = (y * w + x) * 4; if(!d[i + 3]) continue;
+    const c = '#' + hx(d[i]) + hx(d[i + 1]) + hx(d[i + 2]);
+    if(PN_GLASS.has(c)){ mg.fillRect(x, y, 1, 1); gx += x; gn++; if(PN_SKIN.has(c)) skin.push([x, y]); } }
+  if(!skin.length) return {cv, mouth: [w / 2, top + 7], front: 1};
+  const sx = skin.reduce((a, p) => a + p[0], 0) / skin.length, front = sx >= gx / gn ? 1 : -1;   // which way his face looks
+  const low = Math.max(...skin.map(p => p[1])), row = skin.filter(p => p[1] >= low - 1);
+  const mx = front > 0 ? Math.max(...row.map(p => p[0])) : Math.min(...row.map(p => p[0]));
+  return {cv, mouth: [mx + 0.5, low + 0.5], front};
 }
+// his breath on the visor: a soft cloud from his mouth, larger as the panic grows, so it fills the glass diagonally, up
+// and back from his mouth; each quick breath puffs it out a little. Drawn at the screen's full resolution (SCALE),
+// so its edge is soft, and kept to the glass
+const PN_HI = document.createElement('canvas'), PN_HG = PN_HI.getContext('2d');
 function pnFog(){                                         // (screen space: drawn after the world's depth layers, kept sharp)
   const S = PN_STATE; if(S.panic <= 0.01) return;
   const F = playerFrame(); if(!F.img) return;
   let M = PN_TOP.get(F.img);
   if(!M){ M = pnMask(F.img); PN_TOP.set(F.img, M); }
-  const rate = 10 - 5 * S.panic, breath = 0.5 + 0.5 * Math.sin(frame / rate);     // quicker breaths as it grows
-  const rows = Math.min(7, Math.round(S.panic * 6 + breath * S.panic * 1.5));
-  if(rows <= 0) return;
-  PN_CV.width = F.img.width; PN_CV.height = F.img.height;
-  const bot = M.top + 9, lift = bot - rows;                                          // (the glass ends 8 rows under his outline's top)
-  PN_G.drawImage(M.cv, 0, 0); PN_G.globalCompositeOperation = 'source-in';          // the fog, only on the glass, thickest at the bottom
-  const fg = PN_G.createLinearGradient(0, bot, 0, lift);
-  fg.addColorStop(0, PN_FOG + (0.75 + 0.1 * breath) + ')'); fg.addColorStop(1, PN_FOG + (0.3 + 0.15 * breath) + ')');
-  PN_G.fillStyle = fg; PN_G.fillRect(0, 0, F.img.width, F.img.height);
-  PN_G.globalCompositeOperation = 'destination-in'; PN_G.fillStyle = '#000'; PN_G.fillRect(0, lift, F.img.width, rows);
-  PN_G.globalCompositeOperation = 'source-over';
-  const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(PN_CV, F.x - camX, F.y - camY); ctx.imageSmoothingEnabled = sm;
+  const rate = 10 - 5 * S.panic, breath = Math.max(0, Math.sin(frame / rate));       // quicker breaths as it grows; out-breaths only
+  const R = 1.5 + S.panic * 9 + breath * (1 + S.panic * 1.5);                         // how far the fog has spread from his mouth
+  const [mx, my] = M.mouth, cx = mx - M.front * R * 0.35, cy = my - R * 0.35;         // it rises and drifts back as it spreads
+  const w = F.img.width * SCALE, h = F.img.height * SCALE;
+  if(PN_HI.width !== w || PN_HI.height !== h){ PN_HI.width = w; PN_HI.height = h; }
+  PN_HG.clearRect(0, 0, w, h); PN_HG.imageSmoothingEnabled = false;
+  PN_HG.globalCompositeOperation = 'source-over'; PN_HG.drawImage(M.cv, 0, 0, w, h);   // the glass, at full resolution
+  PN_HG.globalCompositeOperation = 'source-in';
+  const a = 0.6 + 0.15 * breath, g = PN_HG.createRadialGradient(mx * SCALE, my * SCALE, 0, cx * SCALE, cy * SCALE, R * SCALE);
+  g.addColorStop(0, PN_FOG + a + ')'); g.addColorStop(0.55, PN_FOG + a * 0.75 + ')'); g.addColorStop(1, PN_FOG + '0)');
+  PN_HG.fillStyle = g; PN_HG.fillRect(0, 0, w, h);
+  PN_HG.globalCompositeOperation = 'source-over';
+  ctx.drawImage(PN_HI, F.x - camX, F.y - camY, F.img.width, F.img.height);           // (1:1 with the screen's pixels)
 }
 
 function pnDraw(){                                        // world space: Moon, and where the stretch begins and ends

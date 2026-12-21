@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Panic's fog comes from his mouth, a soft cloud that spreads up and back to fill the visor diagonally (not rows from the neck up), drawn at full screen resolution so its edge is soft, not square | Scott |
 | 2026-12-21 | Panic built as its own spot at the Lookbook's start (not on the Scale Line), on the player himself: Moon goes, the visor fogs from the bottom up, he searches, runs a touch faster; Moon back, it clears. Every Dictionary entry now has its Playground spot | Scott (ask), Claude (build) |
 | 2026-12-21 | Inside the mountains: the blue veins are painted bright, not lit, so the planet still never glows (Visual Dictionary: Areas, Glow) | Scott |
 | 2026-12-21 | The Area Strip built, the Lookbook's last spot and now its first: the seven areas side by side as first sketches, the sky's blue deepening through them to inky blue-black | Scott (ask), Claude (build) |
