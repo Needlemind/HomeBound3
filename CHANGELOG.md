@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | White: the two whites never look alike (Immortal's warm and lit, always with her gold; the world's cool, a surface), Decided as written; crystal edges and sea rime moved from neutral white to the cold world's blue-white | Scott |
 | 2026-12-21 | Planet life and all its families (Airborne, Blades, Creepers, Crystals, Fungi and moss, Puffers, Rocks, Roots, Snappers, Trees, Turners, Water weed) and Tell: marked Decided as written | Scott |
 | 2026-12-21 | Tells: each family keeps its own, and one shared low sound plays under every tell (a cello stinger, 'tell'); no shared look | Scott |
 | 2026-12-21 | Plants darken across the game to the planet's blue-black (kept); Creepers at Hunting wrap his legs and hold him, then he struggles free | Scott |

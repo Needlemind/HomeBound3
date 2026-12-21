@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 823).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 824).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -386,7 +386,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided.** Immortal is gold and white, but white is not hers alone. Gold is what marks her; white is free for snow, ice and frost.
 
-**Proposed.** The two whites never look alike. Immortal’s is warm (a touch of cream), always light, and always comes with her gold: the white-hot heart of a gold glow, never white on its own. The world’s is cool (a touch of blue), and is a surface, not a light: snow and ice are painted, never glowing. So white with gold is her; white with blue is the cold.
+**Decided.** The two whites never look alike. Immortal’s is warm (a touch of cream), always light, and always comes with her gold: the white-hot heart of a gold glow, never white on its own. The world’s is cool (a touch of blue), and is a surface, not a light: snow and ice are painted, never glowing. So white with gold is her; white with blue is the cold.
 
 *See also:* Gold, Immortal, Glow.
 

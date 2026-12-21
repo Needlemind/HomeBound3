@@ -18,7 +18,7 @@ const PL_STONE = [
   {name: 'GRANITE',       c: ['#b8b2a8', '#8a847c', '#5e5a54', '#36322e'], fleck: '#e0dad0'},
   {name: 'BASALT',        c: ['#5e4c3c', '#40322a', '#2a2018', '#140e0a'], vein: '#6e4426'},
   {name: 'RIVER GLASS',   c: ['#f4f8ff', '#c8d6e8', '#94a6bc', '#5e7088'], glass: true},
-  {name: 'SEA RIME',      c: ['#e4ecf4', '#aab8c6', '#768696', '#465462'], rime: '#ffffff'},
+  {name: 'SEA RIME',      c: ['#e4ecf4', '#aab8c6', '#768696', '#465462'], rime: '#eef6ff'},   // (the cold world's white: a touch of blue, never Immortal's)
   {name: 'OBSIDIAN',      c: ['#50566a', '#2a2c38', '#16171e', '#08080c'], glint: '#a8b8d8'},
 ];
 const PL_SIZE = {pebble: [3, 2], small: [8, 6], medium: [14, 13], large: [24, 26], boulder: [56, 62]};   // his height is 22
@@ -310,7 +310,7 @@ function fungiDraw(o, s){
 }
 
 // ── CRYSTALS: living mineral that catches light, never gives it ──
-const PL_CRY = ['#ffffff', '#d4e4f6', '#94b0d0', '#56709a'];
+const PL_CRY = ['#eef6ff', '#d4e4f6', '#94b0d0', '#56709a'];
 function plCrystal(x, len, ang, w, face, crack){        // a spike: two faces, the one toward him lit
   const tx = x + Math.sin(ang) * len, ty = PL_G - Math.cos(ang) * len, bl = x - w / 2, br = x + w / 2;
   const lit = face >= 0, poly = (pts, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for(let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fill(); };
