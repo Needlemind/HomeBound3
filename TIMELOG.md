@@ -36,4 +36,4 @@ MEASURING.md.
 | 2026-12-17 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
 | 2026-12-18 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
 | 2026-12-19 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
-| 2026-12-20 | Scott | - | 60 | story | Scott's own time outside sessions: the bible doc, thinking it through (his estimate: about an hour a day since the 16th) |
+| 2026-12-20 | Scott | - | 60 | music | Scott's own time outside sessions: listening to the music tests, mostly (his estimate) |
