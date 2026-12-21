@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 3).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 4).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -14,7 +14,7 @@ This is Scott’s document: the look of HB3, in words, so it never drifts (Bible
 
 **Proposed.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7). *Playground: the entrance, where one crisp rock sits beside one soft gold glow.*
 
-**Open.** The screen. HB2 draws at 320×200 (16:10) and scales it up three times. Phones and laptops are wider than that. I recommend 384×216 (16:9): the same pixel size, a little more world on each side, and no black bars on a phone. The alternative is to keep 320×200 so HB2 and HB3 match.
+**Decided.** The screen stays 320×200, as in HB2. On a phone in landscape the buttons sit either side of the game, and the gap between them is narrower than 16:10. A wider 16:9 screen would only shrink Barnes there, and on a small phone it would run under the buttons.
 
 ## Scale
 
