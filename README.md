@@ -13,12 +13,15 @@ crouch, Escape to pause, M for music on or off. T on the title opens every level
 
 - `BIBLE.md`: the story's rules (a copy of Scott's doc; edit the doc, not this)
 - `NOTES.md`, `CHANGELOG.md`: options weighed, and every decision with its date
+- `MEASURING.md`: how the game is measured and reported: time, decisions, bugs, the play log, the report
+- `TIMELOG.md`: time spent, session by session; `BUGS.md`: every bug found and fixed
 - `ENGINE.md`: **how it's built**, where the engine came from, what's open. Start here for code
 - `index.html`: the page; loads the engine, then the game
 - `engine/`: the engine, from HOMEBOUND 2 v1.0.1
-- `game/`: this game: `hb3.js` (the wiring), `playground.js` (the test level), `score.js` (the music), `sound.js`
+- `game/`: this game: `hb3.js` (the wiring), `playground.js` (the test level), `lookbook.js` (the Visual Dictionary's spots, at the Playground's end), `score.js` (the music), `sound.js`, `telemetry.js` (the play log, off until HB3's sheet exists)
 - `samples/`: the orchestra's recorded notes and percussion; `tools/samples.py` and `tools/drums.py` made them
 - `tests/`: Playwright scripts that drive the game (`node tests/playground.js`)
+- `tools/stats.js`: the report (`node tools/stats.js`); `tools/sheet-logger.gs`: the play log's receiving end; `reports/`: the reports kept at each milestone
 
 ## Credits
 

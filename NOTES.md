@@ -166,3 +166,135 @@ break: "Frustration and the pull of Immortal cause him to run away."
 Raised: running away suits a child or teen more than a baby; it could be the turn into act 2 (their own paths,
 Moon's levels, Barnes and Moon apart at the final level's start); what frustrates him (Barnes holding him back?);
 the chase must not become an escort or rescue mission.
+
+Scott's answers, round 2: level 1 opens with a little runaway, easily found; the end of act 1 runaway takes him
+beyond Barnes's reach, "oh it's just Moon being Moon again" but far worse; Barnes panics. Moon's frustration: not
+big or experienced enough to really help Barnes, hating being "just along for the ride"; this feeds Immortal's
+call. Early Moon can't chute; he prods the native plants and they snap at him and Barnes.
+Claude's reading: Moon wants to carry Barnes; the kite is his wish come true. Proposed: small runaways repeat
+through act 1, each a little further, so the player learns to shrug; prodding stops working because the plants
+learn (the planet is learning too).
+
+Scott's answers, round 3: three runaways, the third the one he doesn't come back from. Child Moon: hops first;
+climbing and glowing are good skills too; different from Jelly matters. Teenage Moon: too big for the backpack;
+follows Barnes and defends him, as Jelly did.
+Moon's stages so far: baby (rides the pack; prods plants, they snap; can't chute) / child (hops, then climbing and
+glow) / teenager (off the pack; follows and defends; flight, up to the kite).
+Raised: defending "as his mother used to" against "different to Jelly"; the act 3 reunion and the split before
+the final level; the order of the child's three skills.
+
+Scott's answers, round 4: Moon defends by his own method. Act 3 opens with the reunion; they stay together through
+act 3, firing on all cylinders, so the player thinks this is it; then the confrontation with Immortal and the
+planet, Moon pulled away (his final temptation); then the ending. Child to teen: size is the key break.
+Raised: Moon comes to Barnes in the frozen forest while still under the call, and later chooses him freely. Make the
+two different: the first from need (Barnes hurt), the second from freedom (no pull, no danger).
+
+## Interview: Jelly (2026-12-20)
+
+Scott's answers, round 1: Jelly appears as a vision (Obi-Wan Kenobi-style ghost-visitor), just visible for a moment
+or two, then gone. To Barnes in his hour of need, in darkness, utterly alone; to Moon in his first independent
+level. Played visually the same (or obviously meant to be). New players see a jelly; returning players may see who.
+"It's a cut scene, brief, sad, music selling the emotion." "Nothing sad between her and Barnes."
+Raised: "sad" against "nothing sad between them"; a cut scene against played-not-watched (could the player keep
+control?); does she do anything (help, point) or only appear?; Barnes's vision placed in the frozen forest just
+before Moon finds him; still open: why she stayed behind, and whether Immortal's call echoes her.
+
+Scott's answers, round 2: "nothing said between them" (typo for "sad"). A brief scene with little to do, so the
+emotion lands. She floats: "a comfort, not a confidant." The frozen forest opens entirely black, Barnes and the
+vision; as he comes round, light fills the gaps as she fades. Lore, unseen: she stayed to breed and ascend; she
+will become a Watcher. Immortal's call is completely distinct from Jelly ("there's more to them than being
+intergalactic mothers"). Retired: Claude's idea that Immortal's call echoes Jelly.
+Raised: Moon's vision should open the same way (black, light filling as she fades) to make the two visibly one.
+
+## Interview: the rules of failure (2026-12-20)
+
+Scott's answers, round 1: knockback, not death; inventive ways it plays out, but Barnes never "dies". Together,
+Moon always comes back to Barnes. Moon on his own: his speed temporarily reduced. No resets. No air-loss levels.
+Raised: falls (every fall must land somewhere he can climb back from; no bottomless pits); a cap on ground lost to
+one knockback or fall; checkpoints become save points and test jumps only, never respawns; every knockback as the
+planet shoving the invader away (push and pull).
+
+Scott's answers, round 2: falls are put right in-game (Immortal helping him to help her: a tangled root or tendril
+lifts him back to the high platform), "a kind of reset, but it's in game and not a fade to black". Knockback can't
+push him back forever: level design's job. Checkpoints: restart resumes at the nearest cleared one; test jumps into
+key areas; levels bigger now ("the tiled background thing" sorted).
+Raised: Immortal's helping roots must look unlike the planet's dark tendrils (her gold and warmth); her help could
+grow fainter as she weakens (a clue), never failing (Rule #3); the cap figure to tune in the Playground.
+
+## Interview: Gold Barnes (2026-12-21)
+
+Scott's answers: (1) he fears loss, not death: "100% right"; reckless with himself, careful only with Moon. (2) The
+gold is the link to the jellies, why Immortal can reach him, and why his own powers are gold. (3) His weakness:
+overcompensating.
+Raised: overcompensating for what? Proposed: for Jelly's absence, trying to be both parents, doing everything
+himself, which crowds Moon out of helping.
+
+## What a player must understand (Claude's draft, 2026-12-21, for Scott)
+
+Must understand, and how it's shown:
+1. Barnes loves Moon and is his father: the pack, his shielding, his panic at the third runaway.
+2. Moon wants to help and something pulls him away: his glances, the runaways towards the ice, the pull's visuals.
+3. The planet is against them: its push, every knockback.
+4. Something is trapped under the ice, calling. GAP: Immortal must be glimpsed before the end.
+5. The planet lets her go because it watched Barnes let Moon fly. GAP: the planet must be seen watching all game.
+6. Moon chooses to stay: the call releases him; he hesitates; he comes back.
+7. They're heading home, not there: Immortal points the way. GAP: what happened to the Kestrel?
+
+May miss (layers for the attentive): the vision is Jelly; the planet as a child letting its parent go; the mirror of
+holding on; Barnes overcompensating for Jelly; the call speeding Moon's growth; Immortal's roots catching falls.
+
+Scott's answers on the gaps (2026-12-21): all three closed.
+1. Immortal, escalating: a glow from the ground (only when she directly supports Barnes); giant jelly tendrils in
+   the background as saviours (snaring a rogue plant, holding up a falling tree), seen by the player, not Barnes;
+   then the reveal, vast beneath the ice, unmoving.
+2. The planet watches: rocks twist unnaturally to keep them in sight; plants turn as they pass; constricting vines
+   reach and pull back as if slightly scared (early stages).
+3. The Kestrel: grabbed by vines at the start, wrapped, dragged underground. No way back until Immortal is freed;
+   then the Kestrel is freed too.
+Raised: Immortal's jelly tendrils against the planet's dark tendrils and vines must never be confused (Visual
+Dictionary); "saviours for Barnes and Jelly" read as "Barnes and Moon"; the vines' arc (scared, bold, letting go);
+the Kestrel's release to go into section 9's ending.
+
+## Interview: more fantastical (2026-12-21)
+
+Scott's answers: Rule #8, "There's no magic in this game, everything is alive" (added to the bible). Out: dragons,
+any creatures at all, other humans or humanoids, technology beyond what Barnes brings, written and verbal language,
+spells. The areas: start seemingly mundane (they land in a verdant field, rolling hills, idyllic music), then
+twist, more pronounced as the game goes: a desert of glass; mountainous regions where the mountains don't stand
+still; the frozen forest of crystal forms, vast curving rock arches, obsidian glass shaped like giant redwoods.
+Raised: "no written language" against level cards and hints (in-world only?); the full road of areas in order.
+
+Scott's road (2026-12-21): the field; the lake (in a valley, watering the fields); up the moving mountains ("almost
+like stone giants fighting"), perhaps sheltering inside, and down; the glass river (better than a desert), where
+they split. Moon: down the river to the edge of the Frozen Sea, where Immortal is trapped (his own levels).
+Barnes: slower, down the river to the Ice Forest and the Cliff. Moon returns to the bottom of the Cliff. Reunion,
+Immortal saved, the Kestrel unleashed. Several levels per area. In-world writing out; level cards, the hint arrow
+and menus stay.
+Raised: this puts the reunion at the very end, against the earlier decision (act 3 opens with the reunion, together
+until Moon is pulled away; the final level opens with Barnes alone). Proposed reconciliation below in chat. Also:
+Moon nearest Immortal ages fastest, so he returns a teenager; the reveal could close Moon's act 2; the stone giants
+must read as rock, not creatures; the mountain shelter as a quiet level.
+
+## Phase 1 signed off (Scott, 2026-12-21)
+
+Bible at doc rev 3490. Carried into phase 2 (Visual Dictionary and Playground):
+- Two visual families: Immortal (gold, translucent, glowing, warm; her roots and tendrils) and the planet (dark,
+  woody, thorned; tendrils, vines, cold blue). Never confusable.
+- The planet watching: plants turning, rocks twisting, vines reaching and recoiling.
+- Barnes's knockback (the planet expelling him); falls put right by Immortal's roots; Moon slowed when alone.
+- Moon's three sizes and his skills; the kite.
+- Barnes's panic shown without words (movement, music cut, camera).
+- The areas: field, lake, moving mountains (and inside), glass river, Frozen Sea, Ice Forest (obsidian redwoods,
+  crystal, rock arches), the Cliff. Mundane at first, twisting more as the game goes.
+- No in-world writing; level cards, the hint arrow and menus stay.
+- Open: the planet's last attack; the cap on lost ground; four Proposed items.
+
+## Phase 2: started 2026-12-21
+
+- Visual Dictionary doc: https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE (slug fd72c2b2-4b0c-4608-95b5-9d0f37bf57b5). Repo copy VISUAL_DICTIONARY.md, synced the same way as BIBLE.md.
+- Basics drafted (rev 3): the look in one line; scale; the three colour families; the planet's living language; the areas; the screen around the game. Every entry names a Playground spot.
+- Open, for Scott: screen size (320×200 or 384×216); Moon's orange vs Immortal's gold; Moon's act 2 glow; Barnes's panic; level cards.
+- Engine: found 2026-12-21. It was never in HB2: another HB3 chat copied HB2 v1.0.1's engine into this repo and optimised it (smooth frame loop, sky painted once, terrain in tiles) on claude/intelligent-shannon-jtiry4, alongside measuring (TIMELOG, BUGS, play log). The music chat built on it on claude/modest-darwin-7kubfx. Both merged into this branch on 2026-12-21; all six tests pass. ENGINE.md is the engine's own record. The music chat is still working on its branch, so merge it again when it pushes more.
+- Playground page (https://claude.ai/artifact/2jTqhAfaREyTAcVSfDzf2G) is shared with the music chat, which also updates it. Both update it from merged work: before updating it, merge claude/modest-darwin-7kubfx so the music isn't lost; that chat needs this branch merged for the same reason.
+- Finding from the Scale Line: translucent gold painted over the planet's blue goes a muddy olive. Immortal is drawn as added light ('lighter'), which stays gold.
+- Gold seen elsewhere on screen that breaks 'gold is Immortal's alone': the way-on post, the win burst, the title lettering, the end card's level name. For Scott, next.
