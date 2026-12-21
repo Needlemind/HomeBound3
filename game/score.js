@@ -3,11 +3,11 @@
 // stingers, a title piece, and the Playground's test piece, which builds the way a long instrumental does: one
 // figure going round, instruments joining it, a quiet turn underground, and everything at the view.
 //
-// THE PLAYGROUND PIECE: D major, 7/8 (2+2+3: the beat is an eighth). One figure throughout, on acoustic guitars; four
+// THE PLAYGROUND PIECE: D major, 7/8 (2+2+3: the beat is an eighth). Two acoustic guitars throughout, fingerpicked and strummed; four
 // bars to a turn of its chords, D, G, Bm, A. Parts come in pairs, one in each ear, a few ms and cents apart (MUSIC's
 // track pan, late, detune). Who plays whom: Barnes is the piano (the cello his shadow), left; Moon the flute, right.
-//   dawn   a guitar's figure alone, left, a pad under it. Goes on by itself to:
-//   walk   + bass, harp, the figure doubled right; then Barnes's theme on the piano   (ground, ledges)
+//   dawn   the fingerpicked guitar alone, left, a pad under it. Goes on by itself to:
+//   walk   + bass, harp, the strummed guitar right; then Barnes's theme on the piano   (ground, ledges)
 //   under  B minor, hushed: harp, cello, glockenspiel                (crawl, hide)
 //   water  + strings, voices on 'oo', Moon's theme on the flute       (pool)
 //   view   everything: Barnes's theme on the piano in octaves, bells, timpani, voices, then the electric guitar   (the view on)
@@ -24,7 +24,8 @@ MUSIC.instrument('bells', {sample: 'bells', gain: 0.4, pan: 0.2, reverb: 0.55, d
 MUSIC.instrument('timpani', {sample: 'timpani', gain: 0.55, reverb: 0.4, damp: false});
 MUSIC.instrument('roll', {sample: 'timpaniroll', gain: 0.4, attack: 1.2, release: 0.3, reverb: 0.4});
 MUSIC.instrument('guitar', {synth: 'pluck', gain: 0.3, pan: 0.3, bright: 0.55, decay: 4, reverb: 0.3});
-MUSIC.instrument('guitarL', {synth: 'pluck', gain: 0.34, pan: -0.6, bright: 0.6, decay: 4, reverb: 0.3});   // (the figure's player, left; 'guitar' doubles it right)
+MUSIC.instrument('guitarL', {synth: 'pluck', gain: 0.3, pan: -0.6, bright: 0.5, decay: 5, pick: 0.18, body: 180, ring: 0.6, reverb: 0.3});   // (fingerpicked, left)
+MUSIC.instrument('guitarR', {synth: 'pluck', gain: 0.24, pan: 0.6, bright: 0.62, decay: 3, pick: 0.1, body: 240, ring: 0.25, reverb: 0.3});   // (strummed, right: a hand damping it)
 MUSIC.instrument('mandolin', {synth: 'pluck', gain: 0.2, pan: 0.5, bright: 0.8, decay: 1, pick: 0.2, body: 500, ring: 0.05, reverb: 0.4});
 MUSIC.instrument('electric', {synth: 'lead', gain: 0.26, pan: -0.7, drive: 5, tone: 3000, vibrato: 16, grit: 0.4, release: 0.6, reverb: 0.5});
 MUSIC.instrument('electric2', {synth: 'lead', gain: 0.26, pan: 0.7, drive: 4.5, tone: 2700, vibrato: 12, rate: 4.7, grit: 0.4, release: 0.6, reverb: 0.5});   // (the second take: a touch darker, its vibrato slower)
@@ -78,17 +79,43 @@ const scSwellInto = (beat, bpm, v = 0.8) => [[beat - DR_SWELL / (60 / bpm), DR.s
 const scShift = (notes, by) => notes.map(n => [n[0] + by, ...n.slice(1)]);
 const scTwice = (notes, bars) => [...notes, ...scShift(notes, bars * 7)];
 
+// the guitars, played as a person would: a hand's looseness (a few ms early or late, never twice the same, and an
+// uneven touch), from a fixed seed so every play is the same
+const scHand = (i, k = 1) => { const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return h - Math.floor(h); };
+// fingerpicked: the thumb on each group's bass note (2+2+3), the fingers rolling up and back through the chord in
+// sixteenths; every note left ringing to the end of the bar, so they blur into the chord
+function scPicked(chords, up = 0, vel = 0.6){
+  const n = []; let i = 0;
+  chords.forEach((c, bar) => { const C = SC[c].map(m => m + up), end = (bar + 1) * 7;
+    const fingers = [C[2], C[3], C[4], C[3], C[2], C[3], C[4], C[3], C[2], C[3], C[4], C[3], C[2], C[3]];   // (i m a m, round)
+    for(let k = 0; k < 14; k++){ const at = bar * 7 + k / 2, group = k === 0 || k === 4 || k === 8;
+      const jt = scHand(i) * 0.05, v = vel * (group ? 1 : k % 2 ? 0.55 : 0.72) * (0.88 + 0.24 * scHand(i, 2)); i++;
+      if(group) n.push([at + jt, k === 4 ? C[1] : C[0], end - at, vel * (k ? 0.85 : 1)]);   // (the thumb: root, then the fifth)
+      n.push([at + jt + (group ? 0.03 : 0), fingers[k], Math.max(0.5, end - at), v]); } });
+  return n;
+}
+// strummed: the chord across the strings on each group's start, down (low to high) and up (high to low), the strings a
+// few ms apart; quieter and shorter between, as a hand damps them
+function scStrummed(chords, up = 0, vel = 0.5){
+  const n = []; let i = 0;
+  chords.forEach((c, bar) => { const C = SC[c].map(m => m + up);
+    for(const [e, down, len, k] of [[0, true, 1.6, 1], [2, true, 1.6, 0.85], [3.5, false, 0.4, 0.5], [4, true, 1.6, 0.9], [5.5, false, 0.4, 0.5], [6, false, 0.6, 0.6]]){
+      const strings = down ? C : [...C].reverse().slice(0, 4), jt = scHand(i, 3) * 0.05; i++;
+      strings.forEach((m, s) => n.push([bar * 7 + e + jt + s * 0.045, m, len, vel * k * (0.85 + 0.3 * scHand(i * 7 + s, 4)) * (down ? 1 - s * 0.06 : 1)])); } });
+  return n;
+}
+
 const PG_CH = ['D', 'G', 'Bm', 'A'];
 MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
   dawn: {bars: 4, next: 'walk', tracks: [
-    {inst: 'guitarL', notes: scFigure(PG_CH, 12, 0.6)},
+    {inst: 'guitarL', notes: scPicked(PG_CH, 0, 0.6)},
     {inst: 'pad', notes: scHeld(PG_CH, -12, 0.5)},
   ]},
   walk: {bars: 8, tracks: [
-    {inst: 'guitarL', notes: scTwice(scFigure(PG_CH, 12, 0.5), 4)},
+    {inst: 'guitarL', notes: scTwice(scPicked(PG_CH, 0, 0.55), 4)},
     {inst: 'bass', notes: scTwice(scBass(PG_CH), 4)},
     {inst: 'harp', notes: scTwice(scFigure(PG_CH, 24, 0.26, [4, 2, 3, 1, 2, 0, 1]), 4)},
-    {inst: 'guitar', pan: 0.6, late: 0.014, notes: scTwice(scFigure(PG_CH, 12, 0.4), 4)},           // (the figure, doubled right)
+    {inst: 'guitarR', notes: scTwice(scStrummed(PG_CH, 0, 0.42), 4)},           // (strummed, right)
     {inst: 'piano', pan: -0.45, notes: MUSIC.theme('barnes', {key: 62, at: 28}).map(n => [n[0], n[1], n[2], 1.5])},   // Barnes: piano, left
     {inst: 'cello', pan: -0.25, late: 0.01, notes: MUSIC.theme('barnes', {key: 62, octave: -1, at: 28}).map(n => [n[0], n[1], n[2], 0.5])},   // (his shadow)
     // a low pulse: the shaker throughout, right; a soft kick once the theme comes
@@ -97,13 +124,13 @@ MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'd
   ]},
   under: {bars: 4, key: 59, mode: 'minor', tracks: [
     {inst: 'harp', pan: -0.5, notes: scFigure(['Bm', 'Gr', 'Em', 'Fs'], 12, 0.4)},
-    {inst: 'guitar', pan: 0.5, late: 0.018, notes: scFigure(['Bm', 'Gr', 'Em', 'Fs'], 12, 0.3)},
+    {inst: 'guitarL', pan: 0.5, notes: scPicked(['Bm', 'Gr', 'Em', 'Fs'], 0, 0.32)},
     {inst: 'cello', notes: [[0, 47, 14, 0.6], [14, 40, 7, 0.55], [21, 42, 7, 0.6]]},
     {inst: 'pad', notes: scHeld(['Bm', 'Gr', 'Em', 'Fs'], -12, 0.35)},
     {inst: 'glock', notes: [[4, 78, 2, 0.35], [18, 76, 2, 0.3], [25, 73, 3, 0.3]]},
   ]},
   water: {bars: 4, tracks: [
-    {inst: 'guitarL', notes: scFigure(['Gr', 'D', 'Em', 'A'], 12, 0.5)},
+    {inst: 'guitarL', notes: scPicked(['Gr', 'D', 'Em', 'A'], 0, 0.5)},
     {inst: 'harp', notes: scFigure(['Gr', 'D', 'Em', 'A'], 24, 0.35, [4, 3, 2, 3, 4, 3, 2])},
     {inst: 'bass', notes: scBass(['Gr', 'D', 'Em', 'A'], 0.65)},
     {inst: 'strings', notes: scHeld(['Gr', 'D', 'Em', 'A'], 0, 0.42)},
@@ -112,9 +139,9 @@ MUSIC.piece('playground', {bpm: 216, beats: 7, key: 62, mode: 'major', start: 'd
     {inst: 'flute', pan: 0.2, late: 0.012, detune: -6, notes: MUSIC.theme('moon', {key: 62, octave: 1, at: 7, shift: -2}).map(n => [n[0], n[1], n[2], 0.55])},   // (a third below, nearer the middle: still his side)
   ]},
   view: {bars: 8, tracks: [
-    {inst: 'guitarL', notes: scTwice(scFigure(PG_CH, 12, 0.5), 4)},
+    {inst: 'guitarL', notes: scTwice(scPicked(PG_CH, 0, 0.55), 4)},
     {inst: 'harp', notes: scTwice(scFigure(PG_CH, 24, 0.4, [4, 2, 3, 1, 2, 0, 1]), 4)},
-    {inst: 'guitar', pan: 0.6, late: 0.014, notes: scTwice(scFigure(PG_CH, 12, 0.45), 4)},
+    {inst: 'guitarR', notes: scTwice(scStrummed(PG_CH, 0, 0.45), 4)},
     {inst: 'bass', notes: scTwice(scBass(PG_CH, 0.9), 4)},
     {inst: 'strings', notes: scTwice(scHeld(PG_CH, 0, 0.58), 4)},
     {inst: 'voices', notes: scTwice(scHeld(PG_CH, -12, 0.5), 4)},

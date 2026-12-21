@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | The acoustic guitars played as a person would, not one note at a time: one fingerpicked (thumb on the bass, fingers rolling through the chord, notes ringing), one strummed; loose in time and touch. | Scott's |
 | 2026-12-21 | The Playground pieces follow the themes' instruments: Barnes's theme on the piano (the electric piano in the synth version), Moon's on the flute; the figure moves to acoustic guitars. | Scott's |
 | 2026-12-21 | Barnes's theme is the piano, not the horn (the horn sounds a little too electronic). | Scott's |
 | 2026-12-21 | Barnes's and Moon's themes must be established early and obviously. The title is their duet: Barnes's theme on the horn, Moon's answering on the flute. The game opens with both in a verdant field, no threat yet, their themes unhindered; Barnes a little hesitant, Moon rushing off (not far). | Scott's |
