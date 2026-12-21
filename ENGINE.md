@@ -131,21 +131,23 @@ stingers near-silent.
 stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
 at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
 
-**The Playground test piece** (`game/score.js`): D major, 7/8, one piano figure throughout. *dawn* (the piano alone)
-grows into *walk* (bass, harp, a shaker, a guitar doubling the piano in the other ear, a soft kick with the theme, then Barnes's theme on flute, left, and
-mandolin, right) on the ground and ledges; *under* (B minor, hushed) in the crawlway and the hollow, a low harp chord
-when he hides; *water* (strings, voices, Moon's theme on two flutes a third apart, one each side) in the pool, a harp
-ripple when he goes in; *view* (Barnes's theme on horns left and cellos right, bells, timpani, voices, then two
-electric guitars, double-tracked; the drums at full weight, a snare roll and a cymbal swell landing as the guitars
-come in) at the view, where Moon's theme answers once. The way on: bells and horns. It's a test of the
-engine, not the game's music.
+**The Playground test piece** (`game/score.js`): D major, 7/8, one figure throughout on acoustic guitars, one in each
+ear. *dawn* (the figure alone, left, a pad under it) grows into *walk* (bass, harp, the figure doubled right, a shaker,
+then Barnes's theme on the piano, left, the cello shadowing it, with a soft kick) on the ground and ledges; *under* (B
+minor, hushed) in the crawlway and the hollow, a low harp chord when he hides; *water* (strings, voices, Moon's theme
+on the flute, right, a second flute a third below it) in the pool, a harp ripple when he goes in; *view* (Barnes's
+theme on the piano in octaves, the cello under it, bells, timpani, voices, then two electric guitars with his theme,
+double-tracked; the drums at full weight, a snare roll and a cymbal swell landing as the guitars come in) at the view,
+where Moon's theme answers once on the flute. The way on: bells and horns. Each theme sits at or above what's around
+it (the view's piano a little under the full band, which plays his theme with it). It's a test of the engine, not
+the game's music.
 
 **The synth-led version** (`playgroundSynth`, V in the Playground switches between the two at the next bar, from the
-same section): FM electric piano for the figure, an arpeggiator and the mono bass in *walk*, Barnes's theme on
-polysynth brass; *under* is near-silence (a drone, a bell now and then, 20dB and more below the view); organ, a
-climbing arpeggio and Moon's theme on FM bells in *water*; two arpeggios, brass, fast organ, the drums and guitars at
-the view. Cost: the busiest moment renders at 1.7 times real time on the test machine's slow CPU (the orchestral
-version 1.9); the organ is one oscillator a note (its drawbars as one wave), the arpeggios one each.
+same section): a synth pluck for the figure, an arpeggiator and the mono bass in *walk*, Barnes's theme on the FM
+electric piano (polysynth brass his shadow); *under* is near-silence (a drone, a bell now and then, 20dB and more
+below the view); organ, a climbing arpeggio and Moon's theme on the real flute in *water* (an FM bell a third below);
+two arpeggios, the electric piano with Barnes's theme, fast organ, the drums and guitars at the view. Cost: the busiest
+moment renders at 1.6 times real time on the test machine's slow CPU.
 
 **Immortal's pull, the psychedelic episode** (`immortal`; Scott's, 2026-12-20). Near the middle of the story Moon goes
 through something bad that presents as bright, drug-like colour. Prog rock leads, the sixties woven through, and the
