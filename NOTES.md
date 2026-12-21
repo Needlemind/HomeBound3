@@ -228,3 +228,17 @@ gold is the link to the jellies, why Immortal can reach him, and why his own pow
 overcompensating.
 Raised: overcompensating for what? Proposed: for Jelly's absence, trying to be both parents, doing everything
 himself, which crowds Moon out of helping.
+
+## What a player must understand (Claude's draft, 2026-12-21, for Scott)
+
+Must understand, and how it's shown:
+1. Barnes loves Moon and is his father: the pack, his shielding, his panic at the third runaway.
+2. Moon wants to help and something pulls him away: his glances, the runaways towards the ice, the pull's visuals.
+3. The planet is against them: its push, every knockback.
+4. Something is trapped under the ice, calling. GAP: Immortal must be glimpsed before the end.
+5. The planet lets her go because it watched Barnes let Moon fly. GAP: the planet must be seen watching all game.
+6. Moon chooses to stay: the call releases him; he hesitates; he comes back.
+7. They're heading home, not there: Immortal points the way. GAP: what happened to the Kestrel?
+
+May miss (layers for the attentive): the vision is Jelly; the planet as a child letting its parent go; the mirror of
+holding on; Barnes overcompensating for Jelly; the call speeding Moon's growth; Immortal's roots catching falls.
