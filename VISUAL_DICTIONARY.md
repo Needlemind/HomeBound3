@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 785).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 786).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -23,7 +23,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 1. **The verdant field.** Almost Earth. Green, bright and calm; the only strangeness is the plants that turn to follow the player as they move around the level.
 2. **The lake.** Still water and reflections; something under the surface. A threat, half seen.
 3. **The moving mountains.** Stone giants fighting: the land itself moves, slow and huge. The player may wish to stop and watch the battle raging in the background.
-4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in. Bright blue veins within the cavern walls light the path.
+4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in. Bright blue veins within the cavern walls light the path. The veins are painted bright, not lit: the planet never glows (see Glow).
 5. **The glass river.** A long winding river of shimmering glass, light splitting into colours, refracting through the water. Fantastical, and beautiful. Barnes will travel along it, and the world will be mesmerising to him and the player.
 6. **The Frozen Sea (Moon).** Wide, flat and empty. Where the kite flies. White frozen waves, a deep Arctic-greeny-blue sea.
 7. **The Ice Forest and the Cliff (Barnes).** Obsidian redwoods, crystal forms and rock arches. Creepy. The most twisted place in the game. Barnes will walk in front of and beyond these glass trees. When behind he will be distorted by the glass. As physically accurate as possible.

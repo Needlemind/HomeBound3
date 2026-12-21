@@ -299,4 +299,4 @@ Bible at doc rev 3490. Carried into phase 2 (Visual Dictionary and Playground):
 - Finding from the Scale Line: translucent gold painted over the planet's blue goes a muddy olive. Immortal is drawn as added light ('lighter'), which stays gold.
 - Gold seen elsewhere on screen that breaks 'gold is Immortal's alone': the way-on post, the win burst, the title lettering, the end card's level name. For Scott, next.
 
-- **Open (Area Strip):** Area 4's "bright blue veins within the cavern walls light the path" meets the Glow rule "the planet never glows; its blue is the colour of what attacks, never a light". In the strip the veins are painted bright, not lit, until Scott decides. (2026-12-21)
+- **Settled (Area Strip), Scott: painted, not lit.** Area 4's "bright blue veins within the cavern walls light the path" meets the Glow rule "the planet never glows; its blue is the colour of what attacks, never a light". The veins are painted bright, not lit; the rule stands. (2026-12-21)

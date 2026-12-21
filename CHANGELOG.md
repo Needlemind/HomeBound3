@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-21 | Inside the mountains: the blue veins are painted bright, not lit, so the planet still never glows (Visual Dictionary: Areas, Glow) | Scott |
 | 2026-12-21 | The Area Strip built, the Lookbook's last spot and now its first: the seven areas side by side as first sketches, the sky's blue deepening through them to inky blue-black | Scott (ask), Claude (build) |
 | 2026-12-21 | Barnes's helmet decided: gold-tinted glass with a gold rim and glint, his face tinted through it; his suit silver, its trim bronze (Visual Dictionary: Barnes) | Scott |
 | 2026-12-21 | Barnes's helmet tried as gold-tinted glass (his face tinted through it), in place of a gold rim over dark glass, for Scott to judge in play | Scott |

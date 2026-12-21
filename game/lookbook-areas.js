@@ -49,7 +49,7 @@ const AREAS = [
        ctx.fillStyle = '#0c0806'; ctx.fillRect(x + dx, AS_TOP, 1, r); }
      glow(x + 150, AS_TOP + 40, {size: 40, colour: COL.gold[1], intensity: 0.22, pulse: 0.1});              // Immortal's gold, through a crack
      ctx.fillStyle = COL.gold[2]; ctx.fillRect(x + 150, AS_TOP + 34, 1, 4);
-     for(const [vx, vy, n] of [[x + 20, 230, 22], [x + 90, 214, 30], [x + 190, 240, 18]]){                  // the veins: painted, see NOTES
+     for(const [vx, vy, n] of [[x + 20, 230, 22], [x + 90, 214, 30], [x + 190, 240, 18]]){                  // the veins: painted, not lit (Scott's; the planet never glows)
        let px0 = vx, py0 = vy; for(let k = 0; k < n; k++){ ctx.fillStyle = k % 5 ? '#4a8ad0' : '#a8d8ff'; ctx.fillRect(px0, py0, 1, 1);
          px0 += hash2(vx, k) < 0.5 ? 1 : 0; py0 += 1 + (hash2(k, vy) < 0.3 ? 1 : 0); } } }},
   {name: 'THE GLASS RIVER', ground: ['#c8d0dc', '#9aa4b4', '#6a7484', '#3a4250'],
