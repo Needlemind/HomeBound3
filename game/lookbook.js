@@ -6,7 +6,8 @@
 
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
-const LB_AS = 80, LB_FR = 1700, LB_GM = 2120, LB_CW = 2890, LB_GB = 3600, LB_SL = 4040;   // the Area Strip (game/lookbook-areas.js),
+const LB_PN = 80, LB_AS = 480, LB_FR = 2100, LB_GM = 2520, LB_CW = 3290, LB_GB = 4000, LB_SL = 4440;   // Panic (game/lookbook-panic.js),
+                                                                         // the Area Strip (game/lookbook-areas.js),
                                                                          // the Frame Room (game/lookbook-frame.js), the
                                                                          // Garden of Moods (game/lookbook-garden.js), the
                                                                          // Colour Wall, the Glow Bench, the Scale Line

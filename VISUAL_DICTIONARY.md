@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 786).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 787).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -200,7 +200,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 *See also:* Barnes.
 
-*Playground: the Scale Line, the still Barnes panicking when baby Moon drifts out of sight.*
+*Playground: Panic, its own spot: baby Moon rides along, drifts out of sight, and Barnes himself panics until Moon comes back.*
 
 **Planet, the** *(noun)*. The villain: the living world itself.
 

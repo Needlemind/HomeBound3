@@ -42,6 +42,10 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     run(['ArrowRight'], 200); out.grab.gotPast = P.x > GM_X + 345;
     put(GM_PIT.x - 20, 270); run(['ArrowRight'], 40); out.fall = { caught: GM_STATE.rescue > 0 };
     run([], 140); out.fall.putBack = P.grnd && P.y + P.h <= 301 && P.x < GM_PIT.x;
+    // Panic (game/lookbook-panic.js): with Moon gone he fogs up and searches; with Moon back it clears
+    put(PN.gone + 10, 270); let flips = 0, d = P.dir; for (let t = 0; t < 300; t++){ run([], 1); if (P.dir !== d){ flips++; d = P.dir; } }
+    out.panic = { panicked: PN_STATE.panic > 0.9, searched: flips >= 4 };
+    put(PN.back + 20, 270); run([], 150); out.panic.calmed = PN_STATE.panic === 0;
     put(PG.exit.x - 160, 270); run(['ArrowRight'], 200); out.wayOn = { won: win };
     return out;
   });
@@ -53,6 +57,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('view', r.view.taken && r.view.back, r.view);
   check('grab', r.grab.flashed && r.grab.shovedBack && r.grab.gotPast, r.grab);
   check('fall', r.fall.caught && r.fall.putBack, r.fall);
+  check('panic', r.panic.panicked && r.panic.searched && r.panic.calmed, r.panic);
   check('wayOn', r.wayOn.won, r.wayOn);
 
   // random play: nothing thrown, update or draw
