@@ -8,7 +8,7 @@
 //   runAt             (optional) the call waits, after the runaway bud, until he's this far on
 //   mouth {x, g}      the opening Moon goes through; hides [{x, g}]: where he can hide, a different one each time
 //   rocks [{x, g, small}], flowers [{x, g, turn, late}]
-//   (a bud's up, rise, look, blink and x, S.meek and S.hint are set by the hide and seek: game/field-seek.js)
+//   (a bud's up, rise, look, blink and x, S.meek, S.hint and S.reach are set by the hide and seek: game/field-seek.js)
 //   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
 // (S.pull, S.pullAt(x): the echo washing over Moon, and over a place; set by game/field-echo.js)
 // It gives back {S (its state), reset, tick, draw, drawFront, away, watching, duck}. LEVEL_01.md says what each is for.
@@ -70,6 +70,7 @@ function fieldKit(L, C){
       const near = !bud && S.fear < 0.02 && l1Crumb(170);                                                    // he's seen something: he leans, then he's off
       if(near && !lean){ lean = Math.sign(near.x - px0) * 3; ty -= 2; }
       if(!bud && S.meek > 0.02){ ty += 4 * S.meek; lean = S.hint ? Math.sign(S.hint - px0) * 4 : 0; }          // hide and seek: he keeps low, and leans to where it is
+      if(!bud && S.reach && S.fear < 0.02){ ty -= S.reach > 0 ? 5 + Math.sin(frame / 5) * 2 : -5; }           // there's something up there; or down there
       if(S.pull > 0.05 && S.fear < 0.02){ lean = 4 * S.pull; ty -= 4 * S.pull; }                             // the echo: up, and towards it
       M.x += (tx - M.x) * 0.35; M.y += (ty - M.y) * 0.45;
       if(Math.abs(M.x - tx) > 30){ M.x = tx; M.y = ty; }
@@ -124,7 +125,7 @@ function fieldKit(L, C){
     for(const b of C.buds){
       b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
       b.shy += ((alone && S.near === b && P.crouch ? 1 : 0) - b.shy) * 0.1;                                  // without Moon it only closes tighter
-      const g = C.gates[b.gate]; if(b.pressed) b.lit++; if(b.pressed && b.lit > (b.fuse || 0) && g.k < 1){   // (fuse: the frames its root takes to carry the news)
+      const g = C.gates[b.gate]; if(b.pressed) b.lit++; if(b.pressed && b.lit > (b.fuse || 0) && g.k < 1){ if(!g.k) SND.sfx('drop');   // (fuse: frames before its door stirs, for the view to get there)
         g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
     for(const f of C.flowers){                                                                              // they turn to him; with Moon gone, to Moon
       let want = Math.max(-1, Math.min(1, ((alone ? S.moon.x : l1Mid()) - f.x) / 30)) * (alone ? 4 : 2.5), k = 0.05;

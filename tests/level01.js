@@ -50,8 +50,8 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // 2, look back: the bud's behind him, gone when he turns, and only comes if he hides
   await E(() => { run([], 90); mark('bud 1'); T1.crumb = F1_S.got; go(1960); go(2440); run([], 10); T1.seen2 = sees(F1_C.buds[1]); T1.ups = 0; T1.caught = 0; const b = F1_C.buds[1];
     for (let n = 0; n < 3; n++){ let i = 0; for (; i < 400 && b.up < 1; i++) run([], 1); if (b.up === 1) T1.ups++; if (n === 0){ run([], 20); T1.behind = Math.round(l1Mid() - b.x); } if (n < 2){ run(['ArrowLeft'], 2); run([], 14); if (b.up > 0.5) T1.caught++; run(['ArrowRight'], 2); } } }); await shot('10_behind');
-  await E(() => { const b = F1_C.buds[1]; go(b.x, { max: 200, mayStop: true }); run(['ArrowDown'], 40); T1.old2 = b.pressed; go(2302, { max: 600, mayStop: true }); go(2300, { crouch: true, max: 60 }); T1.wait = 0; run(['ArrowDown'], 150); }); await shot('11_hiding');
-  await E(() => { for (; T1.wait < 1200 && !F1_C.buds[1].pressed; T1.wait++) run(['ArrowDown'], 1); run([], 140); mark('bud 2'); go(2600); run([], 60); }); await shot('12_call');
+  await E(() => { const b = F1_C.buds[1]; go(b.x, { max: 200, mayStop: true }); run(['ArrowDown'], 40); T1.old2 = b.pressed; go(2560, { max: 260, mayStop: true }); run([], 5); T1.wait = 0; for (; T1.wait < 1200 && !(b.up === 1 && Math.abs(b.x - l1Mid()) < 17); T1.wait++) run([], 1); run([], 10); }); await shot('11_comes');
+  await E(() => { run(['ArrowDown'], 40); T1.took2 = F1_C.buds[1].pressed; T1.stays = 0; for (let i = 0; i < 100; i++){ run([], 1); T1.stays = Math.max(T1.stays, Math.abs(camX + VW / 2 - l1Mid())); } mark('bud 2'); go(2600); run([], 60); }); await shot('12_call');
   await E(() => { mark('runaway'); run([], 90); }); await shot('13_gone');
   await E(() => { go(2730, { jumps: [2604] }); run([], 20); T1.passed = !F1_C.crumbs[3].got; run([], 60); go(3000); T1.hid = F1_S.moon.mode; });
   // 3, look low: past it to the door, back along the root, down the hole; and it wants Moon
@@ -68,9 +68,9 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   const r = await E(() => ({ ...T1, off: 0, says: [...T1.says], won: win, got: F1_S.got, x: Math.round(P.x), buds: F1_C.buds.map(b => b.pressed) }));
   check('finished', r.won && !r.stuck, { stuck: r.stuck, x: r.x, seconds: r.at });
   check('scenes', r.heard.indexOf('call') > 0 && r.up && r.under && r.passed && r.lastCall && r.hid === 'hid' && r.back !== 'hid' && r.buds.every(Boolean), { call: r.heard.indexOf('call') > 0, ridgeUp: r.up, andUnder: r.under, crumbNobodyFetches: r.passed, lastCall: r.lastCall, crumbs: r.got, hid: r.hid, back: r.back, buds: r.buds });
-  check('seek', !r.seen1 && !r.seen2 && !r.seen3 && r.shut3 && Math.abs(r.glance - 2126) < 90 && r.ups === 3 && !r.caught, { onScreenFromItsDoor: [r.seen1, r.seen2, r.seen3], viewGoesTo: r.glance, theDoorAt: 2126, comesUpBehind: r.ups, by: r.behind, seenWhenHeTurns: r.caught });
+  check('seek', !r.seen1 && !r.seen2 && !r.seen3 && r.shut3 && Math.abs(r.glance - 2126) < 90 && r.ups === 3 && !r.caught && r.took2 && r.stays < 30, { onScreenFromItsDoor: [r.seen1, r.seen2, r.seen3], viewGoesTo: r.glance, theDoorAt: 2126, comesUpBehind: r.ups, by: r.behind, seenWhenHeTurns: r.caught });
   check('doorsHold', r.shut1 && !r.alone && r.shuts < 3, { withoutBud: r.shut1, withoutMoon: !r.alone, itShuts: r.shuts });
-  check('hideAndSeek', !r.old1 && !r.old2 && r.creep < 1500 && r.wait < 1200, { walkedUpTo: [r.old1, r.old2], creptUpIn: r.creep, waitedFor: r.wait + 150 });
+  check('hideAndSeek', !r.old1 && !r.old2 && r.creep < 1500 && r.wait < 1200, { walkedUpTo: [r.old1, r.old2], creptUpIn: r.creep, waitedFor: r.wait });
   check('unhurt', r.flashed === 0, { flashed: r.flashed });
   check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
   check('controls', r.says.length === 3, { says: r.says });

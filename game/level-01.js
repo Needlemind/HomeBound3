@@ -7,9 +7,9 @@
 //   2 the Kestrel    taken, the moment he's too far off to get back to it, wherever he is
 //   3 the ridge      it heaves up ahead of him on the hilltop, walks off through the meadow, and goes under
 //   4 seek           Scott: "look high, Barnes, look low. Look back at where you've been, to find out where to go". A door comes first,
-//                    and its bud is never beside it; only a root, running off from the door, says which way
+//                    and its bud is never beside it
 //                      HIGH  up out of sight, in the long grass on a shelf over the way he came
-//                      BACK  behind him. It follows, and is gone each time he turns round
+//                      BACK  behind him, gone each time he turns round. So he doesn't, and it comes to Moon
 //   5 the runaway    Moon hears the call, and hides, in a bowl of rocks and flowers
 //                      LOW   the third bud, down a hole he has just jumped over. It wants Moon, and shuts without him
 //   6 the chase      the ship comes up again and runs, downhill, throwing up the ground behind it
@@ -49,7 +49,7 @@ F1.music = [[0, 'dawn', ['walk']], [720, 'walk'], [1980, 'water'], [2910, 'walk'
 const F1_RUN = [3880, 4974];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
-  buds: [{x: 1800, g: 290, gate: 0, fuse: 46}, {x: 2178, g: 410, gate: 1, runaway: true, fuse: 46}, {x: 3302, g: 460, gate: 2, fuse: 60}],
+  buds: [{x: 1800, g: 290, gate: 0, fuse: 46}, {x: 2178, g: 410, gate: 1, runaway: true}, {x: 3302, g: 460, gate: 2}],
   gates: F1_DOORS.map(([x, g]) => ({x: x + 16, y: g - 50, h: 50})),
   runAt: 2580, mouth: {x: 2630, g: 410},
   crumbs: [[318, 516], [1643, 226], [2425, 268], [2760, 450], [3210, 274], [4506, 472]].map(([x, y]) => ({x, y})),   // six: his whole tune. The one in the tunnel he passes with nobody to fetch it
@@ -61,12 +61,8 @@ const F1_C = {
     .map(f => ({g: f1y(f.x), turn: 0, ...f})),
 };
 const F1K = fieldKit(F1, F1_C), F1_S = F1K.S;
-F1_C.seek = [{kind: 'sneak', bud: F1_C.buds[0], spots: [1800, 1745, 1876], grass: [1722, 1898]},
-  {kind: 'behind', bud: F1_C.buds[1], at: 2178, rock: F1_C.rocks[0], range: [2166, 2492]}, {kind: 'friend', bud: F1_C.buds[2], low: 6}];
-// the roots, from each door to where its bud lives
-const f1Root = (a, b) => { const out = []; for(let x = a; Math.abs(x - b) > 3; x += Math.sign(b - a) * 4) out.push([x, f1y(x) - 1]); return out; };
-F1_C.roots = [{bud: F1_C.buds[0], path: [...f1Root(2124, 1908), ...Array.from({length: 28}, (_, i) => [1906 - Math.sin(i / 27 * 1.5) * 5 + Math.sin(i / 3) * 1.5, 406 - i * 4])]},
-  {bud: F1_C.buds[1], path: f1Root(2524, 2178)}, {bud: F1_C.buds[2], path: f1Root(3804, 3312)}];
+F1_C.seek = [{kind: 'sneak', sought: true, bud: F1_C.buds[0], spots: [1800, 1745, 1876], grass: [1722, 1898]},
+  {kind: 'behind', bud: F1_C.buds[1], at: 2178, range: [2166, 2512]}, {kind: 'friend', sought: true, bud: F1_C.buds[2], low: 6}];
 const F1Q = fieldSeek(F1K, F1_C);
 const F1E = fieldEcho(F1K, {from: 1090, end: 1800, ground: f1y, every: 1080, hush: () => F1K.away() || F1_S.call || F1_S.moon.mode === 'hear' || F1E.R.on && l1Mid() > 3820,
   next: {from: 4020, end: 4967, chase: true}});
@@ -99,7 +95,7 @@ function f1Tick(){
 }
 
 // the hint arrow: only for a player who has stood still for eight seconds, and never while Moon is missing (listen for him)
-const F1_WAY = [[530, 604], [445, 570], [350, 532], [490, 494], [1240, 400], [1990, 366], [1800, 290], [2150, 410], [2300, 410], [2560, 410], [3335, 460], [3815, 440], [5680, 540]];
+const F1_WAY = [[530, 604], [445, 570], [350, 532], [490, 494], [1240, 400], [1990, 366], [1800, 290], [2150, 410], [2440, 410], [2560, 410], [3335, 460], [3815, 440], [5680, 540]];
 F1.guide = () => {
   if(F1_S.idle < 480 || F1K.away()) return null;
   const B = F1_C.buds, m = l1Mid(), y = P.y + P.h;
@@ -157,8 +153,8 @@ function f1Background(cx, cy){
     ctx.drawImage(cv, o, yy); ctx.drawImage(cv, o + 640, yy); }
 }
 
-// a bud's door may be well out of sight: when it's pressed, the view goes along the root to see what it's opened, and comes back
-function f1Glance(){ const b = F1_C.buds.find(b => b.pressed && b.lit > 0 && b.lit < b.fuse + 80); if(!b) return null;
+// the first bud's door is out of sight, so the view goes to see what's been opened, and comes back. Only the first: after that he knows
+function f1Glance(){ const b = F1_C.buds[0]; if(!b.pressed || !b.lit || b.lit >= b.fuse + 80) return null;
   const k = Math.min(1, b.lit / b.fuse, (b.fuse + 80 - b.lit) / 28); return {g: F1_C.gates[b.gate], k: k * k * (3 - 2 * k)}; }
 
 F1.play = {

@@ -417,3 +417,6 @@ Barnes and Moon, but remain undeniably plant-based."
 On the buds after the rebuild, Scott: "I like the mischievous flower buttons, they're fun and slightly frustrating (a good
 combination as long as frustrating doesn't go too far." But: "There's no seek in this hide and seek (seek from Barnes that is)...
 look high, Barnes, look low. Look back at where you've been, to find out where to go".
+
+Then: "I didn't like the hiding mechanism, not on this level. and the root (whilst fun) is too obvious a hint. Also, changing the view
+to show the vine door opening only needs to happen on the first one, not all of them".

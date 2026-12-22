@@ -19,10 +19,10 @@ takes a little under two and a half minutes.
 | 1. Landing | 0-900 | Moon pings, and something far off answers; the flowers lean to it. The way up is a few jumps close beside the ship |
 | 2. **The Kestrel is taken** | wherever he is | **The moment he's just too far away to get back** |
 | 3. The ridge | 900-1,800 | He crawls out from under a rock, and the ship heaves up ahead of him and walks off through the meadow. **The grass leans once, and nothing comes of it.** Then the ship goes under |
-| 4. **Look high** | 1,720-2,150 | A door, shut, and nothing near it but a root running back the way he came. It climbs to a shelf above the top of the screen, and there's the bud, in long grass. Crawl |
-| 5. **Look back** | 2,150-2,550 | A second door. The bud's behind him: it follows, and is gone each time he turns. Hide behind the rock, and it comes looking |
+| 4. **Look high** | 1,720-2,150 | A door, shut, and nothing near it. The bud's back the way he came, in long grass on a shelf above the top of the screen. Crawl. The view goes to see the door open, this once |
+| 5. **Look back** | 2,150-2,550 | A second door. The bud's behind him, creeping up, and gone each time he turns. So he doesn't turn: it comes to Moon, who rides on his back. Then he crouches |
 | 6. **The first runaway** | 2,580-3,800 | Moon hears two far notes and goes. Barnes passes a crumb with nobody to fetch it |
-| 7. **Look low** | 3,020-3,800 | A third door. The root runs back to a hole under a ledge he has just jumped over. The bud looks for Moon, and shuts. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
+| 7. **Look low** | 3,020-3,800 | A third door. The bud's down a hole under a ledge he has just jumped over. The bud looks for Moon, and shuts. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
 | 8. The chase | 3,880-4,970 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. A good run ends almost at its tail. Hitting a heap costs speed, nothing else |
 | 9. The way out | 4,990-5,750 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
 
@@ -94,10 +94,13 @@ white, a dark seed that turns, and sepals that close over it.
 **And seek.** Scott, after playing the rebuild: "they still appear a fraction of the distance away from the thing they trigger. There's
 no seek in this hide and seek (seek from Barnes that is). What if we were to establish that Barnes has to seek out the bud button, and
 that it's not immediately obvious where it is (look high, Barnes, look low. Look back at where you've been, to find out where to go)".
-So the door always comes first, and its bud is never on the same screen. Proposed with it:
-- **A root joins the two,** looping in and out of the turf. Every few seconds it swallows, towards the bud. It says which way, never where.
-- **When a bud's pressed the swelling runs back to the door,** and the view goes with it to see what's opened.
-- **So it's never frustrating for long:** the hint arrow after eight seconds standing still; Moon leaning at the answer after three tries.
+So the door always comes first, and its bud is never on the same screen. Then, after playing that: "I didn't like the hiding mechanism,
+not on this level. and the root (whilst fun) is too obvious a hint. Also, changing the view to show the vine door opening only needs to
+happen on the first one, not all of them". So:
+- **No hiding in level 1.** The second bud comes to Moon instead. (Hiding behind the rock is still in the Playground.)
+- **No root.** The only clue is Moon, who reaches up or down when a bud is above or below them, and the hint arrow after eight
+  seconds standing still.
+- **The view goes to the first door only.** The others are heard opening.
 
 The crawl in the grass sets up level 2, where the grass he has learnt to hide in turns on him.
 

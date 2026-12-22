@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Level 1: "I didn't like the hiding mechanism, not on this level", "the root (whilst fun) is too obvious a hint", and the view "only needs to happen on the first one". No hiding, no root, one glance; the second bud now creeps up to Moon while Barnes keeps his back turned | Scott; the second bud's new game proposed by Claude |
 | 2026-12-22 | Level 1: "There's no seek in this hide and seek... look high, Barnes, look low. Look back at where you've been, to find out where to go". Each door's bud is now off the screen, above, behind or below, joined to it by a root; the view shows what it opens | Scott's idea; built by Claude |
 | 2026-12-22 | Level 1 "perhaps a fraction too long": 700 px of empty walking taken out (about a tenth) | Scott; built by Claude |
 | 2026-12-22 | "The whole level should be about three things: What happens to Moon, what happens to Barnes, what happens to the Player. Keep those in mind for every subsequent level." The through-line in LEVELS.md and the road page now answer those for all 19 (answers proposed) | Scott; answers Claude's |
