@@ -41,30 +41,36 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { go(480, { jumps: [402] }); go(605, { jumps: [526] }); run([], 95); }); await shot('03_kestrel');
   await E(() => run([], 95)); await shot('04_sinking');
   await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.up = F1E.R.on; }); await shot('05_ridge');
-  await E(() => { T1.off(); go(1640); run(['ArrowRight'], 1); }); await shot('06_grass');
-  await E(() => { mark('meadow'); go(1672); go(1735, { jumps: [1672] }); go(1840, { jumps: [1752] }); run([], 90); T1.crumb = F1_S.got; go(2110); T1.under = !F1E.R.on; go(2195); run([], 12); }); await shot('07_bud1');
-  await E(() => { T1.shut1 = !go(2440, { max: 260, mayStop: true }); const b = F1_C.buds[0]; for (let i = 0; i < 4; i++){ go(b.x, { max: 200, mayStop: true }); run(['ArrowDown'], 30); run([], 40); } T1.old1 = b.pressed;
-    go(2120, { max: 400, mayStop: true }); run([], 60); T1.creep = 0; for (; T1.creep < 1500 && !b.pressed; T1.creep++){ const d = b.x - l1Mid(); run(['ArrowDown', ...(l1Mid() < 2150 || Math.abs(d) > 8 ? [d > 0 ? 'ArrowRight' : 'ArrowLeft'] : [])], 1); } }); await shot('08_crept');
-  await E(() => { run([], 60); mark('bud 1'); go(2500); run([], 50); }); await shot('09_bud2');
-  await E(() => { const b = F1_C.buds[1]; for (let i = 0; i < 3; i++){ go(b.x, { max: 200, mayStop: true }); run(['ArrowDown'], 30); run([], 40); } T1.old2 = b.pressed; go(2570, { max: 400 }); T1.wait = 0; run(['ArrowDown'], 100); }); await shot('10_hiding');
-  await E(() => { for (; T1.wait < 1200 && !F1_C.buds[1].pressed; T1.wait++) run(['ArrowDown'], 1); run([], 80); mark('bud 2'); go(2870); run([], 60); }); await shot('11_call');
-  await E(() => { mark('runaway'); run([], 90); }); await shot('12_gone');
-  await E(() => { go(3000, { jumps: [2874] }); run([], 20); T1.passed = !F1_C.crumbs[3].got; });
-  await E(() => { run([], 100); go(3350); T1.hid = F1_S.moon.mode; go(4108, { jumps: [] }); run(['ArrowDown'], 55); }); await shot('13_alone');
-  await E(() => { run(['ArrowDown'], 60); T1.alone = F1_C.buds[2].pressed; T1.shuts = +F1_C.buds[2].rise.toFixed(1); run([], 5); }); await shot('14_shut');
-  await E(() => { go(3870); go(3725); go(3602, { jumps: [3684] }); run([], 50); }); await shot('15_found');
-  await E(() => { mark('found'); run([], 180); T1.back = F1_S.moon.mode; go(4108); run(['ArrowDown'], 60); run([], 45); mark('bud 3'); T1.lead = []; T1.off2 = 0;
-    const u = update; T1.off = () => { update = u; }; update = () => { u(); if (F1E.R.on){ T1.lead.push(Math.round(F1E.R.x - l1Mid())); if (F1E.R.x - 50 > camX + VW) T1.off2++; } };
-    T1.hop = [4640, 4770, 4895, 5040, 5165, 5290, 5410].map(x => x - 30); go(4900, { jumps: T1.hop }); T1.fast = +P.vx.toFixed(2); }); await shot('16_chase');
-  await E(() => { go(5500, { jumps: T1.hop }); T1.end = T1.lead[T1.lead.length - 1]; }); await shot('17_nearly');
-  await E(() => { mark('chase'); go(5990); T1.off(); }); await shot('18_wayout');
-  await E(() => { const n = T1.heard.filter(h => h === 'pingFar').length; go(6250); T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; }); await shot('19_flowers');
-  await E(() => { go(6385); run([], 5); mark('end'); }); await shot('20_end');
+  await E(() => { T1.off(); go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
+  // 1, look high: the door first, and is there a bud anywhere on the screen?
+  await E(() => { mark('meadow'); window.sees = b => b.up > 0.1 && b.x > camX - 4 && b.x < camX + VW + 4 && b.g - b.rise - 8 < camY + VH && b.g > camY;
+    go(1880); T1.under = !F1E.R.on; T1.shut1 = !go(2300, { max: 400, mayStop: true }); run(['ArrowDown'], 40); run([], 40); T1.seen1 = sees(F1_C.buds[0]); }); await shot('07_door1');
+  await E(() => { const b = F1_C.buds[0]; go(2060); go(1990, { jumps: [2040] }); run([], 20); T1.old1 = b.pressed; go(1935, { jumps: [1978] }); go(1885, { jumps: [1926] }); run([], 20); }); await shot('08_high');
+  await E(() => { const b = F1_C.buds[0]; T1.creep = 0; for (; T1.creep < 1500 && !b.pressed; T1.creep++){ const d = b.x - l1Mid(); run(['ArrowDown', ...(Math.abs(d) > 8 ? [d > 0 ? 'ArrowRight' : 'ArrowLeft'] : [])], 1); } run([], 62); T1.glance = Math.round(camX + VW / 2); }); await shot('09_glance');
+  // 2, look back: the bud's behind him, gone when he turns, and only comes if he hides
+  await E(() => { run([], 90); mark('bud 1'); T1.crumb = F1_S.got; go(1960); go(2440); run([], 10); T1.seen2 = sees(F1_C.buds[1]); T1.ups = 0; T1.caught = 0; const b = F1_C.buds[1];
+    for (let n = 0; n < 3; n++){ let i = 0; for (; i < 400 && b.up < 1; i++) run([], 1); if (b.up === 1) T1.ups++; if (n === 0){ run([], 20); T1.behind = Math.round(l1Mid() - b.x); } if (n < 2){ run(['ArrowLeft'], 2); run([], 14); if (b.up > 0.5) T1.caught++; run(['ArrowRight'], 2); } } }); await shot('10_behind');
+  await E(() => { const b = F1_C.buds[1]; go(b.x, { max: 200, mayStop: true }); run(['ArrowDown'], 40); T1.old2 = b.pressed; go(2302, { max: 600, mayStop: true }); go(2300, { crouch: true, max: 60 }); T1.wait = 0; run(['ArrowDown'], 150); }); await shot('11_hiding');
+  await E(() => { for (; T1.wait < 1200 && !F1_C.buds[1].pressed; T1.wait++) run(['ArrowDown'], 1); run([], 140); mark('bud 2'); go(2600); run([], 60); }); await shot('12_call');
+  await E(() => { mark('runaway'); run([], 90); }); await shot('13_gone');
+  await E(() => { go(2730, { jumps: [2604] }); run([], 20); T1.passed = !F1_C.crumbs[3].got; run([], 60); go(3000); T1.hid = F1_S.moon.mode; });
+  // 3, look low: past it to the door, back along the root, down the hole; and it wants Moon
+  await E(() => { go(3020, { jumps: [3012] }); go(3390); T1.shut3 = !go(3830, { max: 500, mayStop: true }); run([], 20); T1.seen3 = sees(F1_C.buds[2]); }); await shot('14_door3');
+  await E(() => { go(3390); go(3318, { crouch: true, max: 300, mayStop: true }); run(['ArrowDown'], 40); }); await shot('15_low');
+  await E(() => { run(['ArrowDown'], 70); T1.alone = F1_C.buds[2].pressed; T1.shuts = +F1_C.buds[2].rise.toFixed(1); go(3400, { crouch: true, max: 400 }); go(3340, { jumps: [3392] }); go(3222, { jumps: [3304] }); run([], 50); }); await shot('16_found');
+  await E(() => { mark('found'); run([], 180); T1.back = F1_S.moon.mode; go(3400); go(3318, { crouch: true, max: 300, mayStop: true }); for (let i = 0; i < 300 && !F1_C.buds[2].pressed; i++) run(['ArrowDown'], 1); run([], 65); }); await shot('17_glance3');
+  await E(() => { mark('bud 3'); T1.lead = []; T1.off2 = 0; const u = update; T1.off = () => { update = u; };
+    update = () => { u(); if (F1E.R.on){ T1.lead.push(Math.round(F1E.R.x - l1Mid())); if (F1E.R.x - 50 > camX + VW) T1.off2++; } };
+    T1.hop = F1_HEAPS.map(m => m.x - 30); go(3390, { crouch: true }); go(4500, { jumps: T1.hop }); T1.fast = +P.vx.toFixed(2); }); await shot('18_chase');
+  await E(() => { go(4880, { jumps: T1.hop }); T1.end = T1.lead[T1.lead.length - 1]; }); await shot('19_nearly');
+  await E(() => { mark('chase'); go(5360); T1.off(); const n = T1.heard.filter(h => h === 'pingFar').length; go(5560); T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; }); await shot('20_flowers');
+  await E(() => { go(5675); run([], 5); mark('end'); });
   const r = await E(() => ({ ...T1, off: 0, says: [...T1.says], won: win, got: F1_S.got, x: Math.round(P.x), buds: F1_C.buds.map(b => b.pressed) }));
   check('finished', r.won && !r.stuck, { stuck: r.stuck, x: r.x, seconds: r.at });
   check('scenes', r.heard.indexOf('call') > 0 && r.up && r.under && r.passed && r.lastCall && r.hid === 'hid' && r.back !== 'hid' && r.buds.every(Boolean), { call: r.heard.indexOf('call') > 0, ridgeUp: r.up, andUnder: r.under, crumbNobodyFetches: r.passed, lastCall: r.lastCall, crumbs: r.got, hid: r.hid, back: r.back, buds: r.buds });
+  check('seek', !r.seen1 && !r.seen2 && !r.seen3 && r.shut3 && Math.abs(r.glance - 2126) < 90 && r.ups === 3 && !r.caught, { onScreenFromItsDoor: [r.seen1, r.seen2, r.seen3], viewGoesTo: r.glance, theDoorAt: 2126, comesUpBehind: r.ups, by: r.behind, seenWhenHeTurns: r.caught });
   check('doorsHold', r.shut1 && !r.alone && r.shuts < 3, { withoutBud: r.shut1, withoutMoon: !r.alone, itShuts: r.shuts });
-  check('hideAndSeek', !r.old1 && !r.old2 && r.creep < 1500 && r.wait < 1200, { walkedUpTo: [r.old1, r.old2], creptUpIn: r.creep, waitedFor: r.wait + 100 });
+  check('hideAndSeek', !r.old1 && !r.old2 && r.creep < 1500 && r.wait < 1200, { walkedUpTo: [r.old1, r.old2], creptUpIn: r.creep, waitedFor: r.wait + 150 });
   check('unhurt', r.flashed === 0, { flashed: r.flashed });
   check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
   check('controls', r.says.length === 3, { says: r.says });
@@ -82,7 +88,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // random keys: nothing thrown, and never out of the world
   const rnd = await E(() => { beginLevel(1); let s = 99, err = '', lo = 0; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; let held = [];
     for (let t = 0; t < 5400 && !gameover; t++){ if (t % 16 === 0) held = [R() < 0.65 ? 'ArrowRight' : 'ArrowLeft', ...(R() < 0.4 ? ['ArrowUp'] : []), ...(R() < 0.2 ? ['ArrowDown'] : [])];
-      if (t === 2700){ P.x = 3400; P.y = 300; } run(held, 1); lo = Math.max(lo, P.y); if (t % 30 === 0) try { draw(); } catch (e) { err = e.message; break; } }
+      if (t === 2700){ P.x = 3030; P.y = 300; } run(held, 1); lo = Math.max(lo, P.y); if (t % 30 === 0) try { draw(); } catch (e) { err = e.message; break; } }
     return { x: Math.round(P.x), lowest: Math.round(lo), err }; });
   check('random', !rnd.err && rnd.lowest < 800 && !errs.length, rnd);
   console.log(JSON.stringify(errs.slice(0, 5))); await b.close();

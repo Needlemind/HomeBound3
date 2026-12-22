@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Level 1: "There's no seek in this hide and seek... look high, Barnes, look low. Look back at where you've been, to find out where to go". Each door's bud is now off the screen, above, behind or below, joined to it by a root; the view shows what it opens | Scott's idea; built by Claude |
+| 2026-12-22 | Level 1 "perhaps a fraction too long": 700 px of empty walking taken out (about a tenth) | Scott; built by Claude |
 | 2026-12-22 | "The whole level should be about three things: What happens to Moon, what happens to Barnes, what happens to the Player. Keep those in mind for every subsequent level." The through-line in LEVELS.md and the road page now answer those for all 19 (answers proposed) | Scott; answers Claude's |
 | 2026-12-22 | Buds 1 and 3 kept, bud 2 out ("like a weaker version of bud 3"). "Yes, let's have the world look at Barnes and Moon, but remain undeniably plant-based": the bud's eye is now petals, a seed and sepals. In the Visual Dictionary (Watching) | Scott; built by Claude |
 | 2026-12-22 | Level 1 rebuilt: the echo, the ridge, hide and seek, a bud that looks for Moon, six crumbs, and a chase | Scott's yes; built by Claude |

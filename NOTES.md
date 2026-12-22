@@ -413,3 +413,7 @@ player to understand things have evolved from HB2. New World, New Rules."
 For every level from now on, Scott: "The whole level should be about three things: What happens to Moon, what happens to Barnes,
 what happens to the Player. Keep those in mind for every subsequent level." And on the planet's eyes: "let's have the world look at
 Barnes and Moon, but remain undeniably plant-based."
+
+On the buds after the rebuild, Scott: "I like the mischievous flower buttons, they're fun and slightly frustrating (a good
+combination as long as frustrating doesn't go too far." But: "There's no seek in this hide and seek (seek from Barnes that is)...
+look high, Barnes, look low. Look back at where you've been, to find out where to go".

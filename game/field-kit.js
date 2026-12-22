@@ -31,7 +31,7 @@ function fieldKit(L, C){
     Object.assign(S, {got: 0, take: 0, thud: false, near: null, crouchT: 0, hide: C.hides[(S.runs + 1) % C.hides.length], flute: 0, found: false, fear: 0, afraid: 0, call: false,
       moon: {mode: 'pack', lx: P.x, ly: P.y + P.h, t: 0, x: 0, y: 0, lean: 0, bud: null, placed: false}});
     S.runs++;
-    for(const b of C.buds){ b.open = 0; b.pressed = false; b.shy = 0; }
+    for(const b of C.buds){ b.open = 0; b.pressed = false; b.shy = 0; b.lit = 0; }
     for(const g of C.gates){ g.k = 0; g.c.y = g.y; }
     MUSIC.duck(0); S.duck = 0;
   }
@@ -124,7 +124,8 @@ function fieldKit(L, C){
     for(const b of C.buds){
       b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
       b.shy += ((alone && S.near === b && P.crouch ? 1 : 0) - b.shy) * 0.1;                                  // without Moon it only closes tighter
-      const g = C.gates[b.gate]; if(b.pressed && g.k < 1){ g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
+      const g = C.gates[b.gate]; if(b.pressed) b.lit++; if(b.pressed && b.lit > (b.fuse || 0) && g.k < 1){   // (fuse: the frames its root takes to carry the news)
+        g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
     for(const f of C.flowers){                                                                              // they turn to him; with Moon gone, to Moon
       let want = Math.max(-1, Math.min(1, ((alone ? S.moon.x : l1Mid()) - f.x) / 30)) * (alone ? 4 : 2.5), k = 0.05;
       if(f.late){ if(l1Mid() > f.x + 30) f.seen = (f.seen || 0) + 1; want = f.seen > f.late ? 4 : -2.5; k = 0.09; }   // (the way out: they let him pass, then turn, one by one)

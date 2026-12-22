@@ -11,17 +11,20 @@ is the story he writes into the bible.
 
 Nothing in this level hurts Barnes, and nothing should make the player think it could.
 
-**Size:** about 6,400 px wide and 800 tall (20 screens). A player who knows the way takes two and a half minutes.
+**Size:** about 5,750 px wide and 800 tall (18 screens; it was 20, and "perhaps a fraction too long"). A player who knows the way
+takes a little under two and a half minutes.
 
 | Part | Where | What happens |
 |---|---|---|
 | 1. Landing | 0-900 | Moon pings, and something far off answers; the flowers lean to it. The way up is a few jumps close beside the ship |
 | 2. **The Kestrel is taken** | wherever he is | **The moment he's just too far away to get back** |
-| 3. The ridge | 900-2,070 | He crawls out from under a rock, and the ship heaves up ahead of him and walks off through the meadow. **The grass leans once, and nothing comes of it.** Then the ship goes under |
-| 4. **Hide and seek** | 2,140-2,770 | **A bud that peeks over the grass: crawl. A bud that won't be caught: hide, and let it find you** |
-| 5. **The first runaway** | 2,850-4,170 | Moon hears two far notes and goes. Barnes passes a crumb with nobody to fetch it. The last bud stretches up to look for Moon, and shuts. **Moon's found behind a rock, staring off to the right.** With him back, the bud bows to be pressed |
-| 6. The chase | 4,250-5,590 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. A good run ends almost at its tail. Hitting a heap costs speed, nothing else |
-| 7. The way out | 5,600-6,400 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
+| 3. The ridge | 900-1,800 | He crawls out from under a rock, and the ship heaves up ahead of him and walks off through the meadow. **The grass leans once, and nothing comes of it.** Then the ship goes under |
+| 4. **Look high** | 1,720-2,150 | A door, shut, and nothing near it but a root running back the way he came. It climbs to a shelf above the top of the screen, and there's the bud, in long grass. Crawl |
+| 5. **Look back** | 2,150-2,550 | A second door. The bud's behind him: it follows, and is gone each time he turns. Hide behind the rock, and it comes looking |
+| 6. **The first runaway** | 2,580-3,800 | Moon hears two far notes and goes. Barnes passes a crumb with nobody to fetch it |
+| 7. **Look low** | 3,020-3,800 | A third door. The root runs back to a hole under a ledge he has just jumped over. The bud looks for Moon, and shuts. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
+| 8. The chase | 3,880-4,970 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. A good run ends almost at its tail. Hitting a heap costs speed, nothing else |
+| 9. The way out | 4,990-5,750 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
 
 **Six crumbs,** his whole tune: over the ship, high over the meadow, over the second bud, in the little tunnel, by the rock where he
 hid, and in the air on the chase. None is needed.
@@ -87,6 +90,14 @@ weaker version of bud 3)." So bud 2 (a flower that looked away) is gone, and the
 
 **The buds' faces stay:** "let's have the world look at Barnes and Moon, but remain undeniably plant-based." So: petals for the
 white, a dark seed that turns, and sepals that close over it.
+
+**And seek.** Scott, after playing the rebuild: "they still appear a fraction of the distance away from the thing they trigger. There's
+no seek in this hide and seek (seek from Barnes that is). What if we were to establish that Barnes has to seek out the bud button, and
+that it's not immediately obvious where it is (look high, Barnes, look low. Look back at where you've been, to find out where to go)".
+So the door always comes first, and its bud is never on the same screen. Proposed with it:
+- **A root joins the two,** looping in and out of the turf. Every few seconds it swallows, towards the bud. It says which way, never where.
+- **When a bud's pressed the swelling runs back to the door,** and the view goes with it to see what's opened.
+- **So it's never frustrating for long:** the hint arrow after eight seconds standing still; Moon leaning at the answer after three tries.
 
 The crawl in the grass sets up level 2, where the grass he has learnt to hide in turns on him.
 

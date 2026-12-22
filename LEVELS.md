@@ -73,6 +73,10 @@ words. (The answers are Claude's proposals, for Scott to change; **bold** is Dec
 | 18 | Her call pulls him, and he tells no one | He holds on, as everything he was lent runs out | Loses a power at a time, and copes | The echo pulling Moon like a tide |
 | 19 | **He carries his father, frees Immortal, and chooses to come home** | **He lets go. Then he catches him. Then he's given back the ship** | Lets out the line, against every instinct the game has taught | The tether |
 
+**Buttons are sought (Scott, for level 1; proposed for every level).** "Barnes has to seek out the bud button... it's not immediately
+obvious where it is (look high, Barnes, look low. Look back at where you've been, to find out where to go)". The door first; the bud
+never on the same screen.
+
 ## Moon's crumbs
 
 **Decided: Moon goes off and fetches them himself:** "little crumbs of glittery something (we'll find a plot reason for them
