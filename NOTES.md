@@ -476,3 +476,7 @@ I will make is that I liked the newer eyeball plant visual."
 **The guitar (Scott):** "All good. Is this sound now part of the music engine?" Yes to holding the bells back till the long run; yes to the ridge from its picture, legs lowered.
 
 **The ridge's legs, the tangled creepers, the chase (Scott):** "1. Just right. 2. Yes please. 3. No not yet. The should just outrun him." (3: a near miss, Barnes's hand on her fin.)
+
+**After the chase, and small life (Scott):** on the music falling away as she goes over the hill: "Yes. Let the drums take over solo." On a small beat from Barnes and Moon: "Yeah why not." On starting the small life: "Yes please."
+
+**Phones (Scott):** "There's no audio on my phone. Something I've done?" Two faults found in the game and fixed: the silent switch, and sound not restarting after an interruption. Not yet confirmed on Scott's phone.

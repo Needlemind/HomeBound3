@@ -67,7 +67,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     update = () => { u(); if (F1E.R.on){ const d = Math.round(F1E.R.x - l1Mid()), g = f1y(F1E.R.x), out = F1E.R.x - 50 > camX + VW || g - 26 > camY + VH || g - 26 < camY; if (F1E.R.broke){ T1.went = T1.went || { lead: d, seen: 0 }; T1.went.end = d; if (!out) T1.went.seen++; } else { T1.lead.push(d); if (out) T1.off2++; } } };
     T1.hop = F1_HEAPS.map(m => m.x - 30); go(3390, { crouch: true }); go(4500, { jumps: T1.hop }); T1.fast = +P.vx.toFixed(2); }); await shot('21_chase');
   await E(() => { go(4880, { jumps: T1.hop }); T1.end = T1.lead[T1.lead.length - 1]; }); await shot('22_nearly');
-  await E(() => { mark('chase'); go(5360); T1.off(); const n = T1.heard.filter(h => h === 'pingFar').length; go(5560); T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; }); await shot('23_flowers');
+  await E(() => { mark('chase'); go(5120); T1.drums = F1.musicNow(); run([], 40); T1.after = [F1_S.after > 0, F1_S.moon.mode, +F1_S.arm.toFixed(1)]; T1.bent = Math.max(...FL.lean.map(Math.abs)); T1.seeds = FL.seeds.length; go(5360); T1.off(); const n = T1.heard.filter(h => h === 'pingFar').length; go(5560); T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; }); await shot('23_flowers');
   await E(() => { go(5675); run([], 5); mark('end'); });
   const r = await E(() => ({ ...T1, off: 0, says: [...T1.says], still: [...T1.still], won: win, got: F1_S.got, x: Math.round(P.x), buds: F1_C.buds.map(b => b.pressed) }));
   check('finished', r.won && !r.stuck, { stuck: r.stuck, x: r.x, seconds: r.at });
@@ -81,6 +81,8 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
   check('controls', r.says.length === 3, { says: r.says });
   // (he keeps up, she's in the picture; then it calls, and she outruns him, still in the picture till she's well away)
+  // (small life: the drums' cue, his hand out and Moon off after her, grass that bends, seeds on the wind)
+  check('life', r.drums === 'drums' && r.after[0] && r.after[1] === 'after' && r.after[2] > 0.5 && r.bent > 1.5 && r.seeds > 0, { drums: r.drums, after: r.after, bent: r.bent, seeds: r.seeds });
   check('chase', r.fast > 1.8 && r.lead.length > 200 && r.off2 < r.lead.length * 0.25 && r.went.seen > 200 && r.went.end > r.went.lead + 120, { outruns: r.went, speed: r.fast, aheadAtTheEnd: r.end, least: Math.min(...r.lead), most: Math.max(...r.lead), framesOffScreen: r.off2, of: r.lead.length });
   // the scene of her taking, from several places, whatever he's holding: it plays through, he never gets to her, and he's given back to the player.
   // From the cliff: she and he are both in the picture until she's gone; he turns and reaches; the creeper stops short of him, and draws back in the picture

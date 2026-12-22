@@ -107,6 +107,9 @@ function fieldKit(L, C){
       const up = ease(Math.min(1, M.t / 24)); M.x = M.fx; M.y = M.fy + (S.hide.g - 19 - M.fy) * up; lean = M.t < 80 ? 3 : Math.sign(mid - M.x) * 3;
       if(M.t === 84){ S.found = true; SND.sfx('view'); l1Duck(0); }                                          // (his whole theme)
       if(M.t > 100) l1Moon('back');
+    } else if(M.mode === 'after'){                                                                          // a little way after her, a look, and back (field-life.js sends him)
+      const k = M.t < 60 ? ease(M.t / 60) : M.t < 120 ? 1 : 1 - ease(Math.min(1, (M.t - 120) / 50)); M.x = px0 + 62 * k; M.y = py0 - 24 * k + Math.sin(M.t / 9) * 2 * k; lean = M.t < 120 ? 4 : -3;
+      if(M.t === 64){ SND.sfx('moonNear', {gain: 0.9}); S.note = 40; } if(M.t > 170) l1Moon('pack');
     } else if(M.mode === 'back'){
       const k = ease(Math.min(1, M.t / 30)); M.x = M.fx + (px0 - M.fx) * k; M.y = M.fy + (py0 - M.fy) * k - Math.sin(k * Math.PI) * 10;
       if(M.t > 30){ M.bud = {}; l1Moon('joy'); }

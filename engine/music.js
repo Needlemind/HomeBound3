@@ -614,9 +614,10 @@ const MUSIC = (() => {
   // ── the real-time clock ──
   function tick(){ if(ac && M.playing) schedule(out, ac.currentTime + LOOKAHEAD); }
   function start(){
-    if(!ac){ try { ac = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'interactive'}); } catch(e){ return; }
+    if(!ac){ try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}   // (an iPhone's silent switch mutes a web page's sound unless it says it's playing music)
+      try { ac = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'interactive'}); } catch(e){ return; }
       out = graph(ac); out.music.gain.value = M.on ? 1 : 0; }   // (music turned off before the first touch stays off)
-    if(ac.state === 'suspended') ac.resume();
+    if(ac.state !== 'running' && ac.state !== 'closed') ac.resume().catch(() => {});                  // (suspended; or, on an iPhone, 'interrupted' by a call or the lock screen)
     if(!timer) timer = setInterval(tick, TICK);
   }
   const now = () => NOW != null ? NOW : (ac ? ac.currentTime : 0);   // (offline: the script's time)
@@ -641,6 +642,8 @@ const MUSIC = (() => {
     M.stings.push({name, beat: b, sec: M.sec, piece: P, gain: o.gain});
     const I = INST[STINGERS[name].inst]; if(I && I.sample) loadSample(I.sample);
   }
+  // (a sound effect: an instrument, once, now, on nobody's beat)
+  function tap(name, vel = 0.6, m = 60, dur = 0.2){ if(!out || !INST[name]) return; if(INST[name].sample) loadSample(INST[name].sample); voice(out, name, now() + 0.005, m, dur, vel); }
   function stop(fade = 1){ tails(now(), fade); M.playing = false; M.piece = null; M.pending = null; drift(0, fade); if(out) tapeReset(out, now() + fade); }
   function setOn(on){ M.on = on; if(out) out.music.gain.setTargetAtTime(on ? 1 : 0, now(), 0.15); }
   function duck(k){ if(out) out.music.gain.setTargetAtTime(M.on ? 1 - k : 0, now(), 0.4); }
@@ -706,7 +709,7 @@ const MUSIC = (() => {
     return hits.map((h, i) => { const next = hits.slice(i + 1).find(n => n[3] === h[3]); return [h[0], h[1], Math.max(0.2, Math.min(9, (next ? next[0] : end) - h[0] - 0.02)), h[2]]; });
   }
 
-  const api = {start, play, arp, strum, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
+  const api = {start, play, arp, strum, tap, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
     loadSample, state: M, MODES, get context(){ return ac; }, get pieces(){ return PIECES; }, get instruments(){ return INST; }};
   return api;
 })();

@@ -73,6 +73,11 @@ MUSIC.instrument('scratch', {synth: 'scrape', gain: 0.9, pan: 0.15, len: 0.75, g
 MUSIC.instrument('slither', {synth: 'scrape', gain: 0.9, pan: 0.05, len: 1.7, grains: 130, tick: 0.004, from: 2600, to: 650, reverb: 0.2});
 MUSIC.stinger('creep', {inst: 'scratch', notes: [[0, 1, 2, 0.8]]});
 MUSIC.stinger('slither', {inst: 'slither', notes: [[0, 1, 4, 0.8]]});
+// his boots, on grass: a swish and a soft weight (SCORE_FEET: [instrument, how hard] by what he's done, by what he's walking on)
+MUSIC.instrument('swish', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.1, grains: 420, tick: 0.0015, from: 2600, to: 1500, q: 0.6, reverb: 0.03});
+MUSIC.instrument('swishLong', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.2, grains: 420, tick: 0.0018, from: 2400, to: 900, q: 0.5, reverb: 0.05});
+MUSIC.instrument('tread', {synth: 'scrape', gain: 1, pan: 0, len: 0.07, grains: 300, tick: 0.006, from: 170, to: 90, q: 0.9, reverb: 0.02});
+const SCORE_FEET = {grass: {step: [['swish', 0.42], ['tread', 0.5]], jump: [['swish', 0.55]], land: [['swishLong', 0.5], ['tread', 0.8]]}};
 // Moon's crumbs: each one he brings back is the next note of his theme
 MUSIC.instrument('glint', {sample: 'glock', gain: 1.6, pan: 0.2, reverb: 0.5});
 [3, 5, 10, 9, 8, 9].forEach((d, i) => MUSIC.stinger('crumb' + (i + 1), {inst: 'glint', notes: [[0, d, 2, 0.8]], octave: 1}));
@@ -542,6 +547,14 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'voicesOo', notes: scHeld(['mG', 'mD', 'mE', 'mA'], -12, 0.24)},
     {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 7, ...n.slice(1)]), 1.15)},
     {inst: 'dew', notes: [[2, 90, 2, 0.3], [23, 93, 2, 0.3]]},
+  ]},
+  // she's gone over the hill, and the drums have it to themselves (Scott: "Let the drums take over solo"). Four bars of 2+2+3: the low drum and the
+  // toms calling across from ear to ear, a third bar that nearly stops, a fourth that rolls it round again
+  drums: {bars: 4, tracks: [
+    {inst: 'perc', pan: 0, notes: [...scDrum([[0, DR.giant, 0.95], [4, DR.bass, 0.8]], [0, 1, 3]), ...scDrum([[0, DR.giant, 1]], [2]), ...scDrum([[2.5, DR.bass, 0.5]], [1, 3])]},
+    {inst: 'perc', pan: -0.6, notes: [...scDrum([[1, DR.tenorLo, 0.6], [2, DR.tenorLo, 0.85], [3.5, DR.tenorLo, 0.5], [5, DR.tenorLo, 0.75], [5.5, DR.tenorLo, 0.45]], [0, 1]), ...scDrum([[4, DR.tenorLo, 0.4], [5, DR.tenorLo, 0.55], [6, DR.tenorLo, 0.7]], [2]), ...scDrum([[0.5, DR.tenorLo, 0.6], [1, DR.tenorLo, 0.7], [2, DR.tenorLo, 0.85], [4, DR.tenorLo, 0.85], [4.5, DR.tenorLo, 0.6], [5, DR.tenorLo, 0.9]], [3])]},
+    {inst: 'perc', pan: 0.6, notes: [...scDrum([[1.5, DR.tenorHi, 0.5], [3, DR.tenorHi, 0.7], [4.5, DR.tenorHi, 0.5], [6, DR.tenorHi, 0.8], [6.5, DR.tenorHi, 0.55]], [0, 1]), ...scDrum([[4.5, DR.tenorHi, 0.4], [5.5, DR.tenorHi, 0.55], [6.5, DR.tenorHi, 0.7]], [2]), ...scDrum([[1.5, DR.tenorHi, 0.6], [3, DR.tenorHi, 0.8], [3.5, DR.tenorHi, 0.6], [5.5, DR.tenorHi, 0.8], [6, DR.tenorHi, 0.85], [6.5, DR.tenorHi, 0.9]], [3])]},
+    {inst: 'perc', pan: 0.2, notes: [...scDrum([[2, DR.rim, 0.4], [6, DR.rim, 0.35]], [0, 1]), ...scDrum([[4, DR.snare, 0.4], [4.5, DR.snare, 0.45], [5, DR.snare, 0.5], [5.5, DR.snare, 0.6], [6, DR.snare, 0.7], [6.25, DR.snare, 0.5], [6.5, DR.snare, 0.8], [6.75, DR.snare, 0.6]], [3])]},
   ]},
   view: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},

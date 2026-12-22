@@ -106,11 +106,11 @@ function faPaint(T, x0, y0, x1, y1){
   for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
     const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
     T.set(x, y, ramp([L.earth[0], L.earth[1]], 0.1 + N(x, y) * 0.4 + Math.max(0, 1 - (m > 0 ? x - ax : bx - x) / 40) * 0.5, x, y)); }
-  // undergrowth behind him: grass in tufts, ferns, daisies (white: the only yellow heads are the Turners')
+  // undergrowth behind him (the grass out in the open is drawn live: field-life.js): grass in tufts, ferns, daisies (white: the only yellow heads are the Turners')
   for(let x = x0 - 14; x < x1 + 14; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(g < y0 - 4 || g - 28 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
     const thick = N(x * 0.7, 9);
     if(thick > 0.52 && hash2(x, 64) < 0.07) for(let k = -3; k <= 3; k++){ const n = 8 + hash2(x, 70 + k) * 6, a = k * 0.42; for(let i = 1; i < n; i++){ const X = x + Math.sin(a) * i * 1.1, Y = g - Math.cos(a) * i + i * i * 0.035 * Math.abs(k), w = Math.sin(i / n * Math.PI) * 1.8; for(let q = 0; q <= w; q++){ T.set(X, Y + q, L.turf[k * S >= 0 ? 3 : 4]); } T.set(X, Y, L.turf[k * S > 0 ? 1 : k * S === 0 ? 2 : 3]); } }   // a fern
-    if(hash2(x, 61) < 0.2 + thick * 0.45){ const h = 2 + hash2(x, 62) * (3 + thick * 8), l = (hash2(x, 63) - 0.5) * h * 0.8, c = l * S > 0 ? 1 : 2; for(let i = 0; i <= h; i++) T.set(x + l * (i / h) * (i / h), g - i, L.turf[i > h * 0.55 ? c : i > h * 0.25 ? 3 : 4]); }
+    if(!FL_LIVE[x] && hash2(x, 61) < 0.2 + thick * 0.45){ const h = 2 + hash2(x, 62) * (3 + thick * 8), l = (hash2(x, 63) - 0.5) * h * 0.8, c = l * S > 0 ? 1 : 2; for(let i = 0; i <= h; i++) T.set(x + l * (i / h) * (i / h), g - i, L.turf[i > h * 0.55 ? c : i > h * 0.25 ? 3 : 4]); }
     if(hash2(x, 65) < 0.02){ const h = 4 + hash2(x, 66) * 5 | 0; for(let i = 0; i < h; i++) T.set(x, g - i, L.turf[2]); const w = ramp(['#8890a8', '#ffffff'], L.stars ? 0.2 : 0.99); T.set(x - 1, g - h, w); T.set(x + 1, g - h, w); T.set(x, g - h - 1, w); T.set(x, g - h + 1, w); T.set(x, g - h, L.turf[1]); } }
   for(let x = x0; x < x1; x++){ const g = F1_Y[x], lit = (F1_Y[Math.min(F1.w - 1, x + 4)] - F1_Y[Math.max(0, x - 4)]) / 8 * S * (Math.abs(x - F1_CLIFF) < 6 ? 0 : 1), depth = ends[x - x0][3];
     for(let y = Math.max(g, y0); y < y1; y++){ const d = y - g; if(d < depth){ turf.y = y; turf(x, d, lit); continue; }
