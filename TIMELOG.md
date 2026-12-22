@@ -42,3 +42,13 @@ MEASURING.md.
 | 2026-12-21 | Act 1 planet music | 08:51–09:37, 10:13–10:35, 11:21–11:46, 12:50–13:13, 14:01–14:32 | 173 | music | The planet's act 1 and the darkness; the title as Barnes and Moon's duet; Barnes on the piano; the Playground pieces rebuilt to the themes; the acoustic guitars by hand; merged to main |
 | 2026-12-21 | Measuring | 15:10–15:20 | 15 | measuring | Scott's hour moved to music; the sessions since yesterday evening measured and logged |
 | 2026-12-21 | Scott | - | 30 | art | Scott's own time outside sessions: the Visual Dictionary doc, mostly, by Claude's reading (his estimate: 30 minutes) |
+| 2026-12-21 | Story kickoff | 15:12–16:08 | 61 | story | Glass redwoods' refraction, the fog wording, Planet Life reviewed, phase 2's gaps closed |
+| 2026-12-21 | Story kickoff | 16:38–16:56 | 23 | planning | The Ice Forest study; phase 2 signed off; the phase 3 brief and handoff |
+| 2026-12-21 | Phase 3 level design | 17:09–17:10 | 6 | planning | Phase 3 begins: the brief read |
+| 2026-12-21 | Phase 3 level design | 18:41–18:48, 22:32–23:49 | 94 | levels | The planet's last attack, Moon the catcher, the cap on lost ground; the road drafted level by level (LEVELS.md), area pacing |
+| 2026-12-21 | Measuring | 15:20–15:25 | 5 | measuring | Merged into main |
+| 2026-12-22 | Phase 3 level design | 08:16–09:37, 11:20–11:48, 17:38–17:40 | 126 | levels | Level 1 designed, built rough and playable; a reason to go on, the through-line for all 19 levels; hide and seek with the buds; the chase |
+| 2026-12-22 | Phase 3 level design | 12:41–14:05, 18:45–19:18 | 128 | testing | Scott playing level 1 over and over (the buds, the eye-plants, the crawl, the bank), then on his phone (no sound, the music cues, the drum solo) |
+| 2026-12-22 | Phase 3 level design | 14:05–15:20 | 75 | art | Level 1's art pass: one day from morning to dusk, no dithering, the world behind hazed, lit by the hour (one version rolled back) |
+| 2026-12-22 | Phase 3 level design | 15:20–16:00, 16:31–16:41 | 55 | music | Level 1's morning music: tubular bells, a wetter harp, a recorded guitar in chords; strumming in the music engine (session still running) |
+| 2026-12-22 | Measuring | 19:18–19:30 | 17 | measuring | The sessions since yesterday afternoon measured; the playtest's bugs logged |
