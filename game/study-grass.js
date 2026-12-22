@@ -34,6 +34,7 @@ function grTick(m){
     if(Math.abs(d) < 8 && grLow(m)){ want = -Math.sign(d) * 4; k = 0.25; }                                  // it parts as he passes
     if(p && p.t < GR.tell){ want = p.dir * 4; k = 0.2; }                                                    // the tell: the same both times
     else if(p && m.strikes && p.t < GR.tell + 16){ want = -p.dir * 11; k = 0.7; }                          // the snap, back at him
+    if(m.push){ const q = m.push(b.x); if(q > 0){ want += q * 9; k = 0.2; } }                                // (the echo washing over it)
     b.lean += (want - b.lean) * k; b.hit = !!(p && m.strikes && p.t >= GR.tell && p.t < GR.tell + 16); }
 }
 function grBlades(m, front){

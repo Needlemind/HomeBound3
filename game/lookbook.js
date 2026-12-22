@@ -6,10 +6,11 @@
 
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
-const LB_L1 = 80, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
-const LB_GR = 1700, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
-const LB_LG = 2460, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
-const LB_IF = 3700, LB_GT = 4320, LB_KT = 4740, LB_PL = 5060, LB_PN = 10680, LB_AS = 11080, LB_FR = 12700, LB_GM = 13120, LB_CW = 13890, LB_GB = 14600, LB_SL = 15040;
+const LB_EC = 80;                                                  // a reason to go on: the echo, the ridge, crumbs (game/study-echo.js)
+const LB_L1 = 1480, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
+const LB_GR = 3100, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
+const LB_LG = 3860, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
+const LB_IF = 5100, LB_GT = 5720, LB_KT = 6140, LB_PL = 6460, LB_PN = 12080, LB_AS = 12480, LB_FR = 14100, LB_GM = 14520, LB_CW = 15290, LB_GB = 16000, LB_SL = 16440;
                                                                          // the Ice Forest (game/lookbook-ice.js), the Stone giants and the Kite
                                                                          // (game/lookbook-sights.js), Planet Life (game/lookbook-life.js), Panic (game/lookbook-panic.js),
                                                                          // the Area Strip (game/lookbook-areas.js),

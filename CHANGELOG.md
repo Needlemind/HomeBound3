@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Three nested problems: the stolen ship (first to open, last to close), Moon gone (second, second), Immortal trapped (last, first), with parenting threaded through all of it. In LEVELS.md, The through-line | Scott |
+| 2026-12-22 | The pulse in level 1 is HB2's echo, and goes with the ship's ridge. Moon goes off and fetches "little crumbs of glittery something" by himself; their plot reason to come | Scott |
+| 2026-12-22 | The echo, the ridge and the crumbs, in the Playground (game/study-echo.js; test: tests/echo.js). Rings and note made afresh after HB2's teaser; no HB2 code copied | Claude |
 | 2026-12-22 | Level 1: the Kestrel is taken by distance, not time: "When Barnes is just too far away to get back to the Kestrel, then it gets taken. Wherever he is on screen at that point." The climb is now close beside the ship. Moon's hiding stays: "fun and mischief - which is spot on for this early in the game" | Scott |
 | 2026-12-22 | Level 1 names each control as it's needed, until it's been done | Claude, after Scott wasn't sure he'd seen them |
 | 2026-12-22 | Two notes of Immortal's theme and no more; the flowers turn to Moon while he hides; Moon shrinks behind Barnes's shoulder as the Kestrel goes, and Barnes stays still. "Agree on all three" | Scott, on Claude's proposals |

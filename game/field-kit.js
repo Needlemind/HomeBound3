@@ -8,6 +8,8 @@
 //   runAt             (optional) the call waits, after the runaway bud, until he's this far on
 //   mouth {x, g}      the opening Moon goes through; hides [{x, g}]: where he can hide, a different one each time
 //   rocks [{x, g, small}], flowers [{x, g, turn, late}]
+//   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
+// (S.pull, S.pullAt(x): the echo washing over Moon, and over a place; set by game/field-echo.js)
 // It gives back {S (its state), reset, tick, draw, drawFront, away, watching, duck}. LEVEL_01.md says what each is for.
 
 const l1Mid = () => P.x + P.w / 2;
@@ -23,7 +25,7 @@ function fieldKit(L, C){
   for(const g of C.gates){ g.c = {x: g.x, y: g.y, w: 8, h: g.h, t: 'g'}; L.colliders.push(g.c); }          // (moved out of the level as it opens)
   const S = {runs: 0, duck: 0, fear: 0};
   function l1Reset(){
-    Object.assign(S, {take: 0, thud: false, near: null, crouchT: 0, hide: C.hides[(S.runs + 1) % C.hides.length], flute: 0, found: false, fear: 0, afraid: 0, call: false,
+    Object.assign(S, {got: 0, take: 0, thud: false, near: null, crouchT: 0, hide: C.hides[(S.runs + 1) % C.hides.length], flute: 0, found: false, fear: 0, afraid: 0, call: false,
       moon: {mode: 'pack', lx: P.x, ly: P.y + P.h, t: 0, x: 0, y: 0, lean: 0, bud: null, placed: false}});
     S.runs++;
     for(const b of C.buds){ b.open = 0; b.pressed = false; b.shy = 0; }
@@ -62,10 +64,18 @@ function fieldKit(L, C){
       let tx = px0, ty = py0;
       if(S.fear > 0.02){ tx -= P.dir * S.fear; ty += 4 * S.fear; lean = Math.sign(C.ship - mid) * 2 * S.fear; }   // small, behind his father's shoulder
       else if(bud && !P.crouch){ tx += (bud.x - px0) * 0.35; ty += 3 + Math.sin(frame / 3); lean = Math.sign(bud.x - px0) * 2; }  // he strains for it, and can't reach
+      const near = !bud && S.fear < 0.02 && l1Crumb(170);                                                    // he's seen something: he leans, then he's off
+      if(near && !lean){ lean = Math.sign(near.x - px0) * 3; ty -= 2; }
+      if(S.pull > 0.05 && S.fear < 0.02){ lean = 4 * S.pull; ty -= 4 * S.pull; }                             // the echo: up, and towards it
       M.x += (tx - M.x) * 0.35; M.y += (ty - M.y) * 0.45;
       if(Math.abs(M.x - tx) > 30){ M.x = tx; M.y = ty; }
-      if(S.crouchT > 10){ M.bud = bud; l1Moon('press'); }
+      if(near && l1Crumb(85) === near && M.t > 30){ M.crumb = near; l1Moon('fetch'); }
+      else if(S.crouchT > 10){ M.bud = bud; l1Moon('press'); }
       else if(S.call && P.grnd && mid > C.runAt){ S.call = false; l1Moon('hear'); }
+    } else if(M.mode === 'fetch'){                                                                           // off by himself, there and back
+      const c = M.crumb, tx = c.got ? px0 : c.x, ty = c.got ? py0 : c.y + 5, dx = tx - M.x, dy = ty - M.y, d = Math.hypot(dx, dy), v = Math.min(3, 0.6 + M.t * 0.12);
+      if(d > v){ M.x += dx / d * v; M.y += dy / d * v + Math.sin(M.t / 4) * 0.5; } lean = Math.sign(dx) * 3;
+      if(d <= v + 1){ if(!c.got){ c.got = true; S.got++; M.t = 8; SND.sfx('crumb' + ((S.got - 1) % 6 + 1)); burst(c.x, c.y, '#f4efe6', 8); } else { M.bud = {}; l1Moon('joy'); M.t = 14; } }
     } else if(M.mode === 'press'){
       const k = ease(Math.min(1, M.t / 18)); M.x = M.fx + (M.bud.x - M.fx) * k; M.y = M.fy + (M.bud.g - 7 - M.fy) * k - Math.sin(k * Math.PI) * 6;
       if(M.t === 20){ M.bud.pressed = true; SND.sfx('moonYes'); burst(M.bud.x, M.bud.g - 8, COL.cold[1], 8); }
@@ -97,6 +107,8 @@ function fieldKit(L, C){
     }
     M.lean += (lean - M.lean) * 0.12;
   }
+  // the nearest crumb he hasn't fetched, if it's within r of him
+  function l1Crumb(r){ let best = null; for(const c of C.crumbs || []){ const d = Math.hypot(c.x - l1Mid(), c.y - P.y - 8); if(!c.got && d < r){ best = c; r = d; } } return best; }
   const l1Away = () => ['go', 'hid', 'seen'].includes(S.moon.mode);
   function l1Tick(){
     l1ShipTick();
@@ -112,6 +124,7 @@ function fieldKit(L, C){
     for(const f of C.flowers){                                                                              // they turn to him; with Moon gone, to Moon
       let want = Math.max(-1, Math.min(1, ((alone ? S.moon.x : l1Mid()) - f.x) / 30)) * (alone ? 4 : 2.5), k = 0.05;
       if(f.late){ if(l1Mid() > f.x + 30) f.seen = (f.seen || 0) + 1; want = f.seen > f.late ? 4 : -2.5; k = 0.09; }   // (the way out: they let him pass, then turn, one by one)
+      if(S.pullAt){ const q = S.pullAt(f.x); if(q > 0){ want = want * (1 - q) + 6 * q; k = 0.2; } }           // the echo: all of them, towards it
       f.turn += (want - f.turn) * k; }
     for(const r of C.rocks){ const want = Math.max(-1, Math.min(1, (l1Mid() - r.x) / 60)); r.turn = (r.turn || 0) + (want - (r.turn || 0)) * 0.04; }
   }
@@ -161,6 +174,9 @@ function fieldKit(L, C){
     const w = r.small ? 18 : 27, h = r.small ? 13 : 19; ctx.drawImage(GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
     const cx = Math.round(r.x + (r.turn || 0) * w * 0.3); ctx.fillStyle = '#0a0b0e'; ctx.fillRect(cx, r.g - h + 5, 1, h - 8); ctx.fillRect(cx + (r.turn > 0 ? 1 : -1), r.g - h + 7, 1, 3);
   }
+  function l1CrumbDraw(c){ const t = frame + c.x * 7, b = Math.round(Math.sin(t / 22)), k = t % 70, x = Math.round(c.x), y = Math.round(c.y) + b;   // a glint, turning
+    ctx.fillStyle = '#b02a0e'; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 3); ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, 1, 1);
+    if(k < 16){ const r = k < 8 ? 2 : 3; ctx.fillStyle = '#f4efe6'; for(const [a, d] of [[r, 0], [-r, 0], [0, r], [0, -r]]) ctx.fillRect(x + a, y + d, 1, 1); } }
   const behind = () => l1Away() || S.moon.mode === 'back' || S.fear > 0.25;                                  // (drawn behind him)
   l1Reset();
   return {S, reset: l1Reset, tick: l1Tick, away: l1Away, watching: l1Watching, duck: l1Duck,
@@ -169,6 +185,8 @@ function fieldKit(L, C){
       for(const f of C.flowers) if(on(f)) l1FlowerDraw(f);
       for(const g of C.gates) if(on(g)) l1GateDraw(g);
       for(const b of C.buds) if(on(b)) l1BudDraw(b);
+      for(const c of C.crumbs || []) if(!c.got && on(c)) l1CrumbDraw(c);
+      if(S.moon.mode === 'fetch' && S.moon.crumb.got) l1CrumbDraw({x: S.moon.x, y: S.moon.y + 2});
       if(behind()) l1MoonDraw();
       for(const r of C.rocks) if(on(r)) l1Rock(r); },
     drawFront(){ if(!behind()) l1MoonDraw(); }};

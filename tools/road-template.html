@@ -26,7 +26,7 @@ text{font-family:"Nunito Sans",system-ui,sans-serif;font-size:13px;fill:var(--in
 #panel{position:sticky;bottom:0;z-index:5;background:var(--panel);border-top:3px solid var(--line)}
 #panel .in{display:grid;grid-template-columns:200px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px 28px;padding-block:14px;align-items:start}
 #panel h3{font-size:21px;line-height:1.2;margin:0}
-#panel small{display:block;color:var(--dim);font-size:14px}
+#panel small{display:block;color:var(--dim);font-size:14px}#panel .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 20px;margin-bottom:8px}
 button{font:700 20px/1 "Nunito Sans",sans-serif;width:44px;height:44px;border:0;border-radius:6px;background:#24324f;color:var(--ink);cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
 details{border-top:1px solid var(--line);margin-top:28px}summary{padding:14px 0;cursor:pointer;font-weight:700}
@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;v
 </section>
 <div id="panel" aria-live="polite"><div class="in"><div class="who"><h3 id="pn"></h3><small id="pa"></small></div><div id="pw"></div><div><small>New to play</small><span id="pp"></span></div><div><small>The planet</small><span id="pl"></span></div><div class="nav"><button id="prev" aria-label="Previous level">‹</button> <button id="next" aria-label="Next level">›</button></div></div></div>
 <section><details><summary>Read it all as lists</summary>
-<h2>The levels</h2><table id="t1"><thead><tr><th>Level<th>What happens<th>New to play<th>The planet</thead><tbody></tbody></table>
+<h2>The levels</h2><table id="t1"><thead><tr><th>Level<th>Wants<th>Gets good at<th>The test<th>How it’s shown<th>What happens<th>New to play<th>The planet</thead><tbody></tbody></table>
 <h2>The planet's families</h2><table id="t2"><thead><tr><th>Family<th>First met<th>First strike<th>Hunts<th>How it plays</thead><tbody></tbody></table></details><br></section>
 <script>{
 // Built from LEVELS.md by tools/road.py: change that file, not this page.
@@ -107,7 +107,7 @@ function draw(){
  s.innerHTML=o;pick(sel);
 }
 function pick(n,see){sel=Math.max(1,Math.min(N,n));const L=D.levels[sel-1],r=$('hl');if(r)r.setAttribute('x',(sel-1)*cw);
- $('pn').textContent=sel+'. '+L.name;$('pa').textContent=L.act;$('pw').innerHTML=md(L.what);$('pp').innerHTML=md(L.play);$('pl').innerHTML=md(L.planet);$('prev').disabled=sel===1;$('next').disabled=sel===N;
+ $('pn').textContent=sel+'. '+L.name;$('pa').textContent=L.act;$('pw').innerHTML='<div class="pts"><p class="pt"><small>'+(L.want.startsWith('(Moon)')?'Moon':'Barnes')+' wants</small>'+md(L.want.replace('(Moon) ',''))+'</p><p class="pt"><small>The player gets good at</small>'+md(L.learn)+'</p><p class="pt"><small>The test</small>'+md(L.test)+'</p></div><small>What happens</small>'+md(L.what);$('pp').innerHTML=md(L.play);$('pl').innerHTML=md(L.planet);$('prev').disabled=sel===1;$('next').disabled=sel===N;
  if(see){const q=$('sc'),x=(sel-.5)*cw;if(x<q.scrollLeft+30||x>q.scrollLeft+q.clientWidth-134)q.scrollLeft=x-(q.clientWidth-104)/2}}
 const hit=e=>Math.floor((e.clientX-$('s').getBoundingClientRect().left)/cw)+1;
 $('s').addEventListener('click',e=>pick(hit(e)));$('s').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&hit(e)!==sel)pick(hit(e))});
@@ -115,7 +115,7 @@ $('s').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key]
 $('prev').onclick=()=>pick(sel-1,1);$('next').onclick=()=>pick(sel+1,1);
 $('key').innerHTML=['met','strike','hunt'].map((k,i)=>`<span><svg width="24" height="22">${shape(k,12,11)}</svg>${['First met: harmless (the Creepers take the Kestrel)','First strike','Hunts'][i]}</span>`).join('')+`<span><svg width="24" height="22"><path d="M0 11h24" stroke="${C.silver}" stroke-width="5"/><circle cx="12" cy="11" r="6" fill="${C.silver}" stroke="#fff" stroke-width="2"/></svg>Barnes</span><span><svg width="24" height="22"><path d="M0 11h24" stroke="${C.moon}" stroke-width="5"/><circle cx="12" cy="11" r="6" fill="${C.moon}" stroke="#fff" stroke-width="2"/></svg>Moon, thicker as he grows. The dot is who you play</span>`;
 const rows=(id,ls,rs)=>$(id).tBodies[0].innerHTML=rs.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${ls[i]}">${md(String(c))}</td>`).join('')).join('');
-rows('t1',['Level','What happens','New to play','The planet'],D.levels.map(l=>[l.n+'. '+l.name,l.what,l.play,l.planet]));
+rows('t1',['Level','Wants','Gets good at','The test','How it’s shown','What happens','New to play','The planet'],D.levels.map(l=>[l.n+'. '+l.name,l.want,l.learn,l.test,l.seen,l.what,l.play,l.planet]));
 rows('t2',['Family','First met','First strike','Hunts','How it plays'],D.families.map(f=>[f.name,f.met,f.strike,f.hunt,f.how]));
 const ro=new ResizeObserver(draw);ro.observe($('sc'));draw();
 }</script></body></html>

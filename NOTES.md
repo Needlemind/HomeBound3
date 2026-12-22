@@ -398,3 +398,9 @@ flowers stay; Moon shrinks behind Barnes's shoulder when the ship goes and Barne
 On the rough level 1, Scott: "we don't need to be beholden to a time for when Kestrel gets taken, rather we need to be beholden to a
 distance. When Barnes is just too far away to get back to the Kestrel, then it gets taken." And "Moon's hiding reads as fun and
 mischief - which is spot on for this early in the game". He wasn't sure he'd seen the controls.
+
+On what the player is for, Scott: "Ship stealing is the primary, surface-level problem (and therefore the thing solved last), Moon
+disappearing is the secondary layer problem (arising after problem 1 and solved penultimately), and a trapped Immortal being rescued
+is the tertiary problem (and therefore found and fixed first). Threaded throughout that is the theme / moral around parenting and
+how to adapt to a child that is growing and maturing."
+Raised with him: the bible's ending gives the Kestrel back before Moon chooses his father, which is the other way round.

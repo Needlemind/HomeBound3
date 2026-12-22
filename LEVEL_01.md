@@ -55,6 +55,22 @@ how closely everything is watching. Nothing in this level hurts Barnes, and noth
 - **The ship is on screen for longer,** by "a few vertical jumps nearer to it".
 - **Moon's hiding reads as fun and mischief,** "which is spot on for this early in the game". It stays as it is.
 
+## A reason to go on (Scott, 2026-12-22)
+
+The rough version had scenes but nothing for the player to do or want: "the player is simply going through the motions here."
+- **The echo starts it.** "The pulse is the echo from HB2, the space jelly's method of communicating across vast distances." Moon
+  pings and something far to the right answers, as in HB2's teaser. The whole field leans towards it for a moment.
+- **The ship is dragged that way, as a ridge under the turf.** The two "probably do belong together - to cement what's going on
+  in the players minds."
+- **Moon goes off and fetches glittery crumbs by himself.**
+
+All three are in the Playground first (`game/study-echo.js`; the parts are `game/field-echo.js` and `game/field-kit.js`). Level 1
+is rebuilt once Scott has played them. Proposed for the rebuild, the skill being **"watch Moon, he notices things first"**:
+1. **Learn it:** Moon leans, there's a bud, it opens the way.
+2. **Stretch it:** a bud whose roots creep shut again, so the player plans the run before crouching.
+3. **Lose it:** Moon gone, found by ear.
+4. **Test it:** the long run, keeping pace with the ridge as it throws the ground up. Falling behind costs time, never the level.
+
 ## The rough version, against the plan
 
 | Part | Seconds in, for someone who knows the way and doesn't stop |

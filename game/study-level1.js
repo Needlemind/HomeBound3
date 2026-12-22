@@ -33,25 +33,25 @@ for(const o of [...L1.buds, ...L1.flowers]) o.g = L1_G;
 Object.assign(L1, {shipG: L1_G, hides: L1.rocks, mouth: {x: L1_X + 975, g: L1_G},
   sees: () => P.grnd && l1Mid() > L1.top + 20 && P.y + P.h <= 181, watches: () => P.y + P.h < 215 && l1Mid() < L1.top + 90});
 PG.colliders = [...PG.solids, ...PG.plats];
-const L1K = fieldKit(PG, L1), L1_S = L1K.S, l1Reset = L1K.reset, l1In = () => P.x < L1.end - 20;
+const L1K = fieldKit(PG, L1), L1_S = L1K.S, l1Reset = L1K.reset, l1In = () => P.x >= LB_L1 - 10 && P.x < L1.end - 20;
 
 
 // ── drawing ──
-const l1Seen = () => camX < L1.end + 20;
-function l1Draw(){
+const l1Seen = () => camX < L1.end + 20 && camX + VW > LB_L1 - 20;
+function l1Field(x0, x1){
   for(let y = 232; y < L1_G; y++){ ctx.fillStyle = ramp(['#16301a', '#1e4a18', '#2e6a22'], (y - 232) / 70, L1_X, y);                  // the field behind
-    const inset = Math.max(0, 250 - y); ctx.fillRect(LB_L1 + inset, y, L1.end - LB_L1 - inset, 1); }
-  for(const s of PG.solids){ if(s.x < LB_L1 || s.x >= L1.end) continue;                                      // the hill and ledges, whole, over it; and turf
+    const inset = Math.max(0, 250 - y); ctx.fillRect(x0 + inset, y, x1 - x0 - inset, 1); }
+  for(const s of PG.solids){ if(s.x < x0 || s.x >= x1) continue;                                      // the hill and ledges, whole, over it; and turf
     if(s.y < L1_G) ctx.drawImage(l1Block(s), s.x, s.y);
     ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(s.x, s.y, s.w, 4); ctx.fillStyle = PL_LEAF[0][2]; ctx.fillRect(s.x, s.y, s.w, 1); }
-  L1K.draw();
 }
+function l1Draw(){ l1Field(LB_L1, L1.end); L1K.draw(); }
 const L1_BLOCKS = new Map();
 function l1Block(s){ if(L1_BLOCKS.has(s)) return L1_BLOCKS.get(s);
   const T = new Pix(s.w, s.h); for(let y = 0; y < s.h; y++) for(let x = 0; x < s.w; x++) T.set(x, y, ramp(['#1c140e', '#2a2018', '#3e3022'], 0.8 - y / 120 + PG_NOISE((s.x + x) * 0.06, (s.y + y) * 0.06) * 0.3, x, y));
   const cv = T.done(); L1_BLOCKS.set(s, cv); return cv; }
 
-// ── wiring it into the Playground: first in the row, so R plays it again and G goes past it ──
+// ── wiring it into the Playground: R plays it again and G goes past it ──
 PG_SIGNS.push([L1_X + 40, 'THE KESTREL'], [L1_X + 665, 'BUDS'], [L1_X + 1010, 'THE RUNAWAY']);
 { const tick0 = PG.play.tick, start0 = PG.play.start, world0 = PG.play.drawWorld, front0 = PG.play.drawWorldFront,
         hud0 = PG.play.drawHUD, key0 = PG.play.key, camX0 = PG.play.camX, camY0 = PG.play.camY;
@@ -65,6 +65,6 @@ PG_SIGNS.push([L1_X + 40, 'THE KESTREL'], [L1_X + 665, 'BUDS'], [L1_X + 1010, 'T
   PG.play.key = function(e){
     if(l1In() && !e.repeat && (e.code === 'KeyR' || e.code === 'KeyG')){
       if(e.code === 'KeyR') l1Reset(); setCrouch(false);
-      Object.assign(P, {x: e.code === 'KeyR' ? PG.spawn.x : L1.end + 5, y: 270, vx: 0, vy: 0}); return; }
+      Object.assign(P, {x: e.code === 'KeyR' ? LB_L1 + 20 : L1.end + 5, y: 270, vx: 0, vy: 0}); return; }
     if(key0) key0.call(this, e); };
 }
