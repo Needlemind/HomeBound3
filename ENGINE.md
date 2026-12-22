@@ -125,7 +125,7 @@ of each are recorded; the rest are repitched from the nearest, and held notes lo
 (acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain (and `grit`, a tight distortion beside its smooth one), voices on *ah* or *oo*, a
 bass, a pad, and the pulse under the kit: a kick and hi-hats. And **the synth set**: an analogue polysynth (brass,
 strings, quick plucks, by its envelopes; `lite` for one oscillator), FM (an electric piano; bells), a drawbar organ
-with a rotating speaker, a mono bass that glides between notes that touch, and a drone. All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
+with a rotating speaker, a mono bass that glides between notes that touch, a drone, and a scrape (dry ticks of noise: wood on stone). All play through one hall reverb, a gentle compressor and a soft ceiling (nothing clips).
 
 **Pieces** are in sections that loop, each with its own key and mode if it wants. Notes are `[beat, pitch, length,
 velocity]`. A track can set its own `pan`, `late` (seconds) and `detune` (cents): Oldfield's two players, one

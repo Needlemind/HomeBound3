@@ -467,3 +467,6 @@ I will make is that I liked the newer eyeball plant visual."
 **The Kestrel taken, from the still (Scott):** "Nose first, yes to both, and have a creeper finger their way towards Barnes".
 
 **The Kestrel taken, played (Scott):** "The scene should be played like a vista, forcing the camera to the position we need, so the player sees the scene. right now its easy to miss. Plus the cliff creeper disappears - it should probably retract."
+
+**The Kestrel's scene, its length (Scott):** "It's pefect." Yes to the creeper's scratching; yes to the ridge staying playable, no held camera.
+**Level 1's music (Scott):** "Can we also discuss music... whilst I like what's going on, now that we've settle on Morning as the time frame for this level, I want the music to have more of a morning feel."

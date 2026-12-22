@@ -170,6 +170,7 @@ const MUSIC = (() => {
   const PLUCKS = {pluck: o => ({bright: o.bright ?? 0.6, decay: o.decay ?? 3, pick: o.pick ?? 0.13}),
     sitar: o => ({bright: 0.9, decay: o.decay ?? 4, pick: 0.07, buzz: o.buzz ?? 0.55}), lead: () => ({bright: 0.9, decay: 1.2, pick: 0.13}),
     bass: o => ({bright: o.bright ?? 0.25, decay: o.decay ?? 2.5, pick: 0.25})};   // (each synth's string, for warm())
+  const SCRAPE = new Map(); let scrapeN = 0;
   const SYNTHS = {
     pluck(ctx, t, m, dur, v, o, dest){                // an acoustic guitar, a harp, a mandolin: by its bright/decay/pick
       const src = ctx.createBufferSource(); src.buffer = pluckBuf(m, PLUCKS.pluck(o));
@@ -317,6 +318,17 @@ const MUSIC = (() => {
       const end = adsr(g.gain, t, dur, v * 0.45, 0.004, 0.2, o.sustain ?? 0.8, o.release ?? 0.1);
       s1.start(t); s2.start(t); s1.stop(end + 0.02); s2.stop(end + 0.02);
       return {end};
+    },
+    scrape(ctx, t, m, dur, v, o, dest){              // something dry dragged over something rough: ticks of noise, unevenly spaced. Not a note: its
+      const len = o.len ?? 0.7, k = [len, o.grains ?? 40, o.tick ?? 0.004, scrapeN++ % 4].join('|');                     // length is `len` seconds, whatever the tempo; grains: ticks a second; from, to: where its filter goes
+      let b = SCRAPE.get(k); if(!b){ let s = 4177 + SCRAPE.size * 911; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+        b = ctx.createBuffer(1, Math.ceil(len * 44100), 44100); const y = b.getChannelData(0), fall = Math.exp(-1 / ((o.tick ?? 0.004) * 44100));
+        for(let at = 0; at < len; at += (0.25 + 1.5 * R()) / (o.grains ?? 40)){ let a = (0.25 + 0.75 * R()) * Math.pow(Math.sin(Math.PI * Math.min(1, (at + 0.03) / (len + 0.03))), 0.6);
+          for(let i = Math.floor(at * 44100); i < y.length && a > 0.002; i++, a *= fall) y[i] += a * (R() * 2 - 1); }
+        SCRAPE.set(k, b); }
+      const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = b; f.type = 'bandpass'; f.Q.value = o.q ?? 0.9;
+      f.frequency.setValueAtTime(o.from ?? 2600, t); f.frequency.exponentialRampToValueAtTime(o.to ?? 2600, t + len); g.gain.value = v;
+      n.connect(f); f.connect(g); g.connect(dest); n.start(t); n.stop(t + len); return {end: t + len};
     },
     drone(ctx, t, m, dur, v, o, dest){                // a drone: saws on the note, its fifth and octave, a filter sweeping slowly
       const f = hz(m), osc = [], mix = ctx.createGain(); mix.gain.value = 0.3;   // back and forth, and a breath of air above

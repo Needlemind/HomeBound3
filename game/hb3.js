@@ -6,7 +6,7 @@ LEVELS.push(
   {L: PG, num: 0, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
    vistas: PG_VISTAS, build(){ this.terrain = tiledTerrain(PG, pgPaint); }},   // (in tiles: engine/terrain.js)
   {L: F1, num: 1, name: 'FIELD 1', password: 'FIELD', hint: '',   // (it teaches the controls itself)
-   song: 'playground',   // (Scott's to name; the music a stand-in)
+   song: 'morning',      // (Scott's to name; the music a sketch, V for the old stand-in: game/score.js)
    build(){ this.terrain = faBuild(); }},
 );
 

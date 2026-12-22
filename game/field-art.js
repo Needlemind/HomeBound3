@@ -166,10 +166,12 @@ F1_C.moonLit = M => faLit('moon', M.x, M.y - 4);
 let F1_TERRAIN = null;
 function faSet(i){ FA.i = i; const L = faLight(); L.turf.forEach((c, k) => F1_TURF[k] = c); L.earth.forEach((c, k) => F1_EARTH[k] = c); if(F1_TERRAIN) terrainFree(F1_TERRAIN); }
 const faBuild = () => F1_TERRAIN = tiledTerrain(F1, faPaint, 64);          // (small tiles: a big one takes long enough to paint to be felt)
-{ F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length);
+{ F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length),
+    tune = () => `${TOUCH ? 'TAP' : 'V'}  ${SND.want === 'morning' ? 'NEW' : 'OLD'} MUSIC`, swap = () => { const to = SND.want === 'morning' ? 'playground' : 'morning'; LEVELS[lv].song = to; SND.want = to; if(MUSIC.context) MUSIC.play(to, {at: 'bar', section: MUSIC.state.sec, fade: 1}); };   // (while Scott's choosing)
   play.drawFG = (cx, cy) => faFront(cx, cy);
-  play.drawHUD = () => { const s = label(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(s) + 6, 10); px(s, 7, 7, FRM.text); };
-  play.key = e => { if(e.code === 'KeyL' && !e.repeat) next(); };
-  c.addEventListener('pointerdown', e => { if(mode !== 'play' || LEVEL !== F1 || paused) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH; if(x < textW(label()) + 14 && y < 20) next(); });
+  play.drawHUD = () => { const s = label(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(s) + 6, 10); px(s, 7, 7, FRM.text);
+    const m = tune(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 16, textW(m) + 6, 10); px(m, 7, 19, FRM.text); };
+  play.key = e => { if(e.code === 'KeyL' && !e.repeat) next(); if(e.code === 'KeyV' && !e.repeat) swap(); };
+  c.addEventListener('pointerdown', e => { if(mode !== 'play' || LEVEL !== F1 || paused) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH; if(x < textW(label()) + 14 && y < 15) next(); else if(x < textW(tune()) + 14 && y < 28) swap(); });
   faSet(0);
 }

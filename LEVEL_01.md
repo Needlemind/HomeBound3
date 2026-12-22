@@ -149,7 +149,7 @@ All for Scott to judge:
 - The call waits until Barnes is through the second door, so the player sees Moon go.
 - On the chase Barnes speeds up as he goes down, to about a third faster than his usual run.
 - Moon always hides behind the same rock, on the middle ledge.
-- The level's art and music are stand-ins (the music is the Playground's piece).
+- The level's art is a stand-in, and so is its music: a morning sketch now, for Scott to choose or change (V: the Playground's piece, as before).
 
 ## Built in the Playground first (`game/study-level1.js`; the scenes are `game/field-kit.js`, shared with the level)
 
@@ -189,7 +189,8 @@ Proposed order, one yes at a time:
    (this replaces his turning only if the player let go of the keys):
    first her and Barnes together (he runs back to the brink and reaches; Moon peeps round him; she's hauled under), then in on the cliff (the
    creeper comes over the brink, stops short of his boots, waits, and draws back down the way it came). Seen once, a jump skips it.
-   Still to do: the ridge, the chase.
+   Its length: "It's pefect." The creeper scratches as it climbs and slithers as it goes.
+   Still to do: the ridge (playable, no held camera: agreed; a still picture is with Scott), the chase.
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.
 
 What's settled goes in the Visual Dictionary as the Field's style, for levels 2 and 3 to use.

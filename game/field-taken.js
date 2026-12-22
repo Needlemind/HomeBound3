@@ -66,9 +66,10 @@ function tkTick(){ const S = F1_S, m = l1Mid();
     S.peep = S.let > 24 && !S.back && (S.let - 24) % 95 < 62 ? 1 : 0;                                         // Moon: up to look; down again
     if(S.take > 0.12 && S.take < 0.95 && frame % 4 === 0){ const x = F1_C.ship - 80 + Math.random() * 176; burst(x, F1_C.shipG - 3, Math.random() < 0.3 ? faLight().turf[1] : faLight().earth[2], S.take > 0.45 ? 3 : 1); }
     S.fingerTo = Math.max(562, Math.min(574, m - 15));
+    if(S.top && S.take > 0.36 && !S.back){ const go = Math.sin(frame / 9) > -0.35; if(go && !S.felt && (S.finger < 1 || S.show === 2)) SND.sfx('creep', {gain: S.show === 2 ? 1 : 0.55}); S.felt = go; }   // (a scratch each time it comes on)
     if(S.top && S.take > 0.36 && !S.back) S.finger = Math.min(1, S.finger + (Math.sin(frame / 9) > -0.35 ? S.show === 2 ? 0.0075 : 0.0062 : 0));                                             // it comes on, waits, comes on
     if(S.show === 1 && S.take >= 1 && ++S.gone > 26){ S.show = S.top ? 2 : 3; S.gone = 0; }
-    if(S.show === 2){ if(S.finger >= 1 && ++S.gone > 62) S.back = true; if(S.back && S.finger < 0.12) S.show = 3; }
+    if(S.show === 2){ if(S.finger >= 1 && ++S.gone > 62){ S.back = true; SND.sfx('slither'); } if(S.back && S.finger < 0.12) S.show = 3; }
     if(S.show === 3){ S.sc = 0; SAVE.set('sawKestrel', 1); } }
   else if(S.show === 3){ S.arm = S.peep = 0; if(++S.sc > 45) S.show = 4; }
   if(S.back) S.finger = Math.max(0, S.finger - (S.finger > 0.8 ? 0.004 : 0.0085));                              // back over the edge, and away down the cliff
@@ -78,7 +79,7 @@ function tkSkip(){ const S = F1_S; if(!S.again || S.show !== 1 && S.show !== 2) 
 
 F1.pose = () => F1_S.arm > 0 ? F1_S.arm < 0.5 ? 'reach0' : 'reach1' : null;
 { const play = F1.play, tick = play.tick, start = play.start, front = play.drawWorldFront, hud = play.drawHUD, key = play.key, ease = k => k * k * (3 - 2 * k);
-  play.start = function(){ start.call(this); Object.assign(F1_S, {show: 0, sc: 0, gone: 0, back: false, bars: 0, wide: 0, let: 0, arm: 0, peep: 0, finger: 0, settled: 1}); };
+  play.start = function(){ start.call(this); Object.assign(F1_S, {show: 0, sc: 0, gone: 0, back: false, felt: false, bars: 0, wide: 0, let: 0, arm: 0, peep: 0, finger: 0, settled: 1}); };
   play.tick = function(){ tick.call(this); tkTick(); };
   play.key = function(e){ if(F1_S.show === 1 || F1_S.show === 2){ if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) tkSkip(); if(e.code !== 'KeyL') return; } if(key) key.call(this, e); };
   play.camera = function(){ const S = F1_S; if(!S.show || S.show > 3) return; const m = l1Mid();                // the last word on the view

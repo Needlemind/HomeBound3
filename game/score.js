@@ -67,6 +67,12 @@ MUSIC.stinger('pingFar', {inst: 'pingFar', notes: [[0, 5, 4, 0.8]], octave: 1});
 // Hide and seek: a bud ducking (two quick notes down), and coming up for a look (one up)
 MUSIC.stinger('budDuck', {inst: 'glint', notes: [[0, 5, 0.5, 0.7], [0.5, 1, 0.5, 0.6]], octave: 1});
 MUSIC.stinger('budPeek', {inst: 'glint', notes: [[0, 3, 0.5, 0.45]], octave: 1});
+// the creeper on the cliff (game/field-taken.js): dry scratches as it feels its way up, and a slither as it draws back. The planet's own
+// set (wood on stone), so no notes
+MUSIC.instrument('scratch', {synth: 'scrape', gain: 0.9, pan: 0.15, len: 0.75, grains: 34, tick: 0.005, from: 2100, to: 3000, reverb: 0.12});
+MUSIC.instrument('slither', {synth: 'scrape', gain: 0.9, pan: 0.05, len: 1.7, grains: 130, tick: 0.004, from: 2600, to: 650, reverb: 0.2});
+MUSIC.stinger('creep', {inst: 'scratch', notes: [[0, 1, 2, 0.8]]});
+MUSIC.stinger('slither', {inst: 'slither', notes: [[0, 1, 4, 0.8]]});
 // Moon's crumbs: each one he brings back is the next note of his theme
 MUSIC.instrument('glint', {sample: 'glock', gain: 1.6, pan: 0.2, reverb: 0.5});
 [3, 5, 10, 9, 8, 9].forEach((d, i) => MUSIC.stinger('crumb' + (i + 1), {inst: 'glint', notes: [[0, d, 2, 0.8]], octave: 1}));
@@ -469,4 +475,69 @@ PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'wate
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
 const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell'],
   pingMoon: ['pingMoon'], pingFar: ['pingFar'], budDuck: ['budDuck'], budPeek: ['budPeek'], crumb1: ['crumb1'], crumb2: ['crumb2'], crumb3: ['crumb3'], crumb4: ['crumb4'], crumb5: ['crumb5'], crumb6: ['crumb6'],
-  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call']};
+  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call'], creep: ['creep'], slither: ['slither']};
+
+// ── MORNING: a sketch for level 1 (Scott, 2026-12-22: "I want the music to have more of a morning feel"). For him to hear; not settled ──
+// The same tune, key and 7/8 as the Playground's piece, so it's still this game; what's changed is the light. Slower (150, from 216).
+// Everything high and thin to begin with, and the bass kept back, so there's a place for the sun to come up into. No kit, no
+// electric guitars. The chords leave out what would settle them (ninths, a fourth, D held under them).
+//   dawn   the dell: dew (harp and glockenspiel, a few drops), a held D high up; Barnes starts his theme and stops; Moon has his whole. A horn
+//   walk   she's taken, and he's after her: guitar, a light bass, Barnes's theme through, Moon's over the top of it
+//   water  hide and seek: Moon's, over the harp         view   the long run: the sun's right up. Horn and piano, strings, bells
+Object.assign(SC, {mD: [50, 57, 62, 64, 69], mG: [50, 59, 62, 67, 69], mB: [47, 54, 62, 64, 66], mA: [45, 52, 57, 62, 64], mE: [40, 47, 55, 57, 62]});
+Object.assign(SC.V, {mD: [69, 74, 76], mG: [67, 71, 74], mB: [66, 69, 74], mA: [64, 69, 74], mE: [67, 71, 74]});
+Object.assign(SC.root, {mD: 38, mG: 43, mB: 47, mA: 45, mE: 40});
+MUSIC.instrument('dew', {sample: 'glock', gain: 0.5, pan: 0.35, reverb: 0.7});
+MUSIC.instrument('sun', {sample: 'strings', gain: 0.3, pan: 0, attack: 2.4, release: 2.4, reverb: 0.6});
+MUSIC.instrument('sunHorn', {sample: 'horn', gain: 0.34, pan: -0.2, attack: 0.5, release: 1.4, reverb: 0.65});
+const MO_CH = ['mD', 'mG', 'mB', 'mA'], moVel = (notes, k) => notes.map(n => [n[0], n[1], n[2], (n[3] ?? 1) * k]), moBarnes = MUSIC.theme('barnes', {key: 62}), moMoon = MUSIC.theme('moon', {key: 62, octave: 1});
+// harp drops: three or four to a bar, rising, uneven, left ringing
+const moDrops = (chords, vel) => chords.flatMap((c, b) => [[0, 0], [2, 2], [4, 4], ...(b % 2 ? [[5.5, 3]] : [])].map(([e, i], k) => [b * 7 + e + scHand(b * 5 + k) * 0.08, SC[c][i] + 12, 9, vel * (0.8 + 0.35 * scHand(b * 5 + k, 2))]));
+// the guitar, half as many notes as the Playground's: thumb, then the fingers up
+const moPicked = (chords, vel) => chords.flatMap((c, b) => [0, 2, 3, 1, 4, 3, 2].map((i, k) => [b * 7 + k + scHand(b * 7 + k, 5) * 0.04, SC[c][i], 7 - k + 1, vel * (k === 0 || k === 2 || k === 4 ? 1 : 0.7) * (0.88 + 0.24 * scHand(b * 7 + k, 6))]));
+MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
+  dawn: {bars: 8, tracks: [
+    {inst: 'sun', notes: [[0, 81, 28, 0.3], [14, 86, 14, 0.18], [28, 81, 28, 0.36], [28, 76, 28, 0.26], [42, 74, 14, 0.3]]},
+    {inst: 'harp', pan: 0.3, notes: moDrops([...MO_CH, ...MO_CH], 0.52)},
+    {inst: 'dew', notes: [[3, 93, 3, 0.4], [10.5, 88, 3, 0.3], [19, 90, 3, 0.36], [26, 86, 3, 0.26], [33, 93, 3, 0.36], [48, 88, 3, 0.36], [51.5, 93, 3, 0.26]]},
+    {inst: 'piano', pan: -0.4, notes: moVel(moBarnes.slice(0, 4).map(n => [n[0] + 7, ...n.slice(1)]), 0.85)},                      // Barnes: starts it, and stops
+    {inst: 'flute', pan: 0.5, notes: moVel(moMoon.map(n => [n[0] + 28, ...n.slice(1)]), 1.0)},                                     // Moon: all of his, straight off
+    {inst: 'sunHorn', notes: [[42, 50, 7, 0.4], [42, 57, 13.5, 0.45], [49, 62, 6.5, 0.45]]},                                       // the light
+  ]},
+  walk: {bars: 8, tracks: [
+    {inst: 'guitarL', pan: -0.4, notes: scTwice(moPicked(MO_CH, 0.62), 4)},
+    {inst: 'harp', notes: scTwice(moDrops(MO_CH, 0.4), 4)},
+    {inst: 'bass', notes: scTwice(MO_CH.map((c, b) => [b * 7, SC.root[c], 5, 0.5]), 4)},
+    {inst: 'sun', notes: scTwice(scHeld(MO_CH, 0, 0.3), 4)},
+    {inst: 'piano', pan: -0.45, notes: scTwice(moVel(moBarnes, 1.3), 4)},
+    {inst: 'cello', pan: -0.25, late: 0.01, notes: moVel(moBarnes.map(n => [n[0] + 28, n[1] - 12, n[2]]), 0.5)},
+    {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 42, ...n.slice(1)]), 0.85)},
+    {inst: 'dew', notes: [[6, 93, 2, 0.26], [27, 88, 2, 0.26], [34, 93, 2, 0.26]]},
+    {inst: 'perc', pan: 0.5, notes: scDrum([[0, DR.shaker, 0.24], [2, DR.shaker, 0.16], [4, DR.shaker, 0.2]], scBars(4, 8))},
+  ]},
+  under: {bars: 4, tracks: [
+    {inst: 'harp', pan: -0.4, notes: moDrops(['mB', 'mG', 'mE', 'mA'], 0.36)}, {inst: 'cello', notes: [[0, 47, 14, 0.42], [14, 40, 7, 0.4], [21, 45, 7, 0.4]]}, {inst: 'dew', notes: [[4, 90, 2, 0.24], [18, 88, 2, 0.24]]},
+  ]},
+  water: {bars: 4, tracks: [
+    {inst: 'harp', notes: scFigure(['mG', 'mD', 'mE', 'mA'], 12, 0.42, [0, 2, 3, 4, 3, 2, 3])},
+    {inst: 'guitarL', notes: moPicked(['mG', 'mD', 'mE', 'mA'], 0.36)},
+    {inst: 'bass', notes: ['mG', 'mD', 'mE', 'mA'].map((c, b) => [b * 7, SC.root[c], 5, 0.4])},
+    {inst: 'voicesOo', notes: scHeld(['mG', 'mD', 'mE', 'mA'], -12, 0.24)},
+    {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 7, ...n.slice(1)]), 1.15)},
+    {inst: 'dew', notes: [[2, 90, 2, 0.3], [23, 93, 2, 0.3]]},
+  ]},
+  view: {bars: 8, tracks: [
+    {inst: 'guitarL', notes: scTwice(moPicked(MO_CH, 0.6), 4)},
+    {inst: 'guitarR', notes: scTwice(scStrummed(MO_CH, 0, 0.3), 4)},
+    {inst: 'harp', notes: scTwice(scFigure(MO_CH, 24, 0.3, [0, 1, 2, 3, 4, 3, 2]), 4)},
+    {inst: 'bass', notes: scTwice(scBass(MO_CH, 0.62), 4)},
+    {inst: 'strings', notes: scTwice(scHeld(MO_CH, 0, 0.5), 4)},
+    {inst: 'voices', notes: scTwice(scHeld(MO_CH, -12, 0.3), 4)},
+    {inst: 'piano', pan: -0.45, notes: scTwice(moVel([...moBarnes, ...moBarnes.map(n => [n[0], n[1] + 12, n[2]])], 1.2), 4)},
+    {inst: 'horn', notes: moVel(moBarnes.map(n => [n[0] + 28, n[1] - 12, n[2]]), 0.85)},
+    {inst: 'flute', pan: 0.55, notes: moVel(moMoon.flatMap(n => [[n[0] + 14, ...n.slice(1)], [n[0] + 42, ...n.slice(1)]]), 1)},
+    {inst: 'bells', notes: scTwice([[0, 74, 7, 0.5], [14, 71, 7, 0.42]], 4)},
+    {inst: 'timpani', notes: [[0, 50, 4, 0.5], [28, 50, 4, 0.65], [54, 45, 1, 0.45], [55, 45, 1, 0.55]]},
+    {inst: 'perc', notes: [...scSwellInto(28, 150, 0.45), ...scDrum([[0, DR.shaker, 0.3], [2, DR.shaker, 0.2], [4, DR.shaker, 0.26], [6, DR.shaker, 0.16]], scBars(0, 8))]},
+  ]},
+}});

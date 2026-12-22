@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | A morning sketch for level 1's music (`morning` in `game/score.js`), playing in the level, V for the old stand-in: slower, high and thin at first, the bass kept back till the ship's gone. For Scott to choose | Scott asked; sketch by Claude |
+| 2026-12-22 | The cliff creeper scratches as it climbs and slithers as it draws back (a new made sound, `scrape`) | Scott; built by Claude |
+| 2026-12-22 | The held scene's ten seconds stay as they are; the ridge stays playable, with no held camera | Scott |
 | 2026-12-22 | The Kestrel's taking is a held scene, played like a vista: the camera and Barnes are the scene's for ten seconds, in two shots; the cliff creeper draws back down the cliff instead of vanishing; a jump skips it once it's been seen | Scott; built by Claude |
 | 2026-12-22 | The Kestrel goes down nose first; Barnes turns and reaches only if the player lets go of the keys; a creeper fingers its way up the cliff towards him and stops short (`game/field-taken.js`; a level can pose Barnes: `LEVEL.pose`) | Scott; built by Claude |
 | 2026-12-22 | The title is a menu, level 1 first: Space or a click starts it. A click elsewhere no longer starts the Playground, and the game keeps its own keys from the page around it | Scott asked; built by Claude |
