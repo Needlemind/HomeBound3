@@ -23,7 +23,7 @@ takes a little under two and a half minutes.
 | 5. **Look high** | 2,150-2,550 | A second door, and no plant in sight. It's above the top of the screen, back the way he came. **Barnes pokes it (Down), Moon presses.** Back down, and the door's open |
 | 6. **The first runaway** | 2,580-3,800 | Moon fetches the crumb in the tunnel. **Then,** out the other side, he hears two far notes and goes, slowly enough to be seen going. Barnes passes a crumb with nobody to fetch it |
 | 7. **Look low** | 3,020-3,800 | A third door. The bud's down a hole under a ledge he has just jumped over. Barnes can poke it, but with no Moon nobody presses, and it gets up again. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
-| 8. The chase | 3,880-4,970 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. A good run ends almost at its tail. Hitting a heap costs speed, nothing else |
+| 8. The chase | 3,880-4,970 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. He can keep up, till the echo calls: then it outruns him, up the far side and over. Hitting a heap costs speed, nothing else |
 | 9. The way out | 4,990-5,750 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
 
 **Six crumbs,** his whole tune: over the ship, high over the meadow, over the second bud, in the little tunnel, by the rock where he
@@ -191,7 +191,11 @@ Proposed order, one yes at a time:
    creeper comes over the brink, stops short of his boots, waits, and draws back down the way it came). Seen once, a jump skips it.
    Its length: "It's pefect." The creeper scratches as it climbs and slithers as it goes.
    *The ridge* (`game/field-ridge.js`), from a still picture, agreed by Scott with the legs lowered: her fin, red lamp and glass out of the
-   ground, a bow wave of torn turf before her and a furrow behind. Playable, no held camera. Still to do: the chase (she's drawn the same way there now).
+   ground, a bow wave of torn turf before her and a furrow behind. Playable, no held camera.
+   The legs: "Just right." The three tangled creepers moved off its start, to the slope before the hilltop.
+   *The chase:* she outruns him (Scott, on a near miss with his hand on her fin: "No not yet"). He keeps up down the hill; then the echo
+   calls, and she's hauled off through the bottom, up the far side and over, faster than he can go, her furrow left for him to follow.
+   The view keeps to the ground and to her, not his jumps. The heaps are slabs of turf tipped together.
    *The music:* the morning sketch. Bells while the morning's whole; none once she's taken, till the long run (Scott: "Yes").
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.
 

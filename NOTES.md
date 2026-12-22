@@ -474,3 +474,5 @@ I will make is that I liked the newer eyeball plant visual."
 **The morning sketch (Scott):** "Can we get some tubular bells in there please? And perhaps more reverb on the harp sound (that is a harp, right?) And some realistic guitar playing, not just single-note picking?"
 
 **The guitar (Scott):** "All good. Is this sound now part of the music engine?" Yes to holding the bells back till the long run; yes to the ridge from its picture, legs lowered.
+
+**The ridge's legs, the tangled creepers, the chase (Scott):** "1. Just right. 2. Yes please. 3. No not yet. The should just outrun him." (3: a near miss, Barnes's hand on her fin.)

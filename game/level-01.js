@@ -72,10 +72,10 @@ const F1_C = {
 };
 const F1K = fieldKit(F1, F1_C), F1_S = F1K.S;
 F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mates: [1903, 1914, 1927]}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}];
-F1_C.ground = f1y; F1_C.tangles = [[1128, 1138, 1149], [3560, 3571]].map(x => ({x, k: 1}));                                    // more of them, at it elsewhere
+F1_C.ground = f1y; F1_C.tangles = [[772, 782, 793], [3560, 3571]].map(x => ({x, k: 1}));                                    // more of them, at it elsewhere
 const F1Q = fieldSeek(F1K, F1_C);
-const F1E = fieldEcho(F1K, {from: 1090, end: 1800, ground: f1y, every: 1080, hush: () => F1K.away() || F1_S.call || F1_S.moon.mode === 'hear' || F1E.R.on && l1Mid() > 3820,
-  next: {from: 4020, end: 4967, chase: true}});
+const F1E = fieldEcho(F1K, {from: 1090, end: 1800, ground: f1y, every: 1080, hush: () => F1K.away() || F1_S.call || F1_S.moon.mode === 'hear' || F1E.R.on && l1Mid() > 3820 && !F1E.R.broke,
+  next: {from: 4020, breaks: 4600, end: 5440, chase: true}});                                               // (she outruns him: down through the bottom, up the far side and over)
 // the ground the ship throws up behind it as it runs: heaps to jump. Running into one costs him his speed, nothing more
 const F1_HEAPS = [4230, 4345, 4460, 4575, 4690, 4805].map((x, i) => ({x, h: 13 + i % 3 * 3, k: 0, c: {x: x - 9, y: -999, w: 18, h: 40, t: 'g'}}));
 for(const m of F1_HEAPS) F1.colliders.push(m.c);
@@ -91,6 +91,8 @@ const f1Teach = () => !F1_S.walked ? (TOUCH ? 'THE ARROWS MOVE HIM' : 'LEFT AND 
   : F1_S.beside > 100 ? 'DOWN TO POKE IT' : '';                                                            // (only if he's stood there wondering)
 
 function f1Tick(){
+  F1_S.run += ((F1E.R.on && l1Mid() > 3900 && F1E.R.x - l1Mid() < 330 && F1E.R.x > l1Mid() - 60 ? 1 : 0) - F1_S.run) * 0.04;
+  F1_S.ahead += ((F1E.R.broke && F1E.R.on && F1E.R.x - l1Mid() < 330 ? 1 : 0) - F1_S.ahead) * 0.03;           // (the view goes on ahead a little, to see her go)
   F1E.tick(); F1Q.tick(); F1K.tick(); grTick(F1_GRASS);
   for(const m of F1_HEAPS){ if(m.k < 1 && F1E.R.x > m.x + 62 && (F1E.R.on || F1E.R.gone)){ if(!m.k) burst(m.x, f1y(m.x) - 4, COL.wood[2], 6); m.k = Math.min(1, m.k + 0.08); }
     if(m.k >= 1 && m.c.y < 0 && (P.x + P.w < m.c.x - 1 || P.x > m.c.x + m.c.w + 1 || P.y + P.h < f1y(m.x) - m.h)) m.c.y = f1y(m.x) - m.h; }
@@ -116,10 +118,9 @@ F1.guide = () => {
 };
 
 // ── drawing ──
-function f1Heap(m){                                                         // turf split and thrown up, earth inside
-  for(let d = -13; d <= 13; d++){ const x = m.x + d, g = f1y(x), h = m.h * m.k * Math.pow(1 - d * d / 180, 0.4) * (0.86 + hash2(x, 31) * 0.2);
-    for(let y = Math.round(g - h); y <= g; y++){ ctx.fillStyle = y < g - h + 3 && hash2(x >> 2, 7) < 0.6 ? F1_TURF[y < g - h + 1 ? 0 : 2] : F1_EARTH[1 + (hash2(x, y) * 3 | 0)]; ctx.fillRect(x, y, 1, 1); } }
-}
+function f1Heap(m){                                                         // turf split and thrown up: broken earth, and two slabs of it tipped together (field-ridge.js)
+  const torn = rgStrip(1), h0 = m.h * m.k; for(let d = -15; d <= 15; d++){ const x = m.x + d, h = Math.round((h0 - 3) * Math.pow(1 - d * d / 240, 0.7) * (0.8 + hash2(x >> 1, 31) * 0.3)); if(h > 0) ctx.drawImage(torn, x % RG.W, 0, 1, h + 2, x, f1y(x) - h, 1, h + 2); }
+  const g = f1y(m.x); rgSlab(m.x + 7, g - h0 * 0.62, 17, 9, 0.75 * m.k); rgSlab(m.x - 6, g - h0 * 0.7, 19, 10, -0.65 * m.k); rgSlab(m.x - 15, f1y(m.x - 15) - 3 * m.k, 11, 6, -0.3 * m.k); }
 function f1Snapper(j){                                                      // two jaws on a stalk, opening and closing as if asleep
   const L = PL_LEAF[0], hy = j.g - 16, a = 0.35 + 0.22 * Math.sin((frame + j.s) / 38), f = l1Mid() >= j.x ? 1 : -1;
   ctx.fillStyle = L[0]; ctx.fillRect(j.x, hy, 2, 16); ctx.fillStyle = L[1]; ctx.fillRect(j.x - 3, j.g - 6, 3, 2); ctx.fillRect(j.x + 2, j.g - 9, 3, 2);
@@ -144,13 +145,14 @@ function f1Glance(){ const b = F1_C.buds[0]; if(!b.pressed || !b.lit || b.lit >=
   const k = Math.min(1, b.lit / b.fuse, (b.fuse + 80 - b.lit) / 28); return {g: F1_C.gates[b.gate], k: k * k * (3 - 2 * k)}; }
 
 F1.play = {
-  start(){ F1K.reset(); F1Q.reset(); F1E.reset(); for(const c of F1_C.crumbs) c.got = false; for(const m of F1_HEAPS){ m.k = 0; m.c.y = -999; } F1_S.last = false; F1.pace.run = RUN_MAX; F1_S.idle = 0; F1_S.watched = 0; F1_S.walked = F1_S.jumped = F1_S.crawled = false; for(const f of F1_C.flowers){ f.seen = 0; f.turn = f.late ? -2.5 : 0; }
+  start(){ F1K.reset(); F1Q.reset(); F1E.reset(); for(const c of F1_C.crumbs) c.got = false; for(const m of F1_HEAPS){ m.k = 0; m.c.y = -999; } F1_S.last = false; F1_S.ahead = F1_S.run = 0; F1.pace.run = RUN_MAX; F1_S.idle = 0; F1_S.watched = 0; F1_S.walked = F1_S.jumped = F1_S.crawled = false; for(const f of F1_C.flowers){ f.seen = 0; f.turn = f.late ? -2.5 : 0; }
     for(const p of F1_GRASS.patches){ p.spent = false; p.t = 0; } for(const v of F1_VINES) v.k = 0.8; },
   tick: f1Tick,
-  camX(){ const m = l1Mid(), at = f1Glance(), x0 = m - VW / 2 + (F1.pace.run - RUN_MAX) * 90;                          // (on the long run he sees further ahead)
+  camX(){ const m = l1Mid(), at = f1Glance(), x0 = m - VW / 2 + (F1.pace.run - RUN_MAX) * 90 + F1_S.ahead * 72;                          // (on the long run he sees further ahead)
     const x = x0 + (at ? (at.g.x - VW / 2 - x0) * at.k : 0);
     return f1Hold() ? Math.max(Math.min(64, m - 30), Math.min(Math.max(F1_C.ship - 98, m - 296), x)) : x; },
-  camY(){ const at = f1Glance(), y0 = P.y - VH * 0.55, y = y0 + (at ? (at.g.y + at.g.h - VH * 0.6 - y0) * at.k : 0); return f1Hold() ? Math.max(y, Math.min(446, P.y)) : y; },
+  camY(){ const at = f1Glance(), g = f1y(l1Mid()), R = F1E.R, k = F1_S.run,                      // (on the chase it keeps to the ground, not his jumps, and leans to where she is, below him or above)
+      y0 = P.y - VH * 0.55 + (g - 26 + Math.max(-48, Math.min(34, (f1y(R.x) - g) / 2)) - P.y) * k, y = y0 + (at ? (at.g.y + at.g.h - VH * 0.6 - y0) * at.k : 0); return f1Hold() ? Math.max(y, Math.min(446, P.y)) : y; },
   drawBackground(cx, cy){ faBackground(cx, cy); ctx.save(); ctx.translate(-cx, -cy); F1E.drawBack(); ctx.restore(); },
   drawWorld(){ F1Q.draw(); F1K.draw(); F1E.draw(); for(const m of F1_HEAPS) if(m.k > 0 && m.x > camX - 30 && m.x < camX + VW + 30) f1Heap(m); for(const j of F1_SNAP) if(j.x > camX - 20 && j.x < camX + VW + 20) f1Snapper(j);
     for(const v of F1_VINES) if(v.x > camX - 20 && v.x < camX + VW + 20) f1Vine(v); grBlades(F1_GRASS, false); },

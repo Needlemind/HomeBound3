@@ -64,7 +64,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { run(['ArrowDown'], 70); T1.alone = F1_C.buds[2].pressed; T1.shuts = +F1_C.buds[2].rise.toFixed(1); go(3400, { crouch: true, max: 400 }); go(3340, { jumps: [3392] }); go(3222, { jumps: [3304] }); run([], 50); }); await shot('19_found');
   await E(() => { mark('found'); run([], 180); T1.back = F1_S.moon.mode; go(3400); go(3318, { crouch: true, max: 300, mayStop: true }); for (let i = 0; i < 300 && !F1_C.buds[2].pressed; i++) run(['ArrowDown'], 1); run([], 65); }); await shot('20_with_him');
   await E(() => { mark('bud 3'); T1.lead = []; T1.off2 = 0; const u = update; T1.off = () => { update = u; };
-    update = () => { u(); if (F1E.R.on){ T1.lead.push(Math.round(F1E.R.x - l1Mid())); if (F1E.R.x - 50 > camX + VW) T1.off2++; } };
+    update = () => { u(); if (F1E.R.on){ const d = Math.round(F1E.R.x - l1Mid()), g = f1y(F1E.R.x), out = F1E.R.x - 50 > camX + VW || g - 26 > camY + VH || g - 26 < camY; if (F1E.R.broke){ T1.went = T1.went || { lead: d, seen: 0 }; T1.went.end = d; if (!out) T1.went.seen++; } else { T1.lead.push(d); if (out) T1.off2++; } } };
     T1.hop = F1_HEAPS.map(m => m.x - 30); go(3390, { crouch: true }); go(4500, { jumps: T1.hop }); T1.fast = +P.vx.toFixed(2); }); await shot('21_chase');
   await E(() => { go(4880, { jumps: T1.hop }); T1.end = T1.lead[T1.lead.length - 1]; }); await shot('22_nearly');
   await E(() => { mark('chase'); go(5360); T1.off(); const n = T1.heard.filter(h => h === 'pingFar').length; go(5560); T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; }); await shot('23_flowers');
@@ -80,7 +80,8 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('unhurt', r.flashed === 0, { flashed: r.flashed });
   check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
   check('controls', r.says.length === 3, { says: r.says });
-  check('chase', r.fast > 1.8 && r.lead.length > 200 && r.off2 < r.lead.length * 0.25, { speed: r.fast, aheadAtTheEnd: r.end, least: Math.min(...r.lead), most: Math.max(...r.lead), framesOffScreen: r.off2, of: r.lead.length });
+  // (he keeps up, she's in the picture; then it calls, and she outruns him, still in the picture till she's well away)
+  check('chase', r.fast > 1.8 && r.lead.length > 200 && r.off2 < r.lead.length * 0.25 && r.went.seen > 200 && r.went.end > r.went.lead + 120, { outruns: r.went, speed: r.fast, aheadAtTheEnd: r.end, least: Math.min(...r.lead), most: Math.max(...r.lead), framesOffScreen: r.off2, of: r.lead.length });
   // the scene of her taking, from several places, whatever he's holding: it plays through, he never gets to her, and he's given back to the player.
   // From the cliff: she and he are both in the picture until she's gone; he turns and reaches; the creeper stops short of him, and draws back in the picture
   const scenes = await E(() => [['along the ledge', 604, 460, 'ArrowRight'], ['a jump off it', 596, 430, 'ArrowRight'], ['turning back', 604, 460, 'ArrowRight', 'ArrowLeft'], ['the far side', 230, 616, 'ArrowLeft', 'ArrowRight']].map(([from, x, y, k, then]) => {
