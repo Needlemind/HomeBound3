@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The night at the lake: something does come out of the water; it can be skipped, "but only after first viewing" | Scott |
+| 2026-12-22 | The Field's rocks stand on the ground: the doors are arches through standing stones, boulders are sunk in the turf, no straight edges | Scott; built by Claude, to be reviewed |
+| 2026-12-22 | The Field's plants repainted, in the light of the hour (`game/field-plants.js`; a level's own painters are `LEVEL.art`) | Scott; built by Claude, to be reviewed |
 | 2026-12-22 | Between levels 3 and 4: a timelapse through the night at the lake's edge; level 4 starts in the morning (LEVELS.md: Night at the lake). What happens in it is proposed | Scott; the night's events proposed by Claude |
 | 2026-12-22 | The Kestrel is lit by the time of day too: her metal borrows the sky, her lamps stay lit | Scott; built by Claude |
 | 2026-12-22 | The Field's day: level 1 morning, level 2 sunset, level 3 dusk; noon is gone ("too harsh"). Replaces the sun setting during level 3 | Scott |

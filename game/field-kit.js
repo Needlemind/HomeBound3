@@ -19,6 +19,7 @@ const l1Mid = () => P.x + P.w / 2;
 function creepLeg(ax, ay, kx, ky, fx, fy, p = 1, w = 2.2){
   let lx = ax, ly = ay; const n = 14, at = q => q < 0.45 ? [ax + (kx - ax) * q / 0.45, ay + (ky - ay) * Math.sin(q / 0.45 * Math.PI / 2)]
     : [kx + (fx - kx) * (q - 0.45) / 0.55, ky + (fy - ky) * (1 - Math.cos((q - 0.45) / 0.55 * Math.PI / 2))];
+  if(LEVEL && LEVEL.art) return LEVEL.art.leg(at, p, w);                                                       // (LEVEL.art: a level's own painters, as field-plants.js)
   for(let s = 1; s <= n * p; s++){ const [x, y] = at(s / n);
     ctx.strokeStyle = COL.wood[s & 1 ? 1 : 2]; ctx.lineWidth = w * (1.15 - 0.55 * s / n); ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(x, y); ctx.stroke();
     if(s % 3 === 0){ ctx.fillStyle = COL.wood[0]; ctx.fillRect(Math.round(x), Math.round(y) - 2, 1, 2); } lx = x; ly = y; }
@@ -139,7 +140,7 @@ function fieldKit(L, C){
   // ── drawing ──
   function l1ShipDraw(){
     const k = S.take, x = C.ship, G = C.shipG, up = Math.min(1, k / 0.25), wrap = Math.max(0, Math.min(1, (k - 0.2) / 0.25)), s = Math.max(0, (k - 0.45) / 0.55), sink = s * s * 76;
-    ctx.fillStyle = COL.wood[k > 0.4 ? 1 : 2]; if(k > 0.2){ ctx.fillRect(x - 62, G, 124, 3); for(let i = 0; i < 31; i++) ctx.fillRect(x - 62 + i * 4, G - 1 - (hash2(i, 5) * 2 | 0), 3, 2); }   // turned soil
+    const soil = LEVEL.art ? LEVEL.art.soil() : COL.wood; ctx.fillStyle = soil[k > 0.4 ? 1 : 2]; if(k > 0.2){ ctx.fillRect(x - 62, G, 124, 3); for(let i = 0; i < 31; i++) ctx.fillRect(x - 62 + i * 4, G - 1 - (hash2(i, 5) * 2 | 0), 3, 2); }   // turned soil
     if(k >= 1) return; const lit = LEVEL.shipLit ? LEVEL.shipLit() : null; if(lit && s < 0.3) castShadow(x - 4, G, 104, {...lit, shadow: {...lit.shadow, a: lit.shadow.a * (1 - s / 0.3)}});
     ctx.save(); ctx.beginPath(); ctx.rect(x - 120, G - 160, 240, 160); ctx.clip();
     const legs = back => { for(let v = 0; v < 8; v++){ if(k <= 0 || (v & 1) !== back) continue;              // up out of the turf either side, over the top, and down onto her back
@@ -151,6 +152,7 @@ function fieldKit(L, C){
     ctx.restore();
   }
   function l1BudDraw(b){
+    if(LEVEL.art) return LEVEL.art.bud(b, S.near === b && !P.crouch && !l1Away() ? Math.sin(frame / 2) * 0.6 : 0);
     const u = b.up ?? 1; if(u < 0.05) return;                                                                // (down its hole)
     const x = Math.round(b.x), rise = Math.round((b.rise || 0) * u), y = b.g - 1 - rise + Math.round((1 - u) * 9), o = b.open, L = PL_LEAF[0], quiver = S.near === b && !P.crouch && !l1Away() ? Math.sin(frame / 2) * 0.6 : 0;
     ctx.save(); ctx.beginPath(); ctx.rect(x - 14, b.g - 40, 28, 40); ctx.clip();
@@ -170,12 +172,14 @@ function fieldKit(L, C){
     ctx.restore();
   }
   function l1GateDraw(g){
+    if(LEVEL.art) return LEVEL.art.gate(g);
     if(g.k >= 1) return; const h = g.h * (1 - g.k);                                                           // woody roots, drawing back up
     for(let r = 0; r < 4; r++){ let lx = g.x + r * 2.6, ly = g.y; for(let i = 1; i <= 10; i++){ const ny = g.y + h * i / 10, nx = g.x + r * 2.6 + Math.sin(i * 1.3 + r * 2) * 1.8;
       ctx.strokeStyle = COL.wood[(r + (i >> 2)) % 2 + 1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(nx, ny); ctx.stroke();
       if((i + r) % 4 === 0){ ctx.fillStyle = '#5a4430'; ctx.fillRect(Math.round(nx) - 1, Math.round(ny), 1, 1); } lx = nx; ly = ny; } }
   }
   function l1FlowerDraw(f){
+    if(LEVEL.art) return LEVEL.art.flower(f);
     const g = f.g, h = 13 + hash2(f.x, 2) * 6 | 0, top = g - h;
     ctx.fillStyle = PL_LEAF[0][1]; for(let y = 0; y < h; y++){ const k = 1 - y / h; ctx.fillRect(Math.round(f.x + f.turn * k * k), top + y, 1, 1); }
     const hx = Math.round(f.x + f.turn); ctx.fillStyle = PL_HEAD[0]; ctx.fillRect(hx - 2, top - 2, 5, 3); ctx.fillStyle = '#f4e8b0'; ctx.fillRect(hx - 1, top - 3, 3, 1);
@@ -186,7 +190,7 @@ function fieldKit(L, C){
     for(let r = small; r < s.height; r++) ctx.drawImage(s, 0, r - small * (r < small + 2 ? 1 : 0), s.width, 1, x + Math.round(M.lean * (1 - r / s.height)), y + r, s.width, 1);   // (he has no face: his lean says where he's looking)
   }
   function l1Rock(r){                                                                                       // a rock, its cleft sliding round to keep him in sight
-    const w = r.small ? 18 : 27, h = r.small ? 13 : 19; ctx.drawImage(C.rockArt && C.rockArt(r) || GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
+    if(LEVEL.art) return LEVEL.art.rock(r); const w = r.small ? 18 : 27, h = r.small ? 13 : 19; ctx.drawImage(GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
     const cx = Math.round(r.x + (r.turn || 0) * w * 0.3); ctx.fillStyle = '#0a0b0e'; ctx.fillRect(cx, r.g - h + 5, 1, h - 8); ctx.fillRect(cx + (r.turn > 0 ? 1 : -1), r.g - h + 7, 1, 3);
   }
   function l1CrumbDraw(c){ const t = frame + c.x * 7, b = Math.round(Math.sin(t / 22)), k = t % 70, x = Math.round(c.x), y = Math.round(c.y) + b;   // a glint, turning

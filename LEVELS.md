@@ -85,7 +85,10 @@ convention of the game format)".
 and then have a brief unplayed cut scene that shows time moving through the night and back to day time? Like a timelapse, so that when
 level 4 starts, it's morning again, by the waters edge?"
 
-**Proposed (Claude):** about 14 seconds, no words, one still view, skippable. Barnes keeps the place he stopped in.
+**Decided (Scott, 2026-12-22):** something does come out of the water: "Yes something comes out." It can be skipped, "but only after first
+viewing."
+
+**Proposed (Claude):** about 14 seconds, no words, one still view. Barnes keeps the place he stopped in.
 - **Dusk:** he sits down at the edge; Moon settles on him. The stars come out, and turn.
 - **Deep night:** both asleep. Out on the black water something rises, dark, no light of its own, and reaches in towards the shore, slowly.
   Only the player sees it. (It's water weed: level 4's danger.) It stops short of Moon.

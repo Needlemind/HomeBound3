@@ -39,6 +39,7 @@ function grTick(m){
     b.lean += (want - b.lean) * k; b.hit = !!(p && m.strikes && p.t >= GR.tell && p.t < GR.tell + 16); }
 }
 function grBlades(m, front){
+  if(LEVEL.art) return LEVEL.art.blades(m, front);
   const L = PL_LEAF[0];
   for(const b of m.blades){ if(b.front !== front || b.x < camX - 20 || b.x > camX + VW + 20) continue;
     const g = grAt(m, b.x), top = g - 1 - b.h + Math.abs(b.lean) * 0.6;

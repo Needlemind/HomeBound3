@@ -453,3 +453,6 @@ his shoulders."
 
 **The light on them (Scott):** "Yes, the light is superb - that shadow is chef's kiss!" The Kestrel: "let's make it fit the lighting." The
 Lake: "I want there to be a time transition... Like a timelapse, so that when level 4 starts, it's morning again, by the waters edge?"
+
+**Plants and rocks (Scott):** the lake: "Yes something comes out." Skipping it: "Yes, but only after first viewing." Next: "let's get to
+the plant life and the rocks (those rocks really need to stick to the ground, some of them have some harsh straight edges already)."
