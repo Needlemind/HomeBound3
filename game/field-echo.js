@@ -27,7 +27,7 @@ function fieldEcho(K, C){
     S.pull = pull(mid); S.pullAt = pull;
     // the ridge: off after the ship's gone under, past him (or beneath him), then never far ahead: it waits, heaving, till he comes
     if(!R.on && !R.gone && S.take >= 1 && ++R.wait > 40 && mid > leg.from - (leg.chase ? 150 : C.next ? 230 : 9999)){ R.on = true; SND.sfx('drop'); }
-    if(R.on){ const lead = R.x - mid, want = leg.chase ? (lead < 52 ? 2.9 : lead < 135 ? 2.02 : lead < 185 ? 1.5 : lead < 260 ? 0.8 : 0) : (lead < 66 ? 2.8 : lead < 104 ? 1.2 : 0) + 1.6 * pull(R.x);
+    if(R.on){ const lead = R.x - mid, want = leg.chase ? (lead < 52 ? 2.9 : lead < 135 ? 2.02 : lead < 185 ? 1.5 : lead < 260 ? 0.8 : 0) : (lead < 66 ? 2.8 : lead < 104 ? 1.2 : 0) + (lead < 120 ? 1.6 * pull(R.x) : 0);
       R.v += (want - R.v) * 0.08; R.x += R.v;
       if(R.v > 0.4 && frame % 4 === 0) burst(R.x + 6 + Math.random() * 8, C.ground(R.x) - 4, COL.wood[2], 1);
       R.up += ((R.v > 0.5 ? 1 : 0.5) * Math.min(1, (leg.end - R.x) / 70) - R.up) * 0.05;                       // (up as it moves; down as it waits, and at the last)
@@ -43,6 +43,7 @@ function fieldEcho(K, C){
   // the rings, behind everything: his orange, as in the teaser; the answer pale and warm (Visual Dictionary: White)
   function drawBack(){ if(E.hail > 0) rings(E.hx, E.hy, E.hail, 1.6, 200, '255,150,60', 0.9); if(E.t >= 0) rings(E.x, E.y, E.t, EC.speed, EC.reach, '255,244,220', 0.75); }
   function draw(){
+    if(K.ridgeDraw) return K.ridgeDraw(R, leg, C.ground);              // (a level's own: field-ridge.js)
     for(const [a, b] of [...R.done, ...(R.on || R.gone ? [[leg.from, R.x]] : [])]) for(let x = Math.max(a + 24, Math.floor(camX)); x < Math.min(b, camX + VW); x++){ const g = C.ground(x);   // the turned soil it leaves
       ctx.fillStyle = COL.wood[hash2(x, 3) < 0.5 ? 1 : 2]; ctx.fillRect(x, g - (hash2(x, 6) < 0.35 ? 1 : 0), 1, 2 + (hash2(x, 8) * 2 | 0)); }
     if(!R.on) return;

@@ -690,7 +690,23 @@ const MUSIC = (() => {
     return out;
   }
 
-  const api = {start, play, arp, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
+  // STRUMMING  MUSIC.strum(chords, shapes, hand, {vel, seed, beats}): a guitar part as a hand plays it. shapes: {name: [six strings' notes, lowest
+  // first; 0 not played]}; chords: a name for each bar. hand: patterns of strokes, a bar each, gone round in turn: [beat, 'd' down or 'u' up, lowest
+  // string, highest, how hard, beats between one string and the next], or [beat, 'h', string, semitones, only on this chord]: a finger hammered on or
+  // lifted off. Every string rings until it's struck again; time and touch are a little loose (seed: another player). Ready for a track, like theme().
+  function strum(chords, shapes, hand, o = {}){
+    const vel = o.vel ?? 0.6, seed = o.seed || 0, beats = o.beats || 7, hits = []; let q = seed * 97;
+    const R = (i, k) => { const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return h - Math.floor(h); };
+    chords.forEach((c, bar) => { const S = shapes[c], b = bar * beats;
+      for(const [e, way, lo, hi, k, gap] of hand[bar % hand.length]){ const jt = (R(++q, 7) - 0.5) * 0.06;
+        if(way === 'h'){ if(S[lo] && (!k || k === c)) hits.push([b + e + jt, S[lo] + hi, vel * 0.42, lo]); continue; }
+        const on = []; for(let s = lo; s <= hi; s++) if(S[s]) on.push(s); if(way === 'u') on.reverse();
+        on.forEach((s, i) => hits.push([Math.max(0, b + e + jt + i * gap * (0.85 + 0.3 * R(q * 7 + i, 8))), S[s], vel * k * (way === 'd' ? 1 - i * 0.035 : 0.85 + i * 0.04) * (0.86 + 0.28 * R(q * 11 + i, 9)), s])); } });
+    const end = chords.length * beats; hits.sort((a, b) => a[0] - b[0]);
+    return hits.map((h, i) => { const next = hits.slice(i + 1).find(n => n[3] === h[3]); return [h[0], h[1], Math.max(0.2, Math.min(9, (next ? next[0] : end) - h[0] - 0.02)), h[2]]; });
+  }
+
+  const api = {start, play, arp, strum, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
     loadSample, state: M, MODES, get context(){ return ac; }, get pieces(){ return PIECES; }, get instruments(){ return INST; }};
   return api;
 })();

@@ -137,7 +137,8 @@ mode})` gives the notes in any key, for any track; a stinger can quote one. The 
 full notation.
 
 **Arpeggios**: `MUSIC.arp(notes, {rate, pattern, octaves})` turns held chords into running notes, for any
-instrument. **Calm**: a section's `sting` (0..1) sets how loud stingers play in it, so a near-silent section keeps its
+instrument. **Strumming**: `MUSIC.strum(chords, shapes, hand,
+{vel, seed})` plays chord shapes as a hand does, strokes crossing the strings, each ringing till it's struck again. **Calm**: a section's `sting` (0..1) sets how loud stingers play in it, so a near-silent section keeps its
 stingers near-silent.
 
 **Time** is the audio clock's, not the frames': notes are queued 0.2s ahead, so a slow frame never makes the music

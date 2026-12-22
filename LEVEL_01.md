@@ -190,7 +190,9 @@ Proposed order, one yes at a time:
    first her and Barnes together (he runs back to the brink and reaches; Moon peeps round him; she's hauled under), then in on the cliff (the
    creeper comes over the brink, stops short of his boots, waits, and draws back down the way it came). Seen once, a jump skips it.
    Its length: "It's pefect." The creeper scratches as it climbs and slithers as it goes.
-   Still to do: the ridge (playable, no held camera: agreed; a still picture is with Scott), the chase.
+   *The ridge* (`game/field-ridge.js`), from a still picture, agreed by Scott with the legs lowered: her fin, red lamp and glass out of the
+   ground, a bow wave of torn turf before her and a furrow behind. Playable, no held camera. Still to do: the chase (she's drawn the same way there now).
+   *The music:* the morning sketch. Bells while the morning's whole; none once she's taken, till the long run (Scott: "Yes").
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.
 
 What's settled goes in the Visual Dictionary as the Field's style, for levels 2 and 3 to use.
