@@ -8,7 +8,7 @@
 //   runAt             (optional) the call waits, after the runaway bud, until he's this far on
 //   mouth {x, g}      the opening Moon goes through; hides [{x, g}]: where he can hide, a different one each time
 //   rocks [{x, g, small}], flowers [{x, g, turn, late}]
-//   (a bud's up, rise and x, a flower's odd and shut, S.meek and S.hint are set by the hide and seek: game/field-seek.js)
+//   (a bud's up, rise, look, blink and x, S.meek and S.hint are set by the hide and seek: game/field-seek.js)
 //   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
 // (S.pull, S.pullAt(x): the echo washing over Moon, and over a place; set by game/field-echo.js)
 // It gives back {S (its state), reset, tick, draw, drawFront, away, watching, duck}. LEVEL_01.md says what each is for.
@@ -127,7 +127,6 @@ function fieldKit(L, C){
       const g = C.gates[b.gate]; if(b.pressed && g.k < 1){ g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
     for(const f of C.flowers){                                                                              // they turn to him; with Moon gone, to Moon
       let want = Math.max(-1, Math.min(1, ((alone ? S.moon.x : l1Mid()) - f.x) / 30)) * (alone ? 4 : 2.5), k = 0.05;
-      if(f.odd) want = -want * 2.4;                                                                          // (the bud among them: game/field-seek.js)
       if(f.late){ if(l1Mid() > f.x + 30) f.seen = (f.seen || 0) + 1; want = f.seen > f.late ? 4 : -2.5; k = 0.09; }   // (the way out: they let him pass, then turn, one by one)
       if(S.pullAt){ const q = S.pullAt(f.x); if(q > 0){ want = want * (1 - q) + 6 * q; k = 0.2; } }           // the echo: all of them, towards it
       f.turn += (want - f.turn) * k; }
@@ -158,9 +157,11 @@ function fieldKit(L, C){
     for(let i = -1; i <= 1; i += 2){ plLine(x, y - 2, Math.round(x + i * w + quiver), Math.round(y - 2 - h), L[1]); plLine(x + i, y - 2, Math.round(x + i * (w + 1)), Math.round(y - 1 - h * 0.6), L[2]); }
     ctx.fillStyle = o > 0.5 ? COL.cold[2] : L[2]; ctx.fillRect(x - 2, Math.round(y - 5 + o), 5, 3);           // its heart: pale once it opens
     ctx.fillStyle = COL.cold[1]; ctx.fillRect(x, Math.round(y - 6 + o * 2), 1, 1);
-    if(rise > 3){ const look = Math.round((b.look || 0) * 1.4), ey = y - 5;                                    // up on its stalk it's all eye: pale, and the dark of it goes where it's looking
-      ctx.fillStyle = '#0c1a22'; ctx.fillRect(x - 4, ey - 2, 9, 5); ctx.fillRect(x - 3, ey - 3, 7, 7); ctx.fillStyle = COL.cold[2]; ctx.fillRect(x - 3, ey - 1, 7, 3); ctx.fillRect(x - 2, ey - 2, 5, 5);
-      ctx.fillStyle = COL.cold[1]; ctx.fillRect(x - 2, ey - 1, 3, 1); ctx.fillStyle = '#0c1a22'; if(b.blink) ctx.fillRect(x - 3, ey, 7, 1); else ctx.fillRect(x + look - 1, ey - 1, 2, 3); }
+    if(rise > 3){ const lk = Math.round((b.look || 0) * 1.4), e = y - 5, F = (c, X, Y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x + X, e + Y, w, h); };   // up on its stalk it looks at him: a flower, not an
+      F(L[0], -5, 0, 11, 1); F(L[0], -4, -1, 9, 3); F(L[0], -3, -3, 7, 7); F(L[1], -2, 3, 5, 2);                                                     // eyeball (Scott: "undeniably plant-based"): green
+      F(L[2], -4, -3, 3, 1); F(L[2], 2, -3, 3, 1); F(L[2], -5, -4, 2, 1); F(L[2], 4, -4, 2, 1); F(L[1], 0, -4, 1, 1);                                 // sepals for lids, their tips curling out,
+      if(b.blink){ F(L[2], -3, 0, 7, 1); F(L[1], -2, -2, 5, 2); } else { F('#dfe6c0', -3, -1, 7, 3); F('#f2f4dc', -2, -2, 5, 5); F('#c2cc98', -2, 2, 5, 1);   // pale petals, and a dark seed that turns
+        F(COL.wood[0], lk - 1, -1, 3, 3); F(COL.wood[2], lk, 0, 1, 1); } }
     ctx.restore();
   }
   function l1GateDraw(g){
@@ -170,7 +171,7 @@ function fieldKit(L, C){
       if((i + r) % 4 === 0){ ctx.fillStyle = '#5a4430'; ctx.fillRect(Math.round(nx) - 1, Math.round(ny), 1, 1); } lx = nx; ly = ny; } }
   }
   function l1FlowerDraw(f){
-    const g = f.g, h = Math.round((13 + hash2(f.x, 2) * 6 | 0) * (1 - (f.shut || 0))), top = g - h; if(h < 3) return;
+    const g = f.g, h = 13 + hash2(f.x, 2) * 6 | 0, top = g - h;
     ctx.fillStyle = PL_LEAF[0][1]; for(let y = 0; y < h; y++){ const k = 1 - y / h; ctx.fillRect(Math.round(f.x + f.turn * k * k), top + y, 1, 1); }
     const hx = Math.round(f.x + f.turn); ctx.fillStyle = PL_HEAD[0]; ctx.fillRect(hx - 2, top - 2, 5, 3); ctx.fillStyle = '#f4e8b0'; ctx.fillRect(hx - 1, top - 3, 3, 1);
     ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(hx + Math.sign(Math.round(f.turn)), top - 1, 1, 1);

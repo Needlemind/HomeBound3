@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-21 (doc rev 833).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-22 (doc rev 834).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -392,7 +392,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided in the bible.** Rocks twist to keep Barnes and Moon in sight. Plants turn as they pass.
 
-**Decided.** Slow and small at first, easy to miss on a first play.
+**Decided.** Slow and small at first, easy to miss on a first play. The world may look straight at Barnes and Moon, but it stays undeniably plant-based: petals for the white of an eye, a dark seed that turns for a pupil, sepals that close for lids. Never an animal’s eye.
 
 *See also:* Planet, Reaching.
 

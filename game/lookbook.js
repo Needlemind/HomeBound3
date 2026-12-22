@@ -7,11 +7,11 @@
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
 const LB_SK = 80;                                                  // hide and seek with the buds (game/study-seek.js)
-const LB_EC = 1580;                                                  // a reason to go on: the echo, the ridge, crumbs (game/study-echo.js)
-const LB_L1 = 2980, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
-const LB_GR = 4600, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
-const LB_LG = 5360, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
-const LB_IF = 6600, LB_GT = 7220, LB_KT = 7640, LB_PL = 7960, LB_PN = 13580, LB_AS = 13980, LB_FR = 15600, LB_GM = 16020, LB_CW = 16790, LB_GB = 17500, LB_SL = 17940;
+const LB_EC = 1180;                                                  // a reason to go on: the echo, the ridge, crumbs (game/study-echo.js)
+const LB_L1 = 2580, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
+const LB_GR = 4200, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
+const LB_LG = 4960, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
+const LB_IF = 6200, LB_GT = 6820, LB_KT = 7240, LB_PL = 7560, LB_PN = 13180, LB_AS = 13580, LB_FR = 15200, LB_GM = 15620, LB_CW = 16390, LB_GB = 17100, LB_SL = 17540;
                                                                          // the Ice Forest (game/lookbook-ice.js), the Stone giants and the Kite
                                                                          // (game/lookbook-sights.js), Planet Life (game/lookbook-life.js), Panic (game/lookbook-panic.js),
                                                                          // the Area Strip (game/lookbook-areas.js),

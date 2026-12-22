@@ -4,25 +4,32 @@
 A draft for Scott (2026-12-21). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give, and so
 is the story he writes into the bible.
 
-**What the level is for:** the player falls in love with the field and with Moon, loses the way home, and doesn't notice
-how closely everything is watching. Nothing in this level hurts Barnes, and nothing should make the player think it could.
+**What the level is for (Decided):** "three things: What happens to Moon, what happens to Barnes, what happens to the Player."
+- **Moon** wanders, hides, and is found. He learnt it from the buds.
+- **Barnes** loses his ship, then for a minute his son. He gets one of them back.
+- **The player** finds out that this world looks back: hides, and is hidden from.
 
-**Size:** about 6,400 px wide and 800 tall (20 screens), three to four minutes on a first play.
+Nothing in this level hurts Barnes, and nothing should make the player think it could.
 
-| Part | Where | What happens | What the player learns |
-|---|---|---|---|
-| 1. Landing | 0–900 | The Kestrel in a sunny dell, Moon on the pack. **The way up is a few jumps close beside the ship,** and over the top of it, so the two are on screen together. | Walk, jump, climb. Each control is named as it's needed |
-| 2. **The Kestrel is taken** | wherever he is | **It starts the moment he's just too far away to get back.** The music thins. Vines come up round it, wrap it and pull it under, and the turf closes. | They're not leaving. The player can run back down: they'll always be too late, and find only turned soil |
-| 3. **The grass** | 900–1,900 | A wide meadow. It parts as he wades in. Halfway, a patch leans with no wind, holds, and stands up again. **Nothing comes of it.** | Grass is safe (it isn't) |
-| 4. **Moon's buttons** | 1,900–2,900 | Three buds, each opening the way: a low one, one up on a ledge, then one that has to be reached by thinking. Moon is thrilled every time. | Barnes gets Moon there; Moon opens it |
-| 5. **The first runaway** | 2,900–4,300 | **A bud opens a hollow and Moon is delighted. Two far notes of Immortal's theme; he goes still;** then he's off the pack and through it. Barnes looks for him in a small bowl of rocks and flowers. The flute gets louder as he gets nearer. He finds him behind a rock, quite happy, staring off to the right. | Moon wanders. Listen for him. He always comes back (he won't) |
-| 6. The long run | 4,300–5,600 | The reward: a long, open downhill run with Moon back on the pack and the music at its fullest. Rocks turn as they pass. | Joy |
-| 7. The way out | 5,600–6,400 | The path climbs out of the field. Behind them, one by one, the flowers turn to watch them go. | Something is off |
+**Size:** about 6,400 px wide and 800 tall (20 screens). A player who knows the way takes two and a half minutes.
+
+| Part | Where | What happens |
+|---|---|---|
+| 1. Landing | 0-900 | Moon pings, and something far off answers; the flowers lean to it. The way up is a few jumps close beside the ship |
+| 2. **The Kestrel is taken** | wherever he is | **The moment he's just too far away to get back** |
+| 3. The ridge | 900-2,070 | He crawls out from under a rock, and the ship heaves up ahead of him and walks off through the meadow. **The grass leans once, and nothing comes of it.** Then the ship goes under |
+| 4. **Hide and seek** | 2,140-2,770 | **A bud that peeks over the grass: crawl. A bud that won't be caught: hide, and let it find you** |
+| 5. **The first runaway** | 2,850-4,170 | Moon hears two far notes and goes. Barnes passes a crumb with nobody to fetch it. The last bud stretches up to look for Moon, and shuts. **Moon's found behind a rock, staring off to the right.** With him back, the bud bows to be pressed |
+| 6. The chase | 4,250-5,590 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. A good run ends almost at its tail. Hitting a heap costs speed, nothing else |
+| 7. The way out | 5,600-6,400 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
+
+**Six crumbs,** his whole tune: over the ship, high over the meadow, over the second bud, in the little tunnel, by the rock where he
+hid, and in the air on the chase. None is needed.
 
 ## Details worth protecting
 
-- **He takes the bud's help for granted until Moon is gone.** During the runaway he passes a bud, and it doesn't open for
-  him. It's the first, gentlest taste of the empty pack in level 11.
+- **The bud wants Moon, not Barnes.** While Moon's gone it looks for him, and shuts. It's the first, gentlest taste of the empty
+  pack in level 11.
 - **Moon always looks the same way.** He's staring right, towards the sea and Immortal's call. He'll be facing the same
   way at the end of the second runaway, and the third. Nobody says so.
 - **No panic.** The first runaway keeps the music playing and the visor clear. That look is saved for the third.
@@ -72,44 +79,30 @@ is rebuilt once Scott has played them.
 It's just find a button push a button, move on... We should probably be playing hide and seek with the bud buttons. Not too
 challenging, but let's get the player to understand things have evolved from HB2. New World, New Rules."
 
-## Hide and seek with the buds (Claude's proposal, in the Playground: `game/study-seek.js`, `game/field-seek.js`)
+## Hide and seek with the buds (`game/field-seek.js`; the Playground's is `game/study-seek.js`)
 
-One rule, never written on screen: **the button can see you, and it doesn't want to be found.** Three games of it, all played with
-crouch, and a wrong try costs nothing but a giggle.
-1. **It peeks (learn).** An eye on a stalk above the tall grass. Walk up and it ducks, and pops up elsewhere. Crawl through the
-   grass and it never knows he's there.
-2. **It pretends (stretch).** Every flower turns to look at Barnes; one looks away. Guess wrong and they all duck and change places.
-3. **It won't be caught (your turn to hide).** Out in the open it keeps its distance, but follows when he goes. Crouch behind the
-   rock and wait: it gets curious, and comes to find him.
+One rule, never written on screen: **the button can see you, and it doesn't want to be found.** All of it is played with crouch, and
+a wrong try costs nothing. Scott, after playing three: "Buds 1 & 3 were the best, bud 2 was my least favourite (really it's like a
+weaker version of bud 3)." So bud 2 (a flower that looked away) is gone, and the level uses the other two.
 
-Then **Moon runs off and hides (lose)**: he's learnt the game from the buds, and the player already knows how to play. And the long
-run after the ship **(test)**. Moon helps throughout: near a bud he makes himself small, and leans to where it is.
-The crawl in the grass also sets up level 2, where the grass he has learnt to hide in turns on him.
+**The buds' faces stay:** "let's have the world look at Barnes and Moon, but remain undeniably plant-based." So: petals for the
+white, a dark seed that turns, and sepals that close over it.
 
-## The rough version, against the plan
+The crawl in the grass sets up level 2, where the grass he has learnt to hide in turns on him.
 
-| Part | Seconds in, for someone who knows the way and doesn't stop |
-|---|---|
-| The Kestrel is taken | 8 |
-| In the tall grass | 29 |
-| First bud | 45 |
-| Third bud | 57 |
-| Moon runs | 67 |
-| Moon found | 89 |
-| The long run | 98 to 110 |
-| The end | 120 |
+## What building it showed
 
-What building it changed or showed, all for Scott to judge:
+All for Scott to judge:
 - **The game works out his run back all the time.** The vines need just over two seconds to get hold of the ship; the taking
   starts when he'd need a little longer than that. Turning back at once, he's about a quarter of a second too late. Nothing
   speeds up to beat him. It works to the left of the ship as well.
 - Until it's gone, the view holds both of them.
 - Each control shows when it's needed, and stays until he's done it: walk, jump, then crawl. (The first version's one line went
   after four seconds, and Scott wasn't sure he'd seen it.)
-- Two low crawls teach Down before the first bud needs it.
+- One low crawl teaches Down before the first bud needs it.
 - The hint arrow comes only after eight seconds standing still, and never while Moon is missing.
-- The call waits until Barnes is back up from the third bud's tunnel, so the player sees Moon go.
-- On the long run Barnes speeds up as he goes down, to about a third faster than his usual run.
+- The call waits until Barnes is through the second door, so the player sees Moon go.
+- On the chase Barnes speeds up as he goes down, to about a third faster than his usual run.
 - Moon always hides behind the same rock, on the middle ledge.
 - The level's art and music are stand-ins (the music is the Playground's piece).
 

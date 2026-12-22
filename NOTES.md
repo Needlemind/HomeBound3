@@ -409,3 +409,7 @@ catches him, and only then is the ship given back.
 On level 1's puzzles, Scott: "there's no complexity to the puzzles. It's just find a button push a button, move on. I don't want
 that to be the case here. We should probably be playing hide and seek with the bud buttons. Not too challenging, but let's get the
 player to understand things have evolved from HB2. New World, New Rules."
+
+For every level from now on, Scott: "The whole level should be about three things: What happens to Moon, what happens to Barnes,
+what happens to the Player. Keep those in mind for every subsequent level." And on the planet's eyes: "let's have the world look at
+Barnes and Moon, but remain undeniably plant-based."

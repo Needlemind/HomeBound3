@@ -47,30 +47,31 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 Moon pings, and something answers. The stolen ship goes the way the echo comes from, as a ridge under the ground. So the first
 problem leads him to the second, and the second to the third.
 
-**Every level must answer four questions.** What does Barnes want? What is the player getting good at? What tests it? How do
-they see it, with no words? (The answers below are Claude's proposals.)
+**Every level is about three things (Decided).** "The whole level should be about three things: What happens to Moon, what happens
+to Barnes, what happens to the Player. Keep those in mind for every subsequent level." The last column is how it's seen, with no
+words. (The answers are Claude's proposals, for Scott to change; **bold** is Decided. Only level 1's have been built.)
 
-| # | Barnes wants | The player gets good at | The test | How it's shown |
+| # | Moon | Barnes | The player | How it's shown |
 |---|---|---|---|---|
-| 1 | To know what's calling; then his ship back | Watching Moon: he notices things first | A long run to keep up with the ridge | The field leans to the echo; the ridge sets off |
-| 2 | To catch the ridge | Reading the ground before stepping on it | A meadow where only some of the grass means it | Grass leaning with no wind |
-| 3 | To catch the ridge, faster | Turning Moon's mischief to use | Crossing before the jaws close, in the new boots | Jaws that follow Moon, not Barnes |
-| 4 | To follow it into the water | Moving with a current, not against it | A crossing where the short way is the slow way | The ridge becomes a wake on the lake |
-| 5 | To get across after it | Having Moon prod on purpose | Making one plant deal with another | Bubbles, rising where the ship passes |
-| 6 | To reach the far shore before it's gone | Two skills at once: boots and prodding | Jaws that no longer wait for Moon | The wake runs ashore and into the mountain |
-| 7 | To follow it up | Timing: moving between blows | A climb that shakes to a rhythm | Cracks running up the rock ahead of him |
-| 8 | To keep his footing, and Moon | Choosing a route when the path won't last | A path that breaks behind him | Rock falling; a gold tendril he doesn't see |
-| 9 | Rest. Then Moon, quickly | Listening | Finding Moon in the dark | The flute; the ship grinding, deep in the rock |
-| 10 | The ship, in sight at last. **Then only Moon** | Everything so far, at speed | A chase he can't win | **The ridge goes one way and Moon the other** |
-| 11 | His son | Managing without him | Buds that won't open: another way round each | The empty pack; crumbs Moon has dropped |
-| 12 | (Moon) To answer the call | Being small | Getting through where Barnes never could | The echo, close and beautiful |
-| 13 | To close the gap | Making a way, not finding one | Walls of glass closing, and the sword | Moon's crumbs, frozen in the glass |
-| 14 | (Moon) To see who's calling | Being able: climbing, glowing | A climb in the dark by his own light | The echo has a body: Immortal |
-| 15 | To be in time | Sword and boots together | A run with no safe place to stop | Crumbs closer and closer together |
-| 16 | To know who his son is now | Trusting Moon to go first | A path only Moon can open, in his own time | Moon doesn't fit the pack |
-| 17 | For this to last | Playing as two | Wings and Moon together, over the worst of the planet | The two of them, in step |
-| 18 | To hold on to him | Doing without, one power at a time | A chase where the wings give out | The echo pulls Moon like a tide |
-| 19 | To let him go | Letting out the line | The planet pulls; pulling back fails | The tether |
+| 1 | He wanders, hides, and is found; he learnt it from the buds | He loses the ship, then for a minute his son. He gets one back | Learns the new rule: this world looks back. Hides, and is hidden from | The buds' faces; a crumb nobody fetches; the ship, dragged off just ahead |
+| 2 | He notices the grass before his father does | He's hurt for the first time, by something he trusted | Unlearns level 1: the grass they hid in strikes. Now it has to be read | The same grass, leaning with no wind |
+| 3 | His mischief turns out to be useful, and he's delighted | He's given the boots, and doesn't ask who by | Speed; and using Moon's mischief to get past the jaws | Jaws that follow Moon, not Barnes; golden light at his feet |
+| 4 | Something in the water plays with him | Out of his depth: the water decides where he goes | Moves with a current, not against it | The ship's wake on the lake; weed brushing past |
+| 5 | He prods things because he's asked to, and starts to get it wrong on purpose | He leans on Moon's help, and stops noticing it's help | Sets one plant against another | Bubbles, rising where the ship passes |
+| 6 | He gets bored of being carried | He says no for the first time: he turns away from what Moon leans at | Two skills at once: boots and prodding | Moon leaning one way, Barnes going the other |
+| 7 | He sees giants fight, and wants to stay and watch | He hurries him on | Timing: moving between blows | Cracks running up the rock; the giants, far off |
+| 8 | He nearly falls, and laughs | He's frightened, and holds on tighter | Chooses a route while the path breaks behind him | Moon squeezed close; a gold tendril Barnes doesn't see |
+| 9 | **He runs off again, further, in the dark** | He's cross when he finds him, not glad | Listens: finds Moon by ear alone | The flute; no flowers to help this time |
+| 10 | **He goes, and doesn't come back** | **The ship in sight at last, and he chooses Moon** | Everything so far at speed, in a chase that can't be won | **The ridge goes one way and Moon the other** |
+| 11 | (Away. We see only what he's dropped) | He finds out how much Moon was doing | Manages without him: another way round every bud | The empty pack; buds that look for Moon and shut |
+| 12 | He finds he can do it alone, and likes it | (Away. Moon keeps looking back, then doesn't) | Plays small: gets through where Barnes never could | The echo, close and beautiful |
+| 13 | (Away. His crumbs, frozen in the glass) | He stops looking for a way, and makes one | The sword: walls of glass closing | Glass cut open, and the light through it |
+| 14 | He grows up: climbs, glows, and sees who's calling | (Away) | Plays able: a climb in the dark by Moon's own light | The echo has a body: Immortal |
+| 15 | (Away. His crumbs get closer together) | He runs towards him, not after him | Sword and boots together, with nowhere safe to stop | Crumbs, closer and closer |
+| 16 | **He's back, and he isn't a baby** | He has to meet his son again | Trusts Moon to go first, in his own time | Moon doesn't fit the pack |
+| 17 | He carries his father as often as he's carried | He's happy, and it frightens him | Plays as two: wings and Moon together | The two of them, in step |
+| 18 | Her call pulls him, and he tells no one | He holds on, as everything he was lent runs out | Loses a power at a time, and copes | The echo pulling Moon like a tide |
+| 19 | **He carries his father, frees Immortal, and chooses to come home** | **He lets go. Then he catches him. Then he's given back the ship** | Lets out the line, against every instinct the game has taught | The tether |
 
 ## Moon's crumbs
 

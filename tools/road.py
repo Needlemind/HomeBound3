@@ -11,7 +11,7 @@ for line in open(os.path.join(root, 'LEVELS.md')):
     if part.startswith('The families') and len(c) == 6 and plain(c[1]).isdigit():
         families.append(dict(name=plain(c[0]), met=int(plain(c[1])), strike=int(plain(c[2])), hunt=int(plain(c[4])), how=c[5]))
     elif part.startswith('The through-line') and len(c) == 5 and c[0].isdigit():
-        points[int(c[0])] = dict(want=c[1], learn=c[2], test=c[3], seen=c[4])
+        points[int(c[0])] = dict(moon=c[1], barnes=c[2], player=c[3], seen=c[4])
     elif not part and len(c) == 5:
         if c[0].isdigit(): levels.append(dict(n=int(c[0]), name=re.sub(r' \(one level\)', '', plain(c[1])), planet=c[2], what=c[3], play=c[4], act=act))
         elif c[0] == '' and '**' in c[1]: act = plain(c[1])

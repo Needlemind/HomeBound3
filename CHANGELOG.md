@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | "The whole level should be about three things: What happens to Moon, what happens to Barnes, what happens to the Player. Keep those in mind for every subsequent level." The through-line in LEVELS.md and the road page now answer those for all 19 (answers proposed) | Scott; answers Claude's |
+| 2026-12-22 | Buds 1 and 3 kept, bud 2 out ("like a weaker version of bud 3"). "Yes, let's have the world look at Barnes and Moon, but remain undeniably plant-based": the bud's eye is now petals, a seed and sepals. In the Visual Dictionary (Watching) | Scott; built by Claude |
+| 2026-12-22 | Level 1 rebuilt: the echo, the ridge, hide and seek, a bud that looks for Moon, six crumbs, and a chase | Scott's yes; built by Claude |
 | 2026-12-22 | The Kestrel is HB2's own ship ("the wrong ship graphic (you may need to inspect the hb2 repo to get the right art for it)"): game/kestrel.js, its art unchanged; nothing else is taken from HB2. "I really like the horrible creeper-spider leg look": the legs now stride along on the whole ship, and climb over it when it's taken, in level 1 too | Scott; built by Claude |
 | 2026-12-22 | Moon fetching the crumbs: "Yes, I like". Level 1's learn, stretch, lose, test: happy "with the principle, but not the level design itself... no complexity to the puzzles" | Scott |
 | 2026-12-22 | Hide and seek with the buds, three games of one rule, in the Playground (game/field-seek.js, game/study-seek.js; test: tests/seek.js). For Scott to play before level 1 is rebuilt | Scott's idea; games proposed by Claude |
