@@ -482,3 +482,5 @@ I will make is that I liked the newer eyeball plant visual."
 **Phones (Scott):** "There's no audio on my phone. Something I've done?" Two faults found in the game and fixed: the silent switch, and sound not restarting after an interruption. Not yet confirmed on Scott's phone.
 
 **The drums and the cues, played on his phone (Scott):** "The musical queues don't seem to work properly but at least I got sound and music on the phone. I didn't get the drum solo during the chase." The solo had been set to start as she left, 4 to 6 seconds late; it now starts as she breaks away.
+
+**When the drums start (Scott):** "Drums were a bit later than I'd expect. I thought they kick in as soon as the creepers kick up dirt in that area of the level."

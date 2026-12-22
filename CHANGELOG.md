@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The drum solo is the whole chase: it starts as the creepers kick up dirt. The big bell tune no longer plays on the long run | Scott; built by Claude |
 | 2026-12-22 | The drum solo starts in the chase, as she breaks away, not after it. Music for something that happens comes on the next beat, not the next bar; recordings load before they're needed | Scott; built by Claude |
 | 2026-12-22 | Level 1's small life: grass that parts, seeds, dust, footsteps. After the chase, drums alone, and a beat for Barnes and Moon | Scott; built by Claude |
 | 2026-12-22 | Sound on phones: an iPhone's silent switch no longer mutes it, and it comes back after a call or the lock screen | Scott found it; fixed by Claude |

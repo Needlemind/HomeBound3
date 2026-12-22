@@ -196,13 +196,14 @@ Proposed order, one yes at a time:
    *The chase:* she outruns him (Scott, on a near miss with his hand on her fin: "No not yet"). He keeps up down the hill; then the echo
    calls, and she's hauled off through the bottom, up the far side and over, faster than he can go, her furrow left for him to follow.
    The view keeps to the ground and to her, not his jumps. The heaps are slabs of turf tipped together.
-   *The drums:* the moment the echo calls and she breaks away, the music gives way to the drums alone ("Let the drums take over solo"), till
+   *The drums:* the moment she comes up again and the creepers kick up dirt, the music gives way to the drums alone ("Let the drums take over solo"), till
    he's over the far hill. *After it:* He slows for a moment;
    if he's let stand he holds a hand out after her. Moon drifts a little way after her, calls once, and comes back. No held camera.
 5. **Small life** (`game/field-life.js`), built, for Scott to see. The level's own grass, the same blades, now parts round him, trails after him
    and bends in gusts, towards the echo and away from the ship. Seeds on the wind, more shaken loose as he runs or lands. Dust when he lands,
    torn grass when he runs. Boots on grass: steps, jumps and landings have a sound, at once, not on the beat.
-   *The music:* the morning sketch. Bells while the morning's whole; none once she's taken, till the long run (Scott: "Yes").
+   *The music:* the morning sketch. Bells while the morning's whole; none once she's taken. They were to come back on the long run (Scott: "Yes"), but the drums have that now;
+   the big bell tune (`view`) is written and unplayed, waiting for a place.
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.
 
 What's settled goes in the Visual Dictionary as the Field's style, for levels 2 and 3 to use.
