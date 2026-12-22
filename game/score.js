@@ -53,6 +53,13 @@ MUSIC.stinger('ripple', {inst: 'harp', notes: [[0, 1, 0.5, 0.6], [0.5, 3, 0.5, 0
 MUSIC.stinger('moon', {inst: 'flute', motif: 'moon', octave: 1, duck: 0.25});
 MUSIC.stinger('tell', {inst: 'cello', notes: [[0, 1, 1, 0.5]], octave: -1});   // (Planet life: one low note under every tell, the same across the planet)
 
+// level 1 (LEVEL_01.md): Moon pleased with himself; Moon somewhere near, his theme's first three notes; and Immortal, far off,
+// two notes of her theme and no more. Her voice is from her own set (a Mellotron choir), never his flute
+MUSIC.stinger('moonYes', {inst: 'flute', notes: [[0, 5, 1, 0.8], [1, 8, 1, 0.8], [2, 10, 2.5, 0.9]], octave: 1});
+MUSIC.stinger('moonNear', {inst: 'flute', notes: [[0, 3, 1.5], [1.5, 5, 1.5], [3, 10, 4]], octave: 1});
+MUSIC.instrument('callFar', {synth: 'choir', vowel: 'oo', attack: 0.5, release: 1.8, gain: 0.8, pan: 0.75, reverb: 0.9, fx: {tape: {rate: 0.4, depth: 0.0016}, echo: {time: 0.6, feedback: 0.4, mix: 0.35}}});
+MUSIC.stinger('call', {inst: 'callFar', notes: [[0, 5, 5, 0.8], [5, 6, 9, 0.7]]});
+
 // ── writing helpers ──
 const SC = {
   // chords as five tones, low to high, for the piano figure to run through
@@ -449,4 +456,5 @@ MUSIC.piece('title', {bpm: 63, beats: 4, key: 62, mode: 'major', sections: {
 const PG_RUN = typeof PG_O === 'undefined' ? 0 : PG_O;   // (the original run starts this far in: the Lookbook comes first)
 PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'water'], [PG_RUN + 1220, 'view']];
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
-const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell']};
+const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell'],
+  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call']};

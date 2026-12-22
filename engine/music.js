@@ -587,7 +587,7 @@ const MUSIC = (() => {
   // ── stingers: in the key of what's playing, on its beat ──
   function playSting(O, s, t){
     const Sg = STINGERS[s.name], {key, mode} = keyOf(), sp = M.piece ? spb() : 0.5;
-    const lvl = (M.piece && M.piece.sections[M.sec] && M.piece.sections[M.sec].sting) ?? 1;   // (a quiet section plays its stingers quietly)
+    const lvl = ((M.piece && M.piece.sections[M.sec] && M.piece.sections[M.sec].sting) ?? 1) * (s.gain ?? 1);   // (a quiet section plays its stingers quietly)
     const notes = Sg.motif ? MOTIFS[Sg.motif] : Sg.notes, base = key + 12 * (Sg.octave || 0);
     let last = t;
     for(const n of notes){ const at = t + n[0] * sp * (Sg.speed ? 1 / Sg.speed : 1), m = degree(n[1], base, mode), dur = n[2] * sp / (Sg.speed || 1);
@@ -618,13 +618,13 @@ const MUSIC = (() => {
     if(o.at === 'now'){ tails(now(), o.fade ?? 0.6); M.sec = name; M.beat = 0; M.beatT = now() + 0.05; enter(M.piece, name, M.beatT); return; }
     M.pending = {section: name, at: o.at || 'bar', fade: o.fade ?? 0.6};
   }
-  function sting(name, o = {}){                     // on the next beat (or bar) of what's playing
+  function sting(name, o = {}){                     // on the next beat (or bar) of what's playing; o.gain: louder or softer
     if(!STINGERS[name]) return;
     if(!M.piece || !out){ return; }
     const P = M.piece, S = secOf(P, M.sec), len = S.bars * beatsOf(P, S);
     let b = M.beat; if(o.at === 'bar') while(b % beatsOf(P, S)) b++;
     if(b >= len){ return; }                          // (past the section's end: rare; skipped rather than misplaced)
-    M.stings.push({name, beat: b, sec: M.sec, piece: P});
+    M.stings.push({name, beat: b, sec: M.sec, piece: P, gain: o.gain});
     const I = INST[STINGERS[name].inst]; if(I && I.sample) loadSample(I.sample);
   }
   function stop(fade = 1){ tails(now(), fade); M.playing = false; M.piece = null; M.pending = null; drift(0, fade); if(out) tapeReset(out, now() + fade); }

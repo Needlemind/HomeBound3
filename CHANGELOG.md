@@ -4,6 +4,11 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Moon presses a bud when Barnes crouches beside it. "A - crouch as the bud is quite low" | Scott, on Claude's proposal |
+| 2026-12-22 | The player keeps control while the Kestrel is taken. "Yes, but they're too far away to save it" | Scott, on Claude's proposal |
+| 2026-12-22 | The first runaway: Moon's own success, then the call. "A - but also B (let's inject a note or two of Immortal theme here)" | Scott |
+| 2026-12-22 | Puffers first strike in level 15, not 11. "Yes move to 15" | Scott, on Claude's proposal |
+| 2026-12-22 | Playground: the Kestrel taken, the buds, the first runaway (game/study-level1.js), first in the row. Stingers can be played louder or softer (engine/music.js) | Claude |
 | 2026-12-21 | The boots fail at the third runaway (level 10), so Barnes can't catch Moon, and return at River 3 (level 15). "Agree on all four" | Scott, on Claude's proposal |
 | 2026-12-21 | Fungi and moss first strike in level 11, not 15. "Agree on all four" | Scott, on Claude's proposal |
 | 2026-12-21 | The Kestrel is taken about a minute into level 1. "Agree on all four" | Scott, on Claude's proposal |

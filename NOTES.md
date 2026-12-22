@@ -383,3 +383,11 @@ Scott's answers: "1.A this is what I meant, sorry! 2. You read it correctly. 3. 
 Don't just suggest the change, make the change. It's a living breathing document and as we work through it, I expect
 dozens of changes to take place. All improvements, no regressions." (Said of the Visual Dictionary. The bible keeps its
 own Rule #1: agreed with Scott before each change.)
+
+## Interview: level 1 (2026-12-22)
+
+Scott's answers: "1. A - crouch as the bud is quite low. 2. Yes, but they're too far away to save it. 3. A - but also B
+(let's inject a note or two of Immortal theme here). 4. Yes move to 15."
+So: crouch beside a bud and Moon presses it; the player keeps control while the Kestrel is taken; the first runaway is his
+own success, then the call; Puffers first strike in level 15. (Before these, "Agree on all four": the boots fail at the
+third runaway and return at River 3; Fungi strike in 11; the Kestrel goes a minute in; Moon's buttons are living things.)

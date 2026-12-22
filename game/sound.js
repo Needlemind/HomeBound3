@@ -6,7 +6,7 @@
 const SND = {
   music: true,
   start(){ MUSIC.start(); if(SND.want && !MUSIC.state.piece) SND.setSong(SND.want); },   // (the first gesture unlocks audio)
-  sfx(name){ for(const s of SCORE_STINGS[name] || []) MUSIC.sting(s); },
+  sfx(name, o){ for(const s of SCORE_STINGS[name] || []) MUSIC.sting(s, o); },
   setSong(name){
     SND.want = name; if(!MUSIC.context) return;      // (before the first gesture: played once it comes)
     if(!MUSIC.pieces[name]) return MUSIC.stop(1.5);

@@ -42,6 +42,17 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     run(['ArrowRight'], 200); out.grab.gotPast = P.x > GM_X + 345;
     put(GM_PIT.x - 20, 270); run(['ArrowRight'], 40); out.fall = { caught: GM_STATE.rescue > 0 };
     run([], 140); out.fall.putBack = P.grnd && P.y + P.h <= 301 && P.x < GM_PIT.x;
+    // Level 1's three new things (game/study-level1.js): the Kestrel goes under whether he watches or runs back; a bud needs him
+    // crouched beside it, and Moon; the second bud's joy, the two far notes, the runaway; he's found, and the way on opens
+    { const Q = out.level1 = {}, heard = [], sfx0 = SND.sfx; SND.sfx = (n, o) => { heard.push(n); sfx0(n, o); }; l1Reset();
+      put(L1.top + 25, 158); let t = 0; for (; t < 900 && L1_S.take < 1; t++) run(['ArrowLeft'], 1); Q.tooLate = L1_S.take >= 1 && Math.abs(l1Mid() - L1.ship) > 40; Q.free = t > 0 && P.x < L1.top;
+      const [b1, b2, b3] = L1.buds;
+      put(b1.x - 14, 270); run([], 60); Q.standing = b1.pressed; run(['ArrowDown'], 50); Q.crouched = b1.pressed; run([], 60);
+      run(['ArrowRight'], 100); Q.through = P.x > L1.gates[0].x;
+      put(b2.x - 14, 270); run(['ArrowDown'], 60); run([], 400); Q.ranAway = L1_S.moon.mode; Q.call = heard.indexOf('call') > heard.lastIndexOf('moonYes');
+      put(b3.x - 14, 270); run(['ArrowDown'], 90); Q.alone = b3.pressed; run([], 5);
+      const h = L1_S.hide; put(h.x - 40, h.g - 30); for (let i = 0; i < 200 && !L1_S.found; i++) run(Math.abs(l1Mid() - h.x) > 20 ? ['ArrowRight'] : [], 1); run([], 120); Q.found = L1_S.found && L1_S.moon.mode === 'pack';
+      put(b3.x - 14, 270); run(['ArrowDown'], 60); run(['ArrowRight'], 160); Q.wayOn = P.x > L1.gates[2].x; SND.sfx = sfx0; }
     // The grass (game/study-grass.js): level 1's leans and does nothing; level 2's leans the same, then strikes; he always
     // gets through; stopping when it leans, or jumping the snap, avoids it
     { const [m1, m2] = GR.meadows, G = out.grass = {}; let h = 0, told = 0;
@@ -82,6 +93,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('view', r.view.taken && r.view.back, r.view);
   check('grab', r.grab.flashed && r.grab.shovedBack && r.grab.gotPast, r.grab);
   check('fall', r.fall.caught && r.fall.putBack, r.fall);
+  { const q = r.level1; check('level1', q.tooLate && q.free && !q.standing && q.crouched && q.through && q.ranAway === 'hid' && q.call && !q.alone && q.found && q.wayOn, q); }
   { const g = r.grass; check('grass', g.level1.told === 1 && g.level1.hits === 0 && g.level1.through && g.level2.told === 2 && g.level2.hits >= 1 && g.level2.through && g.stopped === 0 && g.jumped === 0, g); }
   check('lostGround', r.lost.shove > 40 && r.lost.backIn < 60 && r.lost.shove <= CAP_SHOVE + 1 && r.lost.onLedge && r.lost.noWindowHits >= 3 && r.lost.heldAtEarned && r.lost.windowHits === 1 && r.lost.caught && r.lost.backOnSlab, r.lost);
   check('panic', r.panic.panicked && r.panic.searched && r.panic.calmed, r.panic);
@@ -89,7 +101,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 
   // random play: nothing thrown, update or draw
   const rnd = await p.evaluate(() => {
-    localStorage.clear(); beginLevel(0);
+    localStorage.clear(); beginLevel(0); P.x = LB_GR + 5;   // (past level 1's gates, which random keys can't open)
     let s = 777; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; const held = {}; let err = '', maxX = 0;
     for (let t = 0; t < 3600 && !gameover; t++){
       if (t % 18 === 0){ for (const k of ['ArrowLeft', 'ArrowRight', 'Space', 'ArrowDown']) held[k] = false;
