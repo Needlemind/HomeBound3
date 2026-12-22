@@ -7,7 +7,7 @@ The third HOMEBOUND: Barnes, in his gold helmet, and Moon, his son, on a blue pl
 ## Playing it
 
 Open `index.html` in a browser. No build step, no installs. Arrows or A/D to move, Up/W/Space to jump, Down to
-crouch, Escape to pause, M for music on or off. On the title, 1 plays level 1 and T opens every level (test play, while the game is being made).
+crouch, Escape to pause, M for music on or off. On the title, Space or a click plays level 1 (Down, then Space, for the Playground), and T opens every level (test play, while the game is being made).
 
 ## Files
 

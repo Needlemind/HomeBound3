@@ -10,13 +10,22 @@ LEVELS.push(
    build(){ this.terrain = faBuild(); }},
 );
 
+const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, THE FIELD', 1], ['THE PLAYGROUND', 0]]};
 Object.assign(GAME, {
   id: 'homebound3',                        // save keys: homebound3-best, homebound3-progress
   titleSong: 'title',
   testPlay: true,                          // while the game is being made: T on the title opens every level
   vistaHint: 'STAND STILL A MOMENT TO TAKE IN THE VIEW',
   guide: () => LEVEL.guide && !gameover ? LEVEL.guide() : null,   // the hint arrow, if the level gives one
-  titleKey(e){ if(e.code !== 'Digit1') return false; testRun = true; beginLevel(1); return true; },   // (while the game's being made)
+  // the title's menu, while the game's being made: up and down choose, Space or Enter starts, or click one; 1 is still level 1. A click
+  // anywhere else only gives the game the keyboard (Scott: a click used to start the Playground, so 1 could never be pressed)
+  titleKey(e){ const go = n => { testRun = true; beginLevel(n); return true; };
+    if(e.code === 'Digit1') return go(1);
+    if(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowDown' || e.code === 'KeyS'){ TITLE.at = 1 - TITLE.at; return true; }
+    return e.code === 'Space' || e.code === 'Enter' ? go(TITLE.rows[TITLE.at][1]) : false; },
+  titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * 13 - 3) < 7);
+    if(i >= 0){ TITLE.at = i; return this.titleKey({code: 'Space'}); }
+    if(Math.abs(p.y - 163) < 7 && Math.abs(p.x - VW / 2) < 70){ if(p.x < VW / 2) openSelect(true); else openPass(); } return true; },   // (T and P, where they're written)
   tick(){ SND.cue(); },                    // the music follows him (game/sound.js)
   goal(){
     const ex = LEVEL.exit;
@@ -44,8 +53,9 @@ Object.assign(GAME, {
     pxs(title, tx + 1, 41, s, FRM.bronze.slice(0, 3).reverse().concat(FRM.bronze[0], FRM.bronze[0])); pxs(title, tx, 40, s, FRM.silver);
     pxc('THE PLAYGROUND', 66, FRM.bronze[2]);
     ctx.drawImage(HERO.idleR, (VW - HW) >> 1, 96);
-    if((t >> 5) & 1) pxc(TOUCH ? 'TAP TO START' : 'SPACE TO START', 140, FRM.text);
-    pxc('T  TEST PLAY     P  PASSWORD', 160, FRM.help); if(!TOUCH) pxc('1  LEVEL 1, THE ROUGH VERSION', 172, FRM.bronze[2]);
+    TITLE.rows.forEach(([name], i) => { const on = !TOUCH && i === TITLE.at, y = TITLE.y + i * 13; pxc(name, y, on || TOUCH ? FRM.text : FRM.help);
+      if(on && (t >> 4) % 4){ const x = (VW - textW(name)) >> 1; ctx.fillStyle = FRM.bronze[2]; for(let k = 0; k < 3; k++) ctx.fillRect(x - 9 + k, y + k, 1, 5 - k * 2); } });
+    pxc('T  TEST PLAY     P  PASSWORD', 160, FRM.help); if(!TOUCH) pxc('UP AND DOWN TO CHOOSE, SPACE TO START, OR CLICK', 176, FRM.bronze[2]);
   },
 });
 

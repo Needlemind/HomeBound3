@@ -20,7 +20,8 @@ const K={};
 })();
 document.addEventListener('keydown',e=>{
   SND.start();
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyW','KeyA','KeyS','KeyD'].includes(e.code)) e.preventDefault();
+  // every plain key is the game's (letters and digits too), so a page it's shown in doesn't take them for typing. Browser shortcuts are left alone
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.code==='Space'||/^(Arrow|Key|Digit)/.test(e.code))) e.preventDefault();
   { const M=MODES[mode]; if(M){ if(M.key) M.key(e); return; } }
   if(mode==='pass'){ passKey(e); return; }
   if(mode==='select'){ selKey(e); return; }
@@ -46,6 +47,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) releaseAl
 // unlock audio on every gesture type: iOS only accepts touchend/click, not pointerdown
 for(const ev of ['pointerdown','touchend','click']) document.addEventListener(ev,()=>SND.start(),{passive:true});
 // a game's full-screen mode can follow a finger (or the mouse) from down to up: down(e) and move(e), then tap(e) on the lift
+document.addEventListener('pointerdown',()=>window.focus());               // (shown inside another page, it hears keys only once it has the focus)
 document.addEventListener('pointerdown',e=>{ const M=MODES[mode]; if(M&&M.down) M.down(e); else if(mode==='select') selDown(e); });   // (the level select's list drags too)
 document.addEventListener('pointermove',e=>{ const M=MODES[mode]; if(M&&M.move) M.move(e); else if(mode==='select') selMove(e); });
 // a mouse wheel or a trackpad's two-finger scroll moves a list (the level select's, or a mode's own: wheel(rows));
@@ -60,7 +62,7 @@ document.addEventListener('pointerup',e=>{
   if(mode==='play'&&e.target===c){ const q=canvasXY(e); if(paused) pauseTap(q); else if(!gameover&&inBox(q,PAUSE_BTN,6)) openPause(); return; }
   if(mode==='title'){ const id=e.target&&e.target.id; if(id==='bM') return; SND.start();
     if(e.target===c&&GAME.titleTap&&GAME.titleTap(canvasXY(e))) return;              // the game's own title buttons first
-    if(e.target===c&&onTestBtn(e)) openSelect(true); else if(id==='bL'||id==='bR'||(e.target===c&&onPassBtn(e))) openPass(); else startGame(); }
+    if(e.target===c&&onTestBtn(e)) openSelect(true); else if(id==='bL'||id==='bR'||(e.target===c&&onPassBtn(e))) openPass(); else if(!(GAME.titleKey&&GAME.titleKey({code:'Space'}))) startGame(); }
 });
 c.addEventListener('click',()=>{ if(mode==='play'&&canReplay()) advance(); });
 // On a phone, Down is a tap, not a hold: one thumb can't hold Down and Left/Right at once. A tap crouches him

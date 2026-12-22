@@ -1,6 +1,6 @@
 # Level 1: Field 1
 
-**The rough version is playable** (2026-12-22): `game/level-01.js`. On the title, press 1, or T and pick level 1.
+**The rough version is playable** (2026-12-22): `game/level-01.js`. On the title, press Space, or click it.
 A draft for Scott (2026-12-21). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give, and so
 is the story he writes into the bible.
 
