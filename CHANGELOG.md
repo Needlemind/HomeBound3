@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The drum solo starts in the chase, as she breaks away, not after it. Music for something that happens comes on the next beat, not the next bar; recordings load before they're needed | Scott; built by Claude |
 | 2026-12-22 | Level 1's small life: grass that parts, seeds, dust, footsteps. After the chase, drums alone, and a beat for Barnes and Moon | Scott; built by Claude |
 | 2026-12-22 | Sound on phones: an iPhone's silent switch no longer mutes it, and it comes back after a call or the lock screen | Scott found it; fixed by Claude |
 | 2026-12-22 | The chase: she outruns him. The echo calls and she's hauled up the far hill and over; no near miss yet. Its view follows the ground and her; its heaps redrawn; the tangled creepers moved off the ridge's start | Scott; built by Claude |

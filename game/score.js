@@ -35,6 +35,7 @@ MUSIC.instrument('bass', {synth: 'bass', gain: 0.55, reverb: 0.08});
 MUSIC.instrument('pad', {synth: 'pad', gain: 0.35, reverb: 0.5});
 // the drums: recorded (marching snare, tenor drums, a giant drum, bass drum, cymbals, shaker), and a made kick and hats
 MUSIC.instrument('perc', {sample: 'perc', gain: 0.8, reverb: 0.35});
+MUSIC.instrument('percSolo', {sample: 'perc', gain: 1.02, reverb: 0.3});                              // (when they've the music to themselves)
 MUSIC.instrument('kit', {synth: 'beat', gain: 0.5, reverb: 0.06});
 const DR = {bass: 35, rim: 37, snare: 38, tenorLo: 41, tenorHi: 43, giant: 47, crash: 49, swell: 52, shaker: 54, kick: 36, hat: 42, hatOpen: 46};
 const DR_SWELL = 3.676;   // seconds the cymbal swell takes to reach its loudest (tools/drums.py)
@@ -548,13 +549,16 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 7, ...n.slice(1)]), 1.15)},
     {inst: 'dew', notes: [[2, 90, 2, 0.3], [23, 93, 2, 0.3]]},
   ]},
-  // she's gone over the hill, and the drums have it to themselves (Scott: "Let the drums take over solo"). Four bars of 2+2+3: the low drum and the
-  // toms calling across from ear to ear, a third bar that nearly stops, a fourth that rolls it round again
+  // she breaks away, and the drums have it to themselves (Scott: "Let the drums take over solo"). Four bars of 2+2+3, about as long as she takes to
+  // go and he to climb after her: the low drum, the toms calling from ear to ear, and a snare running under it all. A phone's speaker can't play
+  // the low drum, so the snare, the rim and the high tom carry the beat by themselves
   drums: {bars: 4, tracks: [
-    {inst: 'perc', pan: 0, notes: [...scDrum([[0, DR.giant, 0.95], [4, DR.bass, 0.8]], [0, 1, 3]), ...scDrum([[0, DR.giant, 1]], [2]), ...scDrum([[2.5, DR.bass, 0.5]], [1, 3])]},
-    {inst: 'perc', pan: -0.6, notes: [...scDrum([[1, DR.tenorLo, 0.6], [2, DR.tenorLo, 0.85], [3.5, DR.tenorLo, 0.5], [5, DR.tenorLo, 0.75], [5.5, DR.tenorLo, 0.45]], [0, 1]), ...scDrum([[4, DR.tenorLo, 0.4], [5, DR.tenorLo, 0.55], [6, DR.tenorLo, 0.7]], [2]), ...scDrum([[0.5, DR.tenorLo, 0.6], [1, DR.tenorLo, 0.7], [2, DR.tenorLo, 0.85], [4, DR.tenorLo, 0.85], [4.5, DR.tenorLo, 0.6], [5, DR.tenorLo, 0.9]], [3])]},
-    {inst: 'perc', pan: 0.6, notes: [...scDrum([[1.5, DR.tenorHi, 0.5], [3, DR.tenorHi, 0.7], [4.5, DR.tenorHi, 0.5], [6, DR.tenorHi, 0.8], [6.5, DR.tenorHi, 0.55]], [0, 1]), ...scDrum([[4.5, DR.tenorHi, 0.4], [5.5, DR.tenorHi, 0.55], [6.5, DR.tenorHi, 0.7]], [2]), ...scDrum([[1.5, DR.tenorHi, 0.6], [3, DR.tenorHi, 0.8], [3.5, DR.tenorHi, 0.6], [5.5, DR.tenorHi, 0.8], [6, DR.tenorHi, 0.85], [6.5, DR.tenorHi, 0.9]], [3])]},
-    {inst: 'perc', pan: 0.2, notes: [...scDrum([[2, DR.rim, 0.4], [6, DR.rim, 0.35]], [0, 1]), ...scDrum([[4, DR.snare, 0.4], [4.5, DR.snare, 0.45], [5, DR.snare, 0.5], [5.5, DR.snare, 0.6], [6, DR.snare, 0.7], [6.25, DR.snare, 0.5], [6.5, DR.snare, 0.8], [6.75, DR.snare, 0.6]], [3])]},
+    {inst: 'percSolo', pan: 0, notes: [...scDrum([[0, DR.crash, 0.75]], [0]), ...scDrum([[0, DR.giant, 1], [4, DR.bass, 0.9], [2, DR.bass, 0.6]], [0, 1, 2, 3])]},
+    {inst: 'percSolo', pan: -0.55, notes: [...scDrum([[1, DR.tenorLo, 0.8], [2, DR.tenorLo, 1], [3.5, DR.tenorLo, 0.7], [5, DR.tenorLo, 0.95], [5.5, DR.tenorLo, 0.7]], [0, 1, 2]), ...scDrum([[0.5, DR.tenorLo, 0.8], [1, DR.tenorLo, 0.9], [2, DR.tenorLo, 1], [4, DR.tenorLo, 1], [4.5, DR.tenorLo, 0.8], [5, DR.tenorLo, 1]], [3])]},
+    {inst: 'percSolo', pan: 0.55, notes: [...scDrum([[1.5, DR.tenorHi, 0.75], [3, DR.tenorHi, 0.95], [4.5, DR.tenorHi, 0.75], [6, DR.tenorHi, 1], [6.5, DR.tenorHi, 0.8]], [0, 1, 2]), ...scDrum([[1.5, DR.tenorHi, 0.85], [3, DR.tenorHi, 1], [3.5, DR.tenorHi, 0.8], [5.5, DR.tenorHi, 1], [6, DR.tenorHi, 1], [6.5, DR.tenorHi, 1]], [3])]},
+    {inst: 'percSolo', pan: 0.12, notes: [...scDrum([[0, DR.snare, 0.9], [0.5, DR.snare, 0.35], [1, DR.snare, 0.4], [1.5, DR.snare, 0.35], [2, DR.snare, 0.85], [2.5, DR.snare, 0.35], [3, DR.snare, 0.4], [4, DR.snare, 0.95], [4.5, DR.snare, 0.4], [5, DR.snare, 0.5], [6, DR.snare, 0.65], [6.5, DR.snare, 0.5]], [0, 1, 2]),
+      ...scDrum([[0, DR.snare, 0.9], [2, DR.snare, 0.8], [4, DR.snare, 0.6], [4.5, DR.snare, 0.65], [5, DR.snare, 0.7], [5.25, DR.snare, 0.55], [5.5, DR.snare, 0.8], [5.75, DR.snare, 0.6], [6, DR.snare, 0.9], [6.25, DR.snare, 0.7], [6.5, DR.snare, 1], [6.75, DR.snare, 0.8]], [3])]},
+    {inst: 'percSolo', pan: 0.3, notes: scDrum([[1, DR.rim, 0.6], [3, DR.rim, 0.6], [5.5, DR.rim, 0.6]], [0, 1, 2, 3])},
   ]},
   view: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},

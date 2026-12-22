@@ -480,3 +480,5 @@ I will make is that I liked the newer eyeball plant visual."
 **After the chase, and small life (Scott):** on the music falling away as she goes over the hill: "Yes. Let the drums take over solo." On a small beat from Barnes and Moon: "Yeah why not." On starting the small life: "Yes please."
 
 **Phones (Scott):** "There's no audio on my phone. Something I've done?" Two faults found in the game and fixed: the silent switch, and sound not restarting after an interruption. Not yet confirmed on Scott's phone.
+
+**The drums and the cues, played on his phone (Scott):** "The musical queues don't seem to work properly but at least I got sound and music on the phone. I didn't get the drum solo during the chase." The solo had been set to start as she left, 4 to 6 seconds late; it now starts as she breaks away.

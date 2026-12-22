@@ -44,8 +44,8 @@ function flAir(){ const L = faLight(), white = L.stars ? '#a4aac4' : '#ffffff';
   for(const s of FL.seeds){ const x = Math.round(s.x), y = Math.round(s.y); ctx.globalAlpha = Math.min(1, s.t / 30) * 0.9; ctx.fillStyle = white; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 1); ctx.globalAlpha *= 0.6; ctx.fillRect(x + (Math.sin(frame / 37 + s.s) > 0 ? 1 : 0), y + 1, 1, 2); }
   ctx.globalAlpha = 1; }
 
-// the music: once she's hauled up the far hill, only the drums, till he's over it too (game/score.js, 'drums')
-F1.musicNow = () => F1E.R.broke && F1E.R.x > 5000 && l1Mid() < 5448 ? 'drums' : null;
+// the music: the moment the echo calls and she breaks away, only the drums, till he's over the far hill (game/score.js, 'drums')
+F1.musicNow = () => F1E.R.broke && l1Mid() < 5448 ? 'drums' : null;
 F1.foot = 'grass';
 { const play = F1.play, tick = play.tick, start = play.start, world = play.drawWorld, front = play.drawWorldFront;
   play.start = function(){ start.call(this); FL.lean.fill(0); FL.seeds = []; FL.dust = []; FL.air = false; FL.fall = 0; F1_S.after = 0; };

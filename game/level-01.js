@@ -54,7 +54,7 @@ F1.colliders = [...F1.solids];
 F1.spawn = {x: 400, y: 616};
 F1.dust = '#8aa860';
 F1.pace = {run: RUN_MAX};
-F1.music = [[0, 'dawn', ['walk']], [590, 'walk'], [1980, 'water'], [2910, 'walk'], [3835, 'view'], [5070, 'dawn', ['walk']]];
+F1.music = [[0, 'dawn', ['walk']], [590, 'walk'], [1980, 'water'], [2910, 'walk'], [3835, 'view', null, true], [5070, 'dawn', ['walk']]];
 
 const F1_RUN = [3880, 4974];                                               // the long run: he goes faster the further down he gets
 const F1_C = {

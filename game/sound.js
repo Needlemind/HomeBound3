@@ -5,7 +5,7 @@
 // beat; the rest, and rain, are still silent (sound effects are the next piece of work).
 const SND = {
   music: true,
-  start(){ MUSIC.start(); if(SND.want && !MUSIC.state.piece) SND.setSong(SND.want); },   // (the first gesture unlocks audio)
+  start(){ MUSIC.start(); if(!SND.loading && MUSIC.context){ SND.loading = true; const l = LEVELS[Math.max(1, lv)] || LEVELS[1]; if(l && l.song) MUSIC.load(l.song); } if(SND.want && !MUSIC.state.piece) SND.setSong(SND.want); },   // (the first gesture unlocks audio)
   sfx(name, o, p, vol = 1){
     if(mode === 'play' && LEVEL.foot && SCORE_FEET[LEVEL.foot][name]) for(const [inst, vel] of SCORE_FEET[LEVEL.foot][name]) MUSIC.tap(inst, vel * vol * (0.8 + Math.random() * 0.4));   // (his boots: at once, not on the beat)
     for(const s of SCORE_STINGS[name] || []) MUSIC.sting(s, o); },
@@ -26,7 +26,8 @@ const SND = {
       let z = Z[0]; for(const c of Z) if(P.x >= c[0]) z = c;
       const now = LEVEL.musicNow && LEVEL.musicNow(), to = now && M.piece.sections[now] ? now : z[2] && z[2].includes(M.sec) ? M.sec : z[1], waiting = M.pending && M.pending.section;
       if(!M.piece.sections[to]) return SND.hideCue();       // (a piece without the zones' sections, a sketch: left alone)
-      if(waiting ? waiting !== to : M.sec !== to) MUSIC.section(to, {at: 'bar', fade: 1.5});
+      const quick = now || z[3];                               // (something's happened: on the next beat. A place he's walked into: on the next bar)
+      if(waiting ? waiting !== to : M.sec !== to) MUSIC.section(to, quick ? {at: 'beat', fade: 0.35} : {at: 'bar', fade: 1.5});
     }
     SND.hideCue();
   },

@@ -612,7 +612,12 @@ const MUSIC = (() => {
   }
 
   // ── the real-time clock ──
-  function tick(){ if(ac && M.playing) schedule(out, ac.currentTime + LOOKAHEAD); }
+  // A piece waits for its recordings before its first note (6 seconds at most: a phone on a slow line), or its opening would be missing
+  // instruments; and if the game's been held up (a phone busy loading, or asleep) it picks up from now, not in a rush to catch up
+  function tick(){ if(!ac || !M.playing || ac.state !== 'running') return; const t = ac.currentTime;
+    if(M.hold){ if(!M.ready && t < M.hold) return; M.hold = 0; M.beatT = t + 0.05; }
+    if(M.beatT < t - 0.25) M.beatT = t + 0.03;
+    schedule(out, t + LOOKAHEAD); }
   function start(){
     if(!ac){ try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}   // (an iPhone's silent switch mutes a web page's sound unless it says it's playing music)
       try { ac = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'interactive'}); } catch(e){ return; }
@@ -621,15 +626,21 @@ const MUSIC = (() => {
     if(!timer) timer = setInterval(tick, TICK);
   }
   const now = () => NOW != null ? NOW : (ac ? ac.currentTime : 0);   // (offline: the script's time)
+  const songSamples = P => [...new Set([...allTracks(P).map(tr => tr.inst), ...Object.values(STINGERS).map(s => s.inst)].map(n => INST[n] && INST[n].sample).filter(Boolean))];
+  // a song's recordings, and every stinger's, fetched before they're needed: one asked for only as it's played is silent the first time
+  function load(name){ const P = PIECES[name]; return P ? Promise.all(songSamples(P).map(loadSample)) : Promise.resolve(); }
+  function hold(P){ if(NOW != null) return; const need = [...new Set(allTracks(P).map(tr => INST[tr.inst] && INST[tr.inst].sample).filter(Boolean))];
+    if(need.every(s => SAMPLES[s] && SAMPLES[s].notes)) return; M.ready = false; M.hold = now() + 6; Promise.all(need.map(loadSample)).then(() => { M.ready = true; }); load(P.name); }
   function play(name, o = {}){
     const P = PIECES[name]; if(!P) return; warm(P);   // (now, while the level loads, not at the bar line it starts on)
-    if(!M.piece || o.at === 'now' || !M.playing){ if(M.piece) tails(now(), o.fade ?? 0.6); startPiece(P, o.section, now() + 0.05); M.playing = true; return; }
+    if(!M.piece || o.at === 'now' || !M.playing){ if(M.piece) tails(now(), o.fade ?? 0.6); startPiece(P, o.section, now() + 0.05); M.playing = true; hold(P); return; }
     if(M.piece === P && !o.section) return;          // (already playing it)
     M.pending = {piece: P, section: o.section, at: o.at || 'bar', fade: o.fade ?? 0.6};
   }
   function section(name, o = {}){
     if(!M.piece || !M.piece.sections[name]) return;
     if(name === M.sec && o.at !== 'now'){ if(M.pending && !M.pending.piece) M.pending = null; return; }   // (stay: a waiting change is called off)
+    if(M.hold){ M.sec = name; M.beat = 0; M.pending = null; enter(M.piece, name, now()); return; }     // (not begun yet: it begins there)
     if(o.at === 'now'){ tails(now(), o.fade ?? 0.6); M.sec = name; M.beat = 0; M.beatT = now() + 0.05; enter(M.piece, name, M.beatT); return; }
     M.pending = {section: name, at: o.at || 'bar', fade: o.fade ?? 0.6};
   }
@@ -709,7 +720,7 @@ const MUSIC = (() => {
     return hits.map((h, i) => { const next = hits.slice(i + 1).find(n => n[3] === h[3]); return [h[0], h[1], Math.max(0.2, Math.min(9, (next ? next[0] : end) - h[0] - 0.02)), h[2]]; });
   }
 
-  const api = {start, play, arp, strum, tap, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
+  const api = {start, play, arp, strum, tap, load, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
     loadSample, state: M, MODES, get context(){ return ac; }, get pieces(){ return PIECES; }, get instruments(){ return INST; }};
   return api;
 })();
