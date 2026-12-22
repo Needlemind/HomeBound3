@@ -428,3 +428,7 @@ Barnes is crawling underground."
 
 Then: "We've gone wrong and I need to course correct. The eye-plant is too tricksy now... Don't have it move... No sprout characters."
 A creeper shows how, once; then Barnes pokes it in the eye and Moon presses the button. The simplest version was the right one.
+
+On the creeper that shows how: "It's clear, to me." Then: more of them, "futzing with each other", so "it isn't such an obvious
+'tutorial'"; and "I want the ground to be sloping, no hard square edges (I don't mind the platforms, as a convention of the game
+format)". Is level 1 right in principle? "Almost."

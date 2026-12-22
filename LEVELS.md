@@ -77,6 +77,9 @@ words. (The answers are Claude's proposals, for Scott to change; **bold** is Dec
 obvious where it is (look high, Barnes, look low. Look back at where you've been, to find out where to go)". The door first; the bud
 never on the same screen.
 
+**The ground slopes (Scott, for level 1; proposed for every natural area).** "No hard square edges (I don't mind the platforms, as a
+convention of the game format)".
+
 ## Moon's crumbs
 
 **Decided: Moon goes off and fetches them himself:** "little crumbs of glittery something (we'll find a plot reason for them

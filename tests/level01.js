@@ -38,7 +38,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
       if (F1_S.take && !T1.at.kestrel){ mark('kestrel'); T1.takenAt = [Math.round(l1Mid()), Math.round(P.y + P.h)]; } };
     go(490); go(525, { jumps: [480] }); go(446, { jumps: [500] }); });
   await E(() => { go(350, { jumps: [428] }); run([], 25); T1.over = F1_S.take; }); await shot('02_over');
-  await E(() => { go(480, { jumps: [402] }); go(605, { jumps: [526] }); run([], 95); }); await shot('03_kestrel');
+  await E(() => { go(480, { jumps: [402] }); go(615, { jumps: [542] }); run([], 95); }); await shot('03_kestrel');
   await E(() => run([], 95)); await shot('04_sinking');
   await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.up = F1E.R.on; }); await shot('05_ridge');
   await E(() => { T1.off(); go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
@@ -56,7 +56,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { run(['ArrowDown'], 8); }); await shot('13_poke');
   await E(() => { run(['ArrowDown'], 3); T1.stays = 0; T1.took = 0; for (; T1.took < 200 && !F1_C.buds[1].pressed; T1.took++) run([], 1); for (let i = 0; i < 120; i++){ run([], 1); T1.stays = Math.max(T1.stays, Math.abs(camX + VW / 2 - l1Mid())); } T1.opens2 = F1_C.gates[1].k; }); await shot('14_pressed');
   // the tunnel: Moon's still with him for the crumb in it, and goes only after; then he can be seen going
-  await E(() => { mark('bud 2'); go(2600); go(2800, { jumps: [2604] }); run([], 40); T1.tunnel = F1_C.crumbs[3].got && F1_S.moon.mode !== 'hid' && F1_S.moon.mode !== 'go'; go(2870); });
+  await E(() => { mark('bud 2'); go(2600); go(2815, { jumps: [2646] }); run([], 40); T1.tunnel = F1_C.crumbs[3].got && F1_S.moon.mode !== 'hid' && F1_S.moon.mode !== 'go'; go(2870); });
   await E(() => { mark('runaway'); T1.sight = 0; for (let i = 0; i < 500 && F1_S.moon.mode !== 'hid'; i++){ run([], 1); const M = F1_S.moon; if (M.mode === 'go' && M.x < camX + VW) T1.sight++; if (T1.sight === 30) window.T1.half = 1; } T1.hid = F1_S.moon.mode; }); await shot('16_gone');
   // 3, look low: past it to the door, back along the root, down the hole; and it wants Moon
   await E(() => { go(3020, { jumps: [3012] }); go(3390); T1.shut3 = !go(3830, { max: 500, mayStop: true }); T1.passed = !F1_C.crumbs[4].got; run([], 20); T1.seen3 = sees(F1_C.buds[2]); }); await shot('17_door3');
@@ -82,7 +82,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('controls', r.says.length === 3, { says: r.says });
   check('chase', r.fast > 1.8 && r.lead.length > 200 && r.off2 < r.lead.length * 0.25, { speed: r.fast, aheadAtTheEnd: r.end, least: Math.min(...r.lead), most: Math.max(...r.lead), framesOffScreen: r.off2, of: r.lead.length });
   // the moment it starts, from several places, he turns and runs straight back: how long after the vines have hold of it does he get there?
-  const late = await E(() => [['along the ledge', 562, 468, 'ArrowRight'], ['a jump off it', 545, 440, 'ArrowRight'], ['the far side', 230, 616, 'ArrowLeft']].map(([from, x, y, k]) => {
+  const late = await E(() => [['along the ledge', 604, 460, 'ArrowRight'], ['a jump off it', 596, 430, 'ArrowRight'], ['the far side', 230, 616, 'ArrowLeft']].map(([from, x, y, k]) => {
     beginLevel(1); P.x = x; P.y = y; for (let i = 0; i < 300 && !F1_S.take; i++) run([k], 1);
     const at = Math.round(l1Mid()), back = k === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft'; let t = 0, held = 0;
     for (; t < 900 && Math.abs(l1Mid() - F1_C.ship) > 20; t++){ run([back], 1); if (!held && F1_S.take >= 0.45) held = t; }
@@ -91,6 +91,11 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // the arrow: not at first, and after eight seconds standing still
   const arrow = await E(() => { beginLevel(1); run([], 200); const early = F1.guide(); run([], 400); return { early: !!early, later: F1.guide() }; });
   check('arrow', !arrow.early && !!arrow.later, arrow);
+  // the ground: no square edges (never more than a pixel or two at a time, but for the dell's bank and the tunnel's end), and every slope but those can be walked up, both ways
+  const land = await E(() => { let worst = 0, at = 0, up = []; for (let x = 1; x < F1.w; x++){ const d = Math.abs(F1_Y[x] - F1_Y[x - 1]); if (d > worst){ worst = d; at = x; } }
+    for (const [a, b] of [[60, 450], [450, 60], [620, 930], [930, 620], [1070, 2090], [2090, 1070], [2170, 2480], [2480, 2170], [2570, 2670], [2670, 2570], [2830, 3280], [3280, 2830], [3400, 3770], [3770, 3400], [5080, 5660], [5660, 5080]]){ beginLevel(1); for (const m of F1_HEAPS) m.c.y = -999; P.x = a - 5; P.y = f1y(a) - 24; run([], 5); if (!go(b, { max: 1200, mayStop: true }) || T1.jumped) up.push([a, b, Math.round(l1Mid())]); }
+    beginLevel(1); P.x = 535; P.y = 610; run([], 5); const top = []; for (let i = 0; i < 900; i++){ run(['ArrowRight', ...(i % 30 < 15 ? ['ArrowUp'] : [])], 1); top.push(P.y + P.h); } const outAt = Math.round(l1Mid()); return { worst, at, stuck: up, bank: Math.round(Math.min(...top)) , outAt }; });
+  check('ground', land.worst <= 5 && !land.stuck.length && land.outAt < 580 && land.bank > 500, land);
   // random keys: nothing thrown, and never out of the world
   const rnd = await E(() => { beginLevel(1); let s = 99, err = '', lo = 0; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; let held = [];
     for (let t = 0; t < 5400 && !gameover; t++){ if (t % 16 === 0) held = [R() < 0.65 ? 'ArrowRight' : 'ArrowLeft', ...(R() < 0.4 ? ['ArrowUp'] : []), ...(R() < 0.2 ? ['ArrowDown'] : [])];

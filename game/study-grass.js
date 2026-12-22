@@ -18,8 +18,9 @@ function grSow(m){
   return m;
 }
 GR.meadows.forEach(grSow);
-const grMid = () => P.x + P.w / 2, grLow = m => P.y + P.h > (m.g ?? GR.ground) - 6;   // (in the grass, not over it)
+const grMid = () => P.x + P.w / 2, grLow = m => P.y + P.h > grAt(m, grMid()) - 6;   // (in the grass, not over it)
 
+const grAt = (m, x) => m.gy ? m.gy(x) : m.g ?? GR.ground;                      // (gy: a meadow on rolling ground)
 function grTick(m){
   if(P.x < m.x0 - 12) for(const p of m.patches){ p.spent = false; p.t = 0; }
   for(const p of m.patches){
@@ -38,9 +39,9 @@ function grTick(m){
     b.lean += (want - b.lean) * k; b.hit = !!(p && m.strikes && p.t >= GR.tell && p.t < GR.tell + 16); }
 }
 function grBlades(m, front){
-  const L = PL_LEAF[0], g = m.g ?? GR.ground;
+  const L = PL_LEAF[0];
   for(const b of m.blades){ if(b.front !== front || b.x < camX - 20 || b.x > camX + VW + 20) continue;
-    const top = g - 1 - b.h + Math.abs(b.lean) * 0.6;
+    const g = grAt(m, b.x), top = g - 1 - b.h + Math.abs(b.lean) * 0.6;
     plLine(b.x, g - 1, Math.round(b.x + b.lean), Math.round(top), b.hit ? COL.blue[0] : front ? L[1] : L[0]);
     ctx.fillStyle = b.hit ? COL.blue[0] : L[2]; ctx.fillRect(Math.round(b.x + b.lean), Math.round(top), 1, 1); }
 }

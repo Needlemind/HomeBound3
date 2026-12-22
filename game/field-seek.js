@@ -19,8 +19,8 @@
 //
 // fieldSeek(K, C) adds the games to a fieldKit K whose layout C has seek: [{bud, kind, ...}]:
 //   sneak  spots [x], grass [x0, x1]      bait  rock (one of C.rocks), range [x0, x1], at (where it starts)
-//   still  low (how far up it can stretch, if there's a roof over it), sought (Moon reaches up or down for it), poker {x, door}: the
-//          creeper, and the x he must have reached (its door) before it stirs, unless he's climbed up beside it
+//   still  low (how far up it can stretch, if there's a roof over it), sought (Moon reaches up or down for it), poker {x, door, mates [x]}: the
+//          creeper, and the others it's squabbling with; C.tangles [{x: [x], k}] are more of them, elsewhere; and the x he must have reached (its door) before it stirs, unless he's climbed up beside it
 // It gives back {games, reset, tick, draw, drawFront}. Tick it before the kit's own tick.
 
 function fieldSeek(K, C){
@@ -44,7 +44,7 @@ function fieldSeek(K, C){
       return b.x; },
     still(q, mid, level){ const b = q.bud, tall = q.low || 14, near = P.grnd && Math.abs(P.y + P.h - b.g) < 3 && Math.abs(mid - b.x) < 20, k = q.poker;
       if(k && mid > k.door) q.met = true;
-      if(k && !q.show && (q.met && Math.abs(mid - b.x) < 105 || level && Math.abs(mid - b.x) < 60)) q.show = 1;
+      if(k && !q.show && (q.met && Math.abs(mid - b.x) < 128 || level && Math.abs(mid - b.x) < 60)) q.show = 1;
       if(q.show){ q.show++;                                                                                  // the creeper's turn: a look, back, a jab; and then the button
         if(q.show < JAB) b.look += (1.2 - b.look) * 0.3; if(q.show === JAB) shut(q); if(q.show === PUSH){ b.pressed = true; burst(b.x, b.g - 8, COL.cold[1], 8); SND.sfx('budPeek'); } }
       else { if(!near || !P.crouch) q.fresh = true;                                                          // Barnes's: one poke each time he crouches
@@ -80,19 +80,33 @@ function fieldSeek(K, C){
     S.meek += (meek - S.meek) * 0.08; }
   function draw(){ for(const q of games){ const b = q.bud; if(q.st === 'down' && b.up === 0) for(let d = -7; d <= 7; d++){       // it's on the move: a small ripple in the turf
     const h = Math.round(4 * (1 - d * d / 49) + hash2(frame >> 2, d + 9)); ctx.fillStyle = hash2(d + 9, 4) < 0.5 ? COL.wood[2] : PL_LEAF[0][1]; ctx.fillRect(Math.round(b.x) + d, b.g - h, 1, h + 1); } } }
-  // the creeper beside the first: a brown stick, twitching, that bends over from its root to wherever its tip is
-  function pokerDraw(q){ const b = q.bud, x0 = q.poker.x, g = b.g, t = q.show, tw = hash2(frame >> 5, x0) < 0.25 ? Math.sin(frame * 1.3) : 0, go = (a, z) => { const k = Math.max(0, Math.min(1, (t - a) / (z - a))); return k * k * (3 - 2 * k); };
-    const at = [[0, x0 + 3, g - 27], [36, x0 - 7, g - 31], [66, x0 + 9, g - 27], [JAB, b.x + 3, g - 19], [JAB + 12, b.x + 3, g - 19], [112, x0 - 5, g - 30], [150, b.x + 3, g - 23], [PUSH, b.x + 1, g - 6], [PUSH + 14, b.x + 1, g - 5], [230, x0 + 3, g - 27]];
-    let [, tx, ty] = at[0]; for(let i = 1; i < at.length; i++){ const k = go(at[i - 1][0], at[i][0]); tx += (at[i][1] - at[i - 1][1]) * k; ty += (at[i][2] - at[i - 1][2]) * k; } tx += tw;
-    const bx = (x0 + tx) / 2 + 3, by = Math.min(ty, g - 20) - 9; let lx = x0, ly = g;                          // (its bend, over the top)
+  // brown creepers, futzing with each other (Scott: "so it isn't such an obvious 'tutorial' and reads more like natural behaviour"):
+  // one leans over and prods its neighbour, who flinches, and slaps back; then it's someone else's turn. Where creeper i's tip is:
+  function futz(xs, i, g){ const T = 66, seg = Math.floor((frame + xs[0]) / T), u = ((frame + xs[0]) % T) / T, n = xs.length, a = Math.floor(hash2(seg, xs[0]) * n) % n, b = a + 1 < n && (a === 0 || hash2(seg, 9) < 0.5) ? a + 1 : a - 1;
+    const bell = (c, w) => Math.max(0, 1 - Math.abs(u - c) / w), s = Math.sign(xs[b] - xs[a]) || 1, gap = Math.min(16, Math.abs(xs[b] - xs[a])), w = frame / 13 + i * 2.1;
+    let x = xs[i] + Math.sin(w) * 2.5, y = g - 26 - (i * 5) % 7 + Math.cos(w * 0.7) * 1.5;                      // (never quite still)
+    if(i === a){ x += s * (gap + 5) * (bell(0.2, 0.12) + bell(0.4, 0.08)) - s * 13 * bell(0.72, 0.16); y += 9 * (bell(0.2, 0.12) + bell(0.4, 0.08)) + 8 * bell(0.72, 0.16); }     // a prod, another; and slapped
+    if(i === b){ x += s * 11 * (bell(0.26, 0.12) + bell(0.46, 0.1)) - s * (gap + 7) * bell(0.66, 0.1); y += 6 * bell(0.26, 0.12) - 5 * bell(0.55, 0.08) + 11 * bell(0.66, 0.1); }
+    return [x + (hash2(frame >> 5, xs[i]) < 0.2 ? Math.sin(frame * 1.3) : 0), y]; }
+  function stick(x0, g, tx, ty){ const bx = (x0 + tx) / 2 + (tx < x0 ? 3 : -3), by = Math.min(ty, g - 20) - 9; let lx = x0, ly = g;             // from its root, over its bend, to its tip
     for(let i = 1; i <= 14; i++){ const u = i / 14, x = (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * bx + u * u * tx, y = (1 - u) * (1 - u) * g + 2 * u * (1 - u) * by + u * u * ty;
       ctx.strokeStyle = COL.wood[i & 1 ? 1 : 2]; ctx.lineWidth = i < 6 ? 3 : 2; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(x, y); ctx.stroke();
       if(i % 4 === 0){ ctx.fillStyle = COL.wood[0]; ctx.fillRect(Math.round(x) + 1, Math.round(y) - 1, 1, 2); } lx = x; ly = y; } }
+  // the one that's shoved into the eye-plant, and jabs it; the others stop to look, start when the button goes, and are soon back at it
+  function pokerDraw(q){ const b = q.bud, x0 = q.poker.x, g = b.g, t = q.show, xs = [x0, ...(q.poker.mates || [])].sort((a, z) => a - z), me = xs.indexOf(x0), E = (a, z) => { const k = Math.max(0, Math.min(1, (t - a) / (z - a))); return k * k * (3 - 2 * k); };
+    xs.forEach((x, i) => { const f = futz(xs, i, g);
+      const at = i === me ? [[0, ...f], [30, x0 + 7, g - 28], [44, x0 - 6, g - 29], [66, x0 + 8, g - 27], [JAB, b.x + 3, g - 19], [JAB + 12, b.x + 3, g - 19], [112, x0 - 5, g - 30], [150, b.x + 3, g - 23], [PUSH, b.x + 1, g - 6], [PUSH + 14, b.x + 1, g - 5], [230, ...f]]
+        : i === me + 1 ? [[0, ...f], [26, x + 6, g - 27], [40, x0 + 3, g - 26], [62, x + 2, g - 28], [72, x0 + 5, g - 24], [100, x - 5, g - 29], [PUSH, x - 6, g - 26], [PUSH + 8, x + 5, g - 30], [250, ...f]]            // (it does the shoving)
+        : [[0, ...f], [70, ...f], [100, x + Math.sign(b.x - x) * 6, g - 25], [PUSH, x + Math.sign(b.x - x) * 7, g - 23], [PUSH + 8, x - Math.sign(b.x - x) * 4, g - 29], [250, ...f]];
+      let [, tx, ty] = at[0]; for(let n = 1; n < at.length; n++){ const k = E(at[n - 1][0], at[n][0]); tx += (at[n][1] - at[n - 1][1]) * k; ty += (at[n][2] - at[n - 1][2]) * k; }
+      stick(x, g, tx, ty); }); }
+  function tangleDraw(c){ c.x.forEach((x, i) => { const g = C.ground(x), [tx, ty] = futz(c.x, i, g); stick(x, g + 1, x + (tx - x) * c.k, g - (g - ty) * c.k); }); }
   // Barnes's arm, reaching for its eye
   function pokeDraw(q){ const b = q.bud, k = Math.min(1, q.poke / 7), f = P.dir, sx = l1Mid() + f * 3, sy = P.y + P.h - 9, ex = sx + (b.x - f * 2 - sx) * k, ey = sy + (b.g - 6 - b.rise - sy) * k;
     for(const [c, w] of [['#262c3c', 3], ['#a8b2c4', 1.6]]){ ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke(); } ctx.fillStyle = '#a0662a'; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 3, 3); ctx.fillStyle = '#cd8a3c'; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2); }   // (his bronze glove)
   // the rock he hides behind is in front of him
-  function drawFront(){ for(const q of games){ if(q.poker && q.poker.x > camX - 40 && q.poker.x < camX + VW + 40) pokerDraw(q); if(q.poke) pokeDraw(q); }
+  function drawFront(){ for(const c of C.tangles || []) if(c.x[0] > camX - 40 && c.x[0] < camX + VW + 40) tangleDraw(c);
+    for(const q of games){ if(q.poker && q.poker.x > camX - 40 && q.poker.x < camX + VW + 40) pokerDraw(q); if(q.poke) pokeDraw(q); }
     for(const q of games) if(q.rock && q.hid) ctx.drawImage(GM_ROCK, q.rock.x - 17, q.rock.g - 21, 34, 22); }
   reset();
   return {games, reset, tick, draw, drawFront};

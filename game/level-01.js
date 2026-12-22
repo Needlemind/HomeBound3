@@ -16,28 +16,37 @@
 //   7 the way out    up out of the field, the flowers turning to watch them go; and the echo, further off
 
 const F1 = newLevel(5750, 800, {x: 5680, y: 540});
-// the lie of the land: [x, y] points, gently curved between; two at the same x make a cliff
-const F1_LAND = [[0, 590], [150, 640], [560, 640], [560, 490], [690, 490], [690, 460], [740, 460], [740, 430], [790, 430], [790, 400], [1790, 400], [1870, 410], [2610, 410], [2610, 460], [2780, 460], [2780, 410],
-  [2910, 410], [2990, 460], [3600, 460], [3680, 440], [3860, 440], [4100, 480], [4225, 500], [4428, 570], [4545, 582], [4764, 660], [4881, 682], [4990, 700],
-  [5150, 700], [5150, 655], [5230, 655], [5230, 610], [5310, 610], [5310, 565], [5370, 565], [5490, 540], [5750, 540]];
-const F1_Y = (() => { const out = new Int16Array(F1.w);
+// the lie of the land: [x, y] points, gently curved between. Scott: "I want the ground to be sloping, no hard square edges". Uphill,
+// about 1 in 2 is all he can walk; the one bank steeper than that, out of the dell, he slides back down, so he climbs beside the ship
+const F1_LAND = [[0, 590], [130, 632], [290, 640], [526, 640], [580, 492], [640, 480], [860, 401], [930, 400], [1060, 400], [1170, 388], [1290, 398], [1430, 408], [1560, 404], [1690, 394], [1790, 402], [1870, 410],
+  [1970, 418], [2080, 410], [2170, 410], [2320, 426], [2470, 410], [2560, 410], [2690, 459], [2768, 460], [2794, 410],
+  [2900, 406], [2990, 442], [3064, 414], [3110, 416], [3225, 460], [3400, 460], [3500, 450], [3580, 458], [3710, 440], [3850, 440], [4100, 480], [4225, 500], [4428, 570], [4545, 582], [4764, 660], [4881, 682], [4990, 700],
+  [5070, 700], [5230, 634], [5370, 570], [5490, 546], [5640, 540], [5750, 540]];
+const F1_Y = (() => { const out = new Float32Array(F1.w), R = 14;
   for(let k = 1; k < F1_LAND.length; k++){ const [ax, ay] = F1_LAND[k - 1], [bx, by] = F1_LAND[k];
     for(let x = ax; x < bx; x++){ const t = (x - ax) / (bx - ax); out[x] = Math.round(ay + (by - ay) * (t * 0.5 + t * t * (3 - 2 * t) * 0.5)); } }
-  return out; })();
+  return Int16Array.from(out, (_, x) => { let s = 0; for(let d = -R; d <= R; d++) s += out[Math.max(0, Math.min(F1.w - 1, x + d))]; return Math.round(s / (2 * R + 1)); }); })();   // (and every corner rubbed smooth)
+const f1Steep = x => { const d = (f1y(x + 5) - f1y(x - 5)) / 10; return Math.abs(d) > 0.95 ? Math.sign(d) : 0; };
 const f1y = x => F1_Y[Math.max(0, Math.min(F1.w - 1, Math.round(x)))];
 LEVEL = F1;
 for(let x = 0, a = 0; x <= F1.w; x++) if(x === F1.w || F1_Y[x] !== F1_Y[a]){ F1.solids.push({x: a, y: F1_Y[a], w: x - a, h: F1.h - F1_Y[a], t: 'g', slope: true}); a = x; }
-// what stands on it. A door is a tall rock with a low opening, shut by roots until its bud is pressed
+// what stands on it: rocks, their corners worn round [x, y, w, h, how round on the left, on the right]. A door is a tall one with a
+// low opening, shut by roots until its button is pressed
 const F1_DOORS = [[2110, 410], [2510, 410], [3790, 440]];
+const F1_ROCKS = [[482, 604, 74, 38, 13, 0],                              // the first step out of the dell, against its bank
+  [950, 262, 100, 118, 34, 44],                             // a boulder to crawl under (Down, learnt here)
+  [2680, 410, 114, 30, 16, 0],                                             // the roof of a little tunnel, with a crumb in it, level with the bank behind
+  [3300, 410, 12, 50, 8, 0], [3308, 410, 74, 30, 0, 16],                   // the bowl's last ledge, a hole under it, open only on its far side
+  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i * 6, 44, 140 - i * 6, [20, 14, 24][i], [13, 24, 16][i]])];
+const f1Top = ([x, y, w, , a, b], X) => { const l = X - x, r = x + w - 1 - X, c = (R, e) => e < R ? R - Math.sqrt(R * R - (R - e) * (R - e)) : 0; return Math.round(y + c(a, l) + c(b, r)); };
+for(const k of F1_ROCKS) for(let x = k[0], a = x; x <= k[0] + k[2]; x++) if(x === k[0] + k[2] || f1Top(k, x) !== f1Top(k, a)){ const y = f1Top(k, a); F1.solids.push({x: a, y, w: x - a, h: k[1] + k[3] - y, t: 'g', slope: true}); a = x; }
+// and the ledges, which are ledges
 const F1_BOX = [
-  [495, 604, 65, 36], [418, 570, 66, 12], [290, 532, 118, 12], [434, 494, 100, 12],   // up beside the ship, back over the top of it, and out of the dell
-  [960, 270, 80, 110],                                                     // a rock to crawl under (Down, learnt here)
+  [418, 570, 66, 12], [290, 532, 118, 12], [434, 494, 114, 12],   // back over the top of it, and out of the dell
   [1546, 345, 70, 12], [1615, 290, 80, 12],                                // over the meadow, for a crumb
-  [2680, 410, 100, 30],                                                    // the roof of a little tunnel, with one in it
-  [3020, 410, 80, 50], [3120, 360, 160, 14], [3300, 410, 80, 30], [3300, 440, 12, 20],          // the bowl's ledges; the last has a hole under it, open only on its far side
-  [1850, 354, 78, 14],                                                     // the first eye-plant's ledge, back from its door
-  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12],                               // the shelf the second lives on, and the way up to it
-  ...F1_DOORS.map(([x, g]) => [x, g - 190, 40, 140])];
+  [3120, 360, 160, 14],                                                    // in the bowl
+  [1850, 354, 84, 14],                                                     // the first eye-plant's, back from its door
+  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12]];         // the shelf the second lives on, and the way up to it
 for(const b of F1_BOX) solid(...b);
 LEVEL = null;
 F1.colliders = [...F1.solids];
@@ -49,26 +58,27 @@ F1.music = [[0, 'dawn', ['walk']], [720, 'walk'], [1980, 'water'], [2910, 'walk'
 const F1_RUN = [3880, 4974];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
-  buds: [{x: 1877, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1, runaway: true}, {x: 3302, g: 460, gate: 2}],
+  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1, runaway: true}, {x: 3302, g: 460, gate: 2}],
   gates: F1_DOORS.map(([x, g]) => ({x: x + 16, y: g - 50, h: 50})),
   runAt: 2850, mouth: {x: 2900, g: 410},
   crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472]].map(([x, y]) => ({x, y})),   // six: his whole tune. The one in the bowl he passes with nobody to fetch it
   hides: [{x: 3195, g: 360}],                                              // always the same rock, up on the middle ledge
-  rocks: [{x: 2300, g: 410}, {x: 3060, g: 410}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: 460},
+  rocks: [{x: 2300, g: 426}, {x: 3064, g: 415}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: f1y(3510) + 1},
     ...[230, 850, 1255, 1840, 2950, 3950, 4090, 4194, 4319, 4412, 4514, 4646, 4740, 4849, 4943].map((x, i) => ({x, g: f1y(x) + 1, small: i % 3 !== 0}))],
   flowers: [...[205, 262, 436, 474, 610, 880, 1130, 1225, 1805, 1830, 2215, 2360, 2470, 2935, 2965, 3002, 3120, 3150, 3270, 3410, 3450, 3550, 3580, 3700, 3920, 4040, 4147, 4365, 4584, 4693, 4818].map(x => ({x})),
     ...[5030, 5060, 5095, 5120, 5170, 5205, 5250, 5285, 5330, 5360, 5388, 5415, 5442, 5472, 5505, 5550, 5590].map((x, i) => ({x, late: 24 + (i * 7) % 22}))]
     .map(f => ({g: f1y(f.x), turn: 0, ...f})),
 };
 const F1K = fieldKit(F1, F1_C), F1_S = F1K.S;
-F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1902, door: 2060}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}];
+F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mates: [1903, 1914, 1927]}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}];
+F1_C.ground = f1y; F1_C.tangles = [[1128, 1138, 1149], [3560, 3571]].map(x => ({x, k: 1}));                                    // more of them, at it elsewhere
 const F1Q = fieldSeek(F1K, F1_C);
 const F1E = fieldEcho(F1K, {from: 1090, end: 1800, ground: f1y, every: 1080, hush: () => F1K.away() || F1_S.call || F1_S.moon.mode === 'hear' || F1E.R.on && l1Mid() > 3820,
   next: {from: 4020, end: 4967, chase: true}});
 // the ground the ship throws up behind it as it runs: heaps to jump. Running into one costs him his speed, nothing more
 const F1_HEAPS = [4230, 4345, 4460, 4575, 4690, 4805].map((x, i) => ({x, h: 13 + i % 3 * 3, k: 0, c: {x: x - 9, y: -999, w: 18, h: 40, t: 'g'}}));
 for(const m of F1_HEAPS) F1.colliders.push(m.c);
-const F1_GRASS = grSow({x0: 1290, x1: 1760, g: 400, strikes: false, at: [370], tell: () => SND.sfx('tell'), push: x => F1E.pull(x)});
+const F1_GRASS = grSow({x0: 1290, x1: 1760, gy: f1y, strikes: false, at: [370], tell: () => SND.sfx('tell'), push: x => F1E.pull(x)});
 const F1_SNAP = [{x: 1230, s: 0}, {x: 2970, s: 40}, {x: 3280, s: 20}, {x: 3850, s: 70}].map(j => ({...j, g: f1y(j.x)}));    // off the path, breathing
 const F1_VINES = [322, 346, 380, 402, 915, 2840].map(x => ({x, g: f1y(x), k: 0.8, soil: x < 500}));   // twitching; they shrink from him. The first four only once the ship's gone
 
@@ -80,6 +90,8 @@ const f1Teach = () => !F1_S.walked ? (TOUCH ? 'THE ARROWS MOVE HIM' : 'LEFT AND 
   : F1_S.beside > 100 ? 'DOWN TO POKE IT' : '';                                                            // (only if he's stood there wondering)
 
 function f1Tick(){
+  const lean = f1Steep(l1Mid()); if(lean && P.grnd && P.on === 'g' && Math.abs(P.y + P.h - Math.min(f1y(P.x), f1y(P.x + P.w - 1))) < 4){    // too steep: he skids back down
+    P.x += lean * 1.7; P.vx = 0; P.grnd = false; if(frame % 4 === 0) burst(l1Mid(), P.y + P.h, COL.wood[2], 2); }
   F1E.tick(); F1Q.tick(); F1K.tick(); grTick(F1_GRASS);
   for(const m of F1_HEAPS){ if(m.k < 1 && F1E.R.x > m.x + 62 && (F1E.R.on || F1E.R.gone)){ if(!m.k) burst(m.x, f1y(m.x) - 4, COL.wood[2], 6); m.k = Math.min(1, m.k + 0.08); }
     if(m.k >= 1 && m.c.y < 0 && (P.x + P.w < m.c.x - 1 || P.x > m.c.x + m.c.w + 1 || P.y + P.h < f1y(m.x) - m.h)) m.c.y = f1y(m.x) - m.h; }
@@ -89,6 +101,7 @@ function f1Tick(){
   const say = f1Teach(); if(say) showToast(say, 20);
   const u = Math.max(0, Math.min(1, (l1Mid() - F1_RUN[0]) / 700)) * (l1Mid() < F1_RUN[1] ? 1 : 0);
   F1.pace.run += (RUN_MAX + 0.55 * u - F1.pace.run) * 0.03;
+  for(const c of F1_C.tangles){ const near = Math.abs(l1Mid() - c.x[1]) < 44 && Math.abs(P.y + P.h - f1y(c.x[1])) < 60; c.k += ((near ? 0.3 : 1) - c.k) * (near ? 0.2 : 0.02); }
   for(const v of F1_VINES){ const near = Math.abs(l1Mid() - v.x) < 38 && Math.abs(P.y + P.h - v.g) < 60; v.k += ((near ? 0.25 : 0.8) - v.k) * (near ? 0.2 : 0.02); }
   const eye = F1_C.buds[1]; F1_S.beside = !eye.pressed && !F1Q.games[1].down && P.grnd && Math.abs(P.y + P.h - eye.g) < 3 && Math.abs(l1Mid() - eye.x) < 24 ? (F1_S.beside || 0) + 1 : 0;
   const still = P.grnd && Math.abs(P.vx) < 0.05 && !P.crouch; F1_S.idle = still ? (F1_S.idle || 0) + 1 : 0;
@@ -97,7 +110,7 @@ function f1Tick(){
 // the hint arrow: only for a player who has stood still for eight seconds, and never while Moon is missing (listen for him)
 const F1_WAY = [[530, 604], [445, 570], [350, 532], [490, 494], [1240, 400], [1890, 354], [2150, 410], [2440, 366], [2286, 290], [2560, 410], [3335, 460], [3815, 440], [5680, 540]];
 F1.guide = () => {
-  if(F1_S.idle < 480 || F1K.away()) return null;
+  if(F1_S.idle < 480 || F1K.away() || F1Q.games[0].show && F1Q.games[0].show < 260) return null;
   const B = F1_C.buds, m = l1Mid(), y = P.y + P.h;
   const i = m < 560 ? (y > 606 ? 0 : y > 572 ? 1 : y > 534 ? 2 : y > 496 ? 3 : 4) : m < 1200 ? 4 : !B[0].pressed ? 5 : m < 2130 ? 6 : !B[1].pressed ? (y > 370 ? 7 : 8) : m < 2550 ? 9 : !B[2].pressed ? 10 : m < 3800 ? 11 : 12;
   return {x: F1_WAY[i][0], y: F1_WAY[i][1] - 14};
@@ -124,15 +137,23 @@ function f1Vine(v){
 }
 // the ground: bright turf, deeper greens, then earth; the same for the rocks and ledges, which are stone below their turf
 const F1_TURF = ['#8cc84e', '#5a9a3a', '#3a7a2a', '#2e6a22', '#1e4a18'], F1_EARTH = ['#1a120c', '#2a1e14', '#3c2c1c', '#4c3a26'], F1_STONE = ['#2a2c30', '#42444a', '#5e6066', '#7c7e80'];
-const F1_CAVES = [[2610, 412, 2780, 460], [3312, 440, 3380, 460]];                                 // the dark behind the tunnel, and under the bowl's last ledge
+// the dark behind the tunnel, and under the bowl's last ledge; the mouth of each a curve [left, top, right, bottom, how far its mouth curves in: + on the left, - on the right]
+const F1_CAVES = [[2684, 414, 2794, 462, 14], [3306, 424, 3380, 460, -12]];
 function f1Paint(T, x0, y0, x1, y1){
   const N = (x, y) => PG_NOISE(x * 0.05, y * 0.05);
-  for(const [ax, ay, bx, by] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++)
-    T.set(x, y, ramp(['#0c0a0a', '#1a1410', '#281e16'], 0.25 + N(x, y) * 0.5, x, y));
+  for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
+    const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
+    T.set(x, y, ramp(['#0c0a0a', '#1a1410', '#281e16'], 0.25 + N(x, y) * 0.5, x, y)); }
   const turf = (x, y, d) => ramp(F1_TURF, d / 13 + N(x, y) * 0.2, x, y);
   for(let x = x0; x < x1; x++){ const g = F1_Y[x], wallL = x > 0 && Math.min(F1_Y[Math.max(0, x - 1)], F1_Y[Math.max(0, x - 5)]) > g + 8, depth = 9 + hash2(x >> 1, 4) * 6;
     for(let y = Math.max(g, y0); y < y1; y++){ const d = y - g; T.set(x, y, d < depth ? turf(x, y, d) : ramp(F1_EARTH, 0.85 - d / 170 + N(x, y) * 0.35 + (wallL ? 0.15 : 0), x, y)); }
     const tuft = hash2(x, 9) < 0.3 ? 1 + (hash2(x, 11) * 3 | 0) : 0; for(let y = Math.max(g - tuft, y0); y < Math.min(g, y1); y++) T.set(x, y, F1_TURF[1]); }
+  for(const k of F1_ROCKS){ const [bx, by, bw, bh, a, b] = k, foot = by + bh, roomy = bh > 60;                 // worn rock: lumpy sides, rounded below as well as above, turf where it's flat enough
+    for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const top = f1Top(k, x), e = Math.min(x - bx, bx + bw - 1 - x), flat = Math.abs(f1Top(k, Math.min(bx + bw - 1, x + 2)) - f1Top(k, Math.max(bx, x - 2))) < 5, depth = flat ? 3 + hash2(x >> 1, by) * 4 : 1;
+      for(let y = Math.max(top, y0); y < Math.min(foot, y1, F1_Y[x] + 7 + (hash2(x >> 1, 8) * 5 | 0)); y++){ const d = y - top, up = foot - 1 - y;
+        if(roomy && (e < 2.2 + 2.2 * Math.sin(y * 0.11 + bx) || e < 9 && up < 9 && (9 - e) * (9 - e) + (9 - up) * (9 - up) > 81)) continue;
+        const side = (x - bx < bw / 2 ? a : b) ? Math.max(0, 5 - e) * 0.06 : 0;
+        T.set(x, y, d < depth && (a || b) ? turf(x, y, d) : ramp(F1_STONE, 0.72 - d / 260 + N(x * 1.6, y * 1.6) * 0.4 - side - (up < 4 ? 0.3 : 0), x, y)); } } }
   for(const [bx, by, bw, bh] of F1_BOX) for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const depth = 3 + hash2(x >> 1, by) * 4;
     for(let y = Math.max(by, y0); y < Math.min(by + bh, y1); y++){ const d = y - by, e = Math.min(x - bx, bx + bw - 1 - x);
       T.set(x, y, d < depth ? turf(x, y, d) : ramp(F1_STONE, 0.72 - d / 260 + N(x * 1.6, y * 1.6) * 0.4 - (e < 2 ? 0.25 : 0) - (by + bh - y < 3 ? 0.3 : 0), x, y)); } }

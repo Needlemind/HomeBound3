@@ -116,6 +116,20 @@ Proposed with it:
 - **The third plays by the same rule,** so it's the first to show that Barnes can't do it without Moon.
 - **If he stands beside the second, wondering,** it says DOWN TO POKE IT.
 
+**And not so obviously a lesson.** "It may be good if there are multiple creepers there, though only one needs to poke the eyeball-plant.
+Just so it isn't such an obvious 'tutorial' and reads more like natural behaviour. Perhaps the creepers could be futzing with each
+other". So four of them squabble on the ledge: prod, flinch, slap back. One's shoved towards the plant, and jabs it; the others lean in to
+look, start when the button goes, and are soon at it again. Two more knots of them do the same elsewhere, and nothing comes of it. Why the
+creeper does it stays unexplained.
+
+## The ground
+"I want the ground to be sloping, no hard square edges (I don't mind the platforms, as a convention of the game format)". So:
+- **It all rolls,** and he can walk every slope both ways but one: the bank out of the dell is too steep, and he skids back down it, so he
+  still climbs past the ship.
+- **Rocks are worn round:** the boulder he crawls under, the doors, the tunnel's roof, the last ledge in the bowl.
+- **The tunnel and the bowl are dips,** not pits, and the way out is a hill, not steps.
+- **Platforms stay flat.**
+
 He also said: "Moon zooms off too quickly and isn't with Barnes to collect his crumb when Barnes is crawling underground". So the call
 comes after the tunnel.
 
