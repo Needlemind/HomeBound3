@@ -165,8 +165,10 @@ as we will have established all of the right styles and mechanics)."
 Proposed order, one yes at a time:
 1. **The light.** Decided: "Morning mist, and yes, make the three levels one day." Level 1 is morning, level 2 noon, level 3 sunset
    ("Can we push for a honey-light sunset?"). L, or a tap on the label, goes through the day over level 1's land, until it's agreed.
-   Proposed: level 3's sun goes down before Immortal's first glow. Tested: at sunset her gold is lost in the honey; at dusk it's the
-   only warm light left (reports/level-01-gold.png). The honey keeps to the apricot side, away from her gold.
+   Decided: the sun sets during level 3, and dusk falls just before Immortal's first glow. At sunset her gold is lost in the honey; at
+   dusk it's the only warm light left (reports/level-01-gold.png). The honey ("Yes perfect") keeps to the apricot side, away from her gold.
+   The world behind is out of focus and hazed, more with every mile, and goes the colour of the sky: "the level is sharp, but there's
+   depth blur back there... I think that will give the feeling that the world is vast."
    No dithering, anywhere: "let's not be afraid to look sharp and beautiful." Clean bands, and detail from drawn shapes.
 2. **The land:** turf, earth, field stone, undergrowth, the hills behind. A second version is in, sharp and undithered, in every light of the day.
 3. **What's alive:** eye-plants, creepers, Turners, Snappers, the doors' roots, the tall grass.

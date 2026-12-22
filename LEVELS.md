@@ -10,7 +10,7 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | | **Act 1: baby Moon, on the pack** | | | |
 | 1 | Field 1 | **Watching** | **Moon pings, and something answers. The planet drags the Kestrel underground once Barnes is too far to get back. The first runaway, easily found. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons: living buds and root-knots that open the way** |
 | 2 | Field 2 | **Blades strike** | **The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back. | **The first knockback** |
-| 3 | Field 3 | Snappers snap, but only when Moon prods them | Moon prods a plant and it snaps at them both. A glow comes up from the ground: Immortal's first help. | **Moon's prodding; speed boots** |
+| 3 | Field 3 | Snappers snap, but only when Moon prods them | A honey sunset. Moon prods a plant and it snaps at them both. The sun goes down, and in the dusk a glow comes up from the ground: Immortal's first help. | **Moon's prodding; speed boots** |
 | 4 | Lake 1 | Water weed met | Down into the valley. Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
 | 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
 | 6 | Lake 3 | Snappers strike, unprovoked | Out of the valley, the mountains ahead. One of them moves. The jaws that only ever snapped for Moon now snap by themselves. | Boots and prodding together |

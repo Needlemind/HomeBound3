@@ -8,21 +8,28 @@
 // Gold is Immortal's alone. The sunset's honey keeps to the apricot side (hue 20 to 36; her gold is 40 and up), and her light only comes
 // once the sun has gone (DUSK).
 //   sun [x, y, size] on screen, or none; side: which way the light comes from (1 right, -1 left)
-//   layers, far to near: {k (how fast it moves), y, amp, seed, pal, trees (how many), mist (how thickly it lies at its foot)}
+//   layers, far to near: {k (how fast it moves), y, amp, seed, pal, trees (how many), mist (how thickly it lies at its foot),
+//   blur (game pixels, out of focus), haze (how much air lies over it, `air` its colour: far things go the colour of the sky)}
+// The world behind is out of focus and hazed, more with every mile (Scott: "the level is sharp, but there's depth blur back there... I
+// think that will give the feeling that the world is vast"). Baked once by the engine's depth (engine/depth.js), so it costs nothing in play.
 
-const faHills = (a, b, c, d, m) => [{k: 0.04, y: 74, amp: 30, seed: 3, crag: true, pal: a}, {k: 0.1, y: 92, amp: 16, seed: 1, trees: 40, small: 0.5, pal: b, mist: m[0]},
-  {k: 0.2, y: 108, amp: 17, seed: 5, trees: 24, small: 0.85, pal: c, mist: m[1]}, {k: 0.34, y: 128, amp: 15, seed: 8, trees: 14, small: 1.3, pal: d, mist: m[2]}];
+const faHills = (a, b, c, d, m) => [
+  {k: 0.018, y: 74, amp: 40, seed: 9, crag: true, giant: true, pal: a, mist: 0.6, blur: 1.8, haze: 0.66},
+  {k: 0.045, y: 82, amp: 27, seed: 3, crag: true, pal: a, mist: 0.7, blur: 1.55, haze: 0.36},
+  {k: 0.1, y: 96, amp: 15, seed: 1, trees: 80, small: 0.3, pal: b, mist: m[0], blur: 1.3, haze: 0.24},
+  {k: 0.19, y: 109, amp: 16, seed: 5, trees: 42, small: 0.58, pal: c, mist: m[1], blur: 1, haze: 0.1},
+  {k: 0.34, y: 128, amp: 15, seed: 8, trees: 16, small: 1.2, pal: d, mist: m[2], blur: 0.7, haze: 0}];
 const F1_LIGHTS = [
-  {name: 'MORNING', side: 1, sun: [236, 66, 15], sunCol: '#fff6e4', sky: ['#4f86c0', '#7fb0d6', '#b4d3de', '#e4e6da', '#f8ead4'], cloud: ['#a9bfd2', '#d5dee2', '#fffaf0'], clouds: 7, cloudY: 30, mist: '#f0ecde',
+  {name: 'MORNING', air: '#a9cbe0', bank: 0.85, side: 1, sun: [236, 66, 15], sunCol: '#fff6e4', sky: ['#4f86c0', '#7fb0d6', '#b4d3de', '#e4e6da', '#f8ead4'], cloud: ['#a9bfd2', '#d5dee2', '#fffaf0'], clouds: 7, cloudY: 30, mist: '#f0ecde',
    layers: faHills(['#8eadc6', '#a0bbcc', '#c0d0d4'], ['#7ba4a2', '#94b8a6', '#bcd2b2'], ['#477c66', '#659c70', '#94bc7c', '#c6da98'], ['#255a40', '#3c7c48', '#62a052', '#a6cc66'], [0.7, 0.55, 0.36]),
    turf: ['#e2f096', '#9ccf56', '#5cab45', '#33803a', '#1c5230'], earth: ['#2e1c16', '#4a2f20', '#6a472d', '#8a6340'], stone: ['#26332f', '#475850', '#71826f', '#a2b094', '#dde2be'], rays: 0.1, tint: ['#ffe6c4', 0.1], motes: '#fff8e8'},
-  {name: 'NOON', side: -1, sun: null, sky: ['#1a5cb0', '#3685d0', '#6ab2e4', '#a6d6f0', '#d2ebf4'], cloud: ['#9dbfde', '#d4e6f4', '#ffffff'], clouds: 9, cloudY: 46, big: true, mist: '#d4eaf0',
+  {name: 'NOON', air: '#8cc4ea', bank: 0.3, side: -1, sun: null, sky: ['#1a5cb0', '#3685d0', '#6ab2e4', '#a6d6f0', '#d2ebf4'], cloud: ['#9dbfde', '#d4e6f4', '#ffffff'], clouds: 9, cloudY: 46, big: true, mist: '#d4eaf0',
    layers: faHills(['#6896c8', '#82acd6', '#a8c8e4'], ['#4a8f98', '#62a892', '#90c692'], ['#24704a', '#38904c', '#5eb050', '#9cd462'], ['#125030', '#227036', '#3c943c', '#7cc446'], [0.3, 0.15, 0.05]),
    turf: ['#c8f262', '#7ccc40', '#42a238', '#24782e', '#124e24'], earth: ['#301c12', '#50301c', '#74492a', '#98693e'], stone: ['#243230', '#465a50', '#70866e', '#a2b490', '#e2eac4'], rays: 0, tint: null, motes: null},
-  {name: 'SUNSET', side: 1, sun: [222, 70, 19], sunCol: '#ffe2bc', low: true, sky: ['#4c4a88', '#80629a', '#c47a90', '#ee9a78', '#f9b67c', '#fdd3a0'], cloud: ['#7c5c8c', '#c87a86', '#f6a478', '#ffd2a0'], under: true, clouds: 11, cloudY: 34, mist: '#f8b888',
+  {name: 'SUNSET', air: '#d98f94', bank: 0.6, side: 1, sun: [222, 70, 19], sunCol: '#ffe2bc', low: true, sky: ['#4c4a88', '#80629a', '#c47a90', '#ee9a78', '#f9b67c', '#fdd3a0'], cloud: ['#7c5c8c', '#c87a86', '#f6a478', '#ffd2a0'], under: true, clouds: 11, cloudY: 34, mist: '#f8b888',
    layers: faHills(['#a87496', '#bc8094', '#dc9a8c'], ['#8a6480', '#a8787c', '#dc9c76'], ['#553f5e', '#775660', '#8f7a5c', '#f0ac68'], ['#2a2e44', '#38484a', '#5a7048', '#eaa85c'], [0.55, 0.42, 0.26]),
    turf: ['#ffd094', '#c8b05a', '#5f8a44', '#3a6246', '#22383f'], earth: ['#22171f', '#38242a', '#553636', '#7a5044'], stone: ['#2c2638', '#4e4252', '#7e6664', '#b88a70', '#ffc890'], rays: 0.13, rayCol: '255,196,140', tint: ['#ff9c50', 0.16], motes: '#ffdcb0'},
-  {name: 'DUSK', side: 1, sun: null, sky: ['#141a3e', '#262c5c', '#48427c', '#7e5a8c', '#b87a8c'], cloud: ['#2a2c58', '#4a4274', '#80608c'], clouds: 11, cloudY: 34, mist: '#54508a', stars: true,
+  {name: 'DUSK', air: '#363670', bank: 0.5, side: 1, sun: null, sky: ['#141a3e', '#262c5c', '#48427c', '#7e5a8c', '#b87a8c'], cloud: ['#2a2c58', '#4a4274', '#80608c'], clouds: 11, cloudY: 34, mist: '#54508a', stars: true,
    layers: faHills(['#4c4678', '#584f80', '#6e5e8c'], ['#363a66', '#424870', '#545c7e'], ['#222c50', '#2c3c5a', '#3a5062', '#4c6670'], ['#121c38', '#1a2a44', '#26404e', '#385a5c'], [0.5, 0.4, 0.28]),
    turf: ['#7c9c9a', '#4a7470', '#2e5658', '#1e3c48', '#142838'], earth: ['#100e1e', '#1c182a', '#2a2436', '#3c3244'], stone: ['#141a30', '#28304a', '#404a62', '#5e6a7e', '#8e9aa6'], rays: 0, tint: ['#3c4a98', 0.12], motes: null},
 ];
@@ -43,18 +50,18 @@ function faTree(T, x, g, s, pal, side, seed){
   for(let i = 0; i < n; i++){ const u = (i + 0.5) / n * 2 - 1; lobes.push([x + u * 8.5 * wide * s, g - h - (1 - u * u) * 6 * s - hash2(seed, 20 + i) * 3 * s, (4.2 + (1 - u * u) * 2.4 + hash2(seed, 30 + i) * 1.4) * s, u * side * 0.1]); }
   lobes.sort((a, b) => a[1] - b[1]); lobes.push([x + side * 2 * s, g - h - 1.5 * s, 5 * s, 0.02]); faLobes(T, lobes, pal, side);
 }
-function faLayer(L, D){                                                    // one range of hills, as wide as it takes to come round again
-  const T = new Pix(FA.W, FA.H), top = new Float32Array(FA.W);
+function faLayer(L, D){                                                    // one range of hills, as wide as it takes to come round again (and no deeper than the next one hides)
+  const T = new Pix(FA.W, D.k > 0.3 ? FA.H : 142), top = new Float32Array(FA.W);
   for(let x = 0; x < FA.W; x++){ let h = 0.5 * faSin(x, D.crag ? 3 : 2, D.seed) + 0.3 * faSin(x, D.crag ? 7 : 5, D.seed * 2) + 0.14 * faSin(x, 13, D.seed * 3);
-    if(D.crag) h += (Math.abs(faSin(x, 11, D.seed)) + 0.5 * Math.abs(faSin(x, 23, D.seed * 1.7))) * 0.38 - 0.3; top[x] = FA.TOP - D.amp * h; }
+    if(D.giant) { const pk = (f, s) => 1 - Math.abs(faSin(x, f, s)); h = 0.95 * Math.pow(pk(1.5, D.seed), 1.9) + 0.6 * Math.pow(pk(3.5, 2), 1.7) + 0.24 * pk(9, 4) + 0.1 * pk(21, 1) + 0.04 * pk(47, 3) - 0.3; } else if(D.crag) h += (Math.abs(faSin(x, 11, D.seed)) + 0.5 * Math.abs(faSin(x, 23, D.seed * 1.7))) * 0.38 - 0.3; top[x] = FA.TOP - D.amp * h; }
   if(D.trees) for(let i = 0; i < D.trees; i++){ const x = Math.round((i + hash2(i, D.seed) * 0.9) / D.trees * FA.W) % FA.W, n = hash2(i, D.seed + 1) < 0.4 ? 3 : 1;
     for(let j = 0; j < n; j++){ const X = (x + j * Math.round(11 * D.small)) % FA.W; faTree(T, X, Math.round(top[X]) + 2, D.small * (0.8 + hash2(i, j) * 0.4), D.pal, L.side, i * 7 + j + D.seed * 100); } }
   for(let x = 0; x < FA.W; x++){ const slope = (top[(x + 6) % FA.W] - top[(x + FA.W - 6) % FA.W]) / 12;
-    for(let y = Math.round(top[x]); y < FA.H; y++){ const d = y - top[x], fold = D.crag ? Math.sin((x + d * 0.7) * 0.13 + D.seed) * 0.14 + Math.sin((x - d * 0.5) * 0.31) * 0.06 : FA_N(x * 64 / FA.W * 2, y * 0.09 + D.seed) * 0.34 - 0.17;
+    for(let y = Math.round(top[x]); y < T.h; y++){ const d = y - top[x], fold = D.crag ? Math.sin((x + d * 0.7) * 0.13 + D.seed) * 0.14 + Math.sin((x - d * 0.5) * 0.31) * 0.06 : FA_N(x * 64 / FA.W * 2, y * 0.09 + D.seed) * 0.34 - 0.17;
       T.set(x, y, ramp(D.pal, d < 1.2 ? 0.98 : 0.7 - d / (D.crag ? 90 : 60) + slope * L.side * 0.5 + fold, x, y)); } }
   T.done();
   if(D.mist){ const g = T.g, M = hex(L.mist), gr = g.createLinearGradient(0, FA.TOP - 10, 0, FA.TOP + 50); gr.addColorStop(0, `rgba(${M},0)`); gr.addColorStop(1, `rgba(${M},${D.mist})`);   // mist, lying in the valley: soft
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = gr; g.fillRect(0, 0, FA.W, FA.H); g.globalCompositeOperation = 'source-over'; }
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = gr; g.fillRect(0, 0, FA.W, T.h); g.globalCompositeOperation = 'source-over'; }
   return T.cv;
 }
 function faClouds(L){ const T = new Pix(FA.W, 130);
@@ -63,15 +70,22 @@ function faClouds(L){ const T = new Pix(FA.W, 130);
     lobes.sort((a, b) => a[1] - a[2] - b[1] + b[2]); faLobes(T, lobes, L.cloud, L.side, {base, up: L.under ? -0.5 : 0.5, across: 0.18, mid: L.under ? 0.4 : 0.62, scallop: 0.05, n: 5}); }   // (at sunset the light's from under them)
   return T.done(); }
 function faGet(what, make){ const k = FA.i + what; if(!FA.cache.has(k)) FA.cache.set(k, make()); return FA.cache.get(k); }
-function faWrap(cv, x, y, w, h = cv.height){ let o = -(((x % w) + w) % w); for(; o < VW; o += w) ctx.drawImage(cv, Math.round(o), Math.round(y), w, h); }
-function faGlow(x, y, r, col, stops){ const g = ctx.createRadialGradient(x, y, 0, x, y, r), C = hex(col); for(const [at, a] of stops) g.addColorStop(at, `rgba(${C},${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); }
+// a strip that comes round again, moved a third of a game pixel at a time (one of the screen's), out of focus and hazed for its distance
+function faWrap(cv, x, y, blur = 0, haze = 0){ const w = cv.width, o = {wrapX: true, full: true, blur, haze: haze ? {a: haze, col: faLight().air} : null}, at = v => Math.round(v * SCALE) / SCALE;
+  for(let X = -(((x % w) + w) % w); X < VW; X += w) depthDraw(cv, at(X), at(y), o); }
+// banks of mist, drifting between the hills: soft
+function faBank(L){ const cv = depthCanvas(FA.W, 60), g = cv.getContext('2d'), C = hex(L.mist); for(let i = 0; i < 15; i++){ const x = (i + hash2(i, 91) * 0.8) / 15 * FA.W, y = 24 + hash2(i, 92) * 16, rx = 46 + hash2(i, 93) * 70, ry = 6 + hash2(i, 94) * 11, a = 0.3 + hash2(i, 95) * 0.4;
+    for(const o of [-FA.W, 0, FA.W]){ g.save(); g.translate(x + o, y); g.scale(rx, ry); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, `rgba(${C},${a})`); q.addColorStop(0.5, `rgba(${C},${a * 0.45})`); q.addColorStop(1, `rgba(${C},0)`); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); } } return cv; }
+function faGlow(x, y, r, col, stops){ const g = ctx.createRadialGradient(x, y, 0, x, y, r), C = hex(col); for(const [at, a] of stops) g.addColorStop(at, `rgba(${C},${a})`); ctx.fillStyle = g; const X = Math.max(0, x - r), Y = Math.max(0, y - r); ctx.fillRect(X, Y, Math.min(VW, x + r) - X, Math.min(VH, y + r) - Y); }
 
 function faBackground(cx, cy){ const L = faLight(), lift = (cy - 400) * 0.1, sky = ctx.createLinearGradient(0, 0, 0, 140); L.sky.forEach((c, i) => sky.addColorStop(i / (L.sky.length - 1), c)); ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
   if(L.stars) for(let i = 0; i < 46; i++){ ctx.globalAlpha = (0.35 + 0.5 * hash2(i, 3)) * (0.75 + 0.25 * Math.sin(frame / 40 + i)); ctx.fillStyle = '#e4e8ff'; ctx.fillRect(hash2(i, 1) * VW | 0, hash2(i, 2) * 74 | 0, 1, 1); } ctx.globalAlpha = 1;
   if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5; faGlow(x, Y, r * (L.low ? 10 : 7), L.sunCol, L.low ? [[0, 0.9], [0.12, 0.5], [0.4, 0.2], [1, 0]] : [[0, 0.8], [0.15, 0.42], [1, 0]]); ctx.fillStyle = L.low ? '#fff0d8' : '#fffaf0'; ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fill(); }
-  faWrap(faGet('clouds', () => faClouds(L)), cx * 0.02 + frame * 0.02, -lift * 0.4, FA.W);
-  L.layers.forEach((D, i) => { const y = D.y - FA.TOP - lift * (0.6 + D.k * 3); faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, y, FA.W);
-    if(L.sun && i < 3){ const [sx, sy, r] = L.sun; ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(sx, sy + 8, r * 6, L.sunCol, [[0, [0.34, 0.3, L.low ? 0.2 : 0.12][i]], [1, 0]]); ctx.restore(); } });   // the sun, bleeding over the hills' edges
+  depthLayer(1, () => {
+  faWrap(faGet('clouds', () => faClouds(L)), cx * 0.012 + frame * 0.02, -lift * 0.4, 1.1, 0.12);
+  L.layers.forEach((D, i) => { faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, D.y - FA.TOP - lift * (0.6 + D.k * 3), D.blur, D.haze);
+    if(i > 0 && i < 4){ ctx.globalAlpha = L.bank; faWrap(faGet('bank', () => faBank(L)), cx * (D.k + 0.03) + frame * (0.03 + i * 0.02) + i * 300, D.y - 26 + i * 5 - lift * (0.6 + D.k * 3)); ctx.globalAlpha = 1; }
+    if(L.sun && (i === 1 || i === 3)){ const [sx, sy, r] = L.sun; ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(sx, sy + 8, r * 6, L.sunCol, [[0, i === 1 ? 0.5 : L.low ? 0.36 : 0.28], [1, 0]]); ctx.restore(); } }); }, {baked: true});                 // the sun, bleeding over the hills' edges
 }
 
 // ── the land ──
@@ -141,7 +155,7 @@ function faFront(cx, cy){ const L = faLight(), R = L.rayCol || '255,250,236';
 let F1_TERRAIN = null;
 function faSet(i){ FA.i = i; const L = faLight(); L.turf.forEach((c, k) => F1_TURF[k] = c); L.earth.forEach((c, k) => F1_EARTH[k] = c); if(F1_TERRAIN) terrainFree(F1_TERRAIN); }
 const faBuild = () => F1_TERRAIN = tiledTerrain(F1, faPaint, 64);          // (small tiles: a big one takes long enough to paint to be felt)
-{ const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length);
+{ F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length);
   play.drawFG = (cx, cy) => faFront(cx, cy);
   play.drawHUD = () => { const s = label(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(s) + 6, 10); px(s, 7, 7, FRM.text); };
   play.key = e => { if(e.code === 'KeyL' && !e.repeat) next(); };

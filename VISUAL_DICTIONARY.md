@@ -226,6 +226,8 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** No dithering. Shading is clean bands of colour, and detail comes from drawn shapes (blades, leaves, facets), never speckle. “I know we started with an Amiga-vibe, but we’re definitely heading into our own look and feel now, so let’s not be afraid to look sharp and beautiful.”
 
+**Decided.** The level is sharp; the world behind it is out of focus and hazed, more with every mile, until the farthest peaks are nearly the colour of the sky. “I think that will give the feeling that the world is vast.”
+
 *See also:* Glow.
 
 *Playground: the entrance, where one crisp rock sits beside one soft gold glow.*

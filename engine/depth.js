@@ -26,7 +26,7 @@
 // above and depthDraw draws them plain into it. Anything else fn draws is drawn as it is (sharp when baked).
 //   o (on the layer, or per picture): wrapX (a tile: its blur wraps round, so tiles meet), fillBelow (a colour: it
 //   goes on down past its foot), mist {foot, pow} (the haze thickens toward its foot: sea mist at a stack's waterline;
-//   foot the haze there, pow its curve), haze (null: none), keep (as depthLayer's)
+//   foot the haze there, pow its curve), haze (null: none), keep (as depthLayer's), full (kept at the screen's own size: more memory, but laid on without scaling, for wide layers)
 //   depthWarm(key, list)   bakes a level's pictures up front ([[cv, z, o]…]), once per key and focus: call it on a
 //                          level's first frame, so nothing is baked mid-play
 //   rect: [x, y, w, h] on a live layer limits its pass to that part of the screen (small moving things: kelp)
@@ -121,7 +121,7 @@ function depthDraw(cv, x, y, o){                            // a still picture, 
 }
 function depthBaked(cv, z, o = {}){
   const b = o.blur ?? depthBlur(z), hz = o.haze !== undefined ? o.haze : depthHaze(z);
-  const key = [b.toFixed(3), hz ? hz.a.toFixed(3) + hz.col : '-', o.mist ? o.mist.foot + '/' + (o.mist.pow || 1) : '', o.wrapX ? 'w' : '', o.fillBelow || '', o.keep || ''].join('|');
+  const key = [b.toFixed(3), hz ? hz.a.toFixed(3) + hz.col : '-', o.mist ? o.mist.foot + '/' + (o.mist.pow || 1) : '', o.wrapX ? 'w' : '', o.fillBelow || '', o.keep || '', o.full ? 'f' : ''].join('|');
   let m = DEPTH.bake.get(cv); if(!m) DEPTH.bake.set(cv, m = new Map());
   let e = m.get(key); if(!e){ e = depthBake(cv, b, hz, o); m.set(key, e); }
   return e;
@@ -133,7 +133,7 @@ function depthWarm(key, list){                              // bake a level's pi
 }
 function depthBake(cv, b, hz, o){
   const sig0 = b * SCALE * 0.5, mist = o.mist && hz ? o.mist : null;          // (sig0: the blur in screen pixels)
-  const S = sig0 < 0.35 ? 1 : sig0 >= 0.8 ? 2 : SCALE, sig = sig0 * S / SCALE;   // (unblurred: at its own size; blurred wide: at 2x,
+  const S = sig0 < 0.35 ? 1 : sig0 >= 0.8 && !o.full ? 2 : SCALE, sig = sig0 * S / SCALE;   // (unblurred: at its own size; blurred wide: at 2x,
   // scaled up smooth: under half the memory and work, and nothing it had is lost, the blur having taken the fine detail)
   if(sig0 < 0.35 && !hz) return {cv, pad: 0, px: 0, s: 1};   // in focus: itself
   if(sig0 >= 0.35) DEPTH.bakes++;                          // (counted: the blurred ones, the costly ones)
