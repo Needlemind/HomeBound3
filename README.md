@@ -22,7 +22,7 @@ crouch, Escape to pause, M for music on or off. On the title, 1 plays level 1 an
 - `index.html`: the page; loads the engine, then the game
 - `engine/`: the engine, from HOMEBOUND 2 v1.0.1
 - `game/`: this game: `hb3.js` (the wiring), `playground.js` (the test level), `lookbook.js`, `lookbook-garden.js`, `lookbook-frame.js`, `lookbook-areas.js`, `lookbook-panic.js`, `lookbook-life.js`, `lookbook-land.js`, `lookbook-sights.js` and `lookbook-ice.js` (the Visual Dictionary's spots, newest first), `study-seek.js`, `study-echo.js`, `study-grass.js`, `study-level1.js` and `study-lost-ground.js` (phase 3's level-design studies, at the Playground's very start), `score.js` (the music), `sound.js`, `telemetry.js` (the play log, off until HB3's sheet exists)
-- `game/level-01.js`: level 1; `game/field-art.js`: the Field's art, morning to dusk (L); `game/field-plants.js`: its plants and boulders; `game/field-kit.js`, `game/field-echo.js`, `game/field-seek.js` and `game/kestrel.js` (HB2's ship): its scenes, shared with the Playground
+- `game/level-01.js`: level 1; `game/field-art.js`: the Field's art, morning to dusk (L); `game/field-kit.js`, `game/field-echo.js`, `game/field-seek.js` and `game/kestrel.js` (HB2's ship): its scenes, shared with the Playground
 - `samples/`: the orchestra's recorded notes and percussion; `tools/samples.py` and `tools/drums.py` made them
 - `tests/`: Playwright scripts that drive the game (`node tests/playground.js`)
 - `tools/stats.js`: the report (`node tools/stats.js`); `tools/sheet-logger.gs`: the play log's receiving end; `reports/`: the reports kept at each milestone

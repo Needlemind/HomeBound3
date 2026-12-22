@@ -42,10 +42,9 @@ function fieldEcho(K, C){
       ctx.strokeStyle = `rgba(${rgb},${(a * (1 - r / reach)).toFixed(3)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(Math.round(x), Math.round(y), r, 0, 7); ctx.stroke(); } }
   // the rings, behind everything: his orange, as in the teaser; the answer pale and warm (Visual Dictionary: White)
   function drawBack(){ if(E.hail > 0) rings(E.hx, E.hy, E.hail, 1.6, 200, '255,150,60', 0.9); if(E.t >= 0) rings(E.x, E.y, E.t, EC.speed, EC.reach, '255,244,220', 0.75); }
-  const soil = () => LEVEL.art ? LEVEL.art.soil() : COL.wood;
   function draw(){
     for(const [a, b] of [...R.done, ...(R.on || R.gone ? [[leg.from, R.x]] : [])]) for(let x = Math.max(a + 24, Math.floor(camX)); x < Math.min(b, camX + VW); x++){ const g = C.ground(x);   // the turned soil it leaves
-      ctx.fillStyle = soil()[hash2(x, 3) < 0.5 ? 1 : 2]; ctx.fillRect(x, g - (hash2(x, 6) < 0.35 ? 1 : 0), 1, 2 + (hash2(x, 8) * 2 | 0)); }
+      ctx.fillStyle = COL.wood[hash2(x, 3) < 0.5 ? 1 : 2]; ctx.fillRect(x, g - (hash2(x, 6) < 0.35 ? 1 : 0), 1, 2 + (hash2(x, 8) * 2 | 0)); }
     if(!R.on) return;
     const cx = Math.round(R.x), g0 = C.ground(R.x), heave = Math.sin(frame / 9), haul = Math.min(1, R.v), by = g0 + 24 + Math.round((1 - R.up) * 30);
     const legs = back => R.legs.forEach((l, i) => { if((i & 1) !== back) return;
@@ -61,7 +60,7 @@ function fieldEcho(K, C){
     // the turf she's pushing up, in front
     const w = 66, h = 6 + heave + haul * 2;
     for(let d = -w; d <= w; d++){ const x = cx + d, g = C.ground(x), k = Math.pow(1 - d * d / (w * w), 0.5), top = Math.round(g - h * k * (0.6 + hash2(x >> 1, 21) * 0.55));
-      for(let y = top; y <= g; y++){ ctx.fillStyle = y === top && hash2(x >> 2, 5) < 0.55 ? (LEVEL.art ? F1_TURF[1] : PL_LEAF[0][1]) : soil()[hash2(x >> 1, y >> 1) < 0.5 ? 1 : 2]; ctx.fillRect(x, y, 1, 1); } }
+      for(let y = top; y <= g; y++){ ctx.fillStyle = y === top && hash2(x >> 2, 5) < 0.55 ? PL_LEAF[0][1] : COL.wood[hash2(x, y) < 0.5 ? 1 : 2]; ctx.fillRect(x, y, 1, 1); } }
   }
   // call again now (for a moment that needs it)
   const call = () => { E.next = E.clock + 1; };

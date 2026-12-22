@@ -157,7 +157,7 @@ All for Scott to judge:
 - Moon has no face, so he leans the way he's looking.
 - If the player runs back, the Kestrel sinks faster the nearer they get, so nobody is ever in time.
 
-## The art pass (`game/field-art.js`, `game/field-plants.js`)
+## The art pass (`game/field-art.js`)
 Scott, before going on to level 2: "I want to do an art pass on this level before progressing to the next (I have it in mind that if we
 can nail the first level of each area in perfect detail, it'll make it easier to design and complete the remaining levels in that area,
 as we will have established all of the right styles and mechanics)."
@@ -176,11 +176,9 @@ Proposed order, one yes at a time:
    depth blur back there... I think that will give the feeling that the world is vast."
    No dithering, anywhere: "let's not be afraid to look sharp and beautiful." Clean bands, and detail from drawn shapes.
 2. **The land:** turf, earth, field stone, undergrowth, the hills behind. A second version is in, sharp and undithered, in every light of the day.
-3. **What's alive, and the rocks:** a first version is in, waiting for Scott's eye: eye-plants, creepers, Turners, Snappers, the doors'
-   roots, the tall grass, all in the hour's own colours. How they behave hasn't changed.
-   The rocks: "those rocks really need to stick to the ground, some of them have some harsh straight edges". The standing stones used to
-   hang in the air over their doors; now each stands on its own foot, with an arched way through it, and the roots grow across the
-   arch. Boulders sit sunk in the turf, whatever the slope, with grass grown up round them. Undersides are broken, not flat.
+3. **What's alive, and the rocks.** Tried and rolled back (2026-12-22): every plant repainted, and the standing stones grounded as arches with
+   a dark way through. Scott: "I preferred the floating rocks to this version (with the brown "hole" carved out of them), I also
+   preferred the previous version of all plant life too." So the plants keep their first, simpler drawing, and the standing stones float.
 4. **The set pieces:** the Kestrel taken, the ridge, the chase.
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.
 

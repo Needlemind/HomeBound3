@@ -118,7 +118,21 @@ F1.guide = () => {
 // ── drawing ──
 function f1Heap(m){                                                         // turf split and thrown up, earth inside
   for(let d = -13; d <= 13; d++){ const x = m.x + d, g = f1y(x), h = m.h * m.k * Math.pow(1 - d * d / 180, 0.4) * (0.86 + hash2(x, 31) * 0.2);
-    for(let y = Math.round(g - h); y <= g; y++){ ctx.fillStyle = y < g - h + 3 && hash2(x >> 2, 7) < 0.6 ? F1_TURF[y < g - h + 1 ? 0 : 2] : F1_EARTH[1 + (hash2(x >> 1, y >> 1) * 3 | 0)]; ctx.fillRect(x, y, 1, 1); } }
+    for(let y = Math.round(g - h); y <= g; y++){ ctx.fillStyle = y < g - h + 3 && hash2(x >> 2, 7) < 0.6 ? F1_TURF[y < g - h + 1 ? 0 : 2] : F1_EARTH[1 + (hash2(x, y) * 3 | 0)]; ctx.fillRect(x, y, 1, 1); } }
+}
+function f1Snapper(j){                                                      // two jaws on a stalk, opening and closing as if asleep
+  const L = PL_LEAF[0], hy = j.g - 16, a = 0.35 + 0.22 * Math.sin((frame + j.s) / 38), f = l1Mid() >= j.x ? 1 : -1;
+  ctx.fillStyle = L[0]; ctx.fillRect(j.x, hy, 2, 16); ctx.fillStyle = L[1]; ctx.fillRect(j.x - 3, j.g - 6, 3, 2); ctx.fillRect(j.x + 2, j.g - 9, 3, 2);
+  for(const s of [-1, 1]) for(let k = 1; k <= 11; k++){ const cx = j.x + 1 + f * Math.cos(s * a) * k, cy = hy - Math.sin(s * a) * k;
+    for(let q = 0; q < (k < 3 ? 2 : 3); q++){ ctx.fillStyle = q ? L[1] : L[2]; ctx.fillRect(Math.round(cx), Math.round(cy + s * q), 1, 1); }
+    if(k % 2 && k > 2){ ctx.fillStyle = '#e8e0c0'; ctx.fillRect(Math.round(cx), Math.round(cy - s), 1, 1); } }
+}
+function f1Vine(v){
+  if(v.soil && F1_S.take < 1) return;
+  const h = 24 * v.k; let lx = v.x, ly = v.g;
+  for(let i = 1; i <= 9; i++){ const t = i / 9, tw = hash2(frame >> 5, v.x) < 0.2 ? Math.sin(frame * 1.3) * t : 0, nx = v.x + Math.sin(t * 3.4 + v.x) * 4 * t + tw, ny = v.g - h * t;
+    ctx.strokeStyle = COL.wood[i & 1 ? 1 : 2]; ctx.lineWidth = i < 5 ? 2 : 1; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(nx, ny); ctx.stroke();
+    if(i % 3 === 0){ ctx.fillStyle = COL.wood[0]; ctx.fillRect(Math.round(nx) + 1, Math.round(ny), 1, 1); } lx = nx; ly = ny; }
 }
 // the ground: bright turf, deeper greens, then earth; the same for the rocks and ledges, which are stone below their turf
 const F1_TURF = ['#8cc84e', '#5a9a3a', '#3a7a2a', '#2e6a22', '#1e4a18'], F1_EARTH = ['#1a120c', '#2a1e14', '#3c2c1c', '#4c3a26'];
@@ -138,7 +152,7 @@ F1.play = {
     return f1Hold() ? Math.max(Math.min(64, m - 30), Math.min(Math.max(F1_C.ship - 40, m - 280), x)) : x; },
   camY(){ const at = f1Glance(), y0 = P.y - VH * 0.55, y = y0 + (at ? (at.g.y + at.g.h - VH * 0.6 - y0) * at.k : 0); return f1Hold() ? Math.max(y, Math.min(446, P.y)) : y; },
   drawBackground(cx, cy){ faBackground(cx, cy); ctx.save(); ctx.translate(-cx, -cy); F1E.drawBack(); ctx.restore(); },
-  drawWorld(){ F1Q.draw(); F1K.draw(); F1E.draw(); for(const m of F1_HEAPS) if(m.k > 0 && m.x > camX - 30 && m.x < camX + VW + 30) f1Heap(m); for(const j of F1_SNAP) if(j.x > camX - 20 && j.x < camX + VW + 20) F1.art.snapper(j);
-    for(const v of F1_VINES) if(v.x > camX - 20 && v.x < camX + VW + 20) if(!v.soil || F1_S.take >= 1) F1.art.vine(v); grBlades(F1_GRASS, false); },
+  drawWorld(){ F1Q.draw(); F1K.draw(); F1E.draw(); for(const m of F1_HEAPS) if(m.k > 0 && m.x > camX - 30 && m.x < camX + VW + 30) f1Heap(m); for(const j of F1_SNAP) if(j.x > camX - 20 && j.x < camX + VW + 20) f1Snapper(j);
+    for(const v of F1_VINES) if(v.x > camX - 20 && v.x < camX + VW + 20) f1Vine(v); grBlades(F1_GRASS, false); },
   drawWorldFront(){ F1K.drawFront(); F1Q.drawFront(); grBlades(F1_GRASS, true); },
 };

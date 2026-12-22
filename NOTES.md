@@ -456,3 +456,6 @@ Lake: "I want there to be a time transition... Like a timelapse, so that when le
 
 **Plants and rocks (Scott):** the lake: "Yes something comes out." Skipping it: "Yes, but only after first viewing." Next: "let's get to
 the plant life and the rocks (those rocks really need to stick to the ground, some of them have some harsh straight edges already)."
+
+**Rolled back (Scott):** "Ok, let's rewind. I preferred the floating rocks to this version (with the brown "hole" carved out of them), I
+also preferred the previous version of all plant life too. Can we roll this "life" art pass back please?"
