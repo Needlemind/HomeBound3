@@ -30,4 +30,5 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 ## Credits
 
 Recorded instruments: *VS Chamber Orchestra: Community Edition*, Versilian Studios (Sam Gossner, Simon Dalzell, Elan
-Hickler), CC0. Piano: Simon Dalzell (Ivy Audio).
+Hickler), CC0. Piano: Simon Dalzell (Ivy Audio). Acoustic guitar: *tonejs-instruments*, Nicholaus Brosowsky, CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/), cut and levelled: **the game's own credits must name it**.

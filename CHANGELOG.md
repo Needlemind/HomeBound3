@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The morning sketch: tubular bells, a wetter harp, and a recorded acoustic guitar (`samples/acoustic.js`, CC BY 3.0: to be credited in the game) strummed and rolled in whole chords | Scott; built by Claude |
 | 2026-12-22 | A morning sketch for level 1's music (`morning` in `game/score.js`), playing in the level, V for the old stand-in: slower, high and thin at first, the bass kept back till the ship's gone. For Scott to choose | Scott asked; sketch by Claude |
 | 2026-12-22 | The cliff creeper scratches as it climbs and slithers as it draws back (a new made sound, `scrape`) | Scott; built by Claude |
 | 2026-12-22 | The held scene's ten seconds stay as they are; the ridge stays playable, with no held camera | Scott |

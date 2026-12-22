@@ -474,7 +474,9 @@ const MUSIC = (() => {
     src.playbackRate.value = Math.pow(2, (m - n.m) / 12);
     if(I.reverse) return backwards(ctx, src, n, t, dur, vel, dest);
     const g = ctx.createGain(), A = I.attack ?? 0.005, Rl = I.release ?? 0.4;
-    src.connect(g); g.connect(dest);
+    if(I.touch){ const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.3; f.frequency.value = Math.min(18000, 900 + I.touch * vel * vel); src.connect(f); f.connect(g); }   // (touch: played softer, it's darker)
+    else src.connect(g);
+    g.connect(dest);
     let end;
     if(n.ls != null){ src.loop = true; src.loopStart = n.ls; src.loopEnd = n.le;            // held: loops until it's let go
       end = t + dur + Rl; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + A);

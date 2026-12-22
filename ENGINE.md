@@ -121,7 +121,8 @@ rolled), from *VS Chamber Orchestra: Community Edition* (CC0), in `samples/` (ma
 percussion is a kit, `samples/perc.js` (made by `tools/drums.py`): marching snare and rimshot, tenor drums, a giant
 drum, bass drum, crash cymbals, a cymbal swell, shaker. A kit's drums are note numbers, played as recorded: the take
 nearest the velocity's strength, a different take each hit, and softer than its recording a little darker. A few notes
-of each are recorded; the rest are repitched from the nearest, and held notes loop. Made in code: a plucked string
+of each are recorded; the rest are repitched from the nearest, and held notes loop. The acoustic guitar of level 1's morning piece is recorded too (`samples/acoustic.js`, by
+`tools/guitar.py`; CC BY 3.0, see the README's credits), and darker the softer it's played (`touch`). Made in code: a plucked string
 (acoustic guitar, its sound worked out from physics), an electric lead guitar with sustain (and `grit`, a tight distortion beside its smooth one), voices on *ah* or *oo*, a
 bass, a pad, and the pulse under the kit: a kick and hi-hats. And **the synth set**: an analogue polysynth (brass,
 strings, quick plucks, by its envelopes; `lite` for one oscillator), FM (an electric piano; bells), a drawbar organ

@@ -482,8 +482,8 @@ const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'
 // Everything high and thin to begin with, and the bass kept back, so there's a place for the sun to come up into. No kit, no
 // electric guitars. The chords leave out what would settle them (ninths, a fourth, D held under them).
 //   dawn   the dell: dew (harp and glockenspiel, a few drops), a held D high up; Barnes starts his theme and stops; Moon has his whole. A horn
-//   walk   she's taken, and he's after her: guitar, a light bass, Barnes's theme through, Moon's over the top of it
-//   water  hide and seek: Moon's, over the harp         view   the long run: the sun's right up. Horn and piano, strings, bells
+//   walk   she's taken, and he's after her: guitar strummed, a light bass, Barnes's theme through, Moon's over the top of it
+//   water  hide and seek: Moon's, over the harp         view   the long run: the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
 Object.assign(SC, {mD: [50, 57, 62, 64, 69], mG: [50, 59, 62, 67, 69], mB: [47, 54, 62, 64, 66], mA: [45, 52, 57, 62, 64], mE: [40, 47, 55, 57, 62]});
 Object.assign(SC.V, {mD: [69, 74, 76], mG: [67, 71, 74], mB: [66, 69, 74], mA: [64, 69, 74], mE: [67, 71, 74]});
 Object.assign(SC.root, {mD: 38, mG: 43, mB: 47, mA: 45, mE: 40});
@@ -493,20 +493,44 @@ MUSIC.instrument('sunHorn', {sample: 'horn', gain: 0.34, pan: -0.2, attack: 0.5,
 const MO_CH = ['mD', 'mG', 'mB', 'mA'], moVel = (notes, k) => notes.map(n => [n[0], n[1], n[2], (n[3] ?? 1) * k]), moBarnes = MUSIC.theme('barnes', {key: 62}), moMoon = MUSIC.theme('moon', {key: 62, octave: 1});
 // harp drops: three or four to a bar, rising, uneven, left ringing
 const moDrops = (chords, vel) => chords.flatMap((c, b) => [[0, 0], [2, 2], [4, 4], ...(b % 2 ? [[5.5, 3]] : [])].map(([e, i], k) => [b * 7 + e + scHand(b * 5 + k) * 0.08, SC[c][i] + 12, 9, vel * (0.8 + 0.35 * scHand(b * 5 + k, 2))]));
-// the guitar, half as many notes as the Playground's: thumb, then the fingers up
-const moPicked = (chords, vel) => chords.flatMap((c, b) => [0, 2, 3, 1, 4, 3, 2].map((i, k) => [b * 7 + k + scHand(b * 7 + k, 5) * 0.04, SC[c][i], 7 - k + 1, vel * (k === 0 || k === 2 || k === 4 ? 1 : 0.7) * (0.88 + 0.24 * scHand(b * 7 + k, 6))]));
+// the guitar (Scott: "some realistic guitar playing, not just single-note picking"): recorded, and played as a hand does. Chord shapes, string by
+// string from the lowest (0: not played); a stroke crosses its strings one after another, down or up; each string rings until it's struck again
+MUSIC.instrument('steelL', {sample: 'acoustic', gain: 0.62, pan: -0.5, release: 0.25, touch: 21000, reverb: 0.28});
+MUSIC.instrument('steelR', {sample: 'acoustic', gain: 0.5, pan: 0.55, release: 0.25, touch: 17000, reverb: 0.32});
+const MO_SHAPE = {mD: [0, 0, 50, 57, 62, 66], mG: [43, 47, 50, 55, 62, 67], mB: [0, 47, 54, 57, 62, 66], mA: [0, 45, 52, 57, 62, 64], mE: [40, 47, 52, 55, 62, 67]};
+// a bar's strokes: [beat, 'd' down or 'u' up, lowest string, highest, how hard, beats between one string and the next]; or [beat, 'h', string, semitones]: a finger hammered on or lifted off
+const MO_HAND = [
+  [[0, 'd', 0, 5, 1, 0.075], [2, 'd', 2, 5, 0.52, 0.03], [3, 'u', 3, 5, 0.4, 0.025], [4, 'd', 0, 5, 0.74, 0.04], [5.5, 'u', 2, 5, 0.42, 0.025], [6, 'd', 3, 5, 0.42, 0.025], [6.5, 'h', 5, -2]],
+  [[0, 'd', 0, 5, 0.92, 0.045], [2, 'd', 2, 5, 0.5, 0.03], [3.5, 'u', 3, 5, 0.38, 0.025], [4, 'd', 0, 3, 0.7, 0.04], [5, 'd', 2, 5, 0.52, 0.03], [6, 'u', 2, 5, 0.42, 0.025], [6.5, 'u', 4, 5, 0.28, 0.02]],
+  [[0, 'd', 0, 5, 0.95, 0.42], [3, 'u', 3, 5, 0.38, 0.2], [4, 'd', 0, 5, 0.72, 0.05], [5.5, 'u', 3, 5, 0.4, 0.025]],                                       // (rolled right across, a string at a time)
+  [[0, 'd', 0, 5, 0.95, 0.06], [2, 'd', 2, 5, 0.5, 0.03], [3, 'h', 4, -1], [4, 'd', 0, 5, 0.8, 0.035], [5, 'u', 2, 5, 0.45, 0.025], [6, 'd', 1, 5, 0.55, 0.03], [6.5, 'u', 2, 5, 0.42, 0.025]]];
+const MO_ROLL = [[[0, 'd', 0, 5, 0.8, 0.13]], [[0, 'd', 0, 5, 0.7, 0.1], [4, 'u', 2, 5, 0.42, 0.06]]];                                                      // (one slow chord, left to ring)
+function moGuitar(chords, vel, hand = MO_HAND, seed = 0){ const hits = []; let q = seed * 97;
+  chords.forEach((c, bar) => { const S = [...MO_SHAPE[c]], b = bar * 7;
+    for(const [e, way, lo, hi, k, gap] of hand[bar % hand.length]){ const jt = (scHand(++q, 7) - 0.5) * 0.06;
+      if(way === 'h'){ if(S[lo] && (hi !== -1 || c === 'mA')) hits.push([b + e + jt, S[lo] + hi, vel * 0.42, lo]); continue; }
+      let on = []; for(let s = lo; s <= hi; s++) if(S[s]) on.push(s); if(way === 'u') on.reverse();
+      on.forEach((s, i) => hits.push([Math.max(0, b + e + jt + i * gap * (0.85 + 0.3 * scHand(q * 7 + i, 8))), S[s], vel * k * (way === 'd' ? 1 - i * 0.035 : 0.85 + i * 0.04) * (0.86 + 0.28 * scHand(q * 11 + i, 9)), s])); } });
+  const end = chords.length * 7; hits.sort((a, b) => a[0] - b[0]);
+  return hits.map((h, i) => { const next = hits.slice(i + 1).find(o => o[3] === h[3]); return [h[0], h[1], Math.max(0.2, Math.min(9, (next ? next[0] : end) - h[0] - 0.02)), h[2]]; }); }
+MUSIC.instrument('harpWet', {sample: 'harp', gain: 0.44, pan: 0.35, release: 2.5, reverb: 1.15, fx: {echo: {time: 1.2, feedback: 0.3, mix: 0.22}}});   // (Scott: "more reverb on the harp")
+MUSIC.instrument('bellsFar', {sample: 'bells', gain: 0.34, pan: 0.15, reverb: 0.95, damp: false});                                                      // (Scott: "some tubular bells")
 MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
   dawn: {bars: 8, tracks: [
     {inst: 'sun', notes: [[0, 81, 28, 0.3], [14, 86, 14, 0.18], [28, 81, 28, 0.36], [28, 76, 28, 0.26], [42, 74, 14, 0.3]]},
-    {inst: 'harp', pan: 0.3, notes: moDrops([...MO_CH, ...MO_CH], 0.52)},
+    {inst: 'harpWet', notes: moDrops([...MO_CH, ...MO_CH], 0.52)},
     {inst: 'dew', notes: [[3, 93, 3, 0.4], [10.5, 88, 3, 0.3], [19, 90, 3, 0.36], [26, 86, 3, 0.26], [33, 93, 3, 0.36], [48, 88, 3, 0.36], [51.5, 93, 3, 0.26]]},
     {inst: 'piano', pan: -0.4, notes: moVel(moBarnes.slice(0, 4).map(n => [n[0] + 7, ...n.slice(1)]), 0.85)},                      // Barnes: starts it, and stops
     {inst: 'flute', pan: 0.5, notes: moVel(moMoon.map(n => [n[0] + 28, ...n.slice(1)]), 1.0)},                                     // Moon: all of his, straight off
     {inst: 'sunHorn', notes: [[42, 50, 7, 0.4], [42, 57, 13.5, 0.45], [49, 62, 6.5, 0.45]]},                                       // the light
+    {inst: 'bellsFar', notes: [[42, 74, 7, 0.5], [49, 69, 7, 0.4]]},                                                               // and bells, a long way off
+    {inst: 'steelL', notes: scShift(moGuitar(['mD', 'mG', 'mB', 'mA'], 0.42, MO_ROLL), 28)},                                          // (a chord or two, left to ring)
   ]},
   walk: {bars: 8, tracks: [
-    {inst: 'guitarL', pan: -0.4, notes: scTwice(moPicked(MO_CH, 0.62), 4)},
-    {inst: 'harp', notes: scTwice(moDrops(MO_CH, 0.4), 4)},
+    {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.7)},
+    {inst: 'steelR', notes: scShift(moGuitar(MO_CH, 0.5, MO_ROLL, 3), 28)},
+    {inst: 'bellsFar', notes: [[0, 74, 7, 0.55], [28, 74, 7, 0.45], [42, 78, 7, 0.4], [49, 76, 7, 0.38]]},
+    {inst: 'harpWet', notes: scTwice(moDrops(MO_CH, 0.4), 4)},
     {inst: 'bass', notes: scTwice(MO_CH.map((c, b) => [b * 7, SC.root[c], 5, 0.5]), 4)},
     {inst: 'sun', notes: scTwice(scHeld(MO_CH, 0, 0.3), 4)},
     {inst: 'piano', pan: -0.45, notes: scTwice(moVel(moBarnes, 1.3), 4)},
@@ -516,27 +540,28 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'perc', pan: 0.5, notes: scDrum([[0, DR.shaker, 0.24], [2, DR.shaker, 0.16], [4, DR.shaker, 0.2]], scBars(4, 8))},
   ]},
   under: {bars: 4, tracks: [
-    {inst: 'harp', pan: -0.4, notes: moDrops(['mB', 'mG', 'mE', 'mA'], 0.36)}, {inst: 'cello', notes: [[0, 47, 14, 0.42], [14, 40, 7, 0.4], [21, 45, 7, 0.4]]}, {inst: 'dew', notes: [[4, 90, 2, 0.24], [18, 88, 2, 0.24]]},
+    {inst: 'harpWet', notes: moDrops(['mB', 'mG', 'mE', 'mA'], 0.36)}, {inst: 'cello', notes: [[0, 47, 14, 0.42], [14, 40, 7, 0.4], [21, 45, 7, 0.4]]}, {inst: 'dew', notes: [[4, 90, 2, 0.24], [18, 88, 2, 0.24]]},
   ]},
   water: {bars: 4, tracks: [
-    {inst: 'harp', notes: scFigure(['mG', 'mD', 'mE', 'mA'], 12, 0.42, [0, 2, 3, 4, 3, 2, 3])},
-    {inst: 'guitarL', notes: moPicked(['mG', 'mD', 'mE', 'mA'], 0.36)},
+    {inst: 'harpWet', notes: scFigure(['mG', 'mD', 'mE', 'mA'], 12, 0.42, [0, 2, 3, 4, 3, 2, 3])},
+    {inst: 'steelL', notes: moGuitar(['mG', 'mD', 'mE', 'mA'], 0.48, MO_ROLL, 1)},
+    {inst: 'bellsFar', notes: [[0, 67, 7, 0.3]]},
     {inst: 'bass', notes: ['mG', 'mD', 'mE', 'mA'].map((c, b) => [b * 7, SC.root[c], 5, 0.4])},
     {inst: 'voicesOo', notes: scHeld(['mG', 'mD', 'mE', 'mA'], -12, 0.24)},
     {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 7, ...n.slice(1)]), 1.15)},
     {inst: 'dew', notes: [[2, 90, 2, 0.3], [23, 93, 2, 0.3]]},
   ]},
   view: {bars: 8, tracks: [
-    {inst: 'guitarL', notes: scTwice(moPicked(MO_CH, 0.6), 4)},
-    {inst: 'guitarR', notes: scTwice(scStrummed(MO_CH, 0, 0.3), 4)},
-    {inst: 'harp', notes: scTwice(scFigure(MO_CH, 24, 0.3, [0, 1, 2, 3, 4, 3, 2]), 4)},
+    {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},
+    {inst: 'steelR', late: 0.012, notes: moGuitar([...MO_CH, ...MO_CH], 0.68, [1, 0, 3, 2].map(i => MO_HAND[i]), 5)},             // (a second player, on the other side, with his own hand)
+    {inst: 'harpWet', notes: scTwice(scFigure(MO_CH, 24, 0.24, [0, 1, 2, 3, 4, 3, 2]), 4)},
     {inst: 'bass', notes: scTwice(scBass(MO_CH, 0.62), 4)},
     {inst: 'strings', notes: scTwice(scHeld(MO_CH, 0, 0.5), 4)},
     {inst: 'voices', notes: scTwice(scHeld(MO_CH, -12, 0.3), 4)},
     {inst: 'piano', pan: -0.45, notes: scTwice(moVel([...moBarnes, ...moBarnes.map(n => [n[0], n[1] + 12, n[2]])], 1.2), 4)},
     {inst: 'horn', notes: moVel(moBarnes.map(n => [n[0] + 28, n[1] - 12, n[2]]), 0.85)},
     {inst: 'flute', pan: 0.55, notes: moVel(moMoon.flatMap(n => [[n[0] + 14, ...n.slice(1)], [n[0] + 42, ...n.slice(1)]]), 1)},
-    {inst: 'bells', notes: scTwice([[0, 74, 7, 0.5], [14, 71, 7, 0.42]], 4)},
+    {inst: 'bells', notes: [[0, 74, 7, 0.6], [14, 71, 7, 0.5], ...moVel(moBarnes.map(n => [n[0] + 28, n[1], n[2]]), 0.62)]},
     {inst: 'timpani', notes: [[0, 50, 4, 0.5], [28, 50, 4, 0.65], [54, 45, 1, 0.45], [55, 45, 1, 0.55]]},
     {inst: 'perc', notes: [...scSwellInto(28, 150, 0.45), ...scDrum([[0, DR.shaker, 0.3], [2, DR.shaker, 0.2], [4, DR.shaker, 0.26], [6, DR.shaker, 0.16]], scBars(0, 8))]},
   ]},

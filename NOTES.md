@@ -470,3 +470,5 @@ I will make is that I liked the newer eyeball plant visual."
 
 **The Kestrel's scene, its length (Scott):** "It's pefect." Yes to the creeper's scratching; yes to the ridge staying playable, no held camera.
 **Level 1's music (Scott):** "Can we also discuss music... whilst I like what's going on, now that we've settle on Morning as the time frame for this level, I want the music to have more of a morning feel."
+
+**The morning sketch (Scott):** "Can we get some tubular bells in there please? And perhaps more reverb on the harp sound (that is a harp, right?) And some realistic guitar playing, not just single-note picking?"
