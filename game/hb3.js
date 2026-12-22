@@ -1,10 +1,12 @@
 // ═══ HOMEBOUND 3: the game's wiring ═══
-// The list of levels, and GAME: the game-wide hooks the engine calls (see ENGINE.md). For now one level, the
-// Playground (game/playground.js). Everything here is the game's to change; engine/ needn't.
+// The list of levels, and GAME: the game-wide hooks the engine calls (see ENGINE.md). For now the Playground
+// (game/playground.js) and the rough version of level 1 (game/level-01.js). Everything here is the game's to change; engine/ needn't.
 
 LEVELS.push(
-  {L: PG, num: 1, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
+  {L: PG, num: 0, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
    vistas: PG_VISTAS, build(){ this.terrain = tiledTerrain(PG, pgPaint); }},   // (in tiles: engine/terrain.js)
+  {L: F1, num: 1, name: 'FIELD 1', password: 'FIELD', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',   // (Scott's to name; the music a stand-in)
+   build(){ this.terrain = tiledTerrain(F1, f1Paint); }},
 );
 
 Object.assign(GAME, {
@@ -12,6 +14,8 @@ Object.assign(GAME, {
   titleSong: 'title',
   testPlay: true,                          // while the game is being made: T on the title opens every level
   vistaHint: 'STAND STILL A MOMENT TO TAKE IN THE VIEW',
+  guide: () => LEVEL.guide && !gameover ? LEVEL.guide() : null,   // the hint arrow, if the level gives one
+  titleKey(e){ if(e.code !== 'Digit1') return false; testRun = true; beginLevel(1); return true; },   // (while the game's being made)
   tick(){ SND.cue(); },                    // the music follows him (game/sound.js)
   goal(){
     const ex = LEVEL.exit;
@@ -40,7 +44,7 @@ Object.assign(GAME, {
     pxc('THE PLAYGROUND', 66, FRM.bronze[2]);
     ctx.drawImage(HERO.idleR, (VW - HW) >> 1, 96);
     if((t >> 5) & 1) pxc(TOUCH ? 'TAP TO START' : 'SPACE TO START', 140, FRM.text);
-    pxc('T  TEST PLAY     P  PASSWORD', 160, FRM.help);
+    pxc('T  TEST PLAY     P  PASSWORD', 160, FRM.help); if(!TOUCH) pxc('1  LEVEL 1, THE ROUGH VERSION', 172, FRM.bronze[2]);
   },
 });
 

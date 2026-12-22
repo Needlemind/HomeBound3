@@ -11,34 +11,36 @@
 const GR = {tell: 40, reach: [16, 100], ground: 300,                       // frames of lean; the patch, from him, in px
   meadows: [{x0: LB_GR + 40, x1: LB_GR + 320, label: 'LEVEL 1', strikes: false, at: [130]},
             {x0: LB_GR + 380, x1: LB_GR + 730, label: 'LEVEL 2', strikes: true, at: [110, 240]}]};
-for(const m of GR.meadows){
+function grSow(m){
   m.patches = m.at.map(at => ({x: m.x0 + at, t: 0, spent: false, a: 0, b: 0, dir: 1}));
   m.blades = [];
   for(let x = m.x0; x < m.x1; x += 2) m.blades.push({x: x + (hash2(x, 3) * 2 | 0), h: 9 + (hash2(3, x) * 8 | 0), lean: 0, front: hash2(x, 7) < 0.4});
+  return m;
 }
-const grMid = () => P.x + P.w / 2, grLow = () => P.y + P.h > GR.ground - 6;   // (in the grass, not over it)
+GR.meadows.forEach(grSow);
+const grMid = () => P.x + P.w / 2, grLow = m => P.y + P.h > (m.g ?? GR.ground) - 6;   // (in the grass, not over it)
 
 function grTick(m){
   if(P.x < m.x0 - 12) for(const p of m.patches){ p.spent = false; p.t = 0; }
   for(const p of m.patches){
     if(!p.spent && !p.t && P.grnd && grMid() > p.x && grMid() < m.x1){
-      p.t = 1; p.spent = true; p.dir = 1; p.a = grMid() + GR.reach[0]; p.b = Math.min(m.x1, grMid() + GR.reach[1]); plTell(); }
+      p.t = 1; p.spent = true; p.dir = 1; p.a = grMid() + GR.reach[0]; p.b = Math.min(m.x1, grMid() + GR.reach[1]); (m.tell || plTell)(); }
     if(p.t){ p.t++;
-      if(m.strikes && p.t === GR.tell + 2 && grMid() > p.a && grMid() < p.b && grLow()) lgHit(grMid() + (P.vx || P.dir), true);
+      if(m.strikes && p.t === GR.tell + 2 && grMid() > p.a && grMid() < p.b && grLow(m)) lgHit(grMid() + (P.vx || P.dir), true);
       if(p.t > GR.tell + 50) p.t = 0; } }
   for(const b of m.blades){
     const p = m.patches.find(p => p.t && b.x > p.a && b.x < p.b), d = grMid() - b.x;
     let want = Math.sin(frame / 40 + b.x * 0.06) * 0.8, k = 0.12;
-    if(Math.abs(d) < 8 && grLow()){ want = -Math.sign(d) * 4; k = 0.25; }                                  // it parts as he passes
+    if(Math.abs(d) < 8 && grLow(m)){ want = -Math.sign(d) * 4; k = 0.25; }                                  // it parts as he passes
     if(p && p.t < GR.tell){ want = p.dir * 4; k = 0.2; }                                                    // the tell: the same both times
     else if(p && m.strikes && p.t < GR.tell + 16){ want = -p.dir * 11; k = 0.7; }                          // the snap, back at him
     b.lean += (want - b.lean) * k; b.hit = !!(p && m.strikes && p.t >= GR.tell && p.t < GR.tell + 16); }
 }
 function grBlades(m, front){
-  const L = PL_LEAF[0];
-  for(const b of m.blades){ if(b.front !== front) continue;
-    const top = GR.ground - 1 - b.h + Math.abs(b.lean) * 0.6;
-    plLine(b.x, GR.ground - 1, Math.round(b.x + b.lean), Math.round(top), b.hit ? COL.blue[0] : front ? L[1] : L[0]);
+  const L = PL_LEAF[0], g = m.g ?? GR.ground;
+  for(const b of m.blades){ if(b.front !== front || b.x < camX - 20 || b.x > camX + VW + 20) continue;
+    const top = g - 1 - b.h + Math.abs(b.lean) * 0.6;
+    plLine(b.x, g - 1, Math.round(b.x + b.lean), Math.round(top), b.hit ? COL.blue[0] : front ? L[1] : L[0]);
     ctx.fillStyle = b.hit ? COL.blue[0] : L[2]; ctx.fillRect(Math.round(b.x + b.lean), Math.round(top), 1, 1); }
 }
 const grSeen = () => camX < LB_GR + LB_GR_W + 20;

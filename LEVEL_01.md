@@ -1,5 +1,6 @@
 # Level 1: Field 1
 
+**The rough version is playable** (2026-12-22): `game/level-01.js`. On the title, press 1, or T and pick level 1.
 A draft for Scott (2026-12-21). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give, and so
 is the story he writes into the bible.
 
@@ -40,10 +41,40 @@ how closely everything is watching. Nothing in this level hurts Barnes, and noth
 3. **Moon's own success sets off the first runaway, and so does the call:** two far notes of Immortal's theme. "A - but also B
    (let's inject a note or two of Immortal theme here)."
 
-## Built in the Playground, for Scott to judge (`game/study-level1.js`)
+## Settled after playing the Playground version (Scott, 2026-12-22: "Agree on all three")
 
-Proposed along the way:
+- **Two notes of Immortal's theme, no more.**
+- **While Moon is hiding, the flowers all turn to him, not to Barnes.** It helps a player with the sound off. In the dark of the
+  second runaway there are none, and the player has to listen.
+- **When the Kestrel goes, Moon shrinks down behind Barnes's shoulder, and Barnes stays still.**
+
+## The rough version, against the plan
+
+| Part | Seconds in, for someone who knows the way and doesn't stop |
+|---|---|
+| The Kestrel is taken | 17 |
+| In the tall grass | 32 |
+| First bud | 48 |
+| Third bud | 60 |
+| Moon runs | 70 |
+| Moon found | 92 |
+| The long run | 102 to 114 |
+| The end | 124 |
+
+What building it changed or showed, all for Scott to judge:
+- **The Kestrel goes at 17 seconds, not a minute,** for a player who doesn't stop. The lookout can only be a screen's height
+  above the ship, or the ship is out of sight. First-time players will be slower; watch how much.
+- **Distance alone still isn't enough** to beat a player who drops straight off the lookout, so the ship still sinks faster as
+  they come near.
+- Two low crawls teach Down before the first bud needs it. The controls show for a few seconds at the start.
+- The hint arrow comes only after eight seconds standing still, and never while Moon is missing.
+- The call waits until Barnes is back up from the third bud's tunnel, so the player sees Moon go.
+- On the long run Barnes speeds up as he goes down, to about a third faster than his usual run.
+- Moon always hides behind the same rock, on the middle ledge.
+- The level's art and music are stand-ins (the music is the Playground's piece).
+
+## Built in the Playground first (`game/study-level1.js`; the scenes are `game/field-kit.js`, shared with the level)
+
 - Standing beside a bud, Moon strains for it and can't reach. That is the only hint to crouch.
-- While Moon is hiding, the flowers in the bowl all turn to him, not to Barnes. It helps a player with the sound off.
 - Moon has no face, so he leans the way he's looking.
 - If the player runs back, the Kestrel sinks faster the nearer they get, so nobody is ever in time.

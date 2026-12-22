@@ -1,0 +1,171 @@
+// ═══ The Field's living scenes: the Kestrel taken, the buds, the first runaway ═══
+// Shared by the Playground's study (game/study-level1.js), where they're tried, and level 1 itself (game/level-01.js), so
+// both play exactly alike. fieldKit(L, C) sets them up on a level L from a layout C:
+//   ship, shipG       the Kestrel's middle and the ground it stands on; take: frames to go under
+//   sees(), watches() true when the taking starts; while the camera should hold both him and the ship
+//   buds              [{x, g, gate (which gate it opens), runaway}]     gates [{x, y, h}]
+//   runAt             (optional) the call waits, after the runaway bud, until he's this far on
+//   mouth {x, g}      the opening Moon goes through; hides [{x, g}]: where he can hide, a different one each time
+//   rocks [{x, g, small}], flowers [{x, g, turn, late}]
+// It gives back {S (its state), reset, tick, draw, drawFront, away, watching, duck}. LEVEL_01.md says what each is for.
+
+const l1Mid = () => P.x + P.w / 2;
+const L1_SHIP = (() => { const w = 26, h = 44, T = new Pix(w + 14, h);                                      // a stand-in: silver hull, bronze fins, dark glass
+  for(let y = 0; y < h - 4; y++){ const r = y < 18 ? Math.sqrt(y / 18) * 10 : 10 - Math.max(0, y - 34) * 0.4;
+    for(let x = -Math.floor(r); x <= r; x++) T.set(20 + x, y, ramp(COL.silver, 0.75 - x / 22, x, y)); }
+  for(let y = 24; y < h; y++){ const o = Math.round(9 + (y - 24) * 0.42); for(let x = 9; x <= o; x++){ T.set(20 - x, y, COL.bronze[x === o ? 2 : 1]); T.set(20 + x, y, COL.bronze[x === o ? 1 : 0]); } }
+  for(let y = 11; y < 18; y++) for(let x = -3; x <= 3; x++) if(x * x + (y - 14) * (y - 14) < 12) T.set(20 + x, y, x < 0 && y < 14 ? '#5a6c8c' : '#141c30');
+  for(let x = -8; x <= 8; x++) T.set(20 + x, 24, COL.bronze[1]);
+  return T.done(); })();
+
+function fieldKit(L, C){
+  for(const g of C.gates){ g.c = {x: g.x, y: g.y, w: 8, h: g.h, t: 'g'}; L.colliders.push(g.c); }          // (moved out of the level as it opens)
+  const S = {runs: 0, duck: 0, fear: 0};
+  function l1Reset(){
+    Object.assign(S, {take: 0, thud: false, near: null, crouchT: 0, hide: C.hides[(S.runs + 1) % C.hides.length], flute: 0, found: false, fear: 0, afraid: 0, call: false,
+      moon: {mode: 'pack', lx: P.x, ly: P.y + P.h, t: 0, x: 0, y: 0, lean: 0, bud: null, placed: false}});
+    S.runs++;
+    for(const b of C.buds){ b.open = 0; b.pressed = false; b.shy = 0; }
+    for(const g of C.gates){ g.k = 0; g.c.y = g.y; }
+    MUSIC.duck(0); S.duck = 0;
+  }
+  const l1Duck = d => { if(S.duck !== d){ S.duck = d; MUSIC.duck(d); } };
+
+  // ── the Kestrel, taken: 0 (there) to 1 (gone). Time runs it; coming near only hurries it, so he is never in time ──
+  function l1ShipTick(){
+    if(!S.take){ if(C.sees()){ S.take = 0.001; SND.sfx('tell'); l1Duck(0.6); } return; }
+    if(S.take >= 1) return;
+    const d = Math.abs(l1Mid() - C.ship);
+    S.take = Math.min(1, Math.max(S.take + 1 / C.take, (170 - d) / 110));
+    if(S.take > 0.45 && !S.thud){ S.thud = true; SND.sfx('drop'); }
+    if(S.take > 0.45 && frame % 5 === 0) burst(C.ship - 20 + Math.random() * 40, C.shipG - 1, COL.wood[2], 2);
+    if(S.take >= 1){ burst(C.ship, C.shipG - 2, COL.wood[2], 14); S.watched = 50; l1Duck(0); }
+  }
+  const l1Watching = () => S.take > 0 && (S.take < 1 || S.watched-- > 0) && C.watches();
+
+  // ── Moon ──
+  function l1Moon(mode){ const M = S.moon; M.mode = mode; M.t = 0; M.fx = M.x; M.fy = M.y; }
+  function l1MoonTick(){
+    const M = S.moon, mid = l1Mid(), px0 = mid - P.dir * 7, py0 = P.y + (P.crouch ? 11 : 5);        // (his feet, on the pack)
+    const ease = k => k * k * (3 - 2 * k); M.t++;
+    if(!M.placed){ M.x = px0; M.y = py0; M.placed = true; }
+    if(M.mode === 'pack' || M.mode === 'hear'){ const dx = P.x - M.lx, dy = P.y + P.h - M.ly; if(Math.abs(dx) < 12 && Math.abs(dy) < 12){ M.x += dx; M.y += dy; } }   // he rides along
+    M.lx = P.x; M.ly = P.y + P.h;
+    const bud = P.grnd ? C.buds.find(b => !b.pressed && Math.abs(mid - b.x) < 18 && Math.abs(P.y + P.h - b.g) < 3) : null;
+    S.near = bud; S.crouchT = bud && P.crouch ? S.crouchT + 1 : 0;
+    let lean = 0;
+    if(M.mode === 'pack'){
+      let tx = px0, ty = py0;
+      if(S.fear > 0.02){ tx -= P.dir * S.fear; ty += 4 * S.fear; lean = Math.sign(C.ship - mid) * 2 * S.fear; }   // small, behind his father's shoulder
+      else if(bud && !P.crouch){ tx += (bud.x - px0) * 0.35; ty += 3 + Math.sin(frame / 3); lean = Math.sign(bud.x - px0) * 2; }  // he strains for it, and can't reach
+      M.x += (tx - M.x) * 0.35; M.y += (ty - M.y) * 0.45;
+      if(Math.abs(M.x - tx) > 30){ M.x = tx; M.y = ty; }
+      if(S.crouchT > 10){ M.bud = bud; l1Moon('press'); }
+      else if(S.call && P.grnd && mid > C.runAt){ S.call = false; l1Moon('hear'); }
+    } else if(M.mode === 'press'){
+      const k = ease(Math.min(1, M.t / 18)); M.x = M.fx + (M.bud.x - M.fx) * k; M.y = M.fy + (M.bud.g - 7 - M.fy) * k - Math.sin(k * Math.PI) * 6;
+      if(M.t === 20){ M.bud.pressed = true; SND.sfx('moonYes'); burst(M.bud.x, M.bud.g - 8, COL.cold[1], 8); }
+      if(M.t > 26) l1Moon('joy');
+    } else if(M.mode === 'joy'){                                                                             // back to the pack, bouncing
+      const k = Math.min(1, M.t / 14); M.x = M.fx + (px0 - M.fx) * k; M.y = M.fy + (py0 - M.fy) * k - Math.abs(Math.sin(M.t / 5)) * 6;
+      if(M.t > 48){ if(M.bud.runaway && C.runAt) S.call = true; l1Moon(M.bud.runaway && !C.runAt ? 'hear' : 'pack'); }   // (C.runAt: the call waits until he's that far on)
+    } else if(M.mode === 'hear'){                                                                            // two far notes, and he goes still
+      if(M.t === 1){ SND.sfx('call'); l1Duck(0.35); }
+      M.x += (px0 - M.x) * 0.3; M.y += (py0 - 7 - M.y) * 0.08; lean = 3;
+      if(M.t > 100) l1Moon('go');
+    } else if(M.mode === 'go'){                                                                              // down, through the opening, and out of sight
+      const gx = C.mouth.x, out = M.x >= gx, tx = out ? S.hide.x : gx, wantY = !out ? C.mouth.g - 10 : S.hide.g - (Math.abs(M.x - S.hide.x) < 50 ? 5 : 39);
+      const v = Math.min(3.4, M.t * 0.12), dx = tx - M.x; lean = 3;
+      M.x += Math.sign(dx) * Math.min(v, Math.abs(dx)); M.y += (wantY - M.y) * 0.14;
+      if(M.x >= S.hide.x - 1 && Math.abs(M.y - wantY) < 1.5){ l1Moon('hid'); S.flute = 30; }
+    } else if(M.mode === 'hid'){
+      M.x = S.hide.x + 3; M.y = S.hide.g - 4 + Math.sin(frame / 25); lean = 3;                               // staring off to the right
+      const d = Math.hypot(mid - M.x, P.y + P.h - S.hide.g);
+      if(--S.flute <= 0){ const near = Math.max(0, 1 - d / 330); SND.sfx('moonNear', {gain: 0.12 + 1.1 * near * near}); S.flute = 150 - 70 * near; S.note = 40; }
+      if(d < 36 && P.grnd) l1Moon('seen');
+    } else if(M.mode === 'seen'){                                                                            // up over the rock, still staring right; then he notices his father
+      const up = ease(Math.min(1, M.t / 24)); M.x = M.fx; M.y = M.fy + (S.hide.g - 19 - M.fy) * up; lean = M.t < 80 ? 3 : Math.sign(mid - M.x) * 3;
+      if(M.t === 84){ S.found = true; SND.sfx('view'); l1Duck(0); }                                          // (his whole theme)
+      if(M.t > 100) l1Moon('back');
+    } else if(M.mode === 'back'){
+      const k = ease(Math.min(1, M.t / 30)); M.x = M.fx + (px0 - M.fx) * k; M.y = M.fy + (py0 - M.fy) * k - Math.sin(k * Math.PI) * 10;
+      if(M.t > 30){ M.bud = {}; l1Moon('joy'); }
+    }
+    M.lean += (lean - M.lean) * 0.12;
+  }
+  const l1Away = () => ['go', 'hid', 'seen'].includes(S.moon.mode);
+  function l1Tick(){
+    l1ShipTick();
+    S.afraid = S.take > 0.12 && S.take < 1 ? 80 : Math.max(0, S.afraid - 1);                                  // while the ship goes, and a little after
+    S.fear += ((S.afraid && Math.abs(l1Mid() - C.ship) < 420 ? 1 : 0) - S.fear) * (S.afraid ? 0.12 : 0.03);
+    if(S.note > 0) S.note--;
+    l1MoonTick();
+    const alone = l1Away();
+    for(const b of C.buds){
+      b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
+      b.shy += ((alone && S.near === b && P.crouch ? 1 : 0) - b.shy) * 0.1;                                  // without Moon it only closes tighter
+      const g = C.gates[b.gate]; if(b.pressed && g.k < 1){ g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
+    for(const f of C.flowers){                                                                              // they turn to him; with Moon gone, to Moon
+      let want = Math.max(-1, Math.min(1, ((alone ? S.moon.x : l1Mid()) - f.x) / 30)) * (alone ? 4 : 2.5), k = 0.05;
+      if(f.late){ if(l1Mid() > f.x + 30) f.seen = (f.seen || 0) + 1; want = f.seen > f.late ? 4 : -2.5; k = 0.09; }   // (the way out: they let him pass, then turn, one by one)
+      f.turn += (want - f.turn) * k; }
+    for(const r of C.rocks){ const want = Math.max(-1, Math.min(1, (l1Mid() - r.x) / 60)); r.turn = (r.turn || 0) + (want - (r.turn || 0)) * 0.04; }
+  }
+
+  // ── drawing ──
+  function l1ShipDraw(){
+    const k = S.take, x = C.ship, L1_G = C.shipG, up = Math.min(1, k / 0.25), wrap = Math.max(0, Math.min(1, (k - 0.2) / 0.25)), s = Math.max(0, (k - 0.45) / 0.55), sink = s * s * 54;
+    ctx.fillStyle = COL.wood[k > 0.4 ? 1 : 2]; if(k > 0.2){ ctx.fillRect(x - 24, L1_G, 48, 3); for(let i = 0; i < 12; i++) ctx.fillRect(x - 24 + i * 4, L1_G - 1 - (hash2(i, 5) * 2 | 0), 3, 2); }   // turned soil
+    if(k >= 1) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x - 60, 0, 120, L1_G); ctx.clip();
+    const tilt = s * 0.22 + (k > 0.45 ? Math.sin(frame * 0.9) * 0.012 : 0);
+    ctx.translate(x, L1_G + sink); ctx.rotate(tilt); ctx.drawImage(L1_SHIP, -20, -44);
+    if(k > 0) for(let v = 0; v < 6; v++){ const side = v & 1 ? 1 : -1, h = (18 + v * 4.5) * up; let lx = side * (22 + v), ly = 0;       // up its sides, then across it
+      for(let i = 1; i <= 16; i++){ const t = i / 16, ny = -h * Math.min(1, t * 1.6), reach = Math.max(0, t - 0.55) / 0.45;
+        const nx = side * (17 + Math.sin(t * 6 + v + frame / 14) * 2) * (1 - reach * wrap * 1.7);
+        ctx.strokeStyle = COL.wood[i & 1 ? 1 : 2]; ctx.lineWidth = i < 9 ? 2 : 1.4; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(nx, ny + reach * wrap * 4); ctx.stroke();
+        if(i % 4 === 0){ ctx.fillStyle = COL.wood[0]; ctx.fillRect(Math.round(nx) + side, Math.round(ny), 1, 1); }
+        lx = nx; ly = ny + reach * wrap * 4; }
+      ctx.fillStyle = COL.blue[0]; ctx.fillRect(Math.round(lx) - 1, Math.round(ly) - 1, 2, 2); }
+    ctx.restore();
+  }
+  function l1BudDraw(b){
+    const x = b.x, y = b.g - 1, o = b.open, L = PL_LEAF[0], quiver = S.near === b && !P.crouch && !l1Away() ? Math.sin(frame / 2) * 0.6 : 0;
+    ctx.fillStyle = COL.wood[2]; ctx.fillRect(x - 5, y - 1, 11, 2); ctx.fillRect(x - 3, y - 2, 7, 1);         // the root-knot it sits on
+    const w = 3 + o * 3 - b.shy, h = 6 - o * 3 + b.shy;
+    for(let i = -1; i <= 1; i += 2){ plLine(x, y - 2, Math.round(x + i * w + quiver), Math.round(y - 2 - h), L[1]); plLine(x + i, y - 2, Math.round(x + i * (w + 1)), Math.round(y - 1 - h * 0.6), L[2]); }
+    ctx.fillStyle = o > 0.5 ? COL.cold[2] : L[2]; ctx.fillRect(x - 2, Math.round(y - 5 + o), 5, 3);           // its heart: pale once it opens
+    ctx.fillStyle = COL.cold[1]; ctx.fillRect(x, Math.round(y - 6 + o * 2), 1, 1);
+  }
+  function l1GateDraw(g){
+    if(g.k >= 1) return; const h = g.h * (1 - g.k);                                                           // woody roots, drawing back up
+    for(let r = 0; r < 4; r++){ let lx = g.x + r * 2.6, ly = g.y; for(let i = 1; i <= 10; i++){ const ny = g.y + h * i / 10, nx = g.x + r * 2.6 + Math.sin(i * 1.3 + r * 2) * 1.8;
+      ctx.strokeStyle = COL.wood[(r + (i >> 2)) % 2 + 1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(nx, ny); ctx.stroke();
+      if((i + r) % 4 === 0){ ctx.fillStyle = '#5a4430'; ctx.fillRect(Math.round(nx) - 1, Math.round(ny), 1, 1); } lx = nx; ly = ny; } }
+  }
+  function l1FlowerDraw(f){
+    const g = f.g, h = 13 + hash2(f.x, 2) * 6 | 0, top = g - h;
+    ctx.fillStyle = PL_LEAF[0][1]; for(let y = 0; y < h; y++){ const k = 1 - y / h; ctx.fillRect(Math.round(f.x + f.turn * k * k), top + y, 1, 1); }
+    const hx = Math.round(f.x + f.turn); ctx.fillStyle = PL_HEAD[0]; ctx.fillRect(hx - 2, top - 2, 5, 3); ctx.fillStyle = '#f4e8b0'; ctx.fillRect(hx - 1, top - 3, 3, 1);
+    ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(hx + Math.sign(Math.round(f.turn)), top - 1, 1, 1);
+  }
+  function l1MoonDraw(){
+    const M = S.moon, s = MOON_SPR[0], small = Math.round(S.fear * 2), x = Math.round(M.x - s.width / 2), y = Math.round(M.y - s.height);
+    for(let r = small; r < s.height; r++) ctx.drawImage(s, 0, r - small * (r < small + 2 ? 1 : 0), s.width, 1, x + Math.round(M.lean * (1 - r / s.height)), y + r, s.width, 1);   // (he has no face: his lean says where he's looking)
+  }
+  function l1Rock(r){                                                                                       // a rock, its cleft sliding round to keep him in sight
+    const w = r.small ? 18 : 27, h = r.small ? 13 : 19; ctx.drawImage(GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
+    const cx = Math.round(r.x + (r.turn || 0) * w * 0.3); ctx.fillStyle = '#0a0b0e'; ctx.fillRect(cx, r.g - h + 5, 1, h - 8); ctx.fillRect(cx + (r.turn > 0 ? 1 : -1), r.g - h + 7, 1, 3);
+  }
+  const behind = () => l1Away() || S.moon.mode === 'back' || S.fear > 0.25;                                  // (drawn behind him)
+  l1Reset();
+  return {S, reset: l1Reset, tick: l1Tick, away: l1Away, watching: l1Watching, duck: l1Duck,
+    draw(){ const on = o => o.x > camX - 60 && o.x < camX + VW + 60;
+      if(on({x: C.ship})) l1ShipDraw();
+      for(const f of C.flowers) if(on(f)) l1FlowerDraw(f);
+      for(const g of C.gates) if(on(g)) l1GateDraw(g);
+      for(const b of C.buds) if(on(b)) l1BudDraw(b);
+      if(behind()) l1MoonDraw();
+      for(const r of C.rocks) if(on(r)) l1Rock(r); },
+    drawFront(){ if(!behind()) l1MoonDraw(); }};
+}

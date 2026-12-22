@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Two notes of Immortal's theme and no more; the flowers turn to Moon while he hides; Moon shrinks behind Barnes's shoulder as the Kestrel goes, and Barnes stays still. "Agree on all three" | Scott, on Claude's proposals |
+| 2026-12-22 | Level 1's rough version, playable start to finish (game/level-01.js; test: tests/level01.js). Its scenes are shared with the Playground (game/field-kit.js). The Playground is now level 0 | Claude |
 | 2026-12-22 | Moon presses a bud when Barnes crouches beside it. "A - crouch as the bud is quite low" | Scott, on Claude's proposal |
 | 2026-12-22 | The player keeps control while the Kestrel is taken. "Yes, but they're too far away to save it" | Scott, on Claude's proposal |
 | 2026-12-22 | The first runaway: Moon's own success, then the call. "A - but also B (let's inject a note or two of Immortal theme here)" | Scott |

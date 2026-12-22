@@ -34,7 +34,7 @@ const STAND_IN = 'https://script.google.com/macros/s/TEST/exec';
     const run = n => { for(let i = 0; i < n; i++) update(); };
     GAME.logState = () => ({moon: 'baby'});                         // (what the game will tell it: here, made up)
     run(2);                                                         // the title: the session row
-    beginLevel(0); run(200);                                        // the Playground, chosen
+    beginLevel(LEVELS.length - 1); run(200);                        // the last level, chosen (finishing it finishes the game)
     reset(); run(30);                                               // restarted (the pause menu's Restart)
     TL('reset', 'pit'); run(5); TL('reset', 'grabbed'); run(5);    // put back twice
     TL('ev', 'checkpoint', {i: 1}); TL('count', 'tendril'); TL('count', 'tendril'); TL('count', 'glide');
@@ -43,30 +43,31 @@ const STAND_IN = 'https://script.google.com/macros/s/TEST/exec';
     reset(); run(30);                                               // played again from its end
     paused = true; run(2); paused = false; run(2);                  // a pause
     quitToTitle(); run(2);                                          // quit
-    testRun = true; beginLevel(0); run(10); gameover = true; win = true; run(3); quitToTitle(); run(2); testRun = false;   // test play, cleared
+    testRun = true; beginLevel(LEVELS.length - 1); run(10); gameover = true; win = true; run(3); quitToTitle(); run(2); testRun = false;   // test play, cleared
     TELE.flush();
   });
   await p.waitForTimeout(300);
   const rows = posts.flatMap(x => (x.ev || []).map(e => Object.assign({pid: x.pid, v: x.v}, e)));
   const of = e => rows.filter(r => r.e === e), one = e => of(e)[0] || {};
   check('posted: a random player code, the version, rows in order of time', rows.length > 0 && rows.every(r => /^[a-z0-9]{4,}$/.test(r.pid) && r.v === V) && rows.every((r, i) => !i || r.t >= rows[i - 1].t), rows.slice(0, 3));
+  const last = await p.evaluate(() => ({num: LEVELS[LEVELS.length - 1].num, name: LEVELS[LEVELS.length - 1].name}));
   const S = one('session');
   check('session: touch, screen size, best level reached', S.touch === false && S.w > 0 && S.h > 0 && S.best >= 1, S);
   const lv = of('level');
-  check('level begun: chosen, then replay, then test play; who is played; the game\'s state', lv.length === 3 && lv[0].lv === 1 && lv[0].how === 'chosen'
-    && lv[0].name === 'THE PLAYGROUND' && lv[0].who === 'barnes' && lv[0].game && lv[0].game.moon === 'baby'
+  check('level begun: chosen, then replay, then test play; who is played; the game\'s state', lv.length === 3 && lv[0].lv === last.num && lv[0].how === 'chosen'
+    && lv[0].name === last.name && lv[0].who === 'barnes' && lv[0].game && lv[0].game.moon === 'baby'
     && lv[1].how === 'replay' && lv[2].how === 'test' && lv[2].test === true, lv);
-  check('restart: counted and sent', of('restart').length === 1 && of('restart')[0].lv === 1, of('restart'));
+  check('restart: counted and sent', of('restart').length === 1 && of('restart')[0].lv === last.num, of('restart'));
   const rs = of('reset');
   check('put back: the fall and the grab, with why (and no false "other", nor for the scripted move)', rs.length === 2 && rs[0].why === 'pit' && rs[1].why === 'grabbed', rs);
   check('checkpoint: sent', of('checkpoint').length === 1 && of('checkpoint')[0].i === 1, of('checkpoint'));
   check('counts: into the clear, no row each', !of('tendril').length && !of('count').length);
   const C = of('clear')[0] || {};
-  check('clear: its seconds and active seconds, restarts, resets, who, counts', C.lv === 1 && C.secs >= 0 && C.active >= 4 && C.active <= 7
+  check('clear: its seconds and active seconds, restarts, resets, who, counts', C.lv === last.num && C.secs >= 0 && C.active >= 4 && C.active <= 7
     && C.restarts === 1 && C.resets === 2 && C.who === 'barnes' && C.n && C.n.tendril === 2 && C.n.glide === 1, C);
-  check('pause: sent', of('pause').length === 1 && of('pause')[0].lv === 1, of('pause'));
+  check('pause: sent', of('pause').length === 1 && of('pause')[0].lv === last.num, of('pause'));
   const Q = of('quit');
-  check('quit: the replay, with its time (none for the cleared test play)', Q.length === 1 && Q[0].lv === 1 && Q[0].active >= 0 && Q[0].restarts === 0, Q);
+  check('quit: the replay, with its time (none for the cleared test play)', Q.length === 1 && Q[0].lv === last.num && Q[0].active >= 0 && Q[0].restarts === 0, Q);
   check('complete: the game finished once (not again in test play)', of('complete').length === 1 && of('complete')[0].game.moon === 'baby', of('complete'));
   check('nothing personal: only the game\'s own fields', rows.every(r => Object.keys(r).every(k => ['pid', 'v', 't', 'e', 'lv', 'st', 'touch', 'w', 'h', 'best', 'how', 'name', 'test',
     'who', 'game', 'n', 'secs', 'active', 'resets', 'restarts', 'x', 'y', 'tox', 'toy', 'why', 'i', 'pts', 'by'].includes(k))), [...new Set(rows.flatMap(Object.keys))]);

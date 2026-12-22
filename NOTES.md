@@ -391,3 +391,6 @@ Scott's answers: "1. A - crouch as the bud is quite low. 2. Yes, but they're too
 So: crouch beside a bud and Moon presses it; the player keeps control while the Kestrel is taken; the first runaway is his
 own success, then the call; Puffers first strike in level 15. (Before these, "Agree on all four": the boots fail at the
 third runaway and return at River 3; Fungi strike in 11; the Kestrel goes a minute in; Moon's buttons are living things.)
+
+Then: "Agree on all three, build the rough version of level 1." The three: two notes of Immortal's theme are enough; the
+flowers stay; Moon shrinks behind Barnes's shoulder when the ship goes and Barnes doesn't show he's frightened.
