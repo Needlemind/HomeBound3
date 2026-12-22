@@ -420,3 +420,8 @@ look high, Barnes, look low. Look back at where you've been, to find out where t
 
 Then: "I didn't like the hiding mechanism, not on this level. and the root (whilst fun) is too obvious a hint. Also, changing the view
 to show the vine door opening only needs to happen on the first one, not all of them".
+
+"Now w're getting somewhere": the bud behind him "has a cheeky personality. It wasn't obvious to me that I had to stand still to get him
+to come up and be pushed by Moon. How can we train this behaviour. Perhaps Barnes should see how it works first... so that Barnes then
+watches, learns, and repeats the action successfully." And: "Moon zooms off too quickly and isn't with Barnes to collect his crumb when
+Barnes is crawling underground."

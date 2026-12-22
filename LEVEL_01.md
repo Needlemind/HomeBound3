@@ -12,16 +12,16 @@ is the story he writes into the bible.
 Nothing in this level hurts Barnes, and nothing should make the player think it could.
 
 **Size:** about 5,750 px wide and 800 tall (18 screens; it was 20, and "perhaps a fraction too long"). A player who knows the way
-takes a little under two and a half minutes.
+takes a little over two and a half minutes.
 
 | Part | Where | What happens |
 |---|---|---|
 | 1. Landing | 0-900 | Moon pings, and something far off answers; the flowers lean to it. The way up is a few jumps close beside the ship |
 | 2. **The Kestrel is taken** | wherever he is | **The moment he's just too far away to get back** |
 | 3. The ridge | 900-1,800 | He crawls out from under a rock, and the ship heaves up ahead of him and walks off through the meadow. **The grass leans once, and nothing comes of it.** Then the ship goes under |
-| 4. **Look high** | 1,720-2,150 | A door, shut, and nothing near it. The bud's back the way he came, in long grass on a shelf above the top of the screen. Crawl. The view goes to see the door open, this once |
-| 5. **Look back** | 2,150-2,550 | A second door. The bud's behind him, creeping up, and gone each time he turns. So he doesn't turn: it comes to Moon, who rides on his back. Then he crouches |
-| 6. **The first runaway** | 2,580-3,800 | Moon hears two far notes and goes. Barnes passes a crumb with nobody to fetch it |
+| 4. **Look back** | 1,900-2,150 | A door, shut, and **two sprouts at it, a little one on the big one's back.** They stand still; the bud creeps up behind; they crouch, and the little one presses. The roots lift just enough for them. Then it's his turn |
+| 5. **Look high** | 2,150-2,550 | A second door, and nothing near it. The bud's back the way he came, in long grass on a shelf above the top of the screen. Crawl. The view goes to see the door open, this once |
+| 6. **The first runaway** | 2,580-3,800 | Moon fetches the crumb in the tunnel. **Then,** out the other side, he hears two far notes and goes, slowly enough to be seen going. Barnes passes a crumb with nobody to fetch it |
 | 7. **Look low** | 3,020-3,800 | A third door. The bud's down a hole under a ledge he has just jumped over. The bud looks for Moon, and shuts. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
 | 8. The chase | 3,880-4,970 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. A good run ends almost at its tail. Hitting a heap costs speed, nothing else |
 | 9. The way out | 4,990-5,750 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
@@ -97,10 +97,22 @@ that it's not immediately obvious where it is (look high, Barnes, look low. Look
 So the door always comes first, and its bud is never on the same screen. Then, after playing that: "I didn't like the hiding mechanism,
 not on this level. and the root (whilst fun) is too obvious a hint. Also, changing the view to show the vine door opening only needs to
 happen on the first one, not all of them". So:
-- **No hiding in level 1.** The second bud comes to Moon instead. (Hiding behind the rock is still in the Playground.)
+- **No hiding in level 1.** The bud behind him comes to Moon instead. (Hiding behind the rock is still in the Playground.)
 - **No root.** The only clue is Moon, who reaches up or down when a bud is above or below them, and the hint arrow after eight
   seconds standing still.
-- **The view goes to the first door only.** The others are heard opening.
+- **The view goes to one door only,** the first that's out of sight. The others are heard opening.
+
+**And shown, not told.** "It wasn't obvious to me that I had to stand still to get him to come up and be pushed by Moon... Perhaps
+Barnes should see how it works first, before having to do it himself... something in game and in world that needs to get past the first
+vine door... we show it standing still, crouching, and touching the eye-plant bud". So the bud behind him is now the first of the three,
+and two sprouts are at the door before him. Proposed with it:
+- **They're a parent and child, and they're plants,** as the bible has no animals. Nobody remarks on it.
+- **He learns to stand still by watching.** If he blunders about beside them the bud ducks, and they wait and start again.
+- **They stay to see him do it.** When the bud's right behind him, they bob down: now.
+- **The bud comes closer only while he stands still.** The hint arrow keeps out of it.
+
+He also said: "Moon zooms off too quickly and isn't with Barnes to collect his crumb when Barnes is crawling underground". So the call
+comes after the tunnel.
 
 The crawl in the grass sets up level 2, where the grass he has learnt to hide in turns on him.
 

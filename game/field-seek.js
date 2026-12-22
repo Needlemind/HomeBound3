@@ -8,7 +8,7 @@
 //   'bait'    out in the open, with nothing to crawl through, it won't be caught: it keeps its distance, and follows when he
 //             goes. So it's his turn to hide. Crouched behind the rock, out of sight, he waits, and it comes to find him
 //   'behind'  he won't see it at all, only that a door is shut. It's behind him, creeping up while his back's turned, and gone each
-//             time he looks round. So he doesn't look: Moon rides on his back, and it comes to Moon. Then he crouches
+//             time he looks round. It comes closer only while he stands still. So he doesn't look: Moon rides on his back, and it comes to Moon. Then he crouches
 //   'friend'  by now it isn't afraid. It stands up to see them, and it's Moon it wants: without him on the pack it looks about
 //             for him, then shuts. With him, it bows down to be pressed
 // And there's finding it in the first place (Scott: "the bud buttons... still appear a fraction of the distance away from the thing
@@ -59,7 +59,7 @@ function fieldSeek(K, C){
       else if(run(q, 2.2)){
         if(facing && near < 210){ q.st = 'gone'; q.t = 0; q.tries++; pop(b.x, b.g); SND.sfx('budDuck'); }    // he's turned round. What bud?
         else if(here && !P.crouch && q.t > 28){ const far = near > GAP[q.step] + 24;                          // closer, and closer; or after him, if he's walked on
-          if(far || q.step < 3){ if(!far) q.step++; q.st = 'down'; q.t = 0; q.to = keep(mid - P.dir * GAP[q.step]); } } }
+          if(far || q.step < 3 && Math.abs(P.vx) < 0.05){ if(!far) q.step++; q.st = 'down'; q.t = 0; q.to = keep(mid - P.dir * GAP[q.step]); } } }
       b.rise += ((P.crouch && near < 24 ? 0 : 14) - b.rise) * 0.15;
       return b.up > 0.5 ? b.x : 0; }};
   // where's he gone? Closer; a look round; closer still
@@ -67,7 +67,8 @@ function fieldSeek(K, C){
     if(near > 20 && q.waited > 45 && q.t > 40){ q.st = 'down'; q.t = 0; q.to = near > 60 ? b.x - side * (near - 46) : mid + side * 16; } }
   function tick(){
     const mid = l1Mid(); let meek = 0; S.hint = 0; S.reach = 0;
-    for(const q of games){ const b = q.bud; if(b.pressed){ b.up = 1; b.rise += (0 - b.rise) * 0.2; if(q.hid) q.hid = P.crouch; continue; }
+    for(const q of games){ const b = q.bud; b.held = q.held; if(q.held) continue;                             // (busy with someone else: game/field-show.js)
+      if(b.pressed){ b.up = 1; b.rise += (0 - b.rise) * 0.2; if(q.hid) q.hid = P.crouch; continue; }
       if(S.moon.mode === 'press' && S.moon.bud === b) continue;                                              // caught: it stays where it is
       const lost = q.asked > 0 || P.crouch && (q.hid || q.kind === 'sneak' && mid > q.grass[0] && mid < q.grass[1]);           // its eye: on him, or hunting about for him
       b.look = (b.look || 0) + ((lost ? Math.sign(Math.sin(frame / 24)) : Math.max(-1, Math.min(1, (mid - b.x) / 20))) - (b.look || 0)) * 0.25; b.blink = frame % 170 < 7;

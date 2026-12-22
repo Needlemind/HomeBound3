@@ -8,8 +8,8 @@
 //   3 the ridge      it heaves up ahead of him on the hilltop, walks off through the meadow, and goes under
 //   4 seek           Scott: "look high, Barnes, look low. Look back at where you've been, to find out where to go". A door comes first,
 //                    and its bud is never beside it
+//                      BACK  behind him, gone each time he turns round. Someone else shows him how, first: game/field-show.js
 //                      HIGH  up out of sight, in the long grass on a shelf over the way he came
-//                      BACK  behind him, gone each time he turns round. So he doesn't, and it comes to Moon
 //   5 the runaway    Moon hears the call, and hides, in a bowl of rocks and flowers
 //                      LOW   the third bud, down a hole he has just jumped over. It wants Moon, and shuts without him
 //   6 the chase      the ship comes up again and runs, downhill, throwing up the ground behind it
@@ -33,10 +33,9 @@ const F1_BOX = [
   [495, 604, 65, 36], [418, 570, 66, 12], [290, 532, 118, 12], [434, 494, 100, 12],   // up beside the ship, back over the top of it, and out of the dell
   [960, 270, 80, 110],                                                     // a rock to crawl under (Down, learnt here)
   [1546, 345, 70, 12], [1615, 290, 80, 12],                                // over the meadow, for a crumb
-  [2380, 350, 90, 14],                                                     // over the second bud, for another
   [2680, 410, 100, 30],                                                    // the roof of a little tunnel, with one in it
   [3020, 410, 80, 50], [3120, 360, 160, 14], [3300, 410, 80, 30], [3300, 440, 12, 20],          // the bowl's ledges; the last has a hole under it, open only on its far side
-  [1720, 290, 180, 14], [1962, 366, 60, 14], [1914, 328, 40, 12],                               // the shelf the first bud lives on, and the way up to it
+  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12],                               // the shelf the second bud lives on, and the way up to it
   ...F1_DOORS.map(([x, g]) => [x, g - 190, 40, 140])];
 for(const b of F1_BOX) solid(...b);
 LEVEL = null;
@@ -49,10 +48,10 @@ F1.music = [[0, 'dawn', ['walk']], [720, 'walk'], [1980, 'water'], [2910, 'walk'
 const F1_RUN = [3880, 4974];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
-  buds: [{x: 1800, g: 290, gate: 0, fuse: 46}, {x: 2178, g: 410, gate: 1, runaway: true}, {x: 3302, g: 460, gate: 2}],
+  buds: [{x: 2040, g: 410, gate: 0}, {x: 2300, g: 290, gate: 1, runaway: true, fuse: 46}, {x: 3302, g: 460, gate: 2}],
   gates: F1_DOORS.map(([x, g]) => ({x: x + 16, y: g - 50, h: 50})),
-  runAt: 2580, mouth: {x: 2630, g: 410},
-  crumbs: [[318, 516], [1643, 226], [2425, 268], [2760, 450], [3210, 274], [4506, 472]].map(([x, y]) => ({x, y})),   // six: his whole tune. The one in the tunnel he passes with nobody to fetch it
+  runAt: 2850, mouth: {x: 2900, g: 410},
+  crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472]].map(([x, y]) => ({x, y})),   // six: his whole tune. The one in the bowl he passes with nobody to fetch it
   hides: [{x: 3195, g: 360}],                                              // always the same rock, up on the middle ledge
   rocks: [{x: 2300, g: 410}, {x: 3060, g: 410}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: 460},
     ...[230, 850, 1255, 1840, 2950, 3950, 4090, 4194, 4319, 4412, 4514, 4646, 4740, 4849, 4943].map((x, i) => ({x, g: f1y(x) + 1, small: i % 3 !== 0}))],
@@ -61,16 +60,17 @@ const F1_C = {
     .map(f => ({g: f1y(f.x), turn: 0, ...f})),
 };
 const F1K = fieldKit(F1, F1_C), F1_S = F1K.S;
-F1_C.seek = [{kind: 'sneak', sought: true, bud: F1_C.buds[0], spots: [1800, 1745, 1876], grass: [1722, 1898]},
-  {kind: 'behind', bud: F1_C.buds[1], at: 2178, range: [2166, 2512]}, {kind: 'friend', sought: true, bud: F1_C.buds[2], low: 6}];
+F1_C.seek = [{kind: 'behind', bud: F1_C.buds[0], at: 2040, range: [1874, 2112]}, {kind: 'sneak', sought: true, bud: F1_C.buds[1], spots: [2300, 2288, 2334], grass: [2222, 2348]},
+  {kind: 'friend', sought: true, bud: F1_C.buds[2], low: 6}];
 const F1Q = fieldSeek(F1K, F1_C);
+const F1W = fieldShow(F1K, F1_C.seek[0], {x: 2100, g: 410, past: 2168, off: 2700, gate: F1_C.gates[0], ground: f1y});
 const F1E = fieldEcho(F1K, {from: 1090, end: 1800, ground: f1y, every: 1080, hush: () => F1K.away() || F1_S.call || F1_S.moon.mode === 'hear' || F1E.R.on && l1Mid() > 3820,
   next: {from: 4020, end: 4967, chase: true}});
 // the ground the ship throws up behind it as it runs: heaps to jump. Running into one costs him his speed, nothing more
 const F1_HEAPS = [4230, 4345, 4460, 4575, 4690, 4805].map((x, i) => ({x, h: 13 + i % 3 * 3, k: 0, c: {x: x - 9, y: -999, w: 18, h: 40, t: 'g'}}));
 for(const m of F1_HEAPS) F1.colliders.push(m.c);
 const F1_GRASS = grSow({x0: 1290, x1: 1760, g: 400, strikes: false, at: [370], tell: () => SND.sfx('tell'), push: x => F1E.pull(x)});
-const F1_TALL = grSow({x0: 1722, x1: 1898, g: 290, strikes: false, at: [], push: x => F1E.pull(x)});   // the first bud's, to crawl through
+const F1_TALL = grSow({x0: 2222, x1: 2348, g: 290, strikes: false, at: [], push: x => F1E.pull(x)});   // the second bud's, to crawl through
 const F1_SNAP = [{x: 1230, s: 0}, {x: 2970, s: 40}, {x: 3280, s: 20}, {x: 3850, s: 70}].map(j => ({...j, g: f1y(j.x)}));    // off the path, breathing
 const F1_VINES = [322, 346, 380, 402, 915, 2840].map(x => ({x, g: f1y(x), k: 0.8, soil: x < 500}));   // twitching; they shrink from him. The first four only once the ship's gone
 
@@ -81,7 +81,7 @@ const f1Teach = () => !F1_S.walked ? (TOUCH ? 'THE ARROWS MOVE HIM' : 'LEFT AND 
   : !F1_S.jumped && l1Mid() > 455 ? (TOUCH ? 'JUMP TO CLIMB' : 'UP OR SPACE TO JUMP') : !F1_S.crawled && l1Mid() > 890 && l1Mid() < 1045 ? 'HOLD DOWN TO CRAWL' : '';
 
 function f1Tick(){
-  F1E.tick(); F1Q.tick(); F1K.tick(); grTick(F1_GRASS); grTick(F1_TALL);
+  F1E.tick(); F1W.tick(); F1Q.tick(); F1K.tick(); grTick(F1_GRASS); grTick(F1_TALL);
   for(const m of F1_HEAPS){ if(m.k < 1 && F1E.R.x > m.x + 62 && (F1E.R.on || F1E.R.gone)){ if(!m.k) burst(m.x, f1y(m.x) - 4, COL.wood[2], 6); m.k = Math.min(1, m.k + 0.08); }
     if(m.k >= 1 && m.c.y < 0 && (P.x + P.w < m.c.x - 1 || P.x > m.c.x + m.c.w + 1 || P.y + P.h < f1y(m.x) - m.h)) m.c.y = f1y(m.x) - m.h; }
   if(!F1_S.last && l1Mid() > 5448){ F1_S.last = true; F1E.call(); }                                       // and it calls once more, further off
@@ -95,11 +95,11 @@ function f1Tick(){
 }
 
 // the hint arrow: only for a player who has stood still for eight seconds, and never while Moon is missing (listen for him)
-const F1_WAY = [[530, 604], [445, 570], [350, 532], [490, 494], [1240, 400], [1990, 366], [1800, 290], [2150, 410], [2440, 410], [2560, 410], [3335, 460], [3815, 440], [5680, 540]];
+const F1_WAY = [[530, 604], [445, 570], [350, 532], [490, 494], [1240, 400], [2060, 410], [2150, 410], [2440, 366], [2300, 290], [2560, 410], [3335, 460], [3815, 440], [5680, 540]];
 F1.guide = () => {
-  if(F1_S.idle < 480 || F1K.away()) return null;
+  if(F1_S.idle < 480 || F1K.away() || !F1_C.buds[0].pressed && l1Mid() > 1900) return null;                 // (nor at the first door, where standing still is the answer)
   const B = F1_C.buds, m = l1Mid(), y = P.y + P.h;
-  const i = m < 560 ? (y > 606 ? 0 : y > 572 ? 1 : y > 534 ? 2 : y > 496 ? 3 : 4) : m < 1200 ? 4 : !B[0].pressed ? (y > 370 ? 5 : 6) : m < 2130 ? 7 : !B[1].pressed ? 8 : m < 2550 ? 9 : !B[2].pressed ? 10 : m < 3800 ? 11 : 12;
+  const i = m < 560 ? (y > 606 ? 0 : y > 572 ? 1 : y > 534 ? 2 : y > 496 ? 3 : 4) : m < 1200 ? 4 : !B[0].pressed ? 5 : m < 2130 ? 6 : !B[1].pressed ? (y > 370 ? 7 : 8) : m < 2550 ? 9 : !B[2].pressed ? 10 : m < 3800 ? 11 : 12;
   return {x: F1_WAY[i][0], y: F1_WAY[i][1] - 14};
 };
 
@@ -153,12 +153,12 @@ function f1Background(cx, cy){
     ctx.drawImage(cv, o, yy); ctx.drawImage(cv, o + 640, yy); }
 }
 
-// the first bud's door is out of sight, so the view goes to see what's been opened, and comes back. Only the first: after that he knows
-function f1Glance(){ const b = F1_C.buds[0]; if(!b.pressed || !b.lit || b.lit >= b.fuse + 80) return null;
+// the first time a bud's door is out of sight, the view goes to see what's been opened, and comes back. Only that once: after that he knows
+function f1Glance(){ const b = F1_C.buds[1]; if(!b.pressed || !b.lit || b.lit >= b.fuse + 80) return null;
   const k = Math.min(1, b.lit / b.fuse, (b.fuse + 80 - b.lit) / 28); return {g: F1_C.gates[b.gate], k: k * k * (3 - 2 * k)}; }
 
 F1.play = {
-  start(){ F1K.reset(); F1Q.reset(); F1E.reset(); for(const c of F1_C.crumbs) c.got = false; for(const m of F1_HEAPS){ m.k = 0; m.c.y = -999; } F1_S.last = false; F1.pace.run = RUN_MAX; F1_S.idle = 0; F1_S.watched = 0; F1_S.walked = F1_S.jumped = F1_S.crawled = false; for(const f of F1_C.flowers){ f.seen = 0; f.turn = f.late ? -2.5 : 0; }
+  start(){ F1K.reset(); F1Q.reset(); F1W.reset(); F1E.reset(); for(const c of F1_C.crumbs) c.got = false; for(const m of F1_HEAPS){ m.k = 0; m.c.y = -999; } F1_S.last = false; F1.pace.run = RUN_MAX; F1_S.idle = 0; F1_S.watched = 0; F1_S.walked = F1_S.jumped = F1_S.crawled = false; for(const f of F1_C.flowers){ f.seen = 0; f.turn = f.late ? -2.5 : 0; }
     for(const p of F1_GRASS.patches){ p.spent = false; p.t = 0; } for(const v of F1_VINES) v.k = 0.8; },
   tick: f1Tick,
   camX(){ const m = l1Mid(), at = f1Glance(), x0 = m - VW / 2 + (F1.pace.run - RUN_MAX) * 90;                          // (on the long run he sees further ahead)
@@ -166,7 +166,7 @@ F1.play = {
     return f1Hold() ? Math.max(Math.min(64, m - 30), Math.min(Math.max(F1_C.ship - 40, m - 280), x)) : x; },
   camY(){ const at = f1Glance(), y0 = P.y - VH * 0.55, y = y0 + (at ? (at.g.y + at.g.h - VH * 0.6 - y0) * at.k : 0); return f1Hold() ? Math.max(y, Math.min(446, P.y)) : y; },
   drawBackground(cx, cy){ f1Background(cx, cy); ctx.save(); ctx.translate(-cx, -cy); F1E.drawBack(); ctx.restore(); },
-  drawWorld(){ F1Q.draw(); F1K.draw(); F1E.draw(); for(const m of F1_HEAPS) if(m.k > 0 && m.x > camX - 30 && m.x < camX + VW + 30) f1Heap(m); for(const j of F1_SNAP) if(j.x > camX - 20 && j.x < camX + VW + 20) f1Snapper(j);
+  drawWorld(){ F1Q.draw(); F1K.draw(); F1W.draw(); F1E.draw(); for(const m of F1_HEAPS) if(m.k > 0 && m.x > camX - 30 && m.x < camX + VW + 30) f1Heap(m); for(const j of F1_SNAP) if(j.x > camX - 20 && j.x < camX + VW + 20) f1Snapper(j);
     for(const v of F1_VINES) if(v.x > camX - 20 && v.x < camX + VW + 20) f1Vine(v); grBlades(F1_GRASS, false); grBlades(F1_TALL, false); },
   drawWorldFront(){ F1K.drawFront(); F1Q.drawFront(); grBlades(F1_GRASS, true); grBlades(F1_TALL, true); },
 };

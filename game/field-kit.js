@@ -60,7 +60,7 @@ function fieldKit(L, C){
     if(!M.placed){ M.x = px0; M.y = py0; M.placed = true; }
     if(M.mode === 'pack' || M.mode === 'hear'){ const dx = P.x - M.lx, dy = P.y + P.h - M.ly; if(Math.abs(dx) < 12 && Math.abs(dy) < 12){ M.x += dx; M.y += dy; } }   // he rides along
     M.lx = P.x; M.ly = P.y + P.h;
-    const bud = P.grnd ? C.buds.find(b => !b.pressed && (b.up ?? 1) > 0.9 && Math.abs(mid - b.x) < 18 && Math.abs(P.y + P.h - b.g) < 3) : null;
+    const bud = P.grnd ? C.buds.find(b => !b.pressed && (b.up ?? 1) > 0.9 && !b.held && Math.abs(mid - b.x) < 18 && Math.abs(P.y + P.h - b.g) < 3) : null;
     S.near = bud; S.crouchT = bud && P.crouch ? S.crouchT + 1 : 0;
     let lean = 0;
     if(M.mode === 'pack'){
@@ -94,7 +94,8 @@ function fieldKit(L, C){
       if(M.t > 100) l1Moon('go');
     } else if(M.mode === 'go'){                                                                              // down, through the opening, and out of sight
       const gx = C.mouth.x, out = M.x >= gx, tx = out ? S.hide.x : gx, wantY = !out ? C.mouth.g - 10 : S.hide.g - (Math.abs(M.x - S.hide.x) < 50 ? 5 : 39);
-      const v = Math.min(3.4, M.t * 0.12), dx = tx - M.x; lean = 3;
+      const v = Math.min(1.9, M.t * 0.03), dx = tx - M.x; lean = 3;                                        // (slow enough to be seen going)
+     
       M.x += Math.sign(dx) * Math.min(v, Math.abs(dx)); M.y += (wantY - M.y) * 0.14;
       if(M.x >= S.hide.x - 1 && Math.abs(M.y - wantY) < 1.5){ l1Moon('hid'); S.flute = 30; }
     } else if(M.mode === 'hid'){
@@ -123,7 +124,7 @@ function fieldKit(L, C){
     l1MoonTick();
     const alone = l1Away();
     for(const b of C.buds){
-      b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
+      if(!b.held) b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
       b.shy += ((alone && S.near === b && P.crouch ? 1 : 0) - b.shy) * 0.1;                                  // without Moon it only closes tighter
       const g = C.gates[b.gate]; if(b.pressed) b.lit++; if(b.pressed && b.lit > (b.fuse || 0) && g.k < 1){ if(!g.k) SND.sfx('drop');   // (fuse: frames before its door stirs, for the view to get there)
         g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
@@ -167,7 +168,7 @@ function fieldKit(L, C){
     ctx.restore();
   }
   function l1GateDraw(g){
-    if(g.k >= 1) return; const h = g.h * (1 - g.k);                                                           // woody roots, drawing back up
+    if(g.k >= 1) return; const h = g.h * (1 - Math.max(g.k, g.show || 0));                                                           // woody roots, drawing back up
     for(let r = 0; r < 4; r++){ let lx = g.x + r * 2.6, ly = g.y; for(let i = 1; i <= 10; i++){ const ny = g.y + h * i / 10, nx = g.x + r * 2.6 + Math.sin(i * 1.3 + r * 2) * 1.8;
       ctx.strokeStyle = COL.wood[(r + (i >> 2)) % 2 + 1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(nx, ny); ctx.stroke();
       if((i + r) % 4 === 0){ ctx.fillStyle = '#5a4430'; ctx.fillRect(Math.round(nx) - 1, Math.round(ny), 1, 1); } lx = nx; ly = ny; } }

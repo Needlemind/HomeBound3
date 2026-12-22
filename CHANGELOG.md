@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Level 1: "Perhaps Barnes should see how it works first, before having to do it himself". Two sprouts, a little one on a big one's back, do it at the first door, then he does. That bud now comes first, the one on the shelf second | Scott's idea; the sprouts proposed by Claude |
+| 2026-12-22 | "Moon zooms off too quickly and isn't with Barnes to collect his crumb": he hears the call after the tunnel, and goes more slowly | Scott; built by Claude |
 | 2026-12-22 | Level 1: "I didn't like the hiding mechanism, not on this level", "the root (whilst fun) is too obvious a hint", and the view "only needs to happen on the first one". No hiding, no root, one glance; the second bud now creeps up to Moon while Barnes keeps his back turned | Scott; the second bud's new game proposed by Claude |
 | 2026-12-22 | Level 1: "There's no seek in this hide and seek... look high, Barnes, look low. Look back at where you've been, to find out where to go". Each door's bud is now off the screen, above, behind or below, joined to it by a root; the view shows what it opens | Scott's idea; built by Claude |
 | 2026-12-22 | Level 1 "perhaps a fraction too long": 700 px of empty walking taken out (about a tenth) | Scott; built by Claude |
