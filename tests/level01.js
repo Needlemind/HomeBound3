@@ -81,26 +81,31 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
   check('controls', r.says.length === 3, { says: r.says });
   check('chase', r.fast > 1.8 && r.lead.length > 200 && r.off2 < r.lead.length * 0.25, { speed: r.fast, aheadAtTheEnd: r.end, least: Math.min(...r.lead), most: Math.max(...r.lead), framesOffScreen: r.off2, of: r.lead.length });
-  // the moment it starts, from several places, he turns and runs straight back: how long after the vines have hold of it does he get there?
-  const late = await E(() => [['along the ledge', 604, 460, 'ArrowRight'], ['a jump off it', 596, 430, 'ArrowRight'], ['the far side', 230, 616, 'ArrowLeft']].map(([from, x, y, k]) => {
-    beginLevel(1); P.x = x; P.y = y; for (let i = 0; i < 300 && !F1_S.take; i++) run([k], 1);
-    const at = Math.round(l1Mid()), back = k === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft'; let t = 0, held = 0;
-    for (; t < 900 && Math.abs(l1Mid() - F1_C.ship) > 20; t++){ run([back], 1); if (!held && F1_S.take >= 0.45) held = t; }
-    return { from, startedAt: at, late: held ? t - held : -1, take: +F1_S.take.toFixed(2) }; }));
-  check('tooLate', late.every(l => l.late >= 0 && l.late < 90), { late });
-  // while she's taken: let go of the keys and he turns and reaches; run on and he doesn't. The creeper up the cliff never gets to him, and doesn't stay
-  const taken = await E(() => [false, true].map(on => { beginLevel(1); P.x = 585; P.y = 462; for (let i = 0; i < 200 && !F1_S.take; i++) run(['ArrowRight'], 1);
-    let arm = 0, finger = 0, gap = 999; for (let i = 0; i < 420; i++){ run(on ? ['ArrowRight'] : [], 1); arm = Math.max(arm, F1_S.arm); finger = Math.max(finger, F1_S.finger); if (F1_S.finger > 0.9) gap = Math.min(gap, l1Mid() - F1_S.fingerTo); }
-    return { arm, faces: P.dir, finger: +finger.toFixed(2), gap: Math.round(gap), after: F1_S.finger, hurt: P.inv > 0 }; }));
-  check('taken', taken[0].arm === 1 && taken[0].faces === -1 && taken[0].finger > 0.95 && taken[0].gap >= 12 && taken[0].after === 0 && !taken[0].hurt && taken[1].arm === 0 && taken[1].faces === 1, { letsGo: taken[0], runsOn: taken[1] });
+  // the scene of her taking, from several places, whatever he's holding: it plays through, he never gets to her, and he's given back to the player.
+  // From the cliff: she and he are both in the picture until she's gone; he turns and reaches; the creeper stops short of him, and draws back in the picture
+  const scenes = await E(() => [['along the ledge', 604, 460, 'ArrowRight'], ['a jump off it', 596, 430, 'ArrowRight'], ['turning back', 604, 460, 'ArrowRight', 'ArrowLeft'], ['the far side', 230, 616, 'ArrowLeft', 'ArrowRight']].map(([from, x, y, k, then]) => {
+    localStorage.removeItem(SAVE.key('sawKestrel')); beginLevel(1); P.x = x; P.y = y; for (let i = 0; i < 300 && !F1_S.take; i++) run([k], 1);
+    const S = F1_S, r = { from, near: 999, arm: 0, gap: 999, cut: 0, jumpBack: 0, unseen: 0, hurt: false }; let n = 0, last = 0;
+    for (; n < 900 && S.show < 4; n++){ run([then || k, 'Space'], 1); if (n === 60 || n === 300) LEVEL.play.key({ code: 'Space' });
+      if (S.take < 1) r.near = Math.min(r.near, Math.abs(l1Mid() - F1_C.ship)); r.arm = Math.max(r.arm, S.arm); r.hurt = r.hurt || P.inv > 0;
+      if (n > 60 && S.show === 1 && S.take < 1 && (camX > F1_C.ship - 74 || camX + VW < Math.max(l1Mid(), F1_C.ship + 74) + 14 || camX > l1Mid() - 14 || camY + 7 > P.y - 1 || camY + VH - 7 < F1_C.shipG)) r.cut++;
+      if (S.finger > 0.9) r.gap = Math.min(r.gap, Math.round(l1Mid() - S.fingerTo));
+      if (last - S.finger > 0.02) r.jumpBack++; if (S.finger < last && S.finger > 0.4 && S.show !== 2) r.unseen++; last = S.finger; }
+    r.secs = +(n / 60).toFixed(1); const m = l1Mid(); run(['ArrowRight'], 40); r.free = l1Mid() - m > 20; r.left = S.finger; return r; }));
+  check('scene', scenes.every(s => s.near > 40 && s.free && !s.hurt && s.left === 0 && !s.jumpBack && !s.unseen && s.secs < 11) && scenes.every(s => !s.cut) && scenes.slice(0, 3).every(s => s.arm === 1 && s.gap >= 12 && s.gap < 25), { scenes });
+  // seen once, a jump skips it; a jump already held as it starts doesn't
+  const skip = await E(() => { beginLevel(1); P.x = 604; P.y = 460; for (let i = 0; i < 300 && !F1_S.take; i++) run(['ArrowRight'], 1); run(['Space'], 60); LEVEL.play.key({ code: 'Space', repeat: true }); const held = F1_S.show;
+    LEVEL.play.key({ code: 'Space' }); let n = 0; for (; n < 300 && F1_S.show < 4; n++) run([], 1); run([], 200); return { held, after: n, gone: F1_S.take >= 1, finger: F1_S.finger }; });
+  check('skip', skip.held === 1 && skip.after < 60 && skip.gone && skip.finger === 0, skip);
   // the arrow: not at first, and after eight seconds standing still
   const arrow = await E(() => { beginLevel(1); run([], 200); const early = F1.guide(); run([], 400); return { early: !!early, later: F1.guide() }; });
   check('arrow', !arrow.early && !!arrow.later, arrow);
   // the ground: no square edges (never more than a pixel or two at a time, but for the dell's cliff and the tunnel's end), and every slope can be walked up, both ways
-  const land = await E(() => { let worst = 0, at = 0, up = []; for (let x = 1; x < F1.w; x++){ const d = x === F1_CLIFF ? 0 : Math.abs(F1_Y[x] - F1_Y[x - 1]); if (d > worst){ worst = d; at = x; } }
-    for (const [a, b] of [[60, 450], [450, 60], [620, 930], [930, 620], [1070, 2090], [2090, 1070], [2170, 2480], [2480, 2170], [2570, 2662], [2662, 2570], [2830, 3280], [3280, 2830], [3400, 3770], [3770, 3400], [5080, 5660], [5660, 5080]]){ beginLevel(1); for (const m of F1_HEAPS) m.c.y = -999; P.x = a - 5; P.y = f1y(a) - 24; run([], 5); if (!go(b, { max: 1200, mayStop: true }) || T1.jumped) up.push([a, b, Math.round(l1Mid())]); }
-    beginLevel(1); P.x = 535; P.y = 610; run([], 5); const top = []; for (let i = 0; i < 900; i++){ run(['ArrowRight', ...(i % 30 < 15 ? ['ArrowUp'] : [])], 1); top.push(P.y + P.h); } const outAt = Math.round(l1Mid()); let shake = 0, lx = P.x; for (let i = 0; i < 60; i++){ run(['ArrowRight'], 1); shake += Math.abs(P.x - lx); lx = P.x; }
-    beginLevel(1); P.x = 2640; P.y = f1y(2645) - 24; run([], 5); go(2750, { crouch: true, max: 400, mayStop: true }); const inside = Math.round(l1Mid()); go(2650, { crouch: true, max: 400, mayStop: true }); run([], 10); const back = Math.round(l1Mid()), stands = !P.crouch;
+  const land = await E(() => { const begin = () => { beginLevel(1); F1_S.take = 1; F1_S.show = 4; };   // (put down in the middle of the level: her taking's behind him)
+    let worst = 0, at = 0, up = []; for (let x = 1; x < F1.w; x++){ const d = x === F1_CLIFF ? 0 : Math.abs(F1_Y[x] - F1_Y[x - 1]); if (d > worst){ worst = d; at = x; } }
+    for (const [a, b] of [[60, 450], [450, 60], [620, 930], [930, 620], [1070, 2090], [2090, 1070], [2170, 2480], [2480, 2170], [2570, 2662], [2662, 2570], [2830, 3280], [3280, 2830], [3400, 3770], [3770, 3400], [5080, 5660], [5660, 5080]]){ begin(); for (const m of F1_HEAPS) m.c.y = -999; P.x = a - 5; P.y = f1y(a) - 24; run([], 5); if (!go(b, { max: 1200, mayStop: true }) || T1.jumped) up.push([a, b, Math.round(l1Mid())]); }
+    begin(); P.x = 535; P.y = 610; run([], 5); const top = []; for (let i = 0; i < 900; i++){ run(['ArrowRight', ...(i % 30 < 15 ? ['ArrowUp'] : [])], 1); top.push(P.y + P.h); } const outAt = Math.round(l1Mid()); let shake = 0, lx = P.x; for (let i = 0; i < 60; i++){ run(['ArrowRight'], 1); shake += Math.abs(P.x - lx); lx = P.x; }
+    begin(); P.x = 2640; P.y = f1y(2645) - 24; run([], 5); go(2750, { crouch: true, max: 400, mayStop: true }); const inside = Math.round(l1Mid()); go(2650, { crouch: true, max: 400, mayStop: true }); run([], 10); const back = Math.round(l1Mid()), stands = !P.crouch;
     return { crawlsTo: inside, andBackTo: back, stands, shake: +shake.toFixed(1), worst, at, stuck: up, bank: Math.round(Math.min(...top)) , outAt }; });
   check('ground', land.worst <= 13 && land.crawlsTo >= 2750 && land.stands && land.shake < 1 && !land.stuck.length && land.outAt < 580 && land.bank > 500, land);
   // random keys: nothing thrown, and never out of the world

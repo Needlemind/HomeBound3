@@ -183,9 +183,12 @@ Proposed order, one yes at a time:
    other plants keep their shapes and only their colours follow the hour (morning's are the old ones exactly); the small boulders sit in the
    turf and lie with the slope, with tufts of grass over their straight edges; the stones in the earth are whole.
 4. **The set pieces.** *The Kestrel taken* (`game/field-taken.js`), from a still picture, agreed by Scott: she goes down nose first, tail in the
-   air, pointing the way she'll be dragged; the turf tears up in slabs. "Yes to both": nose first; and Barnes turns and reaches for her only
-   when the player lets go of the keys (run on, and you miss it). Moon peeps round him, and ducks. "And have a creeper finger their way
-   towards Barnes": up the cliff a feel at a time, over the brink, stopping short of his boots; when she's gone, so is it.
+   air, pointing the way she'll be dragged; the turf tears up in slabs. "And have a creeper finger their way towards Barnes". Having played it:
+   "The scene should be played like a vista, forcing the camera to the position we need, so the player sees the scene. right now its easy to
+   miss. Plus the cliff creeper disappears - it should probably retract." So it's a held scene of ten seconds, black bars and all, in two shots
+   (this replaces his turning only if the player let go of the keys):
+   first her and Barnes together (he runs back to the brink and reaches; Moon peeps round him; she's hauled under), then in on the cliff (the
+   creeper comes over the brink, stops short of his boots, waits, and draws back down the way it came). Seen once, a jump skips it.
    Still to do: the ridge, the chase.
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.
 

@@ -465,3 +465,5 @@ edges?)" The sliced stones in the earth: "yes please." The old plants taking the
 I will make is that I liked the newer eyeball plant visual."
 
 **The Kestrel taken, from the still (Scott):** "Nose first, yes to both, and have a creeper finger their way towards Barnes".
+
+**The Kestrel taken, played (Scott):** "The scene should be played like a vista, forcing the camera to the position we need, so the player sees the scene. right now its easy to miss. Plus the cliff creeper disappears - it should probably retract."

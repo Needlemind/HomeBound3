@@ -1,6 +1,11 @@
 // ═══ Level 1: the Kestrel is taken (LEVEL_01.md) ═══
-// Scott, 2026-12-22, from a still picture: nose first, tail in the air; Barnes turns and reaches for her only if the player lets go of the
-// keys; "and have a creeper finger their way towards Barnes". When it starts, and how fast, is still the kit's (field-kit.js, S.take).
+// Scott, 2026-12-22, from a still picture: nose first, tail in the air; "and have a creeper finger their way towards Barnes". Then, having
+// played it: "The scene should be played like a vista, forcing the camera to the position we need, so the player sees the scene. right now
+// its easy to miss. Plus the cliff creeper disappears - it should probably retract." So it's a held scene: when it starts, and how fast she
+// goes, is still the kit's (field-kit.js, S.take), but from then the view and Barnes are the scene's, in two shots:
+//   1  her and him together: he runs back to the brink, and reaches, and she's hauled under
+//   2  in on the cliff: the creeper comes over the brink, feels for his boots, and draws back the way it came. Then he's the player's again
+// Seen once, a jump skips it (as Scott has it for the night at the lake).
 //   S.take 0 to .45   creepers come up round her, over her, and grip; the turf heaves
 //          .45 to 1   they have her: down by the nose, hauled under in heaves, the ground torn up in slabs
 //   F1_S.arm  0 to 1, Barnes's arm out to her      F1_S.finger  0 to 1, how far up the cliff the creeper's felt its way
@@ -47,19 +52,39 @@ function tkFinger(){ const p = F1_S.finger || 0; if(p <= 0.01) return; const T =
   for(let i = 0; i < 4; i++){ const n = 9 - i % 2 * 2, open = Math.min(1, p * 4), a0 = T.a + (i - 1.5) * 0.52 * open + Math.sin(frame / 9 + i * 1.7) * 0.2; let x = T.x, y = T.y, a = a0;                // its fingers, each feeling about by itself
     for(let q = 0; q < n * open; q++){ a += (T.a - a0) * 0.05 + 0.055 * (T.a > -0.9 ? 1 : 0); x += Math.cos(a); y += Math.sin(a); if(p > 0.85) y = Math.min(y, f1y(x) - 1); fpDot(COL.wood[0], x, y + 1); fpDot(COL.wood[q > n - 3 ? 2 : 1], x, y); } } }
 
-// each frame: he turns to her, if he's let go of the keys; Moon peeps round him; the creeper comes on
-function tkTick(){ const S = F1_S, m = l1Mid(), on = S.take > 0.06 && (S.take < 1 || S.watched > 0), idle = P.grnd && !P.crouch && Math.abs(P.vx) < 0.05 && !['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].some(q => K[q]);
-  S.let = on && idle ? (S.let || 0) + 1 : 0; if(S.let === 10) P.dir = Math.sign(F1_C.ship - m) || 1;
-  S.arm = S.let > 10 ? Math.min(1, S.arm + 0.05) : 0;
-  S.peep = S.let > 24 && (S.let - 24) % 95 < 62 ? 1 : 0;                                                      // up to look; down again
-  if(S.take > 0.12 && S.take < 0.95 && frame % 4 === 0){ const x = F1_C.ship - 80 + Math.random() * 176; burst(x, F1_C.shipG - 3, Math.random() < 0.3 ? faLight().turf[1] : faLight().earth[2], S.take > 0.45 ? 3 : 1); }
+// each frame of it. S.show: 0 not yet, 1 her, 2 the creeper, 3 the view going back to him, 4 done
+const TK_EDGE = 584;                                                                                        // where he stands to watch
+function tkTick(){ const S = F1_S, m = l1Mid();
+  if(!S.show && S.take > 0){ S.show = 1; S.sc = 0; S.vx = camX; S.vy = camY; S.top = m > F1_CLIFF - 6; S.again = !!SAVE.get('sawKestrel', 0); }
   S.settled = S.take < 1 ? 1 : Math.max(0.5, (S.settled ?? 1) - 0.02);
-  const near = m > F1_CLIFF + 2 && m < 650 && P.y + P.h < 520, come = near && S.take > 0.36 && on; S.fingerTo = Math.max(562, Math.min(574, m - 15));
-  S.finger = Math.max(0, Math.min(1, (S.finger || 0) + (come ? (Math.sin(frame / 9) > -0.35 ? 0.0095 : 0) : -0.05)));   // (it comes on, waits, comes on; and it's gone in a moment)
-  if(S.take < 1) for(const v of F1_VINES) if(v.soil) v.k = 0; }
+  if(S.take < 1) for(const v of F1_VINES) if(v.soil) v.k = 0;
+  if(S.show === 1 || S.show === 2){ S.sc++; toastT = 0; if(TOUCH && K.Space && S.sc > 40) tkSkip();
+    for(const q in K) K[q] = false; if(typeof setTouchCrouch === 'function') setTouchCrouch(false);
+    const to = S.top ? TK_EDGE : Math.max(F1_C.ship - 205, m), back = S.show === 1 && Math.abs(m - to) > 2; if(S.sc > 14 && P.grnd && back) K[m > to ? 'ArrowLeft' : 'ArrowRight'] = true;                       // he runs back to the edge
+    S.let = S.sc > 14 && P.grnd && !back ? (S.let || 0) + 1 : 0; if(S.let === 6) P.dir = Math.sign(F1_C.ship - m) || 1;
+    S.arm = S.let > 14 && !(S.show === 2 && S.finger > 0.9 || S.back) ? Math.min(1, S.arm + 0.05) : Math.max(0, S.arm - 0.12);                  // out to her; and snatched in
+    S.peep = S.let > 24 && !S.back && (S.let - 24) % 95 < 62 ? 1 : 0;                                         // Moon: up to look; down again
+    if(S.take > 0.12 && S.take < 0.95 && frame % 4 === 0){ const x = F1_C.ship - 80 + Math.random() * 176; burst(x, F1_C.shipG - 3, Math.random() < 0.3 ? faLight().turf[1] : faLight().earth[2], S.take > 0.45 ? 3 : 1); }
+    S.fingerTo = Math.max(562, Math.min(574, m - 15));
+    if(S.top && S.take > 0.36 && !S.back) S.finger = Math.min(1, S.finger + (Math.sin(frame / 9) > -0.35 ? S.show === 2 ? 0.0075 : 0.0062 : 0));                                             // it comes on, waits, comes on
+    if(S.show === 1 && S.take >= 1 && ++S.gone > 26){ S.show = S.top ? 2 : 3; S.gone = 0; }
+    if(S.show === 2){ if(S.finger >= 1 && ++S.gone > 62) S.back = true; if(S.back && S.finger < 0.12) S.show = 3; }
+    if(S.show === 3){ S.sc = 0; SAVE.set('sawKestrel', 1); } }
+  else if(S.show === 3){ S.arm = S.peep = 0; if(++S.sc > 45) S.show = 4; }
+  if(S.back) S.finger = Math.max(0, S.finger - (S.finger > 0.8 ? 0.004 : 0.0085));                              // back over the edge, and away down the cliff
+  S.wide = (S.wide || 0) + ((S.show === 2 ? 1 : 0) - (S.wide || 0)) * 0.05;
+  S.bars = Math.max(0, Math.min(1, (S.bars || 0) + (S.show === 1 || S.show === 2 ? 1 / 30 : -1 / 30))); }
+function tkSkip(){ const S = F1_S; if(!S.again || S.show !== 1 && S.show !== 2) return; S.take = Math.max(S.take, 0.999); S.back = true; S.show = 3; S.sc = 0; }
 
 F1.pose = () => F1_S.arm > 0 ? F1_S.arm < 0.5 ? 'reach0' : 'reach1' : null;
-{ const play = F1.play, tick = play.tick, start = play.start, front = play.drawWorldFront;
-  play.start = function(){ start.call(this); Object.assign(F1_S, {let: 0, arm: 0, peep: 0, finger: 0, settled: 1}); };
-  play.tick = function(){ tkTick(); tick.call(this); };
-  play.drawWorldFront = function(){ faInLight(tkFinger); front.call(this); }; }
+{ const play = F1.play, tick = play.tick, start = play.start, front = play.drawWorldFront, hud = play.drawHUD, key = play.key, ease = k => k * k * (3 - 2 * k);
+  play.start = function(){ start.call(this); Object.assign(F1_S, {show: 0, sc: 0, gone: 0, back: false, bars: 0, wide: 0, let: 0, arm: 0, peep: 0, finger: 0, settled: 1}); };
+  play.tick = function(){ tick.call(this); tkTick(); };
+  play.key = function(e){ if(F1_S.show === 1 || F1_S.show === 2){ if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) tkSkip(); if(e.code !== 'KeyL') return; } if(key) key.call(this, e); };
+  play.camera = function(){ const S = F1_S; if(!S.show || S.show > 3) return; const m = l1Mid();                // the last word on the view
+    const [x, y, k] = S.show === 1 ? [S.top ? TK_EDGE - 298 : F1_C.ship - 226, 450, 0.06] : S.show === 2 ? [446, 410, 0.045] : [play.camX(), play.camY(), 0.05 + S.sc * 0.001];
+    S.vx += (x - S.vx) * k; S.vy += (y - S.vy) * k; camX = Math.max(0, Math.min(WW - VW, S.vx)); camY = Math.max(0, Math.min(CAM_MAXY, S.vy)); };
+  const guide = F1.guide; F1.guide = () => F1_S.show && F1_S.show < 4 ? null : guide();                          // (no arrow over the scene)
+  play.drawWorldFront = function(){ faInLight(tkFinger); front.call(this); };
+  play.drawHUD = function(){ const S = F1_S, h = Math.round((7 + 9 * (S.wide || 0)) * ease(S.bars || 0)); if(!h){ if(hud) hud.apply(this, arguments); return; }
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h); if(S.again && S.show < 3 && h > 6) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - (h + 5 >> 1), FRM.help); }; }   // (a vista's bars, but slimmer while she's in the picture: she and Barnes need the height)
