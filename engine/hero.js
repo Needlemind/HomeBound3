@@ -106,7 +106,7 @@ function drawBody(L,ox,oy,pack,crawl,head){
     if(!inHelm.has((x+dx)+','+(y+dy))&&L.has((y+dy)*HW+x+dx)) put(L,x+dx,y+dy,'k');
   for(const [x,y,ch] of helm) put(L,x,y,ch);
 }
-const HELM_BACK=5;                 // how far forward the crawling helmet sits (more = head further out)
+const HELM_BACK=3;                 // how far forward the crawling helmet sits (more = head further out; 5 looked off his shoulders)
 const CHIN='.....334433.....';     // closing the glass under it, as the crown closes it on top
 
 function composite(layers){

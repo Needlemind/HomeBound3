@@ -36,3 +36,34 @@ function torchBeam(cx,cy){
   tint.addColorStop(0.78,'rgba(255,226,160,0.025)'); tint.addColorStop(1,'rgba(255,226,160,0)');
   return {path,cut,tint};
 }
+
+// ── Lit by the time of day: a sprite as the level's light would have it ──
+// LEVEL.lit() gives the light he stands in, or nothing (drawn as he is). A light is
+//   {id, side (1: from the right), low (0 overhead to 1 on the horizon), amb [r,g,b] (what the air does to every colour, 1 = nothing),
+//    key '#hex' (the sun's edge on him), edge (its strength, 0-1), dim (how dark his far side goes, 0-1), shadow {len, a, col}}
+// litSprite(cv, L) makes the lit copy once and keeps it. Gold holds its colour whatever the light (Immortal's: it isn't the sun's to
+// change), so in the dark his helmet is the warmest thing there.
+const LIT=new WeakMap();
+function litSprite(cv,L){
+  if(!L) return cv; let m=LIT.get(cv); if(!m) LIT.set(cv,m=new Map()); let out=m.get(L.id); if(out) return out;
+  const w=cv.width,h=cv.height; out=document.createElement('canvas'); out.width=w; out.height=h; const g=out.getContext('2d'); g.drawImage(cv,0,0);
+  const img=g.getImageData(0,0,w,h), d=img.data, src=d.slice(), full=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&src[(y*w+x)*4+3]>60;
+  const far=(x,y,dx,dy)=>{ let n=0; while(n<4&&full(x+dx*(n+1),y+dy*(n+1))) n++; return n; };              // how many pixels in from an edge
+  const key=hex(L.key), low=L.low??0.5, wrap=[0.3+0.4*low,1,0.42,0];            // (the outline takes a little, the pixel inside it most)
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=(y*w+x)*4; if(!src[i+3]) continue;
+    let c=[src[i],src[i+1],src[i+2]]; const mx=Math.max(...c), mn=Math.min(...c), hue=mx===c[0]&&mx>mn?60*(c[1]-c[2])/(mx-mn):-1, gold=hue>=37&&hue<56&&(mx-mn)/mx>0.4&&mx>80;
+    const S=far(x,y,L.side,0), U=far(x,y,0,-1), B=far(x,y,-L.side,0), lit=Math.min(1,Math.max((wrap[S]||0)*(0.45+0.55*low),(wrap[U]||0)*(0.85-0.5*low))), shade=Math.max(0,1-B/3)*(1-lit)*L.dim;
+    const warm=!gold&&hue>=16&&hue<37&&(mx-mn)/mx>0.35&&mx>60, keep=gold?(L.gold??0.75):warm?(L.gold??0.75)*0.65:0;   // (his face, seen through the gold glass, holds most of its warmth too)
+    c=c.map((v,k)=>{ let o=v*(L.amb[k]+(1-L.amb[k])*keep)*(1-shade*(1-keep*0.5)); const e=L.edge*lit*(gold?0.45:1)*(mx<40?0.7:1); return o+(key[k]*(0.55+0.45*mx/255)-o)*e; });
+    d[i]=Math.max(0,Math.min(255,c[0])); d[i+1]=Math.max(0,Math.min(255,c[1])); d[i+2]=Math.max(0,Math.min(255,c[2])); }
+  g.putImageData(img,0,0); m.set(L.id,out); return out;
+}
+// his shadow on the ground: away from the light, longer the lower it is, following the slope; fading as he leaves the ground
+function castShadow(x,feet,w,L,high=60){
+  const s=L&&L.shadow; if(!s) return; let g=1e9; const cols=LEVEL.colliders||[];
+  const near=cols.filter(r=>r.x<x+s.len+w&&r.x+r.w>x-s.len-w&&r.y>=feet-24&&r.y<feet+high+24), top=X=>{ let t=1e9; for(const r of near) if(X>=r.x&&X<r.x+r.w&&r.y>=feet-12&&r.y<t) t=r.y; return t; };
+  g=top(x); const up=g-feet; if(up>high||g>1e8) return; const k=1-Math.max(0,up)/high; ctx.fillStyle=s.col;
+  let was=g; for(let i=-(w>>1);i<=s.len*k+(w>>1);i++){ const X=Math.round(x-L.side*i), t=top(X); if(Math.abs(t-was)>4) break; was=t; const u=Math.max(0,i)/(s.len+(w>>1)), e=i<0?1+i/(w/2+1):1-u;   // (it stops at an edge)
+    ctx.globalAlpha=s.a*k*Math.min(1,e*1.7); ctx.fillRect(X,t,1,u<0.55?2:1); }
+  ctx.globalAlpha=1;
+}

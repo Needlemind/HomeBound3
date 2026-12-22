@@ -163,10 +163,14 @@ can nail the first level of each area in perfect detail, it'll make it easier to
 as we will have established all of the right styles and mechanics)."
 
 Proposed order, one yes at a time:
-1. **The light.** Decided: "Morning mist, and yes, make the three levels one day." Level 1 is morning, level 2 noon, level 3 sunset
-   ("Can we push for a honey-light sunset?"). L, or a tap on the label, goes through the day over level 1's land, until it's agreed.
-   Decided: the sun sets during level 3, and dusk falls just before Immortal's first glow. At sunset her gold is lost in the honey; at
-   dusk it's the only warm light left (reports/level-01-gold.png). The honey ("Yes perfect") keeps to the apricot side, away from her gold.
+1. **The light.** Decided: the Field's three levels are one day. "I want Level 1 to be Morning, Level 2 to be Sunset, and Level 3 to be
+   Dusk (I don't like Noon... it's too harsh)." L, or a tap on the label, goes through the day over level 1's land, until levels 2 and 3
+   exist to be seen in. So Immortal's first glow, in level 3, comes at dusk, when it's the only warm light there is: at sunset her gold is
+   lost in the honey (reports/level-01-gold.png). The honey ("Yes perfect") keeps to the apricot side, away from her gold.
+   Barnes and Moon are lit by the hour: the air's colour, the sun's edge on its own side, shade on the other, and a shadow that's longer
+   the lower the sun. Under rock the light goes. His gold helmet holds its colour, so in the dark it's the warmest thing; Moon's sunlit
+   edge is coral, never honey.
+   The land keeps its pixels (chosen over drawing it finer).
    The world behind is out of focus and hazed, more with every mile, and goes the colour of the sky: "the level is sharp, but there's
    depth blur back there... I think that will give the feeling that the world is vast."
    No dithering, anywhere: "let's not be afraid to look sharp and beautiful." Clean bands, and detail from drawn shapes.

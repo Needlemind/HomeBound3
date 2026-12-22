@@ -228,6 +228,8 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** The level is sharp; the world behind it is out of focus and hazed, more with every mile, until the farthest peaks are nearly the colour of the sky. “I think that will give the feeling that the world is vast.”
 
+**Decided.** Barnes and Moon are lit by the level’s time of day: the colour of the air, a bright edge on the sun’s side, shade on the other, and a cast shadow.
+
 *See also:* Glow.
 
 *Playground: the entrance, where one crisp rock sits beside one soft gold glow.*

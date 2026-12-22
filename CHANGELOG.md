@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The Field's day: level 1 morning, level 2 sunset, level 3 dusk; noon is gone ("too harsh"). Replaces the sun setting during level 3 | Scott |
+| 2026-12-22 | Barnes and Moon are lit by the level's time of day, with a cast shadow (engine/lighting.js: `LEVEL.lit`, `litSprite`, `castShadow`). Crawling, his helmet sits on his shoulders | Scott; built by Claude |
 | 2026-12-22 | The world behind the Field is out of focus and hazed with distance, "to give the feeling that the world is vast"; a farther range of giant peaks, and mist drifting between the hills | Scott; built by Claude |
 | 2026-12-22 | Level 3: the sun sets during it, and dusk falls just before Immortal's first glow (Decided) | Proposed by Claude, agreed by Scott |
 | 2026-12-22 | No dithering, anywhere: "We did away with it in HB2 to increase the visual value... let's not be afraid to look sharp and beautiful." `ramp` now picks clean bands; the Field's land, trees, clouds and stone repainted | Scott; built by Claude |

@@ -182,7 +182,7 @@ function fieldKit(L, C){
     ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(hx + Math.sign(Math.round(f.turn)), top - 1, 1, 1);
   }
   function l1MoonDraw(){
-    const M = S.moon, s = MOON_SPR[0], small = Math.round(Math.max(S.fear, S.meek || 0) * 2), x = Math.round(M.x - s.width / 2), y = Math.round(M.y - s.height);
+    const M = S.moon, lit = C.moonLit ? C.moonLit(M) : null, s = litSprite(MOON_SPR[0], lit), small = Math.round(Math.max(S.fear, S.meek || 0) * 2), x = Math.round(M.x - s.width / 2), y = Math.round(M.y - s.height); if(lit) castShadow(M.x, M.y, 8, lit);
     for(let r = small; r < s.height; r++) ctx.drawImage(s, 0, r - small * (r < small + 2 ? 1 : 0), s.width, 1, x + Math.round(M.lean * (1 - r / s.height)), y + r, s.width, 1);   // (he has no face: his lean says where he's looking)
   }
   function l1Rock(r){                                                                                       // a rock, its cleft sliding round to keep him in sight

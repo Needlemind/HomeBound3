@@ -445,3 +445,8 @@ now, so let's not be afraid to look sharp and beautiful. Can we push for a honey
 **Depth (Scott):** the sun setting in level 3: "Yes, agreed." The sunset's honey: "Yes perfect." The land: "It's still a little pixelated but
 it's beautiful. Can we introduce depth to the background though? So the level is sharp, but there's depth blur back there? I think that
 will give the feeling that the world is vast. Especially it we add a distance-haze to those rear parallax sections?"
+
+**Barnes and Moon, lit (Scott):** pixels or finer land: "A" (keep the pixels). The living things: "not yet please. I want to tackle Barnes &
+Moon. Is it possible for them to be lit by the level time of day? I want Level 1 to be Morning, Level 2 to be Sunset, and Level 3 to be
+Dusk (I don't like Noon... it's too harsh). Also when Barnes crawls his head sticks too far forward in his helmet, it looks detached from
+his shoulders."

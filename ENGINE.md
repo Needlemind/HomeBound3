@@ -33,6 +33,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 ### `engine/`
 | File | What it does |
 |---|---|
+| `lighting.js` (time of day) | `LEVEL.lit()` gives the light he stands in; `litSprite(cv, L)` a sprite as that light has it, made once and kept; `castShadow` his shadow |
 | `paint.js` | Painting helpers: `ramp` (a clean band of a palette, never dithered), seeded randomness (`rng`, `hash2`, `noise2`), the `Pix` pixel buffer |
 | `terrain.js` | **Terrain in tiles**: `tiledTerrain(L, paint)` paints a level's terrain 256px at a time as the camera comes near, ahead of it a tile a frame, and lets far tiles go (40 at most, 10MB). `paint(T, x0, y0, x1, y1)` must paint from the place alone (`hash2`, not `rng`). A plain canvas still works |
 | `glow.js` | **Glow** (the Visual Dictionary's entry): `glow(x, y, {size, colour, intensity, pulse}, phase)`, the one way anything gives off light: added to what's behind ('lighter'), never painted. Pulse 0 (still) to 1 (very quick); `glowLevel(G, phase)` is its breath now |

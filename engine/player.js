@@ -137,7 +137,8 @@ function movePlayer(B){
 
 function drawPlayer(){
   if(P.inv>0&&(P.inv>>2)&1) return;
-  const F=playerFrame(); ctx.drawImage(F.img, F.x, F.y);
+  const F=playerFrame(), L=LEVEL.lit?LEVEL.lit():null;   // (lit by the time of day: engine/lighting.js)
+  if(L) castShadow(P.x+P.w/2,P.y+P.h,P.crouch?18:11,L); ctx.drawImage(litSprite(F.img,L), F.x, F.y);
 }
 // the frame he's drawn with and where (a level can seat something on him by it: the Deep Run's Jelly on his helmet)
 function playerFrame(){
