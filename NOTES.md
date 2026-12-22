@@ -463,3 +463,5 @@ also preferred the previous version of all plant life too. Can we roll this "lif
 **After the rollback (Scott):** "The small boulders still need to sit neatly on the ground (perhaps tufts of grass to hide their straight
 edges?)" The sliced stones in the earth: "yes please." The old plants taking the light, shapes untouched: "yes please. The one concession
 I will make is that I liked the newer eyeball plant visual."
+
+**The Kestrel taken, from the still (Scott):** "Nose first, yes to both, and have a creeper finger their way towards Barnes".

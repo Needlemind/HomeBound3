@@ -88,6 +88,11 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     for (; t < 900 && Math.abs(l1Mid() - F1_C.ship) > 20; t++){ run([back], 1); if (!held && F1_S.take >= 0.45) held = t; }
     return { from, startedAt: at, late: held ? t - held : -1, take: +F1_S.take.toFixed(2) }; }));
   check('tooLate', late.every(l => l.late >= 0 && l.late < 90), { late });
+  // while she's taken: let go of the keys and he turns and reaches; run on and he doesn't. The creeper up the cliff never gets to him, and doesn't stay
+  const taken = await E(() => [false, true].map(on => { beginLevel(1); P.x = 585; P.y = 462; for (let i = 0; i < 200 && !F1_S.take; i++) run(['ArrowRight'], 1);
+    let arm = 0, finger = 0, gap = 999; for (let i = 0; i < 420; i++){ run(on ? ['ArrowRight'] : [], 1); arm = Math.max(arm, F1_S.arm); finger = Math.max(finger, F1_S.finger); if (F1_S.finger > 0.9) gap = Math.min(gap, l1Mid() - F1_S.fingerTo); }
+    return { arm, faces: P.dir, finger: +finger.toFixed(2), gap: Math.round(gap), after: F1_S.finger, hurt: P.inv > 0 }; }));
+  check('taken', taken[0].arm === 1 && taken[0].faces === -1 && taken[0].finger > 0.95 && taken[0].gap >= 12 && taken[0].after === 0 && !taken[0].hurt && taken[1].arm === 0 && taken[1].faces === 1, { letsGo: taken[0], runsOn: taken[1] });
   // the arrow: not at first, and after eight seconds standing still
   const arrow = await E(() => { beginLevel(1); run([], 200); const early = F1.guide(); run([], 400); return { early: !!early, later: F1.guide() }; });
   check('arrow', !arrow.early && !!arrow.later, arrow);

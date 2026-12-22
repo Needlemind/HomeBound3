@@ -149,7 +149,7 @@ F1.play = {
   tick: f1Tick,
   camX(){ const m = l1Mid(), at = f1Glance(), x0 = m - VW / 2 + (F1.pace.run - RUN_MAX) * 90;                          // (on the long run he sees further ahead)
     const x = x0 + (at ? (at.g.x - VW / 2 - x0) * at.k : 0);
-    return f1Hold() ? Math.max(Math.min(64, m - 30), Math.min(Math.max(F1_C.ship - 40, m - 280), x)) : x; },
+    return f1Hold() ? Math.max(Math.min(64, m - 30), Math.min(Math.max(F1_C.ship - 98, m - 296), x)) : x; },
   camY(){ const at = f1Glance(), y0 = P.y - VH * 0.55, y = y0 + (at ? (at.g.y + at.g.h - VH * 0.6 - y0) * at.k : 0); return f1Hold() ? Math.max(y, Math.min(446, P.y)) : y; },
   drawBackground(cx, cy){ faBackground(cx, cy); ctx.save(); ctx.translate(-cx, -cy); F1E.drawBack(); ctx.restore(); },
   drawWorld(){ F1Q.draw(); F1K.draw(); F1E.draw(); for(const m of F1_HEAPS) if(m.k > 0 && m.x > camX - 30 && m.x < camX + VW + 30) f1Heap(m); for(const j of F1_SNAP) if(j.x > camX - 20 && j.x < camX + VW + 20) f1Snapper(j);

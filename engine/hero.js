@@ -157,6 +157,9 @@ const HERO_POSES = {
   fall: {n:[18,25], f:[-25,40], nArm:[100,15], fArm:[-70,25]},
   hang: {n:[10,18], f:[-8,24], nArm:[140,25], fArm:[-145,-20]},
   dive: {n:[2,2], f:[-2,3], nArm:[-6,4], fArm:[-12,6]},   // legs straight together, arms tight back along his sides (turned head down: a gannet's dive)
+  // reaching out for something he can't get to: the arm coming up, then out, his weight on the front foot (a level asks for it: LEVEL.pose)
+  reach0: {n:[8,6], f:[-8,5], nArm:[34,34], fArm:[-14,12]},
+  reach1: {lean:1, n:[17,14], f:[-17,6], nArm:[68,6], fArm:[-30,18]},
   // sinking through water: arms floating up and out, legs trailing loose, two frames to sway between
   sink0: {lean:-1, n:[16,40], f:[-4,30], nArm:[115,40], fArm:[-110,-45]},
   sink1: {lean:-1, n:[8,30], f:[-12,42], nArm:[100,55], fArm:[-125,-30]},

@@ -142,7 +142,7 @@ function drawPlayer(){
 }
 // the frame he's drawn with and where (a level can seat something on him by it: the Deep Run's Jelly on his helmet)
 function playerFrame(){
-  let f=abilityFirst('pose');
+  let f=abilityFirst('pose')||(LEVEL.pose&&LEVEL.pose());   // (or the level's own: a moment he's part of)
   if(f) ;
   else if(P.crouch) f=P.vx!==0?'crawl'+((P.anim>>1)&3):canStand()?'crouch0':'crawl'+P.crawlF;   // hands and knees to move,
                                                                                       // and to stop where he can't rise

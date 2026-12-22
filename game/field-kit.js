@@ -66,7 +66,7 @@ function fieldKit(L, C){
     let lean = 0;
     if(M.mode === 'pack'){
       let tx = px0, ty = py0;
-      if(S.fear > 0.02){ tx -= P.dir * S.fear; ty += 4 * S.fear; lean = Math.sign(C.ship - mid) * 2 * S.fear; }   // small, behind his father's shoulder
+      if(S.fear > 0.02){ tx -= P.dir * (1 + 3 * (S.peep || 0)) * S.fear; ty += (4 - 8 * (S.peep || 0)) * S.fear; lean = Math.sign(C.ship - mid) * 2 * S.fear; }   // small, behind his father's shoulder
       else if(bud && !P.crouch){ tx += (bud.x - px0) * 0.35; ty += 3 + Math.sin(frame / 3); lean = Math.sign(bud.x - px0) * 2; }  // he strains for it, and can't reach
       const near = !bud && S.fear < 0.02 && l1Crumb(170);                                                    // he's seen something: he leans, then he's off
       if(near && !lean){ lean = Math.sign(near.x - px0) * 3; ty -= 2; }
@@ -138,6 +138,7 @@ function fieldKit(L, C){
 
   // ── drawing ──
   function l1ShipDraw(){
+    if(C.shipDraw) return C.shipDraw(S);                                                                     // (a level's own: field-taken.js)
     const k = S.take, x = C.ship, G = C.shipG, up = Math.min(1, k / 0.25), wrap = Math.max(0, Math.min(1, (k - 0.2) / 0.25)), s = Math.max(0, (k - 0.45) / 0.55), sink = s * s * 76;
     ctx.fillStyle = COL.wood[k > 0.4 ? 1 : 2]; if(k > 0.2){ ctx.fillRect(x - 62, G, 124, 3); for(let i = 0; i < 31; i++) ctx.fillRect(x - 62 + i * 4, G - 1 - (hash2(i, 5) * 2 | 0), 3, 2); }   // turned soil
     if(k >= 1) return; const lit = LEVEL.shipLit ? LEVEL.shipLit() : null; if(lit && s < 0.3) castShadow(x - 4, G, 104, {...lit, shadow: {...lit.shadow, a: lit.shadow.a * (1 - s / 0.3)}});
@@ -197,7 +198,7 @@ function fieldKit(L, C){
   l1Reset();
   return {S, reset: l1Reset, tick: l1Tick, away: l1Away, watching: l1Watching, duck: l1Duck,
     draw(){ const on = o => o.x > camX - 60 && o.x < camX + VW + 60;
-      if(on({x: C.ship})) l1ShipDraw();
+      if(C.ship > camX - 130 && C.ship < camX + VW + 130) l1ShipDraw();
       for(const f of C.flowers) if(on(f)) l1FlowerDraw(f);
       for(const g of C.gates) if(on(g)) l1GateDraw(g);
       for(const b of C.buds) if(on(b)) l1BudDraw(b);
