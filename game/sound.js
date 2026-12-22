@@ -26,7 +26,7 @@ const SND = {
       let z = Z[0]; for(const c of Z) if(P.x >= c[0]) z = c;
       const now = LEVEL.musicNow && LEVEL.musicNow(), to = now && M.piece.sections[now] ? now : z[2] && z[2].includes(M.sec) ? M.sec : z[1], waiting = M.pending && M.pending.section;
       if(!M.piece.sections[to]) return SND.hideCue();       // (a piece without the zones' sections, a sketch: left alone)
-      const quick = now || z[3];                               // (something's happened: on the next beat. A place he's walked into: on the next bar)
+      const quick = now && now !== LEVEL.musicSoft;                               // (something's happened: on the next beat. A place he's walked into: on the next bar)
       if(waiting ? waiting !== to : M.sec !== to) MUSIC.section(to, quick ? {at: 'beat', fade: 0.35} : {at: 'bar', fade: 1.5});
     }
     SND.hideCue();

@@ -484,3 +484,5 @@ I will make is that I liked the newer eyeball plant visual."
 **The drums and the cues, played on his phone (Scott):** "The musical queues don't seem to work properly but at least I got sound and music on the phone. I didn't get the drum solo during the chase." The solo had been set to start as she left, 4 to 6 seconds late; it now starts as she breaks away.
 
 **When the drums start (Scott):** "Drums were a bit later than I'd expect. I thought they kick in as soon as the creepers kick up dirt in that area of the level."
+
+**No drum solo (Scott):** "Ok, drum solo doesn't work, it feels more like the start of something (a race perhaps, or a meaningful event at least) when in fact it's no such thing. So please, let's drop the drum solo. I'm happy for the underlying music to get a bit more exciting (tubular bells anyone?) at that point though"

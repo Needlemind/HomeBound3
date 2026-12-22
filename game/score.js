@@ -35,7 +35,6 @@ MUSIC.instrument('bass', {synth: 'bass', gain: 0.55, reverb: 0.08});
 MUSIC.instrument('pad', {synth: 'pad', gain: 0.35, reverb: 0.5});
 // the drums: recorded (marching snare, tenor drums, a giant drum, bass drum, cymbals, shaker), and a made kick and hats
 MUSIC.instrument('perc', {sample: 'perc', gain: 0.8, reverb: 0.35});
-MUSIC.instrument('percSolo', {sample: 'perc', gain: 1.02, reverb: 0.3});                              // (when they've the music to themselves)
 MUSIC.instrument('kit', {synth: 'beat', gain: 0.5, reverb: 0.06});
 const DR = {bass: 35, rim: 37, snare: 38, tenorLo: 41, tenorHi: 43, giant: 47, crash: 49, swell: 52, shaker: 54, kick: 36, hat: 42, hatOpen: 46};
 const DR_SWELL = 3.676;   // seconds the cymbal swell takes to reach its loudest (tools/drums.py)
@@ -489,7 +488,7 @@ const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'
 // electric guitars. The chords leave out what would settle them (ninths, a fourth, D held under them).
 //   dawn   the dell: dew (harp and glockenspiel, a few drops), a held D high up; Barnes starts his theme and stops; Moon has his whole. A horn
 //   walk   she's taken, and he's after her: guitar strummed, a light bass, Barnes's theme through, Moon's over the top of it. No bells: they
-//          stop when she's taken. The long run, where they were to come back, is the drums' now
+//          stop when she's taken. They come back as she does, for the chase
 //   water  hide and seek: Moon's, over the harp         view   the long run: the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
 Object.assign(SC, {mD: [50, 57, 62, 64, 69], mG: [50, 59, 62, 67, 69], mB: [47, 54, 62, 64, 66], mA: [45, 52, 57, 62, 64], mE: [40, 47, 55, 57, 62]});
 Object.assign(SC.V, {mD: [69, 74, 76], mG: [67, 71, 74], mB: [66, 69, 74], mA: [64, 69, 74], mE: [67, 71, 74]});
@@ -549,17 +548,8 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 7, ...n.slice(1)]), 1.15)},
     {inst: 'dew', notes: [[2, 90, 2, 0.3], [23, 93, 2, 0.3]]},
   ]},
-  // she breaks away, and the drums have it to themselves (Scott: "Let the drums take over solo"). Four bars of 2+2+3, about as long as she takes to
-  // go and he to climb after her: the low drum, the toms calling from ear to ear, and a snare running under it all. A phone's speaker can't play
-  // the low drum, so the snare, the rim and the high tom carry the beat by themselves
-  drums: {bars: 4, tracks: [
-    {inst: 'percSolo', pan: 0, notes: [...scDrum([[0, DR.crash, 0.75]], [0]), ...scDrum([[0, DR.giant, 1], [4, DR.bass, 0.9], [2, DR.bass, 0.6]], [0, 1, 2, 3])]},
-    {inst: 'percSolo', pan: -0.55, notes: [...scDrum([[1, DR.tenorLo, 0.8], [2, DR.tenorLo, 1], [3.5, DR.tenorLo, 0.7], [5, DR.tenorLo, 0.95], [5.5, DR.tenorLo, 0.7]], [0, 1, 2]), ...scDrum([[0.5, DR.tenorLo, 0.8], [1, DR.tenorLo, 0.9], [2, DR.tenorLo, 1], [4, DR.tenorLo, 1], [4.5, DR.tenorLo, 0.8], [5, DR.tenorLo, 1]], [3])]},
-    {inst: 'percSolo', pan: 0.55, notes: [...scDrum([[1.5, DR.tenorHi, 0.75], [3, DR.tenorHi, 0.95], [4.5, DR.tenorHi, 0.75], [6, DR.tenorHi, 1], [6.5, DR.tenorHi, 0.8]], [0, 1, 2]), ...scDrum([[1.5, DR.tenorHi, 0.85], [3, DR.tenorHi, 1], [3.5, DR.tenorHi, 0.8], [5.5, DR.tenorHi, 1], [6, DR.tenorHi, 1], [6.5, DR.tenorHi, 1]], [3])]},
-    {inst: 'percSolo', pan: 0.12, notes: [...scDrum([[0, DR.snare, 0.9], [0.5, DR.snare, 0.35], [1, DR.snare, 0.4], [1.5, DR.snare, 0.35], [2, DR.snare, 0.85], [2.5, DR.snare, 0.35], [3, DR.snare, 0.4], [4, DR.snare, 0.95], [4.5, DR.snare, 0.4], [5, DR.snare, 0.5], [6, DR.snare, 0.65], [6.5, DR.snare, 0.5]], [0, 1, 2]),
-      ...scDrum([[0, DR.snare, 0.9], [2, DR.snare, 0.8], [4, DR.snare, 0.6], [4.5, DR.snare, 0.65], [5, DR.snare, 0.7], [5.25, DR.snare, 0.55], [5.5, DR.snare, 0.8], [5.75, DR.snare, 0.6], [6, DR.snare, 0.9], [6.25, DR.snare, 0.7], [6.5, DR.snare, 1], [6.75, DR.snare, 0.8]], [3])]},
-    {inst: 'percSolo', pan: 0.3, notes: scDrum([[1, DR.rim, 0.6], [3, DR.rim, 0.6], [5.5, DR.rim, 0.6]], [0, 1, 2, 3])},
-  ]},
+  // the chase, from the moment she comes up again: his theme on the tubular bells and the horn from the first beat (it's over in ten seconds), the
+  // timpani walking under it. (A drum solo was tried here, and dropped. Scott: "it feels more like the start of something ... when in fact it's no such thing")
   view: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},
     {inst: 'steelR', late: 0.012, notes: moGuitar([...MO_CH, ...MO_CH], 0.68, [1, 0, 3, 2].map(i => MO_HAND[i]), 5)},             // (a second player, on the other side, with his own hand)
@@ -568,10 +558,10 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'strings', notes: scTwice(scHeld(MO_CH, 0, 0.5), 4)},
     {inst: 'voices', notes: scTwice(scHeld(MO_CH, -12, 0.3), 4)},
     {inst: 'piano', pan: -0.45, notes: scTwice(moVel([...moBarnes, ...moBarnes.map(n => [n[0], n[1] + 12, n[2]])], 1.2), 4)},
-    {inst: 'horn', notes: moVel(moBarnes.map(n => [n[0] + 28, n[1] - 12, n[2]]), 0.85)},
+    {inst: 'horn', notes: scTwice(moVel(moBarnes.map(n => [n[0], n[1] - 12, n[2]]), 0.85), 4)},
     {inst: 'flute', pan: 0.55, notes: moVel(moMoon.flatMap(n => [[n[0] + 14, ...n.slice(1)], [n[0] + 42, ...n.slice(1)]]), 1)},
-    {inst: 'bells', notes: [[0, 74, 7, 0.6], [14, 71, 7, 0.5], ...moVel(moBarnes.map(n => [n[0] + 28, n[1], n[2]]), 0.62)]},
-    {inst: 'timpani', notes: [[0, 50, 4, 0.5], [28, 50, 4, 0.65], [54, 45, 1, 0.45], [55, 45, 1, 0.55]]},
+    {inst: 'bells', notes: [...scTwice(moVel(moBarnes, 0.78), 4), ...[62, 67, 71, 69, 62, 67, 71, 69].map((m, b) => [b * 7, m, 7, b % 4 ? 0.42 : 0.6])]},
+    {inst: 'timpani', notes: scTwice([[0, 50, 4, 0.62], [4, 50, 2, 0.36], [7, 43, 4, 0.5], [11, 43, 2, 0.34], [14, 47, 4, 0.5], [18, 47, 2, 0.36], [21, 45, 3, 0.55], [25, 45, 1, 0.4], [26, 45, 1, 0.5], [27, 45, 1, 0.62]], 4)},
     {inst: 'perc', notes: [...scSwellInto(28, 150, 0.45), ...scDrum([[0, DR.shaker, 0.3], [2, DR.shaker, 0.2], [4, DR.shaker, 0.26], [6, DR.shaker, 0.16]], scBars(0, 8))]},
   ]},
 }});
