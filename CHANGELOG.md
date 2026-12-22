@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The first level of each area gets its art pass before the next level is built, "if we can nail the first level of each area in perfect detail". Level 1's begun: three lights to choose from (game/field-art.js) | Scott's order of work; lights proposed by Claude |
+| 2026-12-22 | Level 1: the bank he skidded down "feels like a glitch": a craggy cliff now. The tunnel's crawl space, closed by accident when the ground was smoothed, opened again | Scott; built by Claude |
 | 2026-12-22 | Level 1: "I want the ground to be sloping, no hard square edges". Every step, pit and square rock reshaped; platforms stay | Scott; built by Claude |
 | 2026-12-22 | Level 1: several creepers by the first eye-plant, "futzing with each other", so it "reads more like natural behaviour"; two more knots elsewhere | Scott; built by Claude |
 | 2026-12-22 | Level 1: "The eye-plant is too tricksy now". The plants never move. A brown creeper pokes the first in the eye and pushes the button under it, for Barnes to see; then Barnes pokes and Moon presses. "No sprout characters": taken out, with the bud that crept up behind him | Scott; built by Claude |

@@ -124,10 +124,10 @@ creeper does it stays unexplained.
 
 ## The ground
 "I want the ground to be sloping, no hard square edges (I don't mind the platforms, as a convention of the game format)". So:
-- **It all rolls,** and he can walk every slope both ways but one: the bank out of the dell is too steep, and he skids back down it, so he
-  still climbs past the ship.
+- **It all rolls,** and he can walk every slope both ways.
+- **One craggy cliff,** out of the dell, so he still climbs past the ship. (A steep bank he skidded down was tried: "feels like a glitch".)
 - **Rocks are worn round:** the boulder he crawls under, the doors, the tunnel's roof, the last ledge in the bowl.
-- **The tunnel and the bowl are dips,** not pits, and the way out is a hill, not steps.
+- **The tunnel and the bowl are dips,** not pits; he can crawl right into the tunnel for its crumb; the way out is a hill, not steps.
 - **Platforms stay flat.**
 
 He also said: "Moon zooms off too quickly and isn't with Barnes to collect his crumb when Barnes is crawling underground". So the call
@@ -156,3 +156,17 @@ All for Scott to judge:
 - Standing beside a bud, Moon strains for it and can't reach. That is the only hint to crouch.
 - Moon has no face, so he leans the way he's looking.
 - If the player runs back, the Kestrel sinks faster the nearer they get, so nobody is ever in time.
+
+## The art pass (`game/field-art.js`)
+Scott, before going on to level 2: "I want to do an art pass on this level before progressing to the next (I have it in mind that if we
+can nail the first level of each area in perfect detail, it'll make it easier to design and complete the remaining levels in that area,
+as we will have established all of the right styles and mechanics)."
+
+Proposed order, one yes at a time:
+1. **The light.** Three to choose from, over the whole level (L, or a tap on the label): morning mist, high noon, after the rain.
+2. **The land:** turf, earth, field stone, undergrowth, the hills behind. A first version is in all three lights.
+3. **What's alive:** eye-plants, creepers, Turners, Snappers, the doors' roots, the tall grass.
+4. **The set pieces:** the Kestrel taken, the ridge, the chase.
+5. **Small life:** dust, drifting seed, grass that parts, sound to match.
+
+What's settled goes in the Visual Dictionary as the Field's style, for levels 2 and 3 to use.

@@ -38,7 +38,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
       if (F1_S.take && !T1.at.kestrel){ mark('kestrel'); T1.takenAt = [Math.round(l1Mid()), Math.round(P.y + P.h)]; } };
     go(490); go(525, { jumps: [480] }); go(446, { jumps: [500] }); });
   await E(() => { go(350, { jumps: [428] }); run([], 25); T1.over = F1_S.take; }); await shot('02_over');
-  await E(() => { go(480, { jumps: [402] }); go(615, { jumps: [542] }); run([], 95); }); await shot('03_kestrel');
+  await E(() => { go(480, { jumps: [402] }); go(615, { jumps: [526] }); run([], 95); }); await shot('03_kestrel');
   await E(() => run([], 95)); await shot('04_sinking');
   await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.up = F1E.R.on; }); await shot('05_ridge');
   await E(() => { T1.off(); go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
@@ -91,11 +91,13 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // the arrow: not at first, and after eight seconds standing still
   const arrow = await E(() => { beginLevel(1); run([], 200); const early = F1.guide(); run([], 400); return { early: !!early, later: F1.guide() }; });
   check('arrow', !arrow.early && !!arrow.later, arrow);
-  // the ground: no square edges (never more than a pixel or two at a time, but for the dell's bank and the tunnel's end), and every slope but those can be walked up, both ways
-  const land = await E(() => { let worst = 0, at = 0, up = []; for (let x = 1; x < F1.w; x++){ const d = Math.abs(F1_Y[x] - F1_Y[x - 1]); if (d > worst){ worst = d; at = x; } }
-    for (const [a, b] of [[60, 450], [450, 60], [620, 930], [930, 620], [1070, 2090], [2090, 1070], [2170, 2480], [2480, 2170], [2570, 2670], [2670, 2570], [2830, 3280], [3280, 2830], [3400, 3770], [3770, 3400], [5080, 5660], [5660, 5080]]){ beginLevel(1); for (const m of F1_HEAPS) m.c.y = -999; P.x = a - 5; P.y = f1y(a) - 24; run([], 5); if (!go(b, { max: 1200, mayStop: true }) || T1.jumped) up.push([a, b, Math.round(l1Mid())]); }
-    beginLevel(1); P.x = 535; P.y = 610; run([], 5); const top = []; for (let i = 0; i < 900; i++){ run(['ArrowRight', ...(i % 30 < 15 ? ['ArrowUp'] : [])], 1); top.push(P.y + P.h); } const outAt = Math.round(l1Mid()); return { worst, at, stuck: up, bank: Math.round(Math.min(...top)) , outAt }; });
-  check('ground', land.worst <= 5 && !land.stuck.length && land.outAt < 580 && land.bank > 500, land);
+  // the ground: no square edges (never more than a pixel or two at a time, but for the dell's cliff and the tunnel's end), and every slope can be walked up, both ways
+  const land = await E(() => { let worst = 0, at = 0, up = []; for (let x = 1; x < F1.w; x++){ const d = x === F1_CLIFF ? 0 : Math.abs(F1_Y[x] - F1_Y[x - 1]); if (d > worst){ worst = d; at = x; } }
+    for (const [a, b] of [[60, 450], [450, 60], [620, 930], [930, 620], [1070, 2090], [2090, 1070], [2170, 2480], [2480, 2170], [2570, 2662], [2662, 2570], [2830, 3280], [3280, 2830], [3400, 3770], [3770, 3400], [5080, 5660], [5660, 5080]]){ beginLevel(1); for (const m of F1_HEAPS) m.c.y = -999; P.x = a - 5; P.y = f1y(a) - 24; run([], 5); if (!go(b, { max: 1200, mayStop: true }) || T1.jumped) up.push([a, b, Math.round(l1Mid())]); }
+    beginLevel(1); P.x = 535; P.y = 610; run([], 5); const top = []; for (let i = 0; i < 900; i++){ run(['ArrowRight', ...(i % 30 < 15 ? ['ArrowUp'] : [])], 1); top.push(P.y + P.h); } const outAt = Math.round(l1Mid()); let shake = 0, lx = P.x; for (let i = 0; i < 60; i++){ run(['ArrowRight'], 1); shake += Math.abs(P.x - lx); lx = P.x; }
+    beginLevel(1); P.x = 2640; P.y = f1y(2645) - 24; run([], 5); go(2750, { crouch: true, max: 400, mayStop: true }); const inside = Math.round(l1Mid()); go(2650, { crouch: true, max: 400, mayStop: true }); run([], 10); const back = Math.round(l1Mid()), stands = !P.crouch;
+    return { crawlsTo: inside, andBackTo: back, stands, shake: +shake.toFixed(1), worst, at, stuck: up, bank: Math.round(Math.min(...top)) , outAt }; });
+  check('ground', land.worst <= 13 && land.crawlsTo >= 2750 && land.stands && land.shake < 1 && !land.stuck.length && land.outAt < 580 && land.bank > 500, land);
   // random keys: nothing thrown, and never out of the world
   const rnd = await E(() => { beginLevel(1); let s = 99, err = '', lo = 0; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; let held = [];
     for (let t = 0; t < 5400 && !gameover; t++){ if (t % 16 === 0) held = [R() < 0.65 ? 'ArrowRight' : 'ArrowLeft', ...(R() < 0.4 ? ['ArrowUp'] : []), ...(R() < 0.2 ? ['ArrowDown'] : [])];

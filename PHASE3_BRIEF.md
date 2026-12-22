@@ -12,7 +12,7 @@ it points to. Written 2026-12-21.
 - **Keep Scott's words verbatim** when recording his decisions; quote him.
 - **Phases:** 1 Story (signed off), 2 Visual library (signed off), **3 Level design (now)**, 4 Art pass,
   5 Polish. Scott: "Don't start anything from a later phase, even a small part of it, until I say the phase
-  before is done." So phase 3 builds no final art (phase 4) and does no polish (phase 5). Studies and blockouts are fine.
+  before is done." (Changed by Scott, 2026-12-22: the first level of each area gets its art pass before the next level is built.) So otherwise phase 3 builds no final art (phase 4) and does no polish (phase 5). Studies and blockouts are fine.
 - Commit in small slices. Open no PRs unless asked. Put no model names in commits or code.
 - Scott on the music tests: tests/music.js (about 15 minutes) "don't need to be run every time... it slows
   everything down". Run it only when the music changes.

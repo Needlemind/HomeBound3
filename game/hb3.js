@@ -7,7 +7,7 @@ LEVELS.push(
    vistas: PG_VISTAS, build(){ this.terrain = tiledTerrain(PG, pgPaint); }},   // (in tiles: engine/terrain.js)
   {L: F1, num: 1, name: 'FIELD 1', password: 'FIELD', hint: '',   // (it teaches the controls itself)
    song: 'playground',   // (Scott's to name; the music a stand-in)
-   build(){ this.terrain = tiledTerrain(F1, f1Paint); }},
+   build(){ this.terrain = faBuild(); }},
 );
 
 Object.assign(GAME, {

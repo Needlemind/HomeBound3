@@ -186,7 +186,7 @@ function fieldKit(L, C){
     for(let r = small; r < s.height; r++) ctx.drawImage(s, 0, r - small * (r < small + 2 ? 1 : 0), s.width, 1, x + Math.round(M.lean * (1 - r / s.height)), y + r, s.width, 1);   // (he has no face: his lean says where he's looking)
   }
   function l1Rock(r){                                                                                       // a rock, its cleft sliding round to keep him in sight
-    const w = r.small ? 18 : 27, h = r.small ? 13 : 19; ctx.drawImage(GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
+    const w = r.small ? 18 : 27, h = r.small ? 13 : 19; ctx.drawImage(C.rockArt && C.rockArt(r) || GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
     const cx = Math.round(r.x + (r.turn || 0) * w * 0.3); ctx.fillStyle = '#0a0b0e'; ctx.fillRect(cx, r.g - h + 5, 1, h - 8); ctx.fillRect(cx + (r.turn > 0 ? 1 : -1), r.g - h + 7, 1, 3);
   }
   function l1CrumbDraw(c){ const t = frame + c.x * 7, b = Math.round(Math.sin(t / 22)), k = t % 70, x = Math.round(c.x), y = Math.round(c.y) + b;   // a glint, turning

@@ -432,3 +432,8 @@ A creeper shows how, once; then Barnes pokes it in the eye and Moon presses the 
 On the creeper that shows how: "It's clear, to me." Then: more of them, "futzing with each other", so "it isn't such an obvious
 'tutorial'"; and "I want the ground to be sloping, no hard square edges (I don't mind the platforms, as a convention of the game
 format)". Is level 1 right in principle? "Almost."
+
+**The order of work changes (Scott):** "I want to do an art pass on this level before progressing to the next (I have it in mind that if
+we can nail the first level of each area in perfect detail, it'll make it easier to design and complete the remaining levels in that area,
+as we will have established all of the right styles and mechanics)." So the first level of each area is taken through its art now, not in
+phase 4. "The jab is clear to me."
