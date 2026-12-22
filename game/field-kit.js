@@ -8,7 +8,8 @@
 //   runAt             (optional) the call waits, after the runaway bud, until he's this far on
 //   mouth {x, g}      the opening Moon goes through; hides [{x, g}]: where he can hide, a different one each time
 //   rocks [{x, g, small}], flowers [{x, g, turn, late}]
-//   (a bud's up, rise, look, blink and x, S.meek, S.hint and S.reach are set by the hide and seek: game/field-seek.js)
+//   (a bud's up, rise, look, blink and x, S.meek, S.hint and S.reach are set by the hide and seek: game/field-seek.js.
+//   held: not to be pressed yet; ask: Moon goes and presses it without being told)
 //   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
 // (S.pull, S.pullAt(x): the echo washing over Moon, and over a place; set by game/field-echo.js)
 // It gives back {S (its state), reset, tick, draw, drawFront, away, watching, duck}. LEVEL_01.md says what each is for.
@@ -75,7 +76,7 @@ function fieldKit(L, C){
       M.x += (tx - M.x) * 0.35; M.y += (ty - M.y) * 0.45;
       if(Math.abs(M.x - tx) > 30){ M.x = tx; M.y = ty; }
       if(near && l1Crumb(85) === near && M.t > 30){ M.crumb = near; l1Moon('fetch'); }
-      else if(S.crouchT > 10){ M.bud = bud; l1Moon('press'); }
+      else if(S.crouchT > 10 || bud && bud.ask){ M.bud = bud; l1Moon('press'); }
       else if(S.call && P.grnd && mid > C.runAt){ S.call = false; l1Moon('hear'); }
     } else if(M.mode === 'fetch'){                                                                           // off by himself, there and back
       const c = M.crumb, tx = c.got ? px0 : c.x, ty = c.got ? py0 : c.y + 5, dx = tx - M.x, dy = ty - M.y, d = Math.hypot(dx, dy), v = Math.min(3, 0.6 + M.t * 0.12);
@@ -94,8 +95,7 @@ function fieldKit(L, C){
       if(M.t > 100) l1Moon('go');
     } else if(M.mode === 'go'){                                                                              // down, through the opening, and out of sight
       const gx = C.mouth.x, out = M.x >= gx, tx = out ? S.hide.x : gx, wantY = !out ? C.mouth.g - 10 : S.hide.g - (Math.abs(M.x - S.hide.x) < 50 ? 5 : 39);
-      const v = Math.min(1.9, M.t * 0.03), dx = tx - M.x; lean = 3;                                        // (slow enough to be seen going)
-     
+      const v = Math.min(1.9, M.t * 0.03), dx = tx - M.x; lean = 3;      // (slow enough to be seen going)
       M.x += Math.sign(dx) * Math.min(v, Math.abs(dx)); M.y += (wantY - M.y) * 0.14;
       if(M.x >= S.hide.x - 1 && Math.abs(M.y - wantY) < 1.5){ l1Moon('hid'); S.flute = 30; }
     } else if(M.mode === 'hid'){
@@ -124,7 +124,7 @@ function fieldKit(L, C){
     l1MoonTick();
     const alone = l1Away();
     for(const b of C.buds){
-      if(!b.held) b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
+      b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
       b.shy += ((alone && S.near === b && P.crouch ? 1 : 0) - b.shy) * 0.1;                                  // without Moon it only closes tighter
       const g = C.gates[b.gate]; if(b.pressed) b.lit++; if(b.pressed && b.lit > (b.fuse || 0) && g.k < 1){ if(!g.k) SND.sfx('drop');   // (fuse: frames before its door stirs, for the view to get there)
         g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
@@ -160,6 +160,8 @@ function fieldKit(L, C){
     for(let i = -1; i <= 1; i += 2){ plLine(x, y - 2, Math.round(x + i * w + quiver), Math.round(y - 2 - h), L[1]); plLine(x + i, y - 2, Math.round(x + i * (w + 1)), Math.round(y - 1 - h * 0.6), L[2]); }
     ctx.fillStyle = o > 0.5 ? COL.cold[2] : L[2]; ctx.fillRect(x - 2, Math.round(y - 5 + o), 5, 3);           // its heart: pale once it opens
     ctx.fillStyle = COL.cold[1]; ctx.fillRect(x, Math.round(y - 6 + o * 2), 1, 1);
+    if(b.bare){ const F = (c, X, Y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x + X, b.g + Y, w, h); }, up = frame % 40 < 20 ? 1 : 0;       // the button, uncovered: pale, and a little proud
+      F(L[0], -4, -4, 9, 2); F(COL.cold[2], -3, -6 - up, 7, 3 + up); F('#ffffff', -2, -7 - up, 5, 1); }
     if(rise > 3){ const lk = Math.round((b.look || 0) * 1.4), e = y - 5, F = (c, X, Y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x + X, e + Y, w, h); };   // up on its stalk it looks at him: a flower, not an
       F(L[0], -5, 0, 11, 1); F(L[0], -4, -1, 9, 3); F(L[0], -3, -3, 7, 7); F(L[1], -2, 3, 5, 2);                                                     // eyeball (Scott: "undeniably plant-based"): green
       F(L[2], -4, -3, 3, 1); F(L[2], 2, -3, 3, 1); F(L[2], -5, -4, 2, 1); F(L[2], 4, -4, 2, 1); F(L[1], 0, -4, 1, 1);                                 // sepals for lids, their tips curling out,
@@ -168,7 +170,7 @@ function fieldKit(L, C){
     ctx.restore();
   }
   function l1GateDraw(g){
-    if(g.k >= 1) return; const h = g.h * (1 - Math.max(g.k, g.show || 0));                                                           // woody roots, drawing back up
+    if(g.k >= 1) return; const h = g.h * (1 - g.k);                                                           // woody roots, drawing back up
     for(let r = 0; r < 4; r++){ let lx = g.x + r * 2.6, ly = g.y; for(let i = 1; i <= 10; i++){ const ny = g.y + h * i / 10, nx = g.x + r * 2.6 + Math.sin(i * 1.3 + r * 2) * 1.8;
       ctx.strokeStyle = COL.wood[(r + (i >> 2)) % 2 + 1]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(nx, ny); ctx.stroke();
       if((i + r) % 4 === 0){ ctx.fillStyle = '#5a4430'; ctx.fillRect(Math.round(nx) - 1, Math.round(ny), 1, 1); } lx = nx; ly = ny; } }

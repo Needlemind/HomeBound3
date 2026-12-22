@@ -12,17 +12,17 @@ is the story he writes into the bible.
 Nothing in this level hurts Barnes, and nothing should make the player think it could.
 
 **Size:** about 5,750 px wide and 800 tall (18 screens; it was 20, and "perhaps a fraction too long"). A player who knows the way
-takes a little over two and a half minutes.
+takes a little under two and a half minutes.
 
 | Part | Where | What happens |
 |---|---|---|
 | 1. Landing | 0-900 | Moon pings, and something far off answers; the flowers lean to it. The way up is a few jumps close beside the ship |
 | 2. **The Kestrel is taken** | wherever he is | **The moment he's just too far away to get back** |
 | 3. The ridge | 900-1,800 | He crawls out from under a rock, and the ship heaves up ahead of him and walks off through the meadow. **The grass leans once, and nothing comes of it.** Then the ship goes under |
-| 4. **Look back** | 1,900-2,150 | A door, shut, and **two sprouts at it, a little one on the big one's back.** They stand still; the bud creeps up behind; they crouch, and the little one presses. The roots lift just enough for them. Then it's his turn |
-| 5. **Look high** | 2,150-2,550 | A second door, and nothing near it. The bud's back the way he came, in long grass on a shelf above the top of the screen. Crawl. The view goes to see the door open, this once |
+| 4. **Look back** | 1,850-2,150 | He passes an eye-plant on a ledge, a brown creeper beside it. Then a door, shut. Back he runs, and **the creeper pokes the plant in the eye.** It shuts its eye and folds down, and there's a button; the creeper pushes it. The view goes to see the door open, this once |
+| 5. **Look high** | 2,150-2,550 | A second door, and no plant in sight. It's above the top of the screen, back the way he came. **Barnes pokes it (Down), Moon presses.** Back down, and the door's open |
 | 6. **The first runaway** | 2,580-3,800 | Moon fetches the crumb in the tunnel. **Then,** out the other side, he hears two far notes and goes, slowly enough to be seen going. Barnes passes a crumb with nobody to fetch it |
-| 7. **Look low** | 3,020-3,800 | A third door. The bud's down a hole under a ledge he has just jumped over. The bud looks for Moon, and shuts. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
+| 7. **Look low** | 3,020-3,800 | A third door. The bud's down a hole under a ledge he has just jumped over. Barnes can poke it, but with no Moon nobody presses, and it gets up again. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
 | 8. The chase | 3,880-4,970 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. A good run ends almost at its tail. Hitting a heap costs speed, nothing else |
 | 9. The way out | 4,990-5,750 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
 
@@ -97,19 +97,24 @@ that it's not immediately obvious where it is (look high, Barnes, look low. Look
 So the door always comes first, and its bud is never on the same screen. Then, after playing that: "I didn't like the hiding mechanism,
 not on this level. and the root (whilst fun) is too obvious a hint. Also, changing the view to show the vine door opening only needs to
 happen on the first one, not all of them". So:
-- **No hiding in level 1.** The bud behind him comes to Moon instead. (Hiding behind the rock is still in the Playground.)
+- **No hiding in level 1.** (It's still in the Playground.)
 - **No root.** The only clue is Moon, who reaches up or down when a bud is above or below them, and the hint arrow after eight
   seconds standing still.
 - **The view goes to one door only,** the first that's out of sight. The others are heard opening.
 
-**And shown, not told.** "It wasn't obvious to me that I had to stand still to get him to come up and be pushed by Moon... Perhaps
-Barnes should see how it works first, before having to do it himself... something in game and in world that needs to get past the first
-vine door... we show it standing still, crouching, and touching the eye-plant bud". So the bud behind him is now the first of the three,
-and two sprouts are at the door before him. Proposed with it:
-- **They're a parent and child, and they're plants,** as the bible has no animals. Nobody remarks on it.
-- **He learns to stand still by watching.** If he blunders about beside them the bud ducks, and they wait and start again.
-- **They stay to see him do it.** When the bud's right behind him, they bob down: now.
-- **The bud comes closer only while he stands still.** The hint arrow keeps out of it.
+**And shown, not told.** "Perhaps Barnes should see how it works first, before having to do it himself". Two sprouts showed him, and
+that was wrong: "We've gone wrong and I need to course correct. The eye-plant is too tricksy now... just have the first one stay still, on
+a platform away from the door (so Barnes has to run back to find it). Don't have it move. Put one of those vine-creeper-plants next to
+it... and have THAT touch the eyeball of the plant, this causes the eyeball-plant to collapse down and reveal the bud button. Have the
+brown stick push the bud button and the door opens (show this by moving the camera to reveal the result of the action). This will teach
+Barnes what to do. No sprout characters." And the second: "also remain still, high up on a level Barnes has to discover... presses down
+to poke the plant in the eye, it shuts its eye, collapses, and Moon presses the bud button. Door opens (off screen)."
+
+So this is level 1's rule, and it replaces the notes above where they differ: **the plants never move. Barnes pokes, Moon presses.**
+Proposed with it:
+- **The creeper waits until he's seen the door,** or has climbed up beside it.
+- **The third plays by the same rule,** so it's the first to show that Barnes can't do it without Moon.
+- **If he stands beside the second, wondering,** it says DOWN TO POKE IT.
 
 He also said: "Moon zooms off too quickly and isn't with Barnes to collect his crumb when Barnes is crawling underground". So the call
 comes after the tunnel.

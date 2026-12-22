@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Level 1: "The eye-plant is too tricksy now". The plants never move. A brown creeper pokes the first in the eye and pushes the button under it, for Barnes to see; then Barnes pokes and Moon presses. "No sprout characters": taken out, with the bud that crept up behind him | Scott; built by Claude |
 | 2026-12-22 | Level 1: "Perhaps Barnes should see how it works first, before having to do it himself". Two sprouts, a little one on a big one's back, do it at the first door, then he does. That bud now comes first, the one on the shelf second | Scott's idea; the sprouts proposed by Claude |
 | 2026-12-22 | "Moon zooms off too quickly and isn't with Barnes to collect his crumb": he hears the call after the tunnel, and goes more slowly | Scott; built by Claude |
 | 2026-12-22 | Level 1: "I didn't like the hiding mechanism, not on this level", "the root (whilst fun) is too obvious a hint", and the view "only needs to happen on the first one". No hiding, no root, one glance; the second bud now creeps up to Moon while Barnes keeps his back turned | Scott; the second bud's new game proposed by Claude |

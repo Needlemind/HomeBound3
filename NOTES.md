@@ -425,3 +425,6 @@ to show the vine door opening only needs to happen on the first one, not all of 
 to come up and be pushed by Moon. How can we train this behaviour. Perhaps Barnes should see how it works first... so that Barnes then
 watches, learns, and repeats the action successfully." And: "Moon zooms off too quickly and isn't with Barnes to collect his crumb when
 Barnes is crawling underground."
+
+Then: "We've gone wrong and I need to course correct. The eye-plant is too tricksy now... Don't have it move... No sprout characters."
+A creeper shows how, once; then Barnes pokes it in the eye and Moon presses the button. The simplest version was the right one.
