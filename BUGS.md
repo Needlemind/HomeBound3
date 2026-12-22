@@ -33,6 +33,13 @@ the top of the next session's work.
 
 | Date | Found by | Part | Level | What was wrong |
 |---|---|---|---|---|
+| 2026-12-22 | Scott | game | Field 1 | The crawl space hiding Moon's crumb looked open but Barnes couldn't get in (its mouth a pixel too low) |
+| 2026-12-22 | Scott | game | Field 1 | Barnes jittered skidding down the steep bank, as if he could climb it (now a cliff he can't) |
+| 2026-12-22 | Scott | engine | all | Crawling, Barnes's head stuck too far forward in his helmet |
+| 2026-12-22 | Scott | game | all | Pressing 1 on the title typed into the chat instead of starting the level (the game now keeps its own keys; Space starts level 1) |
+| 2026-12-22 | Scott | game | Field 1 | The cliff creeper vanished instead of drawing back |
+| 2026-12-22 | Scott | music | all | No sound at all on the iPhone (the silent switch, and audio not resumed after an interruption) |
+| open | Scott | music | Field 1 | On the phone the music's cues didn't fire as he went, and no drum solo in the chase |
 
 ## Recovered from history
 
