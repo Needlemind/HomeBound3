@@ -157,7 +157,7 @@ All for Scott to judge:
 - Moon has no face, so he leans the way he's looking.
 - If the player runs back, the Kestrel sinks faster the nearer they get, so nobody is ever in time.
 
-## The art pass (`game/field-art.js`)
+## The art pass (`game/field-art.js`, `game/field-plants.js`)
 Scott, before going on to level 2: "I want to do an art pass on this level before progressing to the next (I have it in mind that if we
 can nail the first level of each area in perfect detail, it'll make it easier to design and complete the remaining levels in that area,
 as we will have established all of the right styles and mechanics)."
@@ -179,6 +179,9 @@ Proposed order, one yes at a time:
 3. **What's alive, and the rocks.** Tried and rolled back (2026-12-22): every plant repainted, and the standing stones grounded as arches with
    a dark way through. Scott: "I preferred the floating rocks to this version (with the brown "hole" carved out of them), I also
    preferred the previous version of all plant life too." So the plants keep their first, simpler drawing, and the standing stones float.
+   Then, agreed one by one: the newer eye-plant stays ("The one concession I will make is that I liked the newer eyeball plant visual"); the
+   other plants keep their shapes and only their colours follow the hour (morning's are the old ones exactly); the small boulders sit in the
+   turf and lie with the slope, with tufts of grass over their straight edges; the stones in the earth are whole.
 4. **The set pieces:** the Kestrel taken, the ridge, the chase.
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.
 

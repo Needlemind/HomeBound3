@@ -103,7 +103,7 @@ function fieldSeek(K, C){
   function tangleDraw(c){ c.x.forEach((x, i) => { const g = C.ground(x), [tx, ty] = futz(c.x, i, g); stick(x, g + 1, x + (tx - x) * c.k, g - (g - ty) * c.k); }); }
   // Barnes's arm, reaching for its eye
   function pokeDraw(q){ const b = q.bud, k = Math.min(1, q.poke / 7), f = P.dir, sx = l1Mid() + f * 3, sy = P.y + P.h - 9, ex = sx + (b.x - f * 2 - sx) * k, ey = sy + (b.g - 6 - b.rise - sy) * k;
-    for(const [c, w] of [['#262c3c', 3], ['#a8b2c4', 1.6]]){ ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke(); } ctx.fillStyle = '#a0662a'; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 3, 3); ctx.fillStyle = '#cd8a3c'; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2); }   // (his bronze glove)
+    for(const [c, w] of [[PL_ARM[0], 3], [PL_ARM[1], 1.6]]){ ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke(); } ctx.fillStyle = PL_ARM[2]; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 3, 3); ctx.fillStyle = PL_ARM[3]; ctx.fillRect(Math.round(ex) - 1, Math.round(ey) - 1, 2, 2); }   // (his bronze glove)
   // the rock he hides behind is in front of him
   function drawFront(){ for(const c of C.tangles || []) if(c.x[0] > camX - 40 && c.x[0] < camX + VW + 40) tangleDraw(c);
     for(const q of games){ if(q.poker && q.poker.x > camX - 40 && q.poker.x < camX + VW + 40) pokerDraw(q); if(q.poke) pokeDraw(q); }

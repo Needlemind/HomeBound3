@@ -125,7 +125,7 @@ function f1Snapper(j){                                                      // t
   ctx.fillStyle = L[0]; ctx.fillRect(j.x, hy, 2, 16); ctx.fillStyle = L[1]; ctx.fillRect(j.x - 3, j.g - 6, 3, 2); ctx.fillRect(j.x + 2, j.g - 9, 3, 2);
   for(const s of [-1, 1]) for(let k = 1; k <= 11; k++){ const cx = j.x + 1 + f * Math.cos(s * a) * k, cy = hy - Math.sin(s * a) * k;
     for(let q = 0; q < (k < 3 ? 2 : 3); q++){ ctx.fillStyle = q ? L[1] : L[2]; ctx.fillRect(Math.round(cx), Math.round(cy + s * q), 1, 1); }
-    if(k % 2 && k > 2){ ctx.fillStyle = '#e8e0c0'; ctx.fillRect(Math.round(cx), Math.round(cy - s), 1, 1); } }
+    if(k % 2 && k > 2){ ctx.fillStyle = PL_TIPS[1]; ctx.fillRect(Math.round(cx), Math.round(cy - s), 1, 1); } }
 }
 function f1Vine(v){
   if(v.soil && F1_S.take < 1) return;

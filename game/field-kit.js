@@ -151,6 +151,7 @@ function fieldKit(L, C){
     ctx.restore();
   }
   function l1BudDraw(b){
+    if(LEVEL.art) return LEVEL.art.bud(b, S.near === b && !P.crouch && !l1Away() ? Math.sin(frame / 2) * 0.6 : 0);          // (a level's own eye-plant: field-plants.js)
     const u = b.up ?? 1; if(u < 0.05) return;                                                                // (down its hole)
     const x = Math.round(b.x), rise = Math.round((b.rise || 0) * u), y = b.g - 1 - rise + Math.round((1 - u) * 9), o = b.open, L = PL_LEAF[0], quiver = S.near === b && !P.crouch && !l1Away() ? Math.sin(frame / 2) * 0.6 : 0;
     ctx.save(); ctx.beginPath(); ctx.rect(x - 14, b.g - 40, 28, 40); ctx.clip();
@@ -178,7 +179,7 @@ function fieldKit(L, C){
   function l1FlowerDraw(f){
     const g = f.g, h = 13 + hash2(f.x, 2) * 6 | 0, top = g - h;
     ctx.fillStyle = PL_LEAF[0][1]; for(let y = 0; y < h; y++){ const k = 1 - y / h; ctx.fillRect(Math.round(f.x + f.turn * k * k), top + y, 1, 1); }
-    const hx = Math.round(f.x + f.turn); ctx.fillStyle = PL_HEAD[0]; ctx.fillRect(hx - 2, top - 2, 5, 3); ctx.fillStyle = '#f4e8b0'; ctx.fillRect(hx - 1, top - 3, 3, 1);
+    const hx = Math.round(f.x + f.turn); ctx.fillStyle = PL_HEAD[0]; ctx.fillRect(hx - 2, top - 2, 5, 3); ctx.fillStyle = PL_TIPS[0]; ctx.fillRect(hx - 1, top - 3, 3, 1);
     ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(hx + Math.sign(Math.round(f.turn)), top - 1, 1, 1);
   }
   function l1MoonDraw(){
@@ -186,8 +187,8 @@ function fieldKit(L, C){
     for(let r = small; r < s.height; r++) ctx.drawImage(s, 0, r - small * (r < small + 2 ? 1 : 0), s.width, 1, x + Math.round(M.lean * (1 - r / s.height)), y + r, s.width, 1);   // (he has no face: his lean says where he's looking)
   }
   function l1Rock(r){                                                                                       // a rock, its cleft sliding round to keep him in sight
-    const w = r.small ? 18 : 27, h = r.small ? 13 : 19; ctx.drawImage(C.rockArt && C.rockArt(r) || GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
-    const cx = Math.round(r.x + (r.turn || 0) * w * 0.3); ctx.fillStyle = '#0a0b0e'; ctx.fillRect(cx, r.g - h + 5, 1, h - 8); ctx.fillRect(cx + (r.turn > 0 ? 1 : -1), r.g - h + 7, 1, 3);
+    const w = r.small ? 18 : 27, h = r.small ? 13 : 19; let G = r.g; if(C.rockOn) G = C.rockOn(r) + 3; else ctx.drawImage(GM_ROCK, r.x - (w >> 1), r.g - h, w, h);
+    const cx = Math.round(r.x + (r.turn || 0) * w * 0.3); ctx.fillStyle = '#0a0b0e'; ctx.fillRect(cx, G - h + 5, 1, h - 10); ctx.fillRect(cx + (r.turn > 0 ? 1 : -1), G - h + 7, 1, 3);
   }
   function l1CrumbDraw(c){ const t = frame + c.x * 7, b = Math.round(Math.sin(t / 22)), k = t % 70, x = Math.round(c.x), y = Math.round(c.y) + b;   // a glint, turning
     ctx.fillStyle = '#b02a0e'; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 3); ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, 1, 1);

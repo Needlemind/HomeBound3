@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The Field: the newer eye-plant stays; the other plants keep their old shapes and take the light in colour only; small boulders sit in the turf, tufts over their edges; stones in the earth no longer sliced | Scott; built by Claude |
 | 2026-12-22 | The Field's repainted plants and grounded, arched rocks are rolled back: "I preferred the floating rocks... I also preferred the previous version of all plant life too" | Scott |
 | 2026-12-22 | The night at the lake: something does come out of the water; it can be skipped, "but only after first viewing" | Scott |
 | 2026-12-22 | Between levels 3 and 4: a timelapse through the night at the lake's edge; level 4 starts in the morning (LEVELS.md: Night at the lake). What happens in it is proposed | Scott; the night's events proposed by Claude |

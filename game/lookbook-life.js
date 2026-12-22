@@ -12,6 +12,7 @@ const PL_STAGES = ['WATCHING', 'WARNING', 'STRIKING', 'HUNTING'], PL_AREA = [0, 
 const PL_LEAF = [['#1e4a18', '#2e6a22', '#4a8a32'], ['#183e1c', '#24582a', '#3a7038'],      // leaves, darkening to the planet's
                  ['#142e2a', '#1e4440', '#2e5a58'], ['#0e1a2a', '#16283e', '#24406a']];     // blue-black as the game goes on
 const PL_HEAD = ['#e8d070', '#d8c068', '#b8a868', '#8a98a8'];
+const PL_TIPS = ['#f4e8b0', '#e8e0c0'], PL_ARM = ['#262c3c', '#a8b2c4', '#a0662a', '#cd8a3c'];      // a Turner's lit top, a Snapper's teeth; Barnes's arm as he pokes (lent other colours by the hour: field-plants.js)
 const plDx = x => (P.x + P.w / 2) - x;
 const plNear = (x, r) => Math.abs(plDx(x)) < r && P.y > PL_G - 70;
 function plHit(o, x){                                     // knockback, with the planet's blue (Visual Dictionary: Knockback)

@@ -459,3 +459,7 @@ the plant life and the rocks (those rocks really need to stick to the ground, so
 
 **Rolled back (Scott):** "Ok, let's rewind. I preferred the floating rocks to this version (with the brown "hole" carved out of them), I
 also preferred the previous version of all plant life too. Can we roll this "life" art pass back please?"
+
+**After the rollback (Scott):** "The small boulders still need to sit neatly on the ground (perhaps tufts of grass to hide their straight
+edges?)" The sliced stones in the earth: "yes please." The old plants taking the light, shapes untouched: "yes please. The one concession
+I will make is that I liked the newer eyeball plant visual."
