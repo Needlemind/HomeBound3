@@ -403,4 +403,5 @@ On what the player is for, Scott: "Ship stealing is the primary, surface-level p
 disappearing is the secondary layer problem (arising after problem 1 and solved penultimately), and a trapped Immortal being rescued
 is the tertiary problem (and therefore found and fixed first). Threaded throughout that is the theme / moral around parenting and
 how to adapt to a child that is growing and maturing."
-Raised with him: the bible's ending gives the Kestrel back before Moon chooses his father, which is the other way round.
+The bible's ending had the Kestrel back before Moon chose his father. "Yes please make the change": now Moon chooses, Barnes
+catches him, and only then is the ship given back.

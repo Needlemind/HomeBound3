@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Bible: the planet gives the Kestrel back last of all, after Moon chooses his father and Barnes catches him | Scott's yes, written in by Claude |
+| 2026-12-22 | The echo and the ridge "have the right effect". The ridge is "not clearly the ship, perhaps some creeper visualisation may help sell it": the creepers now haul the lashed-up ship along, nose out of the turf (game/field-echo.js) | Scott; built by Claude |
 | 2026-12-22 | Three nested problems: the stolen ship (first to open, last to close), Moon gone (second, second), Immortal trapped (last, first), with parenting threaded through all of it. In LEVELS.md, The through-line | Scott |
 | 2026-12-22 | The pulse in level 1 is HB2's echo, and goes with the ship's ridge. Moon goes off and fetches "little crumbs of glittery something" by himself; their plot reason to come | Scott |
 | 2026-12-22 | The echo, the ridge and the crumbs, in the Playground (game/study-echo.js; test: tests/echo.js). Rings and note made afresh after HB2's teaser; no HB2 code copied | Claude |

@@ -61,7 +61,8 @@ The rough version had scenes but nothing for the player to do or want: "the play
 - **The echo starts it.** "The pulse is the echo from HB2, the space jelly's method of communicating across vast distances." Moon
   pings and something far to the right answers, as in HB2's teaser. The whole field leans towards it for a moment.
 - **The ship is dragged that way, as a ridge under the turf.** The two "probably do belong together - to cement what's going on
-  in the players minds."
+  in the players minds." Played: the echo and the ridge "have the right effect", but the ridge was "not clearly the ship". So the
+  creepers now haul it: the ship breaks the surface nose first, lashed up, while vines are flung ahead, grip and pull.
 - **Moon goes off and fetches glittery crumbs by himself.**
 
 All three are in the Playground first (`game/study-echo.js`; the parts are `game/field-echo.js` and `game/field-kit.js`). Level 1
