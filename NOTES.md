@@ -394,3 +394,7 @@ third runaway and return at River 3; Fungi strike in 11; the Kestrel goes a minu
 
 Then: "Agree on all three, build the rough version of level 1." The three: two notes of Immortal's theme are enough; the
 flowers stay; Moon shrinks behind Barnes's shoulder when the ship goes and Barnes doesn't show he's frightened.
+
+On the rough level 1, Scott: "we don't need to be beholden to a time for when Kestrel gets taken, rather we need to be beholden to a
+distance. When Barnes is just too far away to get back to the Kestrel, then it gets taken." And "Moon's hiding reads as fun and
+mischief - which is spot on for this early in the game". He wasn't sure he'd seen the controls.

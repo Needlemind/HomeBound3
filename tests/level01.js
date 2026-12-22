@@ -31,10 +31,16 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   });
   const E = f => p.evaluate(f);
   await E(() => run([], 30)); await shot('01_landing');
-  await E(() => { go(1150); go(895, { jumps: [1098] }); }); await shot('02_shelf');
-  await E(() => { go(790, { crouch: true }); go(640); run([], 20); mark('kestrel'); run([], 50); }); await shot('03_kestrel');
-  await E(() => run([], 75)); await shot('04_sinking');
-  await E(() => { run([], 150); go(735, { jumps: [655] }); go(840, { jumps: [774] }); mark('hilltop'); go(1650); run(['ArrowRight'], 1); }); await shot('05_grass');
+  // the climb: is the ship on screen on every frame until it's taken? (at the top of a jump its lower half may dip out)
+  await E(() => { T1.unseen = 0; const u = update; T1.off = () => { update = u; };
+    T1.least = 44; T1.says = new Set();
+    update = () => { u(); if (toastT > 0) T1.says.add(toast); if (F1_S.take < 0.45){ if (F1_C.ship - 20 < camX || F1_C.ship + 20 > camX + VW) T1.unseen++; T1.least = Math.min(T1.least, Math.round(camY + VH - F1_C.shipG + 44)); }
+      if (F1_S.take && !T1.at.kestrel){ mark('kestrel'); T1.takenAt = [Math.round(l1Mid()), Math.round(P.y + P.h)]; } };
+    go(490); go(525, { jumps: [480] }); go(446, { jumps: [500] }); });
+  await E(() => { go(350, { jumps: [428] }); run([], 25); T1.over = F1_S.take; }); await shot('02_over');
+  await E(() => { go(480, { jumps: [402] }); go(605, { jumps: [526] }); run([], 95); }); await shot('03_kestrel');
+  await E(() => run([], 95)); await shot('04_sinking');
+  await E(() => { run([], 190); go(945); mark('hilltop'); go(1060, { crouch: true }); T1.off(); go(1650); run(['ArrowRight'], 1); }); await shot('05_grass');
   await E(() => { mark('meadow'); go(2165); go(2262, { crouch: true }); go(2320); run([], 30); });
   await E(() => { T1.shut1 = !go(2440, { max: 200, mayStop: true }); go(2325); run([], 30); }); await shot('06_bud1');
   await E(() => { run(['ArrowDown'], 45); run([], 50); mark('bud 1'); go(2560, { jumps: [2480] }); go(2650, { jumps: [2586] }); run(['ArrowDown'], 45); }); await shot('07_bud2');
@@ -48,15 +54,21 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { go(5500); mark('run'); go(5990); }); await shot('15_wayout');
   await E(() => { go(6250); }); await shot('16_flowers');
   await E(() => { go(6385); run([], 5); mark('end'); }); await shot('17_end');
-  const r = await E(() => ({ ...T1, won: win, x: Math.round(P.x), buds: F1_C.buds.map(b => b.pressed) }));
+  const r = await E(() => ({ ...T1, says: [...T1.says], won: win, x: Math.round(P.x), buds: F1_C.buds.map(b => b.pressed) }));
   check('finished', r.won && !r.stuck, { stuck: r.stuck, x: r.x, seconds: r.at });
   check('scenes', r.heard.indexOf('call') > 0 && r.waits !== 'hear' && r.hid === 'hid' && r.back !== 'hid' && r.buds.every(Boolean), { call: r.heard.indexOf('call') > 0, hid: r.hid, back: r.back, buds: r.buds });
   check('doorsHold', r.shut1 && !r.alone, { withoutBud: r.shut1, withoutMoon: !r.alone });
   check('unhurt', r.flashed === 0, { flashed: r.flashed });
+  check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
+  check('controls', r.says.length === 3, { says: r.says });
   check('longRun', r.fast > 1.8, { speed: r.fast });
-  // run straight back down as soon as it starts: how far short is he when it's gone, and is that the distance's doing, or the hurry's?
-  const late = await E(() => { beginLevel(1); P.x = 640; P.y = 483; run([], 3); let t = 0; for (; F1_S.take < 1 && t < 600; t++) run(['ArrowLeft'], 1); return { frames: t, short: Math.round(l1Mid() - F1_C.ship) }; });
-  check('tooLate', late.short > 25, late);
+  // the moment it starts, from several places, he turns and runs straight back: how long after the vines have hold of it does he get there?
+  const late = await E(() => [['along the ledge', 562, 468, 'ArrowRight'], ['a jump off it', 545, 440, 'ArrowRight'], ['the far side', 230, 616, 'ArrowLeft']].map(([from, x, y, k]) => {
+    beginLevel(1); P.x = x; P.y = y; for (let i = 0; i < 300 && !F1_S.take; i++) run([k], 1);
+    const at = Math.round(l1Mid()), back = k === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft'; let t = 0, held = 0;
+    for (; t < 900 && Math.abs(l1Mid() - F1_C.ship) > 20; t++){ run([back], 1); if (!held && F1_S.take >= 0.45) held = t; }
+    return { from, startedAt: at, late: held ? t - held : -1, take: +F1_S.take.toFixed(2) }; }));
+  check('tooLate', late.every(l => l.late >= 0 && l.late < 90), { late });
   // the arrow: not at first, and after eight seconds standing still
   const arrow = await E(() => { beginLevel(1); run([], 200); const early = F1.guide(); run([], 400); return { early: !!early, later: F1.guide() }; });
   check('arrow', !arrow.early && !!arrow.later, arrow);

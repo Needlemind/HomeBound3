@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Level 1: the Kestrel is taken by distance, not time: "When Barnes is just too far away to get back to the Kestrel, then it gets taken. Wherever he is on screen at that point." The climb is now close beside the ship. Moon's hiding stays: "fun and mischief - which is spot on for this early in the game" | Scott |
+| 2026-12-22 | Level 1 names each control as it's needed, until it's been done | Claude, after Scott wasn't sure he'd seen them |
 | 2026-12-22 | Two notes of Immortal's theme and no more; the flowers turn to Moon while he hides; Moon shrinks behind Barnes's shoulder as the Kestrel goes, and Barnes stays still. "Agree on all three" | Scott, on Claude's proposals |
 | 2026-12-22 | Level 1's rough version, playable start to finish (game/level-01.js; test: tests/level01.js). Its scenes are shared with the Playground (game/field-kit.js). The Playground is now level 0 | Claude |
 | 2026-12-22 | Moon presses a bud when Barnes crouches beside it. "A - crouch as the bud is quite low" | Scott, on Claude's proposal |

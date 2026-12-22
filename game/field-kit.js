@@ -1,8 +1,9 @@
 // ═══ The Field's living scenes: the Kestrel taken, the buds, the first runaway ═══
 // Shared by the Playground's study (game/study-level1.js), where they're tried, and level 1 itself (game/level-01.js), so
-// both play exactly alike. fieldKit(L, C) sets them up on a level L from a layout C:
+// both play alike. fieldKit(L, C) sets them up on a level L from a layout C:
 //   ship, shipG       the Kestrel's middle and the ground it stands on; take: frames to go under
-//   sees(), watches() true when the taking starts; while the camera should hold both him and the ship
+//   far               true: the taking starts, wherever he is, once he couldn't run back before the vines have hold of it
+//   sees(), watches() (without far) true when the taking starts; while the camera should hold both him and the ship
 //   buds              [{x, g, gate (which gate it opens), runaway}]     gates [{x, y, h}]
 //   runAt             (optional) the call waits, after the runaway bud, until he's this far on
 //   mouth {x, g}      the opening Moon goes through; hides [{x, g}]: where he can hide, a different one each time
@@ -31,14 +32,17 @@ function fieldKit(L, C){
   }
   const l1Duck = d => { if(S.duck !== d){ S.duck = d; MUSIC.duck(d); } };
 
-  // ── the Kestrel, taken: 0 (there) to 1 (gone). Time runs it; coming near only hurries it, so he is never in time ──
+  // ── the Kestrel, taken: 0 (there) to 1 (gone); from HELD the vines have it and it sinks ──
+  // With C.far, distance alone decides: it starts the moment he's too far off to run back before HELD, so nothing need cheat
+  // to beat him. Without (the study), a spot starts it, and coming near hurries it.
+  const HELD = 0.45, l1Off = () => Math.abs(l1Mid() - C.ship);
+  const l1Back = () => { const d = Math.max(0, l1Off() - 20); return 8 + (d < 75 ? d / 1.25 : 60 + (d - 75) / (WALK * (1 + RUN_MAX))); };   // frames to run back: turning, then the run building up
   function l1ShipTick(){
-    if(!S.take){ if(C.sees()){ S.take = 0.001; SND.sfx('tell'); l1Duck(0.6); } return; }
+    if(!S.take){ if(C.far ? l1Back() > C.take * HELD + 15 : C.sees()){ S.take = 0.001; SND.sfx('tell'); l1Duck(0.6); } return; }
     if(S.take >= 1) return;
-    const d = Math.abs(l1Mid() - C.ship);
-    S.take = Math.min(1, Math.max(S.take + 1 / C.take, (170 - d) / 110));
-    if(S.take > 0.45 && !S.thud){ S.thud = true; SND.sfx('drop'); }
-    if(S.take > 0.45 && frame % 5 === 0) burst(C.ship - 20 + Math.random() * 40, C.shipG - 1, COL.wood[2], 2);
+    S.take = Math.min(1, Math.max(S.take + 1 / C.take, C.far ? 0 : (170 - l1Off()) / 110));
+    if(S.take > HELD && !S.thud){ S.thud = true; SND.sfx('drop'); }
+    if(S.take > HELD && frame % 5 === 0) burst(C.ship - 20 + Math.random() * 40, C.shipG - 1, COL.wood[2], 2);
     if(S.take >= 1){ burst(C.ship, C.shipG - 2, COL.wood[2], 14); S.watched = 50; l1Duck(0); }
   }
   const l1Watching = () => S.take > 0 && (S.take < 1 || S.watched-- > 0) && C.watches();

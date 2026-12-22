@@ -11,8 +11,8 @@ how closely everything is watching. Nothing in this level hurts Barnes, and noth
 
 | Part | Where | What happens | What the player learns |
 |---|---|---|---|
-| 1. Landing | 0–900 | The Kestrel in a sunny dell, Moon on the pack. The way up zigzags over the hill above the ship, so the ship is never out of sight for long. | Walk, jump, climb. No hint but the arrow |
-| 2. **The Kestrel is taken** | the hilltop, 850 | At the top the view opens and he sees the ship below. The music thins. Vines come up round it, wrap it and pull it under, and the turf closes. **About a minute in.** | They're not leaving. The player can run back down: they'll always be too late, and find only turned soil |
+| 1. Landing | 0–900 | The Kestrel in a sunny dell, Moon on the pack. **The way up is a few jumps close beside the ship,** and over the top of it, so the two are on screen together. | Walk, jump, climb. Each control is named as it's needed |
+| 2. **The Kestrel is taken** | wherever he is | **It starts the moment he's just too far away to get back.** The music thins. Vines come up round it, wrap it and pull it under, and the turf closes. | They're not leaving. The player can run back down: they'll always be too late, and find only turned soil |
 | 3. **The grass** | 900–1,900 | A wide meadow. It parts as he wades in. Halfway, a patch leans with no wind, holds, and stands up again. **Nothing comes of it.** | Grass is safe (it isn't) |
 | 4. **Moon's buttons** | 1,900–2,900 | Three buds, each opening the way: a low one, one up on a ledge, then one that has to be reached by thinking. Moon is thrilled every time. | Barnes gets Moon there; Moon opens it |
 | 5. **The first runaway** | 2,900–4,300 | **A bud opens a hollow and Moon is delighted. Two far notes of Immortal's theme; he goes still;** then he's off the pack and through it. Barnes looks for him in a small bowl of rocks and flowers. The flute gets louder as he gets nearer. He finds him behind a rock, quite happy, staring off to the right. | Moon wanders. Listen for him. He always comes back (he won't) |
@@ -48,25 +48,34 @@ how closely everything is watching. Nothing in this level hurts Barnes, and noth
   second runaway there are none, and the player has to listen.
 - **When the Kestrel goes, Moon shrinks down behind Barnes's shoulder, and Barnes stays still.**
 
+## Settled after playing the rough version (Scott, 2026-12-22)
+
+- **Distance takes the Kestrel, not time.** "When Barnes is just too far away to get back to the Kestrel, then it gets taken.
+  Wherever he is on screen at that point." This replaces "about a minute in".
+- **The ship is on screen for longer,** by "a few vertical jumps nearer to it".
+- **Moon's hiding reads as fun and mischief,** "which is spot on for this early in the game". It stays as it is.
+
 ## The rough version, against the plan
 
 | Part | Seconds in, for someone who knows the way and doesn't stop |
 |---|---|
-| The Kestrel is taken | 17 |
-| In the tall grass | 32 |
-| First bud | 48 |
-| Third bud | 60 |
-| Moon runs | 70 |
-| Moon found | 92 |
-| The long run | 102 to 114 |
-| The end | 124 |
+| The Kestrel is taken | 8 |
+| In the tall grass | 29 |
+| First bud | 45 |
+| Third bud | 57 |
+| Moon runs | 67 |
+| Moon found | 89 |
+| The long run | 98 to 110 |
+| The end | 120 |
 
 What building it changed or showed, all for Scott to judge:
-- **The Kestrel goes at 17 seconds, not a minute,** for a player who doesn't stop. The lookout can only be a screen's height
-  above the ship, or the ship is out of sight. First-time players will be slower; watch how much.
-- **Distance alone still isn't enough** to beat a player who drops straight off the lookout, so the ship still sinks faster as
-  they come near.
-- Two low crawls teach Down before the first bud needs it. The controls show for a few seconds at the start.
+- **The game works out his run back all the time.** The vines need just over two seconds to get hold of the ship; the taking
+  starts when he'd need a little longer than that. Turning back at once, he's about a quarter of a second too late. Nothing
+  speeds up to beat him. It works to the left of the ship as well.
+- Until it's gone, the view holds both of them.
+- Each control shows when it's needed, and stays until he's done it: walk, jump, then crawl. (The first version's one line went
+  after four seconds, and Scott wasn't sure he'd seen it.)
+- Two low crawls teach Down before the first bud needs it.
 - The hint arrow comes only after eight seconds standing still, and never while Moon is missing.
 - The call waits until Barnes is back up from the third bud's tunnel, so the player sees Moon go.
 - On the long run Barnes speeds up as he goes down, to about a third faster than his usual run.

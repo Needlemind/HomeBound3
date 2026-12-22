@@ -38,7 +38,7 @@ const STAND_IN = 'https://script.google.com/macros/s/TEST/exec';
     reset(); run(30);                                               // restarted (the pause menu's Restart)
     TL('reset', 'pit'); run(5); TL('reset', 'grabbed'); run(5);    // put back twice
     TL('ev', 'checkpoint', {i: 1}); TL('count', 'tendril'); TL('count', 'tendril'); TL('count', 'glide');
-    TL('moved'); P.x += 300; run(5);                                // a scripted move: not a reset
+    TL('moved'); P.x += 300; P.y -= 200; run(5);                                // a scripted move: not a reset
     run(60); gameover = true; win = true; overAt = frame; run(3);   // cleared (the last level: the game finished)
     reset(); run(30);                                               // played again from its end
     paused = true; run(2); paused = false; run(2);                  // a pause
