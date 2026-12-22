@@ -163,8 +163,12 @@ can nail the first level of each area in perfect detail, it'll make it easier to
 as we will have established all of the right styles and mechanics)."
 
 Proposed order, one yes at a time:
-1. **The light.** Three to choose from, over the whole level (L, or a tap on the label): morning mist, high noon, after the rain.
-2. **The land:** turf, earth, field stone, undergrowth, the hills behind. A first version is in all three lights.
+1. **The light.** Decided: "Morning mist, and yes, make the three levels one day." Level 1 is morning, level 2 noon, level 3 sunset
+   ("Can we push for a honey-light sunset?"). L, or a tap on the label, goes through the day over level 1's land, until it's agreed.
+   Proposed: level 3's sun goes down before Immortal's first glow. Tested: at sunset her gold is lost in the honey; at dusk it's the
+   only warm light left (reports/level-01-gold.png). The honey keeps to the apricot side, away from her gold.
+   No dithering, anywhere: "let's not be afraid to look sharp and beautiful." Clean bands, and detail from drawn shapes.
+2. **The land:** turf, earth, field stone, undergrowth, the hills behind. A second version is in, sharp and undithered, in every light of the day.
 3. **What's alive:** eye-plants, creepers, Turners, Snappers, the doors' roots, the tall grass.
 4. **The set pieces:** the Kestrel taken, the ridge, the chase.
 5. **Small life:** dust, drifting seed, grass that parts, sound to match.

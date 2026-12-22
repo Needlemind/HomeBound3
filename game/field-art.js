@@ -1,41 +1,47 @@
-// ═══ The Field's art: three lights to choose from (LEVEL_01.md: The art pass) ═══
-// Scott, 2026-12-22: "I want to do an art pass on this level before progressing to the next... if we can nail the first level of each
-// area in perfect detail, it'll make it easier to design and complete the remaining levels in that area".
-// The first choice is the light, since every colour hangs on it. The whole level is painted in each; L (or a tap on the label) goes
-// from one to the next, and to the rough version. Once one's chosen the others go, and so does the label.
-// The dictionary's rules: "Pixels for what you touch, light for what's alive" (the land is crisp; haze, mist and sunlight may be soft);
-// field stone is grey-green and mossed; the field is "almost Earth... green, bright and calm"; gold is Immortal's alone, so the
-// sunlight is cream or white, never gold; the planet's blue is only for what attacks.
+// ═══ The Field's art (LEVEL_01.md: The art pass) ═══
+// Scott, 2026-12-22: "Morning mist, and yes, make the three levels one day. Also, remove the excessive dithering... let's not be afraid to
+// look sharp and beautiful. Can we push for a honey-light sunset?"
+// So the Field's three levels are one day: level 1 morning, level 2 noon, level 3 sunset. All three are painted here over level 1's land,
+// so the day can be judged as one thing: L (or a tap on the label) goes through it. The label goes once the day's agreed.
+// How it's painted: clean bands of colour, never dithered (as HB2's Shallows), and detail from drawn shapes (blades, facets, leaves), not
+// from speckle. "Pixels for what you touch, light for what's alive": the land is crisp, the sky, mist and sunlight soft.
+// Gold is Immortal's alone. The sunset's honey keeps to the apricot side (hue 20 to 36; her gold is 40 and up), and her light only comes
+// once the sun has gone (DUSK).
 //   sun [x, y, size] on screen, or none; side: which way the light comes from (1 right, -1 left)
 //   layers, far to near: {k (how fast it moves), y, amp, seed, pal, trees (how many), mist (how thickly it lies at its foot)}
 
+const faHills = (a, b, c, d, m) => [{k: 0.04, y: 74, amp: 30, seed: 3, crag: true, pal: a}, {k: 0.1, y: 92, amp: 16, seed: 1, trees: 40, small: 0.5, pal: b, mist: m[0]},
+  {k: 0.2, y: 108, amp: 17, seed: 5, trees: 24, small: 0.85, pal: c, mist: m[1]}, {k: 0.34, y: 128, amp: 15, seed: 8, trees: 14, small: 1.3, pal: d, mist: m[2]}];
 const F1_LIGHTS = [
-  {name: 'MORNING MIST', side: 1, sun: [236, 66, 15], sunCol: '#fff6e4', sky: ['#5b8cc0', '#7facd0', '#a8c8da', '#d2dcd8', '#efe6d6'], cloud: ['#b8c8d4', '#d8dcdc', '#f6efe4'], clouds: 7, cloudY: 30, mist: '#eae8dc',
-   layers: [{k: 0.04, y: 74, amp: 30, seed: 3, crag: true, pal: ['#8fabc0', '#9db6c6', '#b2c5cc']}, {k: 0.1, y: 92, amp: 16, seed: 1, trees: 46, small: 0.45, pal: ['#7fa3a0', '#93b3a6', '#adc6b0'], mist: 0.75},
-     {k: 0.2, y: 108, amp: 17, seed: 5, trees: 26, small: 0.8, pal: ['#4f7f68', '#669870', '#86b27c', '#abc98e'], mist: 0.6}, {k: 0.34, y: 128, amp: 15, seed: 8, trees: 15, small: 1.25, pal: ['#2f6044', '#417a4a', '#5c9652', '#86b560'], mist: 0.42}],
-   turf: ['#d3e88c', '#94c558', '#579843', '#387636', '#22502c'], earth: ['#2a1c14', '#412c1e', '#5b402a', '#755638'], stone: ['#2c3734', '#4a5850', '#6d7c6c', '#95a28a', '#c3c9a8'], rays: 0.09, tint: ['#ffe9c8', 0.10], motes: '#fff8e8'},
-  {name: 'HIGH NOON', side: -1, sun: null, sky: ['#1f62b2', '#3a83ca', '#64a8de', '#98cbec', '#c4e2f2'], cloud: ['#a8c4dc', '#d6e6f2', '#ffffff'], clouds: 9, cloudY: 46, big: true, mist: '#cfe6ee',
-   layers: [{k: 0.04, y: 78, amp: 30, seed: 3, crag: true, pal: ['#6f98c4', '#84aad0', '#a0c0dc']}, {k: 0.1, y: 94, amp: 16, seed: 1, trees: 46, small: 0.45, pal: ['#4f8f94', '#62a48e', '#80ba8c'], mist: 0.3},
-     {k: 0.2, y: 110, amp: 17, seed: 5, trees: 26, small: 0.8, pal: ['#2c7048', '#3c8a48', '#58a64c', '#80c45a'], mist: 0.16}, {k: 0.34, y: 130, amp: 15, seed: 8, trees: 15, small: 1.25, pal: ['#1a5230', '#276c34', '#3c8a38', '#5fab42'], mist: 0.06}],
-   turf: ['#b8ea58', '#74c23e', '#429a34', '#2b762b', '#195122'], earth: ['#2c1a10', '#472c1a', '#654126', '#825a36'], stone: ['#2a3430', '#48584c', '#6c7e68', '#94a486', '#ccd6b0'], rays: 0, tint: null, motes: null},
-  {name: 'AFTER THE RAIN', side: 1, sun: null, sky: ['#26344c', '#374a64', '#50687e', '#8298a2', '#d6d8c4'], cloud: ['#2c3a50', '#44566c', '#6a7e8e'], clouds: 15, cloudY: 28, big: true, mist: '#c6d2c8',
-   layers: [{k: 0.04, y: 76, amp: 30, seed: 3, crag: true, pal: ['#4c647a', '#5a7486', '#728c96']}, {k: 0.1, y: 94, amp: 16, seed: 1, trees: 46, small: 0.45, pal: ['#4a7270', '#5e8a78', '#86ac84'], mist: 0.55},
-     {k: 0.2, y: 110, amp: 17, seed: 5, trees: 26, small: 0.8, pal: ['#23503e', '#336a44', '#549050', '#96c464'], mist: 0.35}, {k: 0.34, y: 130, amp: 15, seed: 8, trees: 15, small: 1.25, pal: ['#123828', '#1c4e30', '#30703a', '#62a048'], mist: 0.18}],
-   turf: ['#e2f48a', '#86ca4c', '#40903c', '#23683a', '#113f2c'], earth: ['#1a120e', '#2e2018', '#463224', '#5e4630'], stone: ['#1c2628', '#384844', '#5a6c62', '#869682', '#d2dcb8'], rays: 0.07, tint: ['#f6f4d8', 0.06], motes: null, wet: true},
+  {name: 'MORNING', side: 1, sun: [236, 66, 15], sunCol: '#fff6e4', sky: ['#4f86c0', '#7fb0d6', '#b4d3de', '#e4e6da', '#f8ead4'], cloud: ['#a9bfd2', '#d5dee2', '#fffaf0'], clouds: 7, cloudY: 30, mist: '#f0ecde',
+   layers: faHills(['#8eadc6', '#a0bbcc', '#c0d0d4'], ['#7ba4a2', '#94b8a6', '#bcd2b2'], ['#477c66', '#659c70', '#94bc7c', '#c6da98'], ['#255a40', '#3c7c48', '#62a052', '#a6cc66'], [0.7, 0.55, 0.36]),
+   turf: ['#e2f096', '#9ccf56', '#5cab45', '#33803a', '#1c5230'], earth: ['#2e1c16', '#4a2f20', '#6a472d', '#8a6340'], stone: ['#26332f', '#475850', '#71826f', '#a2b094', '#dde2be'], rays: 0.1, tint: ['#ffe6c4', 0.1], motes: '#fff8e8'},
+  {name: 'NOON', side: -1, sun: null, sky: ['#1a5cb0', '#3685d0', '#6ab2e4', '#a6d6f0', '#d2ebf4'], cloud: ['#9dbfde', '#d4e6f4', '#ffffff'], clouds: 9, cloudY: 46, big: true, mist: '#d4eaf0',
+   layers: faHills(['#6896c8', '#82acd6', '#a8c8e4'], ['#4a8f98', '#62a892', '#90c692'], ['#24704a', '#38904c', '#5eb050', '#9cd462'], ['#125030', '#227036', '#3c943c', '#7cc446'], [0.3, 0.15, 0.05]),
+   turf: ['#c8f262', '#7ccc40', '#42a238', '#24782e', '#124e24'], earth: ['#301c12', '#50301c', '#74492a', '#98693e'], stone: ['#243230', '#465a50', '#70866e', '#a2b490', '#e2eac4'], rays: 0, tint: null, motes: null},
+  {name: 'SUNSET', side: 1, sun: [222, 70, 19], sunCol: '#ffe2bc', low: true, sky: ['#4c4a88', '#80629a', '#c47a90', '#ee9a78', '#f9b67c', '#fdd3a0'], cloud: ['#7c5c8c', '#c87a86', '#f6a478', '#ffd2a0'], under: true, clouds: 11, cloudY: 34, mist: '#f8b888',
+   layers: faHills(['#a87496', '#bc8094', '#dc9a8c'], ['#8a6480', '#a8787c', '#dc9c76'], ['#553f5e', '#775660', '#8f7a5c', '#f0ac68'], ['#2a2e44', '#38484a', '#5a7048', '#eaa85c'], [0.55, 0.42, 0.26]),
+   turf: ['#ffd094', '#c8b05a', '#5f8a44', '#3a6246', '#22383f'], earth: ['#22171f', '#38242a', '#553636', '#7a5044'], stone: ['#2c2638', '#4e4252', '#7e6664', '#b88a70', '#ffc890'], rays: 0.13, rayCol: '255,196,140', tint: ['#ff9c50', 0.16], motes: '#ffdcb0'},
+  {name: 'DUSK', side: 1, sun: null, sky: ['#141a3e', '#262c5c', '#48427c', '#7e5a8c', '#b87a8c'], cloud: ['#2a2c58', '#4a4274', '#80608c'], clouds: 11, cloudY: 34, mist: '#54508a', stars: true,
+   layers: faHills(['#4c4678', '#584f80', '#6e5e8c'], ['#363a66', '#424870', '#545c7e'], ['#222c50', '#2c3c5a', '#3a5062', '#4c6670'], ['#121c38', '#1a2a44', '#26404e', '#385a5c'], [0.5, 0.4, 0.28]),
+   turf: ['#7c9c9a', '#4a7470', '#2e5658', '#1e3c48', '#142838'], earth: ['#100e1e', '#1c182a', '#2a2436', '#3c3244'], stone: ['#141a30', '#28304a', '#404a62', '#5e6a7e', '#8e9aa6'], rays: 0, tint: ['#3c4a98', 0.12], motes: null},
 ];
-const FA = {i: 0, cache: new Map(), rough: [[...F1_TURF], [...F1_EARTH]], W: 960, H: 230, TOP: 74};
-const faLight = () => F1_LIGHTS[FA.i] || null;                             // (null: the rough version)
+const FA = {i: 0, cache: new Map(), W: 960, H: 230, TOP: 74};
+const faLight = () => F1_LIGHTS[FA.i];
 const FA_N = noise2(71, 64);                                               // periodic along x: over W, at W/64 a step
 const faSin = (x, f, s) => Math.sin(x / FA.W * Math.PI * 2 * f + s);
 
-// a round-headed tree: lobes of leaves, lit from the light's side, on a short trunk
+// heads of leaf or cloud: round lobes, back to front, each lit from the light's side, with a scalloped edge
+function faLobes(T, lobes, pal, side, {base = 1e9, up = 0.42, across = 0.3, mid = 0.46, scallop = 0.12, n = 7} = {}){
+  for(const [lx, ly, r, k = 0] of lobes) for(let y = Math.floor(ly - r); y <= Math.min(base, ly + r); y++) for(let x = Math.floor(lx - r); x <= lx + r; x++){
+    const dx = (x - lx) / r, dy = (y - ly) / r, d = Math.hypot(dx, dy), w = Math.abs(Math.sin(Math.atan2(dy, dx) * n / 2 + lx)); if(d > 1 - scallop * (1 - w)) continue;
+    T.wset(x, y, ramp(pal, mid + k + (dx * side * across - dy * up) * (0.55 + d * 0.6) - (d > 0.72 && dy > 0.2 ? 0.14 : 0), x, y)); }
+}
 function faTree(T, x, g, s, pal, side, seed){
-  const h = Math.round((12 + hash2(seed, 1) * 9) * s), n = 4 + (hash2(seed, 2) * 3 | 0), lobes = [];
-  for(let i = 0; i < n; i++) lobes.push([x + (hash2(seed, 10 + i) - 0.5) * 15 * s, g - h - (hash2(seed, 20 + i) - 0.35) * 9 * s, (4.5 + hash2(seed, 30 + i) * 3.5) * s]);
-  for(let y = 0; y < h; y++) for(let w = 0; w < Math.max(1, Math.round(2 * s)); w++) T.wset(x + w, g - y, pal[0]);
-  const cy = g - h; for(let y = Math.floor(cy - 14 * s); y < cy + 10 * s; y++) for(let X = Math.floor(x - 15 * s); X < x + 15 * s; X++){
-    let best = -1; for(const [lx, ly, r] of lobes){ const dx = (X - lx) / r, dy = (y - ly) / r, d = dx * dx + dy * dy; if(d < 1 - hash2(X, y) * 0.25) best = Math.max(best, 0.42 + dx * side * 0.32 - dy * 0.42); }
-    if(best >= 0 || best > -1 && best < 0) T.wset(X, y, ramp(pal, Math.max(0, best) * 0.9 + hash2(X >> 1, y >> 1) * 0.16 - 0.05, ((X % FA.W) + FA.W) % FA.W, y)); }
+  const h = Math.round((11 + hash2(seed, 1) * 8) * s), n = 5 + (hash2(seed, 2) * 3 | 0), wide = 0.85 + hash2(seed, 3) * 0.45, lobes = [], tw = Math.max(1, Math.round(2.2 * s));
+  for(let y = 0; y < h; y++) for(let w = 0; w < tw + (y < 2 ? 1 : 0); w++) T.wset(x + w - (tw >> 1), g - y, w === tw - 1 && side > 0 || w === 0 && side < 0 ? pal[1] : pal[0]);
+  for(let i = 0; i < n; i++){ const u = (i + 0.5) / n * 2 - 1; lobes.push([x + u * 8.5 * wide * s, g - h - (1 - u * u) * 6 * s - hash2(seed, 20 + i) * 3 * s, (4.2 + (1 - u * u) * 2.4 + hash2(seed, 30 + i) * 1.4) * s, u * side * 0.1]); }
+  lobes.sort((a, b) => a[1] - b[1]); lobes.push([x + side * 2 * s, g - h - 1.5 * s, 5 * s, 0.02]); faLobes(T, lobes, pal, side);
 }
 function faLayer(L, D){                                                    // one range of hills, as wide as it takes to come round again
   const T = new Pix(FA.W, FA.H), top = new Float32Array(FA.W);
@@ -43,95 +49,100 @@ function faLayer(L, D){                                                    // on
     if(D.crag) h += (Math.abs(faSin(x, 11, D.seed)) + 0.5 * Math.abs(faSin(x, 23, D.seed * 1.7))) * 0.38 - 0.3; top[x] = FA.TOP - D.amp * h; }
   if(D.trees) for(let i = 0; i < D.trees; i++){ const x = Math.round((i + hash2(i, D.seed) * 0.9) / D.trees * FA.W) % FA.W, n = hash2(i, D.seed + 1) < 0.4 ? 3 : 1;
     for(let j = 0; j < n; j++){ const X = (x + j * Math.round(11 * D.small)) % FA.W; faTree(T, X, Math.round(top[X]) + 2, D.small * (0.8 + hash2(i, j) * 0.4), D.pal, L.side, i * 7 + j + D.seed * 100); } }
-  const M = hex(L.mist);
-  for(let x = 0; x < FA.W; x++){ const slope = (top[(x + 5) % FA.W] - top[(x + FA.W - 5) % FA.W]) / 10;
-    for(let y = Math.round(top[x]); y < FA.H; y++){ const d = y - top[x], n = FA_N(x * 64 / FA.W * 3, y * 0.13);
-      T.set(x, y, ramp(D.pal, 0.78 - d / (D.crag ? 60 : 48) - slope * L.side * -0.5 + (n - 0.5) * 0.5 + (d < 2 ? 0.25 : 0), x, y)); } }
+  for(let x = 0; x < FA.W; x++){ const slope = (top[(x + 6) % FA.W] - top[(x + FA.W - 6) % FA.W]) / 12;
+    for(let y = Math.round(top[x]); y < FA.H; y++){ const d = y - top[x], fold = D.crag ? Math.sin((x + d * 0.7) * 0.13 + D.seed) * 0.14 + Math.sin((x - d * 0.5) * 0.31) * 0.06 : FA_N(x * 64 / FA.W * 2, y * 0.09 + D.seed) * 0.34 - 0.17;
+      T.set(x, y, ramp(D.pal, d < 1.2 ? 0.98 : 0.7 - d / (D.crag ? 90 : 60) + slope * L.side * 0.5 + fold, x, y)); } }
   T.done();
-  if(D.mist){ const g = T.g, gr = g.createLinearGradient(0, FA.TOP - 10, 0, FA.TOP + 50); gr.addColorStop(0, `rgba(${M},0)`); gr.addColorStop(1, `rgba(${M},${D.mist})`);   // mist, lying in the valley: soft
+  if(D.mist){ const g = T.g, M = hex(L.mist), gr = g.createLinearGradient(0, FA.TOP - 10, 0, FA.TOP + 50); gr.addColorStop(0, `rgba(${M},0)`); gr.addColorStop(1, `rgba(${M},${D.mist})`);   // mist, lying in the valley: soft
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = gr; g.fillRect(0, 0, FA.W, FA.H); g.globalCompositeOperation = 'source-over'; }
   return T.cv;
 }
 function faClouds(L){ const T = new Pix(FA.W, 130);
-  for(let i = 0; i < L.clouds; i++){ const cx = (i + hash2(i, 5) * 0.8) / L.clouds * FA.W, s = (L.big ? 1.5 : 0.85) * (0.6 + hash2(i, 6) * 0.8), base = L.cloudY + hash2(i, 7) * 26 + (L.big ? 14 : 0), n = 6 + (hash2(i, 8) * 5 | 0), lobes = [];
-    for(let j = 0; j < n; j++){ const u = (j + 0.5) / n * 2 - 1; lobes.push([cx + u * 34 * s, base - (1 - u * u) * 9 * s * hash2(i, 40 + j), (5 + (1 - u * u) * 9 * (0.6 + hash2(i, 50 + j) * 0.6)) * s]); }
-    for(let y = Math.floor(base - 32 * s); y <= base; y++) for(let x = Math.floor(cx - 50 * s); x < cx + 50 * s; x++){
-      let b = -9; for(const [lx, ly, r] of lobes){ const dx = (x - lx) / r, dy = (y - ly) / r; if(dx * dx + dy * dy < 1) b = Math.max(b, 0.55 + dx * L.side * 0.25 - dy * 0.55); }
-      if(b > -9) T.wset(x, y, ramp(L.cloud, b - Math.max(0, y - base + 5) * 0.06, ((x % FA.W) + FA.W) % FA.W, y)); } }
+  for(let i = 0; i < L.clouds; i++){ const cx = (i + hash2(i, 5) * 0.8) / L.clouds * FA.W, s = (L.big ? 1.5 : 0.85) * (0.6 + hash2(i, 6) * 0.8), base = Math.round(L.cloudY + hash2(i, 7) * 26 + (L.big ? 14 : 0)), n = 7 + (hash2(i, 8) * 4 | 0), lobes = [];
+    for(let j = 0; j < n; j++){ const u = (j + 0.5) / n * 2 - 1; lobes.push([cx + u * (L.under ? 48 : 36) * s, base - (1 - u * u) * (L.under ? 4 : 9) * s * (0.4 + 0.6 * hash2(i, 40 + j)), (4 + (1 - u * u) * (L.under ? 5 : 10) * (0.6 + hash2(i, 50 + j) * 0.6)) * s]); }
+    lobes.sort((a, b) => a[1] - a[2] - b[1] + b[2]); faLobes(T, lobes, L.cloud, L.side, {base, up: L.under ? -0.5 : 0.5, across: 0.18, mid: L.under ? 0.4 : 0.62, scallop: 0.05, n: 5}); }   // (at sunset the light's from under them)
   return T.done(); }
-function faSky(L){ const T = new Pix(VW, VH); for(let y = 0; y < VH; y++) for(let x = 0; x < VW; x++) T.set(x, y, ramp(L.sky, y / 150, x, y)); return T.done(); }
 function faGet(what, make){ const k = FA.i + what; if(!FA.cache.has(k)) FA.cache.set(k, make()); return FA.cache.get(k); }
 function faWrap(cv, x, y, w, h = cv.height){ let o = -(((x % w) + w) % w); for(; o < VW; o += w) ctx.drawImage(cv, Math.round(o), Math.round(y), w, h); }
+function faGlow(x, y, r, col, stops){ const g = ctx.createRadialGradient(x, y, 0, x, y, r), C = hex(col); for(const [at, a] of stops) g.addColorStop(at, `rgba(${C},${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); }
 
-function faBackground(cx, cy){ const L = faLight(); ctx.drawImage(faGet('sky', () => faSky(L)), 0, 0); const lift = (cy - 400) * 0.1;
-  if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5, g = ctx.createRadialGradient(x, Y, 0, x, Y, r * 7), C = hex(L.sunCol); g.addColorStop(0, `rgba(${C},0.95)`); g.addColorStop(0.1, `rgba(${C},0.85)`); g.addColorStop(0.17, `rgba(${C},0.42)`); g.addColorStop(1, `rgba(${C},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); }
+function faBackground(cx, cy){ const L = faLight(), lift = (cy - 400) * 0.1, sky = ctx.createLinearGradient(0, 0, 0, 140); L.sky.forEach((c, i) => sky.addColorStop(i / (L.sky.length - 1), c)); ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
+  if(L.stars) for(let i = 0; i < 46; i++){ ctx.globalAlpha = (0.35 + 0.5 * hash2(i, 3)) * (0.75 + 0.25 * Math.sin(frame / 40 + i)); ctx.fillStyle = '#e4e8ff'; ctx.fillRect(hash2(i, 1) * VW | 0, hash2(i, 2) * 74 | 0, 1, 1); } ctx.globalAlpha = 1;
+  if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5; faGlow(x, Y, r * (L.low ? 10 : 7), L.sunCol, L.low ? [[0, 0.9], [0.12, 0.5], [0.4, 0.2], [1, 0]] : [[0, 0.8], [0.15, 0.42], [1, 0]]); ctx.fillStyle = L.low ? '#fff0d8' : '#fffaf0'; ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fill(); }
   faWrap(faGet('clouds', () => faClouds(L)), cx * 0.02 + frame * 0.02, -lift * 0.4, FA.W);
   L.layers.forEach((D, i) => { const y = D.y - FA.TOP - lift * (0.6 + D.k * 3); faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, y, FA.W);
-    if(L.sun && i === 1){ const [sx, sy, r] = L.sun; ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(sx, sy + 14, 0, sx, sy + 14, r * 6); g.addColorStop(0, `rgba(${hex(L.sunCol)},0.5)`); g.addColorStop(1, `rgba(${hex(L.sunCol)},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } });
+    if(L.sun && i < 3){ const [sx, sy, r] = L.sun; ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(sx, sy + 8, r * 6, L.sunCol, [[0, [0.34, 0.3, L.low ? 0.2 : 0.12][i]], [1, 0]]); ctx.restore(); } });   // the sun, bleeding over the hills' edges
 }
 
-// ── the land: turf with light along its brow, earth with stones and roots in it, field stone, mossed; and what grows ──
+// ── the land ──
+// blades hanging over an edge: how far down they reach at x
+function faFringe(x, step, len, seed){ let m = 0; const c = Math.floor(x / step); for(let i = c - 1; i <= c + 1; i++){ const at = (i + hash2(i, seed)) * step, L = len * (0.45 + 0.55 * hash2(i, seed + 1)); m = Math.max(m, L * (1 - Math.abs(x + 0.5 - at) / (step * 0.8))); } return m; }
+const faTurfEnds = x => { const a = 1 + faFringe(x, 4, 4, 11), b = Math.max(a + 1, 4 + faFringe(x, 6, 6, 21)), c = Math.max(b + 1, 7 + faFringe(x, 7, 9, 31)); return [a, b, c, c + 1.6]; };
+// stone's flat faces: which face a place is on, and how near its edge
+function faFacet(x, y){ const X = x / 15, Y = y / 10, i0 = Math.floor(X), j0 = Math.floor(Y); let d1 = 9, d2 = 9, id = 0, ox = 0, oy = 0;
+  for(let j = j0 - 1; j <= j0 + 1; j++) for(let i = i0 - 1; i <= i0 + 1; i++){ const dx = X - i - hash2(i, j + 500), dy = Y - j - hash2(i + 700, j), d = Math.abs(dx) * 0.6 + Math.hypot(dx, dy) * 0.6; if(d < d1){ d2 = d1; d1 = d; id = hash2(i * 3 + 1, j * 7 + 2); ox = dx; oy = dy; } else if(d < d2) d2 = d; }
+  return [id, (d2 - d1) * 10, ox, oy]; }
+
 function faPaint(T, x0, y0, x1, y1){
   const L = faLight(), N = (x, y) => PG_NOISE(x * 0.05, y * 0.05), S = L.side; if(y1 <= 200) return;
-  const stone = (t, x, y) => T.set(x, y, ramp(L.stone, t, x, y));
-  const turf = (x, y, d, lit = 0) => T.set(x, y, d < 1 ? L.turf[lit > -0.12 || hash2(x, 2) < 0.4 ? 0 : 1] : ramp(L.turf, 0.2 + d / 15 + (N(x * 2, y * 2) - 0.5) * 0.45 - lit * 0.6, x, y));
+  const ends = []; for(let x = x0; x < x1; x++) ends.push(faTurfEnds(x));
+  const turf = (x, d, lit = 0) => { const e = ends[x - x0]; T.set(x, turf.y, L.turf[d < 1 ? (lit > -0.2 ? 0 : 1) : d < e[0] - (lit < -0.1 ? 2 : 0) ? 1 : d < e[1] ? 2 : d < e[2] ? 3 : 4]); };
+  const rock = (x, y, nx, ny, foot) => { const [id, edge, ox, oy] = faFacet(x, y), crack = edge < 0.9 && id < 0.75; T.set(x, y, ramp(L.stone, 0.5 + nx * S * 0.24 - ny * 0.3 + (id - 0.5) * 0.3 + (ox * S - oy) * 0.12 - foot - (crack ? 0.3 : 0) + (!crack && edge < 2.2 && oy < 0 ? 0.12 : 0), x, y)); };
   for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
     const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
-    T.set(x, y, ramp(['#0c0a0a', L.earth[0], L.earth[1]], 0.1 + N(x, y) * 0.5 + Math.max(0, 1 - (m > 0 ? x - ax : bx - x) / 40) * 0.35, x, y)); }
-  // undergrowth behind him: grass in tufts, broad leaves, clover, daisies (white: the only yellow heads are the Turners')
-  for(let x = x0 - 12; x < x1 + 12; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(g < y0 - 4 || g - 26 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
-    const thick = N(x * 0.7, 9), r = hash2(x, 61);
-    if(r < 0.2 + thick * 0.5){ const h = 2 + hash2(x, 62) * (3 + thick * 8), l = (hash2(x, 63) - 0.5) * h * 0.7; for(let i = 0; i <= h; i++) T.set(x + l * (i / h) * (i / h), g - i, L.turf[i > h * 0.7 ? 1 : i > h * 0.35 ? 2 : 3]); }
-    if(thick > 0.52 && hash2(x, 64) < 0.075) for(let k = -3; k <= 3; k++){ const n = 7 + hash2(x, 70 + k) * 5; for(let i = 0; i < n; i++){ const X = x + k * i * 0.34, Y = g - i * (1.15 - Math.abs(k) * 0.12) + i * i * 0.045 * Math.abs(k) * 0.6; T.set(X, Y, L.turf[k * S > 0 ? 2 : 3]); T.set(X, Y - 1, L.turf[k * S > 0 && i > 3 ? 1 : 3]); } }   // a fern's arching leaves
-    if(hash2(x, 65) < 0.022){ const h = 4 + hash2(x, 66) * 5 | 0; for(let i = 0; i < h; i++) T.set(x, g - i, L.turf[2]); T.set(x - 1, g - h, '#f4f6f0'); T.set(x + 1, g - h, '#f4f6f0'); T.set(x, g - h - 1, '#ffffff'); T.set(x, g - h, '#c8d0c0'); } }
-  for(let x = x0; x < x1; x++){ const g = F1_Y[x], lit = (F1_Y[Math.min(F1.w - 1, x + 4)] - F1_Y[Math.max(0, x - 4)]) / 8 * S * (Math.abs(x - F1_CLIFF) < 6 ? 0 : 1), depth = 8 + N(x * 3, 3) * 9 + hash2(x >> 1, 4) * 3;
-    for(let y = Math.max(g, y0); y < y1; y++){ const d = y - g; if(d < depth) { turf(x, y, d, lit); continue; }
-      const deep = x >= F1_CLIFF && x < F1_CLIFF + 170 && y > 500 ? Math.min(d, Math.max(0, y - 640) + x - F1_CLIFF) : d;          // (how far in from the open air: the cliff's face counts)
-      const band = 0.07 * Math.sin(y * 0.16 + N(x * 0.6, 7) * 7), t = 0.8 - Math.min(0.62, deep / 210) + (N(x, y) - 0.5) * 0.36 + band - (d < depth + 3 ? 0.35 : 0);
-      const cx = Math.floor(x / 26), cy = Math.floor(y / 19), px = cx * 26 + 6 + hash2(cx, cy) * 14, py = cy * 19 + 5 + hash2(cy, cx + 99) * 9, r = hash2(cx + 5, cy) < 0.34 ? 1.6 + hash2(cx, cy + 7) * 3.6 : 0, dx = (x - px) / (r * 1.4 || 1), dy = (y - py) / (r || 1);   // stones in it
-      if(r && py - r > F1_Y[Math.max(0, Math.min(F1.w - 1, Math.round(px)))] + 23 && dx * dx + dy * dy < 1) stone(0.5 - dy * 0.32 + dx * S * 0.16 - Math.min(0.42, deep / 260), x, y);
-      else { const rx = Math.floor(x / 9), hang = hash2(rx, 81) < 0.4 ? 5 + hash2(rx, 82) * 22 : 0, k = d - depth;                                                    // and roots hanging into it
-        if(k < hang && x === rx * 9 + 4 + Math.round(Math.sin(k * 0.3 + rx) * 2)) T.set(x, y, ramp(L.earth, 0.95 - k / hang * 0.3, x, y)); else T.set(x, y, ramp(L.earth, t, x, y)); } } }
-  // stone. t: from how it's turned to the light
-  const crack = (x, y) => Math.abs(N(x * 1.1 + 40, y * 1.6) - 0.5) < 0.016, rock = (x, y, nx, ny, foot) => stone(0.5 + nx * S * 0.22 - ny * 0.3 + (N(x * 1.7, y * 2.2) - 0.5) * 0.55 - (crack(x, y) ? 0.4 : crack(x, y - 1) ? -0.14 : 0) - foot, x, y);
+    T.set(x, y, ramp([L.earth[0], L.earth[1]], 0.1 + N(x, y) * 0.4 + Math.max(0, 1 - (m > 0 ? x - ax : bx - x) / 40) * 0.5, x, y)); }
+  // undergrowth behind him: grass in tufts, ferns, daisies (white: the only yellow heads are the Turners')
+  for(let x = x0 - 14; x < x1 + 14; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(g < y0 - 4 || g - 28 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
+    const thick = N(x * 0.7, 9);
+    if(thick > 0.52 && hash2(x, 64) < 0.07) for(let k = -3; k <= 3; k++){ const n = 8 + hash2(x, 70 + k) * 6, a = k * 0.42; for(let i = 1; i < n; i++){ const X = x + Math.sin(a) * i * 1.1, Y = g - Math.cos(a) * i + i * i * 0.035 * Math.abs(k), w = Math.sin(i / n * Math.PI) * 1.8; for(let q = 0; q <= w; q++){ T.set(X, Y + q, L.turf[k * S >= 0 ? 3 : 4]); } T.set(X, Y, L.turf[k * S > 0 ? 1 : k * S === 0 ? 2 : 3]); } }   // a fern
+    if(hash2(x, 61) < 0.2 + thick * 0.45){ const h = 2 + hash2(x, 62) * (3 + thick * 8), l = (hash2(x, 63) - 0.5) * h * 0.8, c = l * S > 0 ? 1 : 2; for(let i = 0; i <= h; i++) T.set(x + l * (i / h) * (i / h), g - i, L.turf[i > h * 0.55 ? c : i > h * 0.25 ? 3 : 4]); }
+    if(hash2(x, 65) < 0.02){ const h = 4 + hash2(x, 66) * 5 | 0; for(let i = 0; i < h; i++) T.set(x, g - i, L.turf[2]); const w = ramp(['#8890a8', '#ffffff'], L.stars ? 0.2 : 0.99); T.set(x - 1, g - h, w); T.set(x + 1, g - h, w); T.set(x, g - h - 1, w); T.set(x, g - h + 1, w); T.set(x, g - h, L.turf[1]); } }
+  for(let x = x0; x < x1; x++){ const g = F1_Y[x], lit = (F1_Y[Math.min(F1.w - 1, x + 4)] - F1_Y[Math.max(0, x - 4)]) / 8 * S * (Math.abs(x - F1_CLIFF) < 6 ? 0 : 1), depth = ends[x - x0][3];
+    for(let y = Math.max(g, y0); y < y1; y++){ const d = y - g; if(d < depth){ turf.y = y; turf(x, d, lit); continue; }
+      const deep = x >= F1_CLIFF && x < F1_CLIFF + 170 && y > 500 ? Math.min(d, Math.max(0, y - 640) + x - F1_CLIFF) : d;                                            // (how far in from the open air: the cliff's face counts)
+      const cx = Math.floor(x / 26), cy = Math.floor(y / 19), px = cx * 26 + 7 + hash2(cx, cy) * 12, py = cy * 19 + 6 + hash2(cy, cx + 99) * 7, r = hash2(cx + 5, cy) < 0.36 ? 2 + hash2(cx, cy + 7) * 3.4 : 0, lean = (hash2(cx, cy + 31) - 0.5) * 0.9, dx = (x - px) / (r * (1.5 + hash2(cx, cy + 17) * 0.7) || 1), dy = (y - py + (x - px) * lean * 0.5) / (r || 1), q = Math.max(Math.abs(dx) * 0.5 + Math.abs(dy) * 0.95, Math.hypot(dx, dy) * 0.95);   // stones in it
+      const sunk = Math.min(0.5, deep / 240);
+      if(r && py - r > F1_Y[Math.max(0, Math.min(F1.w - 1, Math.round(px)))] + 23 && q < 1.18){ if(q < 1) T.set(x, y, ramp(L.stone, (dy < -0.35 ? 0.8 : dy + dx * -S * 0.5 < 0.25 ? 0.58 : 0.36) - sunk, x, y)); else T.set(x, y, ramp(L.earth, 0.3 - sunk * 0.6, x, y)); continue; }
+      const rx = Math.floor(x / 11), hang = hash2(rx, 81) < 0.4 ? 5 + hash2(rx, 82) * 20 : 0, k = d - depth; if(k < hang && x === rx * 11 + 5 + Math.round(Math.sin(k * 0.3 + rx) * 2)){ T.set(x, y, ramp(L.earth, 0.95 - k / hang * 0.25, x, y)); continue; }   // and roots hanging into it
+      const lie = y + (N(x * 0.5, 30) - 0.5) * 46, bed = ((lie / 23) % 1 + 1) % 1;                                                                                    // it lies in beds
+      const chip = hash2(x >> 1, y) < 0.012 ? 0.2 : hash2(x >> 1, y + 9000) < 0.012 ? -0.2 : 0;
+      T.set(x, y, ramp(L.earth, 0.84 - Math.min(0.6, deep / 200) + (N(x * 0.6, lie * 2.4) - 0.5) * 0.3 - (bed < 0.09 ? 0.12 : 0) + chip - (d < depth + 3 ? 0.34 : d < depth + 5 ? 0.16 : 0), x, y, 4)); } }
   for(let y = Math.max(500, y0); y < Math.min(642, y1); y++){ const bed = hash2(y >> 3, 21), out = Math.round(1.5 + (y - 500) / 45 + 2.6 * N(y * 1.9, 40) + 2.2 * bed);
     for(let x = Math.max(F1_CLIFF - out, x0); x < Math.min(F1_CLIFF + 30, x1); x++){ const e = x - F1_CLIFF + out; if(y < F1_Y[Math.max(F1_CLIFF, x)] + 9 || e > 15 + 13 * N(x, y)) continue;
-      if(y % 8 < 2 && hash2(y >> 3, 31) < 0.5 && hash2(x, y >> 3) < 0.7 && e < 3 + hash2(y >> 3, 32) * 9) T.set(x, y, L.turf[y % 8 ? 3 : 2]); else rock(x, y, -Math.max(0, 1 - e / 7) * 0.8, y % 8 === 0 ? 0.7 : y % 8 === 1 ? -0.5 : 0, bed * 0.16 + e * 0.012); } }
-  const mossy = (x, y, d, flat) => { const m = flat ? 3 + N(x * 3.2, y >> 6) * 6 + hash2(x >> 1, 12) * 3 : N(x * 2, 5) * 3; if(d < m){ turf(x, y, d * 1.7, 0); return true; } return false; };
+      const m = hash2(y >> 3, 31) < 0.5 ? 1 + faFringe(x, 4, 5, y >> 3) : 0; if(y % 8 < m && e < 3 + hash2(y >> 3, 32) * 9) T.set(x, y, L.turf[y % 8 < 1 ? 1 : y % 8 < 2 ? 2 : 3]); else rock(x, y, -Math.max(0, 1 - e / 7) * 0.8, y % 8 === 0 ? 0.7 : y % 8 === 1 ? -0.5 : 0, bed * 0.12 + e * 0.012); } }
+  const mossy = (x, y, d, flat) => { const e = ends[x - x0]; if(!flat){ if(d < 2) T.set(x, y, L.turf[d < 1 ? 1 : 2]); return d < 2; } if(d >= e[2] * 0.72 + 1) return false; T.set(x, y, L.turf[d < 1 ? 0 : d < e[0] * 0.8 ? 1 : d < e[1] * 0.75 ? 2 : d < e[2] * 0.72 ? 3 : 4]); return true; };
   for(const k of F1_ROCKS){ const [bx, by, bw, bh, a, b] = k, foot = by + bh, tall = bh > 60;
     for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const top = f1Top(k, x), l = x - bx, r = bx + bw - 1 - x, e = Math.min(l, r), flat = Math.abs(f1Top(k, Math.min(bx + bw - 1, x + 2)) - f1Top(k, Math.max(bx, x - 2))) < 5;
       for(let y = Math.max(top, y0); y < Math.min(foot, y1, F1_Y[x] + 7 + (hash2(x >> 1, 8) * 5 | 0)); y++){ const d = y - top, up = foot - 1 - y;
         if(tall && (e < 2.2 + 2.2 * Math.sin(y * 0.11 + bx) || e < 9 && up < 9 && (9 - e) * (9 - e) + (9 - up) * (9 - up) > 81)) continue;
         if((a || b) && mossy(x, y, d, flat)) continue;
-        if(tall && N(x * 1.6 + 9, y * 0.8) > 0.66 && l * S > 0 === (l < bw / 2)) { turf(x, y, 5 + N(x * 4, y * 4) * 7, 0); continue; }                                    // moss down its shaded side
-        const R = Math.min(14, bw / 3); rock(x, y, (l < R && a ? -(1 - l / R) : 0) + (r < R && b ? 1 - r / R : 0), d < 9 ? -0.4 : up < 7 ? 0.9 : 0, 0); } } }
-  for(const [bx, by, bw, bh] of F1_BOX) for(let x = Math.max(bx - 1, x0); x < Math.min(bx + bw + 1, x1); x++){ const l = x - bx, r = bx + bw - 1 - x, e = Math.min(l, r), low = bh - Math.max(0, 5 - e) * 0.9 + (N(x * 2.4, by) - 0.5) * 7;   // a ledge: flat on top, broken underneath, moss hanging off it
-    if(e < 0) continue; const hang = hash2(x >> 1, by) < 0.14 ? 4 + hash2(x >> 1, by + 1) * 9 : 0;
-    for(let y = Math.max(by, y0); y < Math.min(by + bh + 12, y1); y++){ const d = y - by; if(d >= low && d > hang) break; if(mossy(x, y, d, true)) continue; if(d < hang) { T.set(x, y, L.turf[d > hang - 2 ? 2 : 3]); continue; } if(d < low) rock(x, y, l < 6 ? -(1 - l / 6) : r < 6 ? 1 - r / 6 : 0, d > low - 3 ? 0.9 : 0, 0); }
+        if(tall){ const m = N(x * 1.3 + 9, y * 0.7) - 0.64 - Math.max(0, (S > 0 ? l : r) - bw * 0.3) * 0.012 - faFringe(x, 4, 0.05, 77); if(m > 0){ T.set(x, y, L.turf[m < 0.03 ? 4 : hash2(x >> 1, (y + (x & 1)) >> 2) < 0.4 ? 2 : 3]); continue; } }                                       // moss down its shaded side
+        const R = Math.min(14, bw / 3); rock(x, y, (l < R && a ? -(1 - l / R) : 0) + (r < R && b ? 1 - r / R : 0), d < 9 ? -0.3 : up < 7 ? 0.8 : 0, 0); } } }
+  for(const [bx, by, bw, bh] of F1_BOX) for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const l = x - bx, r = bx + bw - 1 - x, e = Math.min(l, r), low = bh - Math.max(0, 5 - e) * 0.9 + (faFacet(x, by)[0] - 0.5) * 6 + (N(x * 2.4, by) - 0.5) * 4;   // a ledge: flat on top, broken underneath, moss hanging off it
+    const hang = hash2(x >> 1, by) < 0.14 ? 5 + hash2(x >> 1, by + 1) * 9 : 0;
+    for(let y = Math.max(by, y0); y < Math.min(by + bh + 14, y1); y++){ const d = y - by; if(d >= low && d > hang) break; if(mossy(x, y, d, true)) continue; if(d < hang){ T.set(x, y, L.turf[d > hang - 2 ? 1 : 3]); continue; } rock(x, y, l < 6 ? -(1 - l / 6) : r < 6 ? 1 - r / 6 : 0, d > low - 3 ? 0.8 : 0, 0.06); }
     const h = hash2(x, by + 5) < 0.35 ? 1 + hash2(x, by + 6) * 4 : 0; for(let i = 1; i <= h; i++) if(by - i >= y0 && by - i < y1) T.set(x, by - i, L.turf[i > 2 ? 1 : 2]); }
 }
-
 // a boulder that turns to watch him: field stone, a cap of moss
-function faRock(w, h){ const L = faLight(), T = new Pix(w, h); for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){ const dx = (x - w / 2 + 0.5) / (w / 2), dy = (y - h + 0.5) / h, d = Math.pow(Math.abs(dx), 2.4) + dy * dy; if(d > 1 - hash2(x >> 1, y >> 1) * 0.06) continue;
-    const top = d > 0.62 && dy < -0.45 + hash2(x >> 1, 3) * 0.16; if(top) T.set(x, y, ramp(L.turf, 0.15 + (1 - d) * 1.6 + hash2(x, y) * 0.2, x, y)); else T.set(x, y, ramp(L.stone, 0.42 + dx * L.side * 0.28 - (dy + 0.5) * 0.4 + hash2(x >> 1, y >> 1) * 0.16 - (y > h - 3 ? 0.2 : 0), x, y)); } return T.done(); }
-F1_C.rockArt = r => faLight() ? faGet(r.small ? 'rs' : 'rb', () => r.small ? faRock(18, 13) : faRock(27, 19)) : null;
+function faRock(w, h){ const L = faLight(), T = new Pix(w, h); for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){ const dx = (x - w / 2 + 0.5) / (w / 2), dy = (y - h + 0.5) / h, d = Math.pow(Math.abs(dx), 2.4) + dy * dy; if(d > 1) continue;
+    const top = -Math.sqrt(1 - Math.pow(Math.abs(dx), 2.4)) * h, m = y - h - top - faFringe(x, 4, 4, w); if(m < 1.5 && Math.abs(dx) < 0.8) T.set(x, y, L.turf[m < -2 ? 0 : m < -0.5 ? 1 : m < 0.6 ? 2 : 4]);
+    else { const [id, edge] = faFacet(x + w * 9, y); T.set(x, y, ramp(L.stone, 0.44 + dx * L.side * 0.3 - (dy + 0.5) * 0.4 + (id - 0.5) * 0.22 - (edge < 0.9 ? 0.18 : 0) - (y > h - 3 ? 0.2 : 0), x, y)); } } return T.done(); }
+F1_C.rockArt = r => faGet(r.small ? 'rs' : 'rb', () => r.small ? faRock(18, 13) : faRock(27, 19));
 
-// ── the light over it all: shafts from the sun, motes in them, a wet glint after rain ──
-function faFront(cx, cy){ const L = faLight();
-  if(L.wet) for(let i = 0; i < 26; i++){ const x = Math.floor((cx + (i * 53) % (VW + 60)) / 13) * 13 + (hash2(i, 3) * 9 | 0), t = (frame + hash2(x, 4) * 220) % 220; if(t < 9 && x > 0 && x < F1.w){ const y = F1_Y[x] - cy - 1 - (hash2(x, 6) * 4 | 0); ctx.fillStyle = '#ffffff'; ctx.fillRect(x - cx, y, 1, 1); if(t > 2 && t < 6){ ctx.fillRect(x - cx - 1, y, 3, 1); ctx.fillRect(x - cx, y - 1, 1, 3); } } }
-  if(L.rays){ ctx.save(); ctx.globalCompositeOperation = 'screen'; const sx = L.sun ? L.sun[0] : 250; for(let i = 0; i < 5; i++){ const w = 13 + hash2(i, 1) * 22, x = sx - 250 + i * 66 - (cx * 0.1) % 66, a = L.rays * (0.65 + 0.35 * Math.sin(frame / 90 + i * 2)), g = ctx.createLinearGradient(0, 20, 0, 185);
-      g.addColorStop(0, 'rgba(255,250,236,0)'); g.addColorStop(0.35, `rgba(255,250,236,${a})`); g.addColorStop(1, 'rgba(255,250,236,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + 120, 0); ctx.lineTo(x + 120 + w * 0.6, 0); ctx.lineTo(x + w, VH); ctx.lineTo(x - w * 0.6, VH); ctx.fill(); } ctx.restore(); }
+// ── the light over it all: shafts from the sun, motes in them ──
+function faFront(cx, cy){ const L = faLight(), R = L.rayCol || '255,250,236';
+  if(L.rays){ ctx.save(); ctx.globalCompositeOperation = 'screen'; const sx = L.sun[0]; for(let i = 0; i < 5; i++){ const w = 13 + hash2(i, 1) * 22, x = sx - 250 + i * 66 - (cx * 0.1) % 66, a = L.rays * (0.65 + 0.35 * Math.sin(frame / 90 + i * 2)), g = ctx.createLinearGradient(0, 20, 0, 185);
+      g.addColorStop(0, `rgba(${R},0)`); g.addColorStop(0.35, `rgba(${R},${a})`); g.addColorStop(1, `rgba(${R},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + 120, 0); ctx.lineTo(x + 120 + w * 0.6, 0); ctx.lineTo(x + w, VH); ctx.lineTo(x - w * 0.6, VH); ctx.fill(); } ctx.restore(); }
   if(L.motes) for(let i = 0; i < 16; i++){ const x = ((i * 47 + frame * (0.08 + hash2(i, 1) * 0.1) - cx * 0.9) % (VW + 20) + VW + 20) % (VW + 20) - 10, y = 50 + hash2(i, 2) * 95 + Math.sin(frame / 60 + i) * 7; ctx.globalAlpha = 0.35 + 0.35 * Math.sin(frame / 35 + i * 3); ctx.fillStyle = L.motes; ctx.fillRect(Math.round(x), Math.round(y), 1, 1); } ctx.globalAlpha = 1;
   if(L.tint){ ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = L.tint[1] * 3; ctx.fillStyle = L.tint[0]; ctx.fillRect(0, 0, VW, VH); ctx.restore(); }
 }
 
-// ── choosing ──
-function faSet(i){ FA.i = i; const L = faLight(); (L ? L.turf : FA.rough[0]).forEach((c, k) => F1_TURF[k] = c); (L ? L.earth : FA.rough[1]).forEach((c, k) => F1_EARTH[k] = c); if(F1_TERRAIN) terrainFree(F1_TERRAIN); }
+// ── the day ──
 let F1_TERRAIN = null;
-const faBuild = () => F1_TERRAIN = tiledTerrain(F1, (...a) => (faLight() ? faPaint : f1Paint)(...a), 64);      // (small tiles: a big one takes long enough to paint to be felt)
-{ const play = F1.play, back0 = play.drawBackground, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight() ? faLight().name : 'THE ROUGH VERSION'}`, next = () => faSet((FA.i + 1) % (F1_LIGHTS.length + 1));
-  play.drawBackground = (cx, cy) => { if(!faLight()) return back0(cx, cy); faBackground(cx, cy); ctx.save(); ctx.translate(-cx, -cy); F1E.drawBack(); ctx.restore(); };
-  play.drawFG = (cx, cy) => { if(faLight()) faFront(cx, cy); };
+function faSet(i){ FA.i = i; const L = faLight(); L.turf.forEach((c, k) => F1_TURF[k] = c); L.earth.forEach((c, k) => F1_EARTH[k] = c); if(F1_TERRAIN) terrainFree(F1_TERRAIN); }
+const faBuild = () => F1_TERRAIN = tiledTerrain(F1, faPaint, 64);          // (small tiles: a big one takes long enough to paint to be felt)
+{ const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length);
+  play.drawFG = (cx, cy) => faFront(cx, cy);
   play.drawHUD = () => { const s = label(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(s) + 6, 10); px(s, 7, 7, FRM.text); };
   play.key = e => { if(e.code === 'KeyL' && !e.repeat) next(); };
   c.addEventListener('pointerdown', e => { if(mode !== 'play' || LEVEL !== F1 || paused) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH; if(x < textW(label()) + 14 && y < 20) next(); });

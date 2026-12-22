@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | No dithering, anywhere: "We did away with it in HB2 to increase the visual value... let's not be afraid to look sharp and beautiful." `ramp` now picks clean bands; the Field's land, trees, clouds and stone repainted | Scott; built by Claude |
+| 2026-12-22 | The Field's three levels are one day: morning mist (level 1), noon (level 2), a honey sunset (level 3). Proposed: dusk falls before Immortal's first glow | Scott; dusk proposed by Claude |
 | 2026-12-22 | The first level of each area gets its art pass before the next level is built, "if we can nail the first level of each area in perfect detail". Level 1's begun: three lights to choose from (game/field-art.js) | Scott's order of work; lights proposed by Claude |
 | 2026-12-22 | Level 1: the bank he skidded down "feels like a glitch": a craggy cliff now. The tunnel's crawl space, closed by accident when the ground was smoothed, opened again | Scott; built by Claude |
 | 2026-12-22 | Level 1: "I want the ground to be sloping, no hard square edges". Every step, pit and square rock reshaped; platforms stay | Scott; built by Claude |

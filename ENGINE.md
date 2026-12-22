@@ -33,7 +33,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 ### `engine/`
 | File | What it does |
 |---|---|
-| `paint.js` | Painting helpers: ordered dithering (`BAYER`, `ramp`), seeded randomness (`rng`, `hash2`, `noise2`), the `Pix` pixel buffer |
+| `paint.js` | Painting helpers: `ramp` (a clean band of a palette, never dithered), seeded randomness (`rng`, `hash2`, `noise2`), the `Pix` pixel buffer |
 | `terrain.js` | **Terrain in tiles**: `tiledTerrain(L, paint)` paints a level's terrain 256px at a time as the camera comes near, ahead of it a tile a frame, and lets far tiles go (40 at most, 10MB). `paint(T, x0, y0, x1, y1)` must paint from the place alone (`hash2`, not `rng`). A plain canvas still works |
 | `glow.js` | **Glow** (the Visual Dictionary's entry): `glow(x, y, {size, colour, intensity, pulse}, phase)`, the one way anything gives off light: added to what's behind ('lighter'), never painted. Pulse 0 (still) to 1 (very quick); `glowLevel(G, phase)` is its breath now |
 | `level.js` | `newLevel()` and the builders `solid`, `plat`, `wall`, `orbRow`; `WW`, `WH`, `LEVEL`; `TL()`, the safe hook into a play log (does nothing without one) |

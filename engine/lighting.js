@@ -4,7 +4,7 @@
 const LIGHT_SCRATCH=document.createElement('canvas'); LIGHT_SCRATCH.width=VW; LIGHT_SCRATCH.height=VH;
 const LAMP=(()=>{ const R=38, cv=document.createElement('canvas'); cv.width=cv.height=R*2; const g=cv.getContext('2d');
   for(let y=0;y<R*2;y++) for(let x=0;x<R*2;x++){ const d=Math.hypot(x-R+0.5,y-R+0.5)/R;
-    if(d<1){ const a=d<0.45?0.6:(1-d)/0.55*0.6; if(a*1.4>BAYER[(y&3)*4+(x&3)]){ g.fillStyle=`rgba(0,0,0,${Math.max(0.25,a).toFixed(2)})`; g.fillRect(x,y,1,1); } } }
+    if(d<1){ const a=d<0.45?0.6:(1-d)/0.55*0.6; g.fillStyle=`rgba(0,0,0,${a.toFixed(2)})`; g.fillRect(x,y,1,1); } }
   return cv; })();
 // ── Head torch: a cone from the helmet, raycast against walls so it never shines through them ──
 const TORCH_LEN=122, TORCH_HALF=0.5, TORCH_RAYS=50;

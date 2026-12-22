@@ -224,6 +224,8 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** “Pixels for what you touch, light for what’s alive.” Barnes, Moon, the ground, rocks and plants are crisp pixel art, as in HB2. Light is allowed to be soft: glows, Immortal’s gold, fog, haze, god-rays, and depth can blend and blur. That is how HB3 goes further than HB2 without losing its Amiga roots (Bible Rule #7).
 
+**Decided.** No dithering. Shading is clean bands of colour, and detail comes from drawn shapes (blades, leaves, facets), never speckle. “I know we started with an Amiga-vibe, but we’re definitely heading into our own look and feel now, so let’s not be afraid to look sharp and beautiful.”
+
 *See also:* Glow.
 
 *Playground: the entrance, where one crisp rock sits beside one soft gold glow.*

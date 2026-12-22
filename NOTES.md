@@ -437,3 +437,7 @@ format)". Is level 1 right in principle? "Almost."
 we can nail the first level of each area in perfect detail, it'll make it easier to design and complete the remaining levels in that area,
 as we will have established all of the right styles and mechanics)." So the first level of each area is taken through its art now, not in
 phase 4. "The jab is clear to me."
+
+**The look, further (Scott):** "Morning mist, and yes, make the three levels one day. Also, remove the excessive dithering. We did away
+with it in HB2 to increase the visual value. I know we started with an Amiga-vibe, but we're definitely heading into our own look and feel
+now, so let's not be afraid to look sharp and beautiful. Can we push for a honey-light sunset?"

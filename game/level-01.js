@@ -135,46 +135,9 @@ function f1Vine(v){
     if(i % 3 === 0){ ctx.fillStyle = COL.wood[0]; ctx.fillRect(Math.round(nx) + 1, Math.round(ny), 1, 1); } lx = nx; ly = ny; }
 }
 // the ground: bright turf, deeper greens, then earth; the same for the rocks and ledges, which are stone below their turf
-const F1_TURF = ['#8cc84e', '#5a9a3a', '#3a7a2a', '#2e6a22', '#1e4a18'], F1_EARTH = ['#1a120c', '#2a1e14', '#3c2c1c', '#4c3a26'], F1_STONE = ['#2a2c30', '#42444a', '#5e6066', '#7c7e80'];
+const F1_TURF = ['#8cc84e', '#5a9a3a', '#3a7a2a', '#2e6a22', '#1e4a18'], F1_EARTH = ['#1a120c', '#2a1e14', '#3c2c1c', '#4c3a26'];
 // the dark behind the tunnel, and under the bowl's last ledge; the mouth of each a curve [left, top, right, bottom, how far its mouth curves in: + on the left, - on the right]
 const F1_CAVES = [[2684, 414, 2794, 464, 14], [3306, 424, 3380, 460, -12]];
-function f1Paint(T, x0, y0, x1, y1){
-  const N = (x, y) => PG_NOISE(x * 0.05, y * 0.05);
-  for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
-    const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
-    T.set(x, y, ramp(['#0c0a0a', '#1a1410', '#281e16'], 0.25 + N(x, y) * 0.5, x, y)); }
-  const turf = (x, y, d) => ramp(F1_TURF, d / 13 + N(x, y) * 0.2, x, y);
-  for(let x = x0; x < x1; x++){ const g = F1_Y[x], wallL = x > 0 && Math.min(F1_Y[Math.max(0, x - 1)], F1_Y[Math.max(0, x - 5)]) > g + 8, depth = 9 + hash2(x >> 1, 4) * 6;
-    for(let y = Math.max(g, y0); y < y1; y++){ const d = y - g; T.set(x, y, d < depth ? turf(x, y, d) : ramp(F1_EARTH, 0.85 - d / 170 + N(x, y) * 0.35 + (wallL ? 0.15 : 0), x, y)); }
-    const tuft = hash2(x, 9) < 0.3 ? 1 + (hash2(x, 11) * 3 | 0) : 0; for(let y = Math.max(g - tuft, y0); y < Math.min(g, y1); y++) T.set(x, y, F1_TURF[1]); }
-  for(let y = Math.max(500, y0); y < Math.min(642, y1); y++){ const out = Math.round(1.5 + (y - 500) / 45 + 2.6 * N(y * 1.9, 40) + 2.2 * hash2(y >> 3, 21));       // the cliff's face: strata, leaning out towards its foot
-    for(let x = Math.max(F1_CLIFF - out, x0); x < Math.min(F1_CLIFF + 26, x1); x++){ const e = x - F1_CLIFF + out, seam = hash2(y >> 3, 21) * 0.3; if(y < F1_Y[Math.max(F1_CLIFF, x)] + 9 || e > 14 + 10 * N(x, y)) continue;
-      T.set(x, y, ramp(F1_STONE, 0.62 - seam + N(x * 1.5, y * 3) * 0.4 - (y % 8 === 0 ? 0.25 : 0) - (e < 2 ? 0.12 : 0), x, y)); } }
-  for(const k of F1_ROCKS){ const [bx, by, bw, bh, a, b] = k, foot = by + bh, roomy = bh > 60;                 // worn rock: lumpy sides, rounded below as well as above, turf where it's flat enough
-    for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const top = f1Top(k, x), e = Math.min(x - bx, bx + bw - 1 - x), flat = Math.abs(f1Top(k, Math.min(bx + bw - 1, x + 2)) - f1Top(k, Math.max(bx, x - 2))) < 5, depth = flat ? 3 + hash2(x >> 1, by) * 4 : 1;
-      for(let y = Math.max(top, y0); y < Math.min(foot, y1, F1_Y[x] + 7 + (hash2(x >> 1, 8) * 5 | 0)); y++){ const d = y - top, up = foot - 1 - y;
-        if(roomy && (e < 2.2 + 2.2 * Math.sin(y * 0.11 + bx) || e < 9 && up < 9 && (9 - e) * (9 - e) + (9 - up) * (9 - up) > 81)) continue;
-        const side = (x - bx < bw / 2 ? a : b) ? Math.max(0, 5 - e) * 0.06 : 0;
-        T.set(x, y, d < depth && (a || b) ? turf(x, y, d) : ramp(F1_STONE, 0.72 - d / 260 + N(x * 1.6, y * 1.6) * 0.4 - side - (up < 4 ? 0.3 : 0), x, y)); } } }
-  for(const [bx, by, bw, bh] of F1_BOX) for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const depth = 3 + hash2(x >> 1, by) * 4;
-    for(let y = Math.max(by, y0); y < Math.min(by + bh, y1); y++){ const d = y - by, e = Math.min(x - bx, bx + bw - 1 - x);
-      T.set(x, y, d < depth ? turf(x, y, d) : ramp(F1_STONE, 0.72 - d / 260 + N(x * 1.6, y * 1.6) * 0.4 - (e < 2 ? 0.25 : 0) - (by + bh - y < 3 ? 0.3 : 0), x, y)); } }
-}
-// the sky and the hills behind, painted once each and slid past at their own speeds
-const F1_BG = {};
-function f1Hills(pal, base, amp, seed){ const w = 640, h = 150, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'), q = 2 * Math.PI / w;
-  for(let x = 0; x < w; x++){ const top = Math.round(base - amp * (0.5 * Math.sin(x * q * 2 + seed) + 0.3 * Math.sin(x * q * 5 + seed * 2) + 0.12 * Math.sin(x * q * 13 + seed)));
-    for(let y = top; y < h; y++){ g.fillStyle = y === top ? pal[pal.length - 1] : ramp(pal, 0.9 - (y - top) / 90, x, y); g.fillRect(x, y, 1, 1); } }
-  return cv; }
-function f1Background(cx, cy){
-  if(!F1_BG.sky){ const cv = document.createElement('canvas'); cv.width = VW; cv.height = VH; const g = cv.getContext('2d');
-    for(let y = 0; y < VH; y++) for(let x = 0; x < VW; x++){ g.fillStyle = ramp(['#2a5088', '#3a6aa4', '#5a8ec0', '#8ab8d8', '#b8d8e4'], y / 165, x, y); g.fillRect(x, y, 1, 1); }
-    F1_BG.sky = cv; F1_BG.far = f1Hills(['#3e6a78', '#4c7c84', '#5c8e8e'], 50, 26, 1); F1_BG.near = f1Hills(['#2a5a3a', '#34683c', '#447c44'], 46, 30, 4); }
-  ctx.drawImage(F1_BG.sky, 0, 0);
-  const lift = (cy - 420) * 0.12;
-  for(const [cv, k, y] of [[F1_BG.far, 0.12, 62], [F1_BG.near, 0.3, 96]]){ const o = -Math.round(((cx * k) % 640 + 640) % 640), yy = Math.round(y - lift * (1 + k));
-    ctx.drawImage(cv, o, yy); ctx.drawImage(cv, o + 640, yy); }
-}
 
 // the first door's a good way from its button, so the view goes to see what's been opened, and comes back. Only that once
 function f1Glance(){ const b = F1_C.buds[0]; if(!b.pressed || !b.lit || b.lit >= b.fuse + 80) return null;
@@ -188,7 +151,7 @@ F1.play = {
     const x = x0 + (at ? (at.g.x - VW / 2 - x0) * at.k : 0);
     return f1Hold() ? Math.max(Math.min(64, m - 30), Math.min(Math.max(F1_C.ship - 40, m - 280), x)) : x; },
   camY(){ const at = f1Glance(), y0 = P.y - VH * 0.55, y = y0 + (at ? (at.g.y + at.g.h - VH * 0.6 - y0) * at.k : 0); return f1Hold() ? Math.max(y, Math.min(446, P.y)) : y; },
-  drawBackground(cx, cy){ f1Background(cx, cy); ctx.save(); ctx.translate(-cx, -cy); F1E.drawBack(); ctx.restore(); },
+  drawBackground(cx, cy){ faBackground(cx, cy); ctx.save(); ctx.translate(-cx, -cy); F1E.drawBack(); ctx.restore(); },
   drawWorld(){ F1Q.draw(); F1K.draw(); F1E.draw(); for(const m of F1_HEAPS) if(m.k > 0 && m.x > camX - 30 && m.x < camX + VW + 30) f1Heap(m); for(const j of F1_SNAP) if(j.x > camX - 20 && j.x < camX + VW + 20) f1Snapper(j);
     for(const v of F1_VINES) if(v.x > camX - 20 && v.x < camX + VW + 20) f1Vine(v); grBlades(F1_GRASS, false); },
   drawWorldFront(){ F1K.drawFront(); F1Q.drawFront(); grBlades(F1_GRASS, true); },
