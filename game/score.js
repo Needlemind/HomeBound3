@@ -64,6 +64,9 @@ MUSIC.instrument('ping', {synth: 'fm', ratio: 2.01, index: 0.25, mdecay: 0.25, d
 MUSIC.instrument('pingFar', {synth: 'fm', ratio: 2.01, index: 0.2, mdecay: 0.25, decay: 3, ring: true, gain: 0.26, pan: 0.7, reverb: 0.9, fx: {echo: {time: 0.55, feedback: 0.45, mix: 0.4}}});
 MUSIC.stinger('pingMoon', {inst: 'ping', notes: [[0, 5, 2, 0.8]], octave: 2});
 MUSIC.stinger('pingFar', {inst: 'pingFar', notes: [[0, 5, 4, 0.8]], octave: 1});
+// Hide and seek: a bud ducking (two quick notes down), and coming up for a look (one up)
+MUSIC.stinger('budDuck', {inst: 'glint', notes: [[0, 5, 0.5, 0.7], [0.5, 1, 0.5, 0.6]], octave: 1});
+MUSIC.stinger('budPeek', {inst: 'glint', notes: [[0, 3, 0.5, 0.45]], octave: 1});
 // Moon's crumbs: each one he brings back is the next note of his theme
 MUSIC.instrument('glint', {sample: 'glock', gain: 1.6, pan: 0.2, reverb: 0.5});
 [3, 5, 10, 9, 8, 9].forEach((d, i) => MUSIC.stinger('crumb' + (i + 1), {inst: 'glint', notes: [[0, d, 2, 0.8]], octave: 1}));
@@ -465,5 +468,5 @@ const PG_RUN = typeof PG_O === 'undefined' ? 0 : PG_O;   // (the original run st
 PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'water'], [PG_RUN + 1220, 'view']];
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
 const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell'],
-  pingMoon: ['pingMoon'], pingFar: ['pingFar'], crumb1: ['crumb1'], crumb2: ['crumb2'], crumb3: ['crumb3'], crumb4: ['crumb4'], crumb5: ['crumb5'], crumb6: ['crumb6'],
+  pingMoon: ['pingMoon'], pingFar: ['pingFar'], budDuck: ['budDuck'], budPeek: ['budPeek'], crumb1: ['crumb1'], crumb2: ['crumb2'], crumb3: ['crumb3'], crumb4: ['crumb4'], crumb5: ['crumb5'], crumb6: ['crumb6'],
   moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call']};

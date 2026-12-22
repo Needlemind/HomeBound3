@@ -66,11 +66,25 @@ The rough version had scenes but nothing for the player to do or want: "the play
 - **Moon goes off and fetches glittery crumbs by himself.**
 
 All three are in the Playground first (`game/study-echo.js`; the parts are `game/field-echo.js` and `game/field-kit.js`). Level 1
-is rebuilt once Scott has played them. Proposed for the rebuild, the skill being **"watch Moon, he notices things first"**:
-1. **Learn it:** Moon leans, there's a bud, it opens the way.
-2. **Stretch it:** a bud whose roots creep shut again, so the player plans the run before crouching.
-3. **Lose it:** Moon gone, found by ear.
-4. **Test it:** the long run, keeping pace with the ridge as it throws the ground up. Falling behind costs time, never the level.
+is rebuilt once Scott has played them.
+
+**The plan he agreed in principle: learn, stretch, lose, test. The puzzles he didn't:** "there's no complexity to the puzzles.
+It's just find a button push a button, move on... We should probably be playing hide and seek with the bud buttons. Not too
+challenging, but let's get the player to understand things have evolved from HB2. New World, New Rules."
+
+## Hide and seek with the buds (Claude's proposal, in the Playground: `game/study-seek.js`, `game/field-seek.js`)
+
+One rule, never written on screen: **the button can see you, and it doesn't want to be found.** Three games of it, all played with
+crouch, and a wrong try costs nothing but a giggle.
+1. **It peeks (learn).** An eye on a stalk above the tall grass. Walk up and it ducks, and pops up elsewhere. Crawl through the
+   grass and it never knows he's there.
+2. **It pretends (stretch).** Every flower turns to look at Barnes; one looks away. Guess wrong and they all duck and change places.
+3. **It won't be caught (your turn to hide).** Out in the open it keeps its distance, but follows when he goes. Crouch behind the
+   rock and wait: it gets curious, and comes to find him.
+
+Then **Moon runs off and hides (lose)**: he's learnt the game from the buds, and the player already knows how to play. And the long
+run after the ship **(test)**. Moon helps throughout: near a bud he makes himself small, and leans to where it is.
+The crawl in the grass also sets up level 2, where the grass he has learnt to hide in turns on him.
 
 ## The rough version, against the plan
 

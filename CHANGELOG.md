@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | The Kestrel is HB2's own ship ("the wrong ship graphic (you may need to inspect the hb2 repo to get the right art for it)"): game/kestrel.js, its art unchanged; nothing else is taken from HB2. "I really like the horrible creeper-spider leg look": the legs now stride along on the whole ship, and climb over it when it's taken, in level 1 too | Scott; built by Claude |
+| 2026-12-22 | Moon fetching the crumbs: "Yes, I like". Level 1's learn, stretch, lose, test: happy "with the principle, but not the level design itself... no complexity to the puzzles" | Scott |
+| 2026-12-22 | Hide and seek with the buds, three games of one rule, in the Playground (game/field-seek.js, game/study-seek.js; test: tests/seek.js). For Scott to play before level 1 is rebuilt | Scott's idea; games proposed by Claude |
 | 2026-12-22 | Bible: the planet gives the Kestrel back last of all, after Moon chooses his father and Barnes catches him | Scott's yes, written in by Claude |
 | 2026-12-22 | The echo and the ridge "have the right effect". The ridge is "not clearly the ship, perhaps some creeper visualisation may help sell it": the creepers now haul the lashed-up ship along, nose out of the turf (game/field-echo.js) | Scott; built by Claude |
 | 2026-12-22 | Three nested problems: the stolen ship (first to open, last to close), Moon gone (second, second), Immortal trapped (last, first), with parenting threaded through all of it. In LEVELS.md, The through-line | Scott |

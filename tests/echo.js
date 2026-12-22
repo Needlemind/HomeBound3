@@ -1,4 +1,4 @@
-// The echo, the ridge and Moon's crumbs (game/study-echo.js, the Playground's first stretch): Moon pings and is answered,
+// The echo, the ridge and Moon's crumbs (game/study-echo.js, in the Playground): Moon pings and is answered,
 // and the field leans towards it; the ship's taken by distance and a ridge sets off, always on or near the screen; Moon
 // fetches every crumb by himself and comes back; going past it all misses nothing he needs. Screenshots: tests/out/ec_*.png
 //   node tests/echo.js        Passing: every line PASS, last line [] (no page errors).
@@ -19,7 +19,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     window.go = (x, jumps = []) => { const d = x > l1Mid() ? 1 : -1; let t = 0, still = 0, last = P.x; for (; t < 900 && (x - l1Mid()) * d > 0; t++){ const k = [d > 0 ? 'ArrowRight' : 'ArrowLeft'];
       if (P.grnd && (still > 3 || jumps.some(j => Math.abs(l1Mid() - j) < 2)) || !P.grnd && P.vy < 0) k.push('ArrowUp'); run(k, 1); still = Math.abs(P.x - last) < 0.05 ? still + 1 : 0; last = P.x; } return t < 900; }; });
   const E = f => p.evaluate(f);
-  await E(() => { run([], 20); go(EC_X + 30); run([], EC.hail + 45 - ECE.E.clock); }); await shot('1_hail');
+  await E(() => { P.x = LB_EC + 5; P.y = 270; run([], 20); go(EC_X + 30); run([], EC.hail + 45 - ECE.E.clock); }); await shot('1_hail');
   await E(() => { run([], EC.hail + EC.reply + 95 - ECE.E.clock); T.lean = Math.max(...EC_C.flowers.map(f => f.turn)); T.early = ECK.S.take; }); await shot('2_answer');
   await E(() => { T.moonLean = 0; for (let i = 0; i < 90; i++){ run([], 1); T.moonLean = Math.max(T.moonLean, ECK.S.moon.lean); } });
   await E(() => { let i = 0; for (; i < 600 && !ECK.S.take; i++) run(['ArrowRight'], 1); T.takenAt = Math.round(l1Mid() - EC_C.ship); run([], 120); }); await shot('3_taken');
@@ -34,7 +34,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('ridge', r.lead > 40 && r.lead < 170 && r.off < r.on * 0.15 && r.gone === 1, { takenAt: r.takenAt, waitsAhead: r.lead, framesOffScreen: r.off, of: r.on, goesUnder: r.gone });
   check('crumbs', r.got === 4 && r.pack === 'pack' && [1, 2, 3, 4].every(n => H.includes('crumb' + n)), { got: r.got, backOn: r.pack });
   // the other studies' Moon and this one never both show, and R starts it again
-  const again = await E(() => { P.x = 200; P.y = 270; run([], 5); PG.play.key({ code: 'KeyR', repeat: false }); run([], 5); return { got: ECK.S.got, ship: ECK.S.take, ridge: ECE.R.on, crumbs: EC_C.crumbs.filter(c => c.got).length }; });
+  const again = await E(() => { P.x = LB_EC + 200; P.y = 270; run([], 5); PG.play.key({ code: 'KeyR', repeat: false }); run([], 5); return { got: ECK.S.got, ship: ECK.S.take, ridge: ECE.R.on, crumbs: EC_C.crumbs.filter(c => c.got).length }; });
   check('again', !again.got && !again.ship && !again.ridge && !again.crumbs, again);
   console.log(JSON.stringify(errs.slice(0, 5))); await b.close();
 })();

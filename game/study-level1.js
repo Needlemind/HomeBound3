@@ -7,7 +7,7 @@
 //   THE RUNAWAY   the second bud opens a hollow. Moon is delighted; then two far notes of Immortal's theme, and he goes
 //                 still, leaning right; then he's through the opening. In the bowl his flute is louder the nearer
 //                 Barnes gets, and the flowers have all turned to look at Moon. The third bud won't open without him
-// Each time it's played again he hides somewhere else. A study, not art: the Kestrel is a stand-in.
+// Each time it's played again he hides somewhere else. A study, not art.
 
 // The scenes themselves are game/field-kit.js, shared with level 1. This is their stretch of the Playground.
 

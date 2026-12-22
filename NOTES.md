@@ -405,3 +405,7 @@ is the tertiary problem (and therefore found and fixed first). Threaded througho
 how to adapt to a child that is growing and maturing."
 The bible's ending had the Kestrel back before Moon chose his father. "Yes please make the change": now Moon chooses, Barnes
 catches him, and only then is the ship given back.
+
+On level 1's puzzles, Scott: "there's no complexity to the puzzles. It's just find a button push a button, move on. I don't want
+that to be the case here. We should probably be playing hide and seek with the bud buttons. Not too challenging, but let's get the
+player to understand things have evolved from HB2. New World, New Rules."
