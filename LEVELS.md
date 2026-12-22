@@ -10,8 +10,8 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | | **Act 1: baby Moon, on the pack** | | | |
 | 1 | Field 1 | **Watching** | **Moon pings, and something answers. The planet drags the Kestrel underground once Barnes is too far to get back. The first runaway, easily found. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons: living buds and root-knots that open the way** |
 | 2 | Field 2 | **Blades strike** | A honey sunset. **The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back. | **The first knockback** |
-| 3 | Field 3 | Snappers snap, but only when Moon prods them | Dusk. Moon prods a plant and it snaps at them both. In the near dark a glow comes up from the ground: Immortal's first help. | **Moon's prodding; speed boots** |
-| 4 | Lake 1 | Water weed met | Down into the valley. Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
+| 3 | Field 3 | Snappers snap, but only when Moon prods them | Dusk. Moon prods a plant and it snaps at them both. In the near dark a glow comes up from the ground: Immortal's first help. It ends at the lake's edge. | **Moon's prodding; speed boots** |
+| 4 | Lake 1 | Water weed met | Morning again, at the water's edge. Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
 | 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
 | 6 | Lake 3 | Snappers strike, unprovoked | Out of the valley, the mountains ahead. One of them moves. The jaws that only ever snapped for Moon now snap by themselves. | Boots and prodding together |
 | 7 | Mountains, up 1 | Rocks strike | **The stone giants fight in the background.** Each blow shakes the path. | Ground that moves |
@@ -79,6 +79,20 @@ never on the same screen.
 
 **The ground slopes (Scott, for level 1; proposed for every natural area).** "No hard square edges (I don't mind the platforms, as a
 convention of the game format)".
+
+## Night at the lake: between levels 3 and 4
+**Asked for by Scott, 2026-12-22:** "I want there to be a time transition, so I was wonder if we could end level 3 at the edge of the lake
+and then have a brief unplayed cut scene that shows time moving through the night and back to day time? Like a timelapse, so that when
+level 4 starts, it's morning again, by the waters edge?"
+
+**Proposed (Claude):** about 14 seconds, no words, one still view, skippable. Barnes keeps the place he stopped in.
+- **Dusk:** he sits down at the edge; Moon settles on him. The stars come out, and turn.
+- **Deep night:** both asleep. Out on the black water something rises, dark, no light of its own, and reaches in towards the shore, slowly.
+  Only the player sees it. (It's water weed: level 4's danger.) It stops short of Moon.
+- **First light:** it slides back under. Mist, then the morning's colours. A ring spreads on the flat water.
+- **Morning:** Moon's awake first, already at the water, leaning over just where it was. Barnes gets up, and it's level 4, without a cut.
+
+The three things: Moon is drawn to the water. Barnes trusts the place enough to sleep. The player knows something they don't.
 
 ## Moon's crumbs
 

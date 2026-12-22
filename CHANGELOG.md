@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-22 | Between levels 3 and 4: a timelapse through the night at the lake's edge; level 4 starts in the morning (LEVELS.md: Night at the lake). What happens in it is proposed | Scott; the night's events proposed by Claude |
+| 2026-12-22 | The Kestrel is lit by the time of day too: her metal borrows the sky, her lamps stay lit | Scott; built by Claude |
 | 2026-12-22 | The Field's day: level 1 morning, level 2 sunset, level 3 dusk; noon is gone ("too harsh"). Replaces the sun setting during level 3 | Scott |
 | 2026-12-22 | Barnes and Moon are lit by the level's time of day, with a cast shadow (engine/lighting.js: `LEVEL.lit`, `litSprite`, `castShadow`). Crawling, his helmet sits on his shoulders | Scott; built by Claude |
 | 2026-12-22 | The world behind the Field is out of focus and hazed with distance, "to give the feeling that the world is vast"; a farther range of giant peaks, and mist drifting between the hills | Scott; built by Claude |

@@ -24,15 +24,15 @@ const F1_LIGHTS = [
   {name: 'MORNING', air: '#a9cbe0', bank: 0.85, side: 1, sun: [236, 66, 15], sunCol: '#fff6e4', sky: ['#4f86c0', '#7fb0d6', '#b4d3de', '#e4e6da', '#f8ead4'], cloud: ['#a9bfd2', '#d5dee2', '#fffaf0'], clouds: 7, cloudY: 30, mist: '#f0ecde',
    layers: faHills(['#8eadc6', '#a0bbcc', '#c0d0d4'], ['#7ba4a2', '#94b8a6', '#bcd2b2'], ['#477c66', '#659c70', '#94bc7c', '#c6da98'], ['#255a40', '#3c7c48', '#62a052', '#a6cc66'], [0.7, 0.55, 0.36]),
    turf: ['#e2f096', '#9ccf56', '#5cab45', '#33803a', '#1c5230'], earth: ['#2e1c16', '#4a2f20', '#6a472d', '#8a6340'], stone: ['#26332f', '#475850', '#71826f', '#a2b094', '#dde2be'], rays: 0.1, tint: ['#ffe6c4', 0.1], motes: '#fff8e8',
-   lit: {amb: [1.0, 1.0, 0.98], key: '#fff4dc', edge: 0.62, dim: 0.3, low: 0.45, shadow: {len: 9, a: 0.4, col: '#163a30'}}, moon: {amb: [1, 1, 1], key: '#ffc4b4', edge: 0.55, dim: 0.22}},
+   lit: {amb: [1.0, 1.0, 0.98], key: '#fff4dc', edge: 0.62, dim: 0.3, low: 0.45, shadow: {len: 9, a: 0.4, col: '#163a30'}}, moon: {amb: [1, 1, 1], key: '#ffc4b4', edge: 0.55, dim: 0.22}, ship: {dim: 0.2, edge: 0.4, sky: ['#a8d0ec', 0.3, 20]}},
   {name: 'SUNSET', air: '#d98f94', bank: 0.6, side: 1, sun: [222, 70, 19], sunCol: '#ffe2bc', low: true, sky: ['#4c4a88', '#80629a', '#c47a90', '#ee9a78', '#f9b67c', '#fdd3a0'], cloud: ['#7c5c8c', '#c87a86', '#f6a478', '#ffd2a0'], under: true, clouds: 11, cloudY: 34, mist: '#f8b888',
    layers: faHills(['#a87496', '#bc8094', '#dc9a8c'], ['#8a6480', '#a8787c', '#dc9c76'], ['#553f5e', '#775660', '#8f7a5c', '#f0ac68'], ['#2a2e44', '#38484a', '#5a7048', '#eaa85c'], [0.55, 0.42, 0.26]),
    turf: ['#ffd094', '#c8b05a', '#5f8a44', '#3a6246', '#22383f'], earth: ['#22171f', '#38242a', '#553636', '#7a5044'], stone: ['#2c2638', '#4e4252', '#7e6664', '#b88a70', '#ffc890'], rays: 0.13, rayCol: '255,196,140', tint: ['#ff9c50', 0.16], motes: '#ffdcb0',
-   lit: {amb: [0.78, 0.6, 0.7], key: '#ffd4a0', edge: 0.95, dim: 0.42, low: 0.95, shadow: {len: 30, a: 0.5, col: '#241a34'}}, moon: {amb: [0.88, 0.72, 0.85], key: '#ffa898', edge: 0.8, dim: 0.35}},
+   lit: {amb: [0.78, 0.6, 0.7], key: '#ffd4a0', edge: 0.95, dim: 0.42, low: 0.95, shadow: {len: 30, a: 0.5, col: '#241a34'}}, moon: {amb: [0.88, 0.72, 0.85], key: '#ffa898', edge: 0.8, dim: 0.35}, ship: {amb: [0.96, 0.86, 0.88], dim: 0.35, edge: 0.75, sky: ['#f4b498', 0.34, 16]}},
   {name: 'DUSK', air: '#363670', bank: 0.5, side: 1, sun: null, sky: ['#141a3e', '#262c5c', '#48427c', '#7e5a8c', '#b87a8c'], cloud: ['#2a2c58', '#4a4274', '#80608c'], clouds: 11, cloudY: 34, mist: '#54508a', stars: true,
    layers: faHills(['#4c4678', '#584f80', '#6e5e8c'], ['#363a66', '#424870', '#545c7e'], ['#222c50', '#2c3c5a', '#3a5062', '#4c6670'], ['#121c38', '#1a2a44', '#26404e', '#385a5c'], [0.5, 0.4, 0.28]),
    turf: ['#7c9c9a', '#4a7470', '#2e5658', '#1e3c48', '#142838'], earth: ['#100e1e', '#1c182a', '#2a2436', '#3c3244'], stone: ['#141a30', '#28304a', '#404a62', '#5e6a7e', '#8e9aa6'], rays: 0, tint: ['#3c4a98', 0.12], motes: null,
-   lit: {amb: [0.5, 0.5, 0.68], key: '#b4bce0', edge: 0.5, dim: 0.35, low: 0.3, gold: 0.85, shadow: {len: 3, a: 0.4, col: '#080a1c'}}, moon: {amb: [0.8, 0.66, 0.8], key: '#e08ca4', edge: 0.45, dim: 0.3}},
+   lit: {amb: [0.5, 0.5, 0.68], key: '#b4bce0', edge: 0.5, dim: 0.35, low: 0.3, gold: 0.85, shadow: {len: 3, a: 0.4, col: '#080a1c'}}, moon: {amb: [0.8, 0.66, 0.8], key: '#e08ca4', edge: 0.45, dim: 0.3}, ship: {amb: [0.58, 0.6, 0.72], dim: 0.35, edge: 0.4, sky: ['#8886b8', 0.3, 18]}},
 ];
 const FA = {i: 0, cache: new Map(), lit: new Map(), W: 960, H: 230, TOP: 74};
 const faLight = () => F1_LIGHTS[FA.i];
@@ -159,6 +159,7 @@ const faCover = (x, y) => { let k = 0; for(const [ax, ay, bx, by] of F1_CAVES) i
 function faLit(who, x, y){ const L = faLight(), k = faCover(x, y), id = who + FA.i + '/' + k; let o = FA.lit.get(id); if(o) return o; const b = L[who === 'moon' ? 'moon' : 'lit'], under = who === 'moon' ? 0.72 : 0.56;
   o = {low: L.lit.low, gold: L.lit.gold, ...b, id, side: L.side, amb: b.amb.map((v, i) => v * (1 - k * (1 - under * [0.94, 0.96, 1.1][i]))), edge: b.edge * (1 - k), shadow: {...L.lit.shadow, len: L.lit.shadow.len * (1 - k)}}; FA.lit.set(id, o); return o; }
 F1.lit = () => faLit('lit', P.x + P.w / 2, P.y + P.h / 2);
+F1.shipLit = () => { const L = faLight(), id = 'ship' + FA.i; if(!FA.lit.has(id)) FA.lit.set(id, {...L.lit, ...L.ship, id, side: L.side, wide: 2, lamps: [[92, 36, 5], [84, 5, 4]], shadow: {...L.lit.shadow, len: L.lit.shadow.len * 1.6, a: L.lit.shadow.a * 1.4}}); return FA.lit.get(id); };   // the Kestrel: metal, so it takes the sky as well
 F1_C.moonLit = M => faLit('moon', M.x, M.y - 4);
 
 // ── the day ──

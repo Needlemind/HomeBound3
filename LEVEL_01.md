@@ -170,6 +170,7 @@ Proposed order, one yes at a time:
    Barnes and Moon are lit by the hour: the air's colour, the sun's edge on its own side, shade on the other, and a shadow that's longer
    the lower the sun. Under rock the light goes. His gold helmet holds its colour, so in the dark it's the warmest thing; Moon's sunlit
    edge is coral, never honey.
+   The Kestrel too: her metal borrows the sky's colour, and her lamps stay lit.
    The land keeps its pixels (chosen over drawing it finer).
    The world behind is out of focus and hazed, more with every mile, and goes the colour of the sky: "the level is sharp, but there's
    depth blur back there... I think that will give the feeling that the world is vast."

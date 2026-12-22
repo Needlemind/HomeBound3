@@ -140,14 +140,14 @@ function fieldKit(L, C){
   function l1ShipDraw(){
     const k = S.take, x = C.ship, G = C.shipG, up = Math.min(1, k / 0.25), wrap = Math.max(0, Math.min(1, (k - 0.2) / 0.25)), s = Math.max(0, (k - 0.45) / 0.55), sink = s * s * 76;
     ctx.fillStyle = COL.wood[k > 0.4 ? 1 : 2]; if(k > 0.2){ ctx.fillRect(x - 62, G, 124, 3); for(let i = 0; i < 31; i++) ctx.fillRect(x - 62 + i * 4, G - 1 - (hash2(i, 5) * 2 | 0), 3, 2); }   // turned soil
-    if(k >= 1) return;
+    if(k >= 1) return; const lit = LEVEL.shipLit ? LEVEL.shipLit() : null; if(lit && s < 0.3) castShadow(x - 4, G, 104, {...lit, shadow: {...lit.shadow, a: lit.shadow.a * (1 - s / 0.3)}});
     ctx.save(); ctx.beginPath(); ctx.rect(x - 120, G - 160, 240, 160); ctx.clip();
     const legs = back => { for(let v = 0; v < 8; v++){ if(k <= 0 || (v & 1) !== back) continue;              // up out of the turf either side, over the top, and down onto her back
       const o = -66 + v * 19, side = o < 0 ? -1 : 1, late = Math.max(0, Math.min(1, up * 1.4 - (v % 3) * 0.2)), grip = Math.max(0, Math.min(1, wrap * 1.3 - (v % 3) * 0.15));
       const tx = o * 0.72, ty = -44 + Math.abs(o) * 0.16 + sink, kx = o + side * (10 - s * 6) + Math.sin(frame / 13 + v) * 2, ky = Math.min(-4, (-62 - (v * 7 % 13)) * (1 - s * 0.55) + Math.sin(frame / 9 + v * 2) * 2);
       const [fx, fy] = creepLeg(x + o + side * 12, G, x + kx, G + ky, x + tx, G + ty, late * 0.5 + grip * 0.5, 2.8);
       ctx.fillStyle = COL.blue[0]; ctx.fillRect(Math.round(fx) - 1, Math.round(fy) - 1, 2, 2); } };
-    legs(1); ctx.save(); ctx.translate(x, G + sink); ctx.rotate(s * 0.1 + (k > 0.45 ? Math.sin(frame * 0.9) * 0.008 : 0)); ctx.drawImage(KESTREL, -88, -63); ctx.restore(); legs(0);
+    legs(1); ctx.save(); ctx.translate(x, G + sink); ctx.rotate(s * 0.1 + (k > 0.45 ? Math.sin(frame * 0.9) * 0.008 : 0)); ctx.drawImage(litSprite(KESTREL, lit), -88, -63); ctx.restore(); legs(0);
     ctx.restore();
   }
   function l1BudDraw(b){

@@ -53,7 +53,7 @@ function fieldEcho(K, C){
       ctx.fillStyle = COL.wood[2]; for(const d of [-2, 0, 2]) ctx.fillRect(Math.round(ax) + d, Math.round(ay) - (d ? 1 : 2), 1, 3); });                   // its grip
     legs(1);
     ctx.save(); ctx.beginPath(); ctx.moveTo(cx - 100, g0 - 140); for(let x = cx - 100; x <= cx + 100; x += 4) ctx.lineTo(x, C.ground(x)); ctx.lineTo(cx + 100, g0 - 140); ctx.clip();
-    ctx.translate(cx, by); ctx.rotate(Math.atan2(C.ground(cx + 45) - C.ground(cx - 45), 90) - 0.07 + heave * 0.012); ctx.drawImage(KESTREL, -88, -63);
+    ctx.translate(cx, by); ctx.rotate(Math.atan2(C.ground(cx + 45) - C.ground(cx - 45), 90) - 0.07 + heave * 0.012); ctx.drawImage(litSprite(KESTREL, LEVEL.shipLit ? LEVEL.shipLit() : null), -88, -63);
     for(const [o, lean] of [[-22, 5], [8, -6], [40, 4]]) for(const [c, d] of [[COL.wood[0], 1], [COL.wood[2], 0]]){                                      // lashed round and round
       ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(o + d, -10); ctx.quadraticCurveTo(o + lean + d, -30, o - lean * 0.6 + d, -47 + Math.abs(o) * 0.12); ctx.stroke(); }
     ctx.restore(); legs(0);

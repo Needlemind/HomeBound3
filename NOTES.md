@@ -450,3 +450,6 @@ will give the feeling that the world is vast. Especially it we add a distance-ha
 Moon. Is it possible for them to be lit by the level time of day? I want Level 1 to be Morning, Level 2 to be Sunset, and Level 3 to be
 Dusk (I don't like Noon... it's too harsh). Also when Barnes crawls his head sticks too far forward in his helmet, it looks detached from
 his shoulders."
+
+**The light on them (Scott):** "Yes, the light is superb - that shadow is chef's kiss!" The Kestrel: "let's make it fit the lighting." The
+Lake: "I want there to be a time transition... Like a timelapse, so that when level 4 starts, it's morning again, by the waters edge?"
