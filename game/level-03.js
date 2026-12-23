@@ -169,6 +169,6 @@ function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three 
   play.drawHUD = function(){ const S = F1_S, t = S.three; if(!t) return hud.apply(this, arguments);
     if(S.epic){ const h = Math.round(9 * Math.min(TK.ease(S.epic / 60), 1 - TK.ease((S.epic - EP.END + 50) / 50))); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h); if(S.seenBoots && S.epic < EP.IN && h > 7) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 7, FRM.help); }
     const a = 1 - TK.ease((t - L3.BLACK) / (L3.UP - L3.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; }
-    nightHUD();
+    nightHUD(); nightTagDraw();
     if(t > L3.CARD && t < L3.CARD + 200) l2Card(t - L3.CARD); };
   play.hidePauseBtn = () => F1_S.three ? F1_S.epic > 0 || F1_S.lake > NT.SIT || F1_S.three < L3.UP : noPause(); }

@@ -135,7 +135,7 @@ Middle:
 
 **Decided.** The journey. Barnes and Moon are on their own paths. Barnes is the main player controlled character, but Moon will get a smattering of his own levels. For story purposes, but under player control.
 
-**Decided.** Immortal comes into view in three steps across the game. First, a glow coming up from the ground, only when she is directly supporting Barnes. Then giant jelly tendrils in the background, saving Barnes and Moon (snaring a rogue plant, holding up a falling tree): the player sees them, Barnes does not. Finally the reveal: Immortal, vast beneath the ice, unmoving.
+**Decided.** Immortal comes into view in four steps across the game. First, a glow coming up from the ground, only when she is directly supporting Barnes. Then, in the night by the lake that ends level 3, her tendrils: they rise from the water and one reaches for Moon, stopping just short. She wants something here; she isn’t helping yet. Only the player sees it. Then, from level 8, giant jelly tendrils in the background, helping for the first time, saving Barnes and Moon (snaring a rogue plant, holding up a falling tree): the player sees them, Barnes does not. Finally the reveal: Immortal, vast beneath the ice, unmoving.
 
 End:
 

@@ -29,6 +29,12 @@ function l3Lake(){ const S = F1_S, m = l1Mid(); if(!S.lake){ if(m < LK.SHORE - 1
   if(t === NT.DAY){ NT.day = true; faSet(0); CUR.terrain = NT.terrain; }                  // the morning's the only light now
   if(t > NT.END){ SAVE.set('sawNight', 1); gameover = win = true; overAt = frame; P.vx = 0; } }
 function nightSkip(){ const S = F1_S; if(S.seenNight && S.lake > NT.SIT + 30 && S.lake < NT.LIGHT){ S.lake = NT.DAY - 60; S.dip = 30; S.turnOn = 0.8; S.shot = 0; F1K.moon('early'); S.moon.x = NT_EDGE - 7; } }
+// straight to it, while Scott's looking at it: N, or a tap on its label, anywhere in level 3 (to come out again with L, V and Z)
+const nightCan = () => F1_S.three > L3.FREE && !F1_S.lake && !gameover && !paused;
+const nightTag = () => `${TOUCH ? 'TAP' : 'N'}  THE NIGHT`;
+function nightTagDraw(){ if(!nightCan() || F1_S.epic) return; const n = nightTag(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(n) + 6, 10); px(n, 7, 7, FRM.text); }
+function nightGo(){ const S = F1_S; if(!nightCan()) return; VIEW = null; Object.assign(S, {epic: 0, boots: true, flew: true, first: true, lit: 1, stars: 1, sulk: 0, armT: 0, tapped: null}); for(const j of L3_JAWS) S.awake.add(j.sec);
+  P.x = LK.SHORE - 330; P.y = f1y(P.x + 5) - P.h - 1; P.vx = P.vy = 0; P.dir = 1; if(P.crouch) setCrouch(false); P.slide = 0; S.moon.x = P.x; S.moon.y = P.y; F1K.moon('pack'); camX = P.x - VW / 2; camY = P.y - VH * 0.55; }
 function nightStart(){ NT.day = NT.drawing = false; NT.took = -1; Object.assign(F1_S, {sky: 0, turn: 0, skyOn: 0, turnOn: 0, shot: 0, shotF: 0, shots: 0, flick: 0, snap: 0, real: null, dip: 0, seenNight: false}); if(F1_TERRAIN) for(const E of LEVELS) if(E.L === F1) E.terrain = F1_TERRAIN; if(NT.terrain) terrainFree(NT.terrain); }
 
 // ── the morning, painted ahead of time ── the place again in another light: whatever fn draws, it draws in that
