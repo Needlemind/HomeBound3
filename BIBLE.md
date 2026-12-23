@@ -43,7 +43,7 @@ The HOMEBOUND morals, game-by-game:
 - **Lost ground is capped.** He can’t be pushed back forever; level design makes sure of it.
 - **Moon:** when they’re together, he always comes back to Barnes. On his own, a hit slows him for a while.
 - **No resets.** Nothing solved is undone.
-- **No air-loss levels.**
+- **No air-loss levels, and no underwater ones. Where water is too deep to stand in, Barnes floats.**
 - **Checkpoints** are where a restarted game resumes (the nearest one cleared), and where key areas can be play-tested without rerunning the whole level. They are never respawn points.
 
 **Decided.** One knockback costs at most 48 pixels and never pushes him off his ledge. Nothing can hit him again for 1.5 seconds. Ground he has earned stays earned.

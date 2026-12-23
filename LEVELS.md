@@ -12,7 +12,7 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | 2 | **Grass** (Field 2) | **Blades strike** | **Fades up out of level 1's darkness, on the same hilltop, at honey sunset. Barnes has stood there all day, never explained. The first runaway: Moon slips off early, while Barnes is still staring after the ship; easily found, by his flute, in the tall grass, which gives him back unharmed. The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back: a small patch early on teaches what the lighter blades mean, and **near the end there's a whole field of them, with no obvious way through. The puzzle is finding the way past: a shut door under it, and what opens it is behind him, high up and out of sight.** Before it, one Moon to hold three doors teaches Barnes to leave him behind on purpose. | **The first knockback** |
 | 3 | **Boots** (Field 3) | Snappers bar the way, and open only to Moon's tap | **Dusk.** **Grass, an eye-plant and one door first, to ease the way in. Then Moon's tap opens the jaws, and travels ahead of Barnes as he runs; they force him down the path, and the path tries to catch him out. A pit he can't jump: one fall, and the boots are the answer: Immortal's first help, and it should feel "as though something universally important has happened". He's getting a little fed up with Moon by now.** **Then a long sprint downhill to the water, the freedom of speed: over, under, up to a high road, and across ground that falls away behind him.** **It ends at the lake's edge. Then night passes in a short scene nobody plays, and Immortal reaches out of the water for Moon, and stops short.** | **Moon's tap; speed boots; the slide** |
 | 4 | Lake 1 | Water weed met | **Morning again, at the water's edge.** Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
-| 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
+| 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now takes hold of him, and won't let go. | Prodding used on purpose, to solve something |
 | 6 | Lake 3 | Snappers strike, unprovoked | Out of the valley, the mountains ahead. One of them moves. **The jaws that only ever opened for Moon now open by themselves, just before they strike.** | Boots and prodding together |
 | 7 | Mountains, up 1 | Rocks strike | **The stone giants fight in the background.** Each blow shakes the path. | Ground that moves |
 | 8 | Mountains, up 2 | Creepers and Airborne strike | Higher, and the path is breaking. The vines aren't scared any more. A giant gold tendril holds up falling rock: the player sees it, Barnes doesn't. | Long climbs; her root as the catch |
@@ -118,7 +118,10 @@ Proposed, for him to choose from. Each level changes what the slide is *for*:
 
 **The skim, tried out (2026-12-23):** Scott: "I like the skim idea, if we can make the physics of it work well enough." It has a test of its own on the
 title, THE SKIM (`game/study-skim.js`): a short crossing, one that needs a hill, a log to leap and roots to stay under, and lily pads. At the middle
-settings, running speed carries him about 430 pixels and a long hill more than 730. How far it carries and how high it hops are Scott's to choose.
+settings, running speed carries him about 430 pixels and a long hill more than 730. **Decided (Scott):** those settings ("I like the initial settings the best"), and sinking to his waist where he stops ("it's perfect").
+
+**No underwater levels (Scott, 2026-12-23):** "we must make sure the lake doesn't get too deep, or if it does he doesn't sink down but floats - no underwater
+levels in this game (we've done that to death in HB1 and 2)." So the weed holds him; it never pulls him under.
 
 The slide goes with the boots in level 10. So by then it should be something the player does without thinking, and misses.
 
@@ -145,7 +148,7 @@ to distrust whatever was safe last time. The tell never lies: it's shown the fir
 | Family | First met | Strikes | Gap | Hunts | How the meeting plays |
 |---|---|---|---|---|---|
 | Blades | **1** | **2** | 1 | 17 | **He walks through unhurt; then the same grass strikes.** Quiet again for the rest of the field |
-| Water weed | 4 | 5 | 1 | 14 | Brushes his legs, then pulls him under. Forgotten until it rises for Moon at the sea's edge |
+| Water weed | 4 | 5 | 1 | 14 | Brushes his legs, then holds him where he is. Forgotten until it rises for Moon at the sea's edge |
 | Crystals | 11 | 13 | 2 | 19 | The prettiest thing on the river, turning to catch him |
 | Roots | 6 | 10 | 4 | 18 | A ridge in the ground follows his steps |
 | Snappers | 1 | 6 | 5 | 17 | Jaws opening and closing like breathing. In level 3 they open for Moon and never for Barnes; without Moon they're a much harder threat |

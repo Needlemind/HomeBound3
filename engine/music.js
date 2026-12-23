@@ -27,6 +27,8 @@
 //   written in scale degrees (1 the tonic, 8 the tonic an octave up; 1.5 a sharpened 1, 2.5 a sharpened 2...). It's
 //   played in the key and mode of what's playing, on the next beat: MUSIC.sting(name, {at}). duck: how far the music
 //   dips under it (0 to 1).
+// SMALL SOUNDS  MUSIC.tap(instrument, velocity, note, length): one note at once, not on the beat, for something that must sound the moment it happens.
+// LISTENING  MUSIC.spectrum(bins): how loud it is just now, low to high. MUSIC.seconds(piece, section): how long a section lasts, once round.
 // LEITMOTIFS  MUSIC.motif(name, [[beat, degree, length, velocity]]) defines a theme in scale degrees;
 //   MUSIC.theme(name, {key, mode, octave, at, speed}) gives its notes, ready for a track, in any key and mode, from beat
 //   `at`, `speed` times as fast (2: twice). A stinger can quote one: {motif: 'moon'} in place of notes.

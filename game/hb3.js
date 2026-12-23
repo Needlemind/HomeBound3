@@ -16,6 +16,7 @@ LEVELS.push(
 
 const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, KESTREL', 1], ['THE SKIM, A TEST', 'skim'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
 Object.assign(GAME, {
+  floats: 14,                              // no underwater levels in this game (Scott): out of his depth, he floats, in it to the waist
   id: 'homebound3',                        // save keys: homebound3-best, homebound3-progress
   titleSong: 'title',
   testPlay: true,                          // while the game is being made: T on the title opens every level

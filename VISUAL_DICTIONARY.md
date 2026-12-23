@@ -62,6 +62,14 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Blue** *(noun)*. Scenery, never damage. What attacks, and Barnes when he’s hit, are never blue, in any level. See Colour.
 
+**Boots** *(noun)*. Immortal’s first gift to Barnes, from the pit in level 3.
+
+**Decided.** Dark until they’re given, then gold. The faster he runs, the brighter they are: a line of gold trails from his heels, with sparks coming off it, and both fade as he slows. Sliding, he goes down on one hip with his boots out in front. Skimming across water, each bounce throws up white spray and leaves a ring that spreads. The gold is hers, the water is only water: spray and rings are never gold.
+
+*See also:* Gold, Water.
+
+*Playground: The Skim, on the title.*
+
 ## C
 
 **Colour** *(noun)*. How HB3 tells friend from enemy.
@@ -155,6 +163,12 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 *See also:* Colour, Glow, Immortal.
 
 *Playground: the Colour Wall.*
+
+**Ground that gives** *(noun)*. Ledges that drop away once he’s stood on them.
+
+**Decided.** Thinner than ordinary ground, cracked right through, with bits already gone from underneath, so it can be told apart by its shape before he reaches it. It shivers and crumbles as he crosses, then falls behind him. It isn’t an attack: it never turns brighter, and there’s always another way below. It’s back once he has gone.
+
+*See also:* Falls, Roots.
 
 ## H
 
@@ -330,7 +344,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Roots** *(noun)*. The planet’s hands under the ground.
 
-**Decided.** Thick, woody, dark and thorned, seen breaking the surface. Never gold: gold roots are Immortal’s (see Falls). Their tell: the ground bulges and cracks, and soil jumps. Watching: a ridge in the ground follows his steps from below. Warning: roots heave up just behind him. Striking: they burst up under him and throw him. Hunting: they tear the ground away, opening holes and pulling ledges down.
+**Decided.** Thick, woody, dark and thorned, seen breaking the surface. Never gold: gold roots are Immortal’s (see Falls). Their tell: the ground bulges and cracks, and soil jumps. Watching: a ridge in the ground follows his steps from below. Warning: roots heave up just behind him. Striking: they burst up under him and throw him. Hunting: they tear the ground away, opening holes and pulling ledges down. Roots also heave themselves up into great arching knots across a path, mossy on top, with pale root tips hanging in the gap beneath: harmless, and there to slide under.
 
 *See also:* Falls, Planet life, Tell.
 
@@ -365,6 +379,12 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 *See also:* Planet life, Prodding, Tell.
 
 *Playground: Planet Life, the Snappers ladder.*
+
+**Springing leaves** *(noun)*. Broad leaves that throw Barnes into the air.
+
+**Decided.** Two wide, cupped halves off a thick rib, on a short coiled stalk. They bend flat under him and fling him up, then wobble to a stop. They are harmless in every level, so they are never brighter than the turf: bright means it strikes.
+
+*See also:* Colour, Planet life.
 
 **Stone giants** *(noun)*. The moving mountains’ own: the land itself, fighting (area 3).
 
@@ -410,9 +430,15 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 *Playground: the Garden of Moods.*
 
+**Water** *(noun)*. Always seen from the bank or the surface, never from underneath.
+
+**Decided.** There are no underwater levels in this game. Barnes wades, up to his waist. Where it’s deeper than that he floats, treading water, still only in it to his waist. His helmet never goes under.
+
+*See also:* Boots, Water weed.
+
 **Water weed** *(noun)*. The lake’s: long ribbons under the surface.
 
-**Decided.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and pull him down. Hunting: they rise above the surface and reach for the bank.
+**Decided.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank.
 
 *See also:* Planet life, Tell.
 

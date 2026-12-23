@@ -42,6 +42,8 @@ function step(e){
 }
 
 // is he in the level's water? (LEVEL.water: the surface's height; LEVEL.waterX: [left,right] if it doesn't fill the width)
+// Floating: GAME.floats = how deep his feet hang when he's out of his depth. A game that sets it has no underwater: he never sinks past that, treads water, and can
+// jump from it as he would wading. Water shallower than that he wades in, as ever. Unset, water drags him down slowly (HOMEBOUND 2's way).
 const inLevelWater=()=>!!LEVEL.water&&P.y+P.h>LEVEL.water+6&&(!LEVEL.waterX||(P.x+5>LEVEL.waterX[0]&&P.x+5<LEVEL.waterX[1]));
 
 // ── Crouching and hiding ──
@@ -84,7 +86,7 @@ const pace=()=>{ const L=LEVEL.pace||{}; return {walk:L.walk??1, run:L.run??RUN_
 const runAmount=()=>{ const p=pace(); if(p.run<=0) return 0; const u=Math.max(0,Math.min(1,(P.runT-p.delay)/Math.max(1,p.ramp))); return u*u*(3-2*u); };
 const paceNow=()=>{ const p=pace(); return p.walk*(1+p.run*runAmount()); };   // his speed against a HOMEBOUND walk
 
-// one frame of walking, jumping, falling, wading and swimming. B is the level's behaviour, which can change
+// one frame of walking, jumping, falling, wading and floating. B is the level's behaviour, which can change
 // the ground (onIce), the speed (speed), push him (wind), claim the Down key (downTaken) or prepare the
 // colliders (beforeStep). Each ability gets its say along the way (see abilities.js).
 function movePlayer(B){
@@ -114,6 +116,7 @@ function movePlayer(B){
 
   if(P.drop>0) P.drop--;
   // LEVEL.grace: frames after running off an edge (never after a jump or a drop) in which a jump still counts. Unset, none
+  P.afloat=inWater&&!P.grnd&&!!GAME.floats&&P.y+P.h>LEVEL.water+GAME.floats-4;
   P.off=P.grnd?0:(P.off||0)+1; const offEdge=!P.grnd&&P.off<=(LEVEL.grace||0)&&P.vy>=0&&!P.jumped&&P.drop<=0; if(P.grnd) P.jumped=false;
   if(touchCrouch&&!P.slide&&(K['Space']||K['ArrowUp']||K['KeyW'])){ setTouchCrouch(false); K['Space']=K['ArrowUp']=K['KeyW']=false; }   // Jump stands him up (and doesn't also jump)
   const down=(K['ArrowDown']||K['KeyS']||touchCrouch)&&!(B.downTaken&&B.downTaken());
@@ -131,11 +134,12 @@ function movePlayer(B){
   if(P.crouch||P.skim) ;
   else if(down&&P.grnd&&P.on==='p'){
     P.drop=10; P.grnd=false; P.y+=1; SND.sfx('drop');
-  } else if((K['Space']||K['ArrowUp']||K['KeyW'])&&(P.grnd||offEdge)){
+  } else if((K['Space']||K['ArrowUp']||K['KeyW'])&&(P.grnd||offEdge||P.afloat&&P.vy>-1)){
     P.vy=inWater?-6.5:JUMP; P.grnd=false; P.jumped=true; SND.sfx('jump');
   }
   abilities('onInput',down);
   if(abilityFirst('onGravity',inWater)) ;
+  else if(inWater&&GAME.floats&&P.vy>-3&&P.y+P.h>LEVEL.water+GAME.floats-4){ const d=LEVEL.water+GAME.floats+Math.sin(frame*0.05)*0.8-P.y-P.h; P.vy=(Math.min(P.vy,2.4)+d*0.05)*0.86; }   // held up, with a little bob
   else if(inWater) P.vy=Math.min(P.vy+(P.vy<0?G*0.6:G),1.6);   // water drags you down slowly
   else P.vy=Math.min(P.vy+(P.skim&&LEVEL.skim?LEVEL.skim.grav:G),MAXFALL);
 
@@ -166,7 +170,8 @@ function movePlayer(B){
     if(++P.at>=(inWater?6:Math.max(1,Math.round(3/paceNow())))){P.at=0;   // legs keep time with his speed
      P.anim=(P.anim+1)%8; if(P.anim===0||P.anim===4) SND.sfx('step',0,0,LEVEL.stepVol===undefined?1:LEVEL.stepVol,LEVEL.stepWet||0);}   // (a level can soften them, or give them its room's reverb)
     if(runAmount()>0.9&&pace().run>=0.3&&!inWater&&(frame&7)===0) burst(P.x+5-P.dir*4,P.y+P.h-1,LEVEL.dust||'#a8a098',1);   // kicking up dust
-  } else if(P.grnd){P.anim=0;P.at=0;}
+  } else if(P.afloat){ if(++P.at>=9){ P.at=0; P.anim=(P.anim+1)%8; } }     // treading water
+  else if(P.grnd){P.anim=0;P.at=0;}
   if(P.inv>0)P.inv--;
 }
 
@@ -182,6 +187,7 @@ function playerFrame(){
   else if(P.slide||P.skim) f='slide';
   else if(P.crouch) f=P.vx!==0?'crawl'+((P.anim>>1)&3):canStand()?'crouch0':'crawl'+P.crawlF;   // hands and knees to move,
                                                                                       // and to stop where he can't rise
+  else if(P.afloat&&P.vy>-3) f='run'+P.anim;
   else if(!P.grnd) f=P.vy<0?'jump':'fall';
   else if(P.vx!==0) f='run'+P.anim;
   else f='idle';

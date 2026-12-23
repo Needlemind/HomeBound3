@@ -5,27 +5,25 @@
 //   THE HIGH ROAD  where they fling him to: quicker, with the crumbs on it, and easy to fall off. All that a mistake up there costs is the low road, which always gets there
 //   THE GROUND THAT GIVES  stretches of the high road that drop out behind him. Keep running and it's as good as any other
 // Each comes on its own first, where it can't go wrong; then harder; then all of them. And MOON sees them coming: he ducks before something low, and stretches up before a leaf.
-const RN = {GAP: 20, TALL: 55, SEG: 30, HOLD: 15, BACK: 260, UP: 11, HIGH: 0.45, SLIDE: {from: 1.9, keep: 0.994, min: 14, max: 4.1, roll: 0.08, stop: 1.2}};
+const RN = {GAP: 20, TALL: 55, SEG: 30, UP: 11, HIGH: 0.45};
 const RN_ARCH = F3.arches.map(({x, w, g}) => { const G = g ?? f1y(x + w / 2); return {x, w, g: G, c: {x, y: G - RN.GAP - RN.TALL, w, h: RN.TALL, t: 'g'}}; });
-const RN_LEAF = F3.leaves.map(({x, g, up}) => ({x, g: g ?? f1y(x), up: up || RN.UP, k: 0, t: 99}));
-const RN_GIVE = F3.gives.flatMap(({x, y, n}, r) => Array.from({length: n}, (_, i) => ({x: x + i * RN.SEG, y, r, i, n, t: 0, c: {x: x + i * RN.SEG, y, w: RN.SEG, h: 10, t: 'p'}})));
+const RN_LEAF = F3.leaves.map(({x, g, up}) => ({x, y: g ?? f1y(x), up: up || RN.UP, k: 0, t: 99}));
+const RN_GIVE = F3.gives.flatMap(({x, y, n}, r) => Array.from({length: n}, (_, i) => ({x: x + i * RN.SEG, y, w: RN.SEG, r, i, n, t: 0, c: {x: x + i * RN.SEG, y, w: RN.SEG, h: 10, t: 'p'}})));
 for(const a of RN_ARCH) F1.colliders.push(a.c); for(const s of RN_GIVE) F1.colliders.push(s.c);
 const rnSee = x => x > camX - 170 && x < camX + VW + 60;
 
-function runStart(){ Object.assign(F1_S, {brace: 0, high: 0, slid: 0}); F1.slide = null; for(const s of RN_GIVE){ s.t = 0; s.c.y = s.y; } for(const l of RN_LEAF){ l.k = 0; l.t = 99; } }
-function runTick(){ const S = F1_S, m = l1Mid(), y = P.y + P.h; F1.slide = S.boots && !S.lake && !S.epic ? RN.SLIDE : null;
-  for(const l of RN_LEAF){ l.t++; l.k = l.t < 60 ? Math.exp(-l.t / 13) * Math.cos(l.t / 3.2) : 0;
-    if(l.t > 20 && Math.abs(m - l.x) < 22 && y > l.g - 12 && y < l.g + 5 && P.vy >= 0 && P.push <= 0){ l.t = 0; P.slide = 0; if(P.crouch && canStand()) setCrouch(false); P.vy = -l.up; P.grnd = false; P.jumped = true; if(typeof setTouchCrouch === 'function') setTouchCrouch(false);
-      if(S.boots && Math.abs(P.vx) > 0.4) P.runT = Math.max(P.runT, 160); MUSIC.tap('leafUp', 0.9); burst(l.x, l.g - 6, PL_TIPS[1], 7); } }
-  for(const s of RN_GIVE){ if(!s.t){ if(P.grnd && Math.abs(y - s.y) < 1 && P.x + P.w > s.x && P.x < s.x + RN.SEG){ s.t = 1; if(s.i % 2 === 0) MUSIC.tap('crumble', 0.55); } continue; }
-    s.t++; if(s.t === RN.HOLD){ s.c.y = -999; burst(s.x + RN.SEG / 2, s.y + 6, COL.wood[2], 3); }
-    if(s.t > RN.BACK && Math.abs(m - s.x) > 200){ s.t = 0; s.c.y = s.y; } }                      // (and it's there again for anyone who goes back)
+function runStart(){ Object.assign(F1_S, {brace: 0, high: 0, slid: 0}); F1.slide = null; F1.springs = F1_S.three ? RN_LEAF : null; F1.gives = F1_S.three ? RN_GIVE : null; }   // (how they work: engine/ground.js)
+function runTick(){ const S = F1_S, m = l1Mid(), y = P.y + P.h; F1.slide = S.boots && !S.lake && !S.epic ? BOOTS.SLIDE : null;
   if(P.slide){ S.slid++; if(frame % 2) S.motes.push({x: m + P.dir * 4, y: y - 1, vx: -P.dir * (0.4 + Math.random()), vy: -Math.random() * 1.1, t: 0, n: 14 + Math.random() * 16}); }
   if(P.grnd) S.high += ((P.on === 'p' ? 1 : 0) - S.high) * 0.06;
   // Moon, looking ahead: what's next on the way he's on, if it's nearly here
   let next = null, d = 26 + Math.abs(P.vx) * 40; const seen = (x, g, w) => { const e = (x - m) * P.dir; if(e > -8 && e < d && Math.abs(g - y) < 46){ d = e; next = w; } };
-  if(S.boots && !S.epic && !S.lake && Math.abs(P.vx) > 1.5){ for(const a of RN_ARCH) seen(P.dir > 0 ? a.x : a.x + a.w, a.g, -1); for(const l of RN_LEAF) seen(l.x, l.g, 1); } S.brace = P.slide ? -1 : next || 0;
+  if(S.boots && !S.epic && !S.lake && Math.abs(P.vx) > 1.5){ for(const a of RN_ARCH) seen(P.dir > 0 ? a.x : a.x + a.w, a.g, -1); for(const l of RN_LEAF) seen(l.x, l.y, 1); } S.brace = P.slide ? -1 : next || 0;
   if(S.boots && !S.slid && !S.lake && m > F3.marks.under + 20 && m < F3.marks.both) showToast(TOUCH ? 'DOWN TO SLIDE' : 'HOLD DOWN TO SLIDE', 20); }
+
+F1.play.onSpring = l => { if(F1_S.boots && Math.abs(P.vx) > 0.4) P.runT = Math.max(P.runT, 160); MUSIC.tap('leafUp', 0.9); burst(l.x, l.y - 6, PL_TIPS[1], 7); };
+F1.play.onGive = s => { if(s.i % 2 === 0) MUSIC.tap('crumble', 0.55); };
+F1.play.onGone = s => burst(s.x + RN.SEG / 2, s.y + 6, COL.wood[2], 3);
 
 // ── drawing ──
 // the roots: a great knot of them, heaved up out of the turf on one side and down into it on the other, each strand rounded, moss along the top; and pale root-tips
@@ -45,11 +43,11 @@ const rnLeafArt = n => faGet('spring' + n, () => { const W = 66, H = 42, T = new
   for(let x = -30; x <= 30; x++){ const u = Math.abs(x) / 30, y0 = gy - lift - u * u * (12 - n * 2.4), th = 9 * Math.sqrt(1 - u * u) + 1; for(let k = 0; k < th; k++) T.set(cx + x, y0 + k, k < 1.5 ? rim : (Math.abs(x) * 0.8 + k * 2) % 8 < 1.3 ? D[1] : k > th - 1.6 ? D[0] : k < th * 0.45 ? D[3] : D[2]);
     if(u > 0.85) T.set(cx + x, y0 - 1, rim); }
   return T.done(); });
-function rnLeaf(l){ const n = Math.max(-4, Math.min(4, Math.round(l.t < 60 ? l.k * 4 : Math.sin(frame / 30 + l.x) * 0.9))); ctx.drawImage(rnLeafArt(n), Math.round(l.x - 33), l.g - 39); }
+function rnLeaf(l){ const n = Math.max(-4, Math.min(4, Math.round(l.t < 60 ? l.k * 4 : Math.sin(frame / 30 + l.x) * 0.9))); ctx.drawImage(rnLeafArt(n), Math.round(l.x - 33), l.y - 39); }
 // the ground that gives: a thin shelf, cracked right through, bits of it already gone from underneath
 const rnGiveArt = k => faGet('give' + k, () => { const W = RN.SEG, T = new Pix(W, 26), L = faLight(); for(let x = 0; x < W; x++){ const e = Math.min(x, W - 1 - x), low = 5 + hash2(x >> 2, k + 50) * 5 - Math.max(0, 3 - e), gap = e < 1 + hash2(k, 9); for(let y = 0; y < low; y++){ if(gap && y > 1) continue; const t = 2 + hash2(x >> 1, k) * 2;
       T.set(x, y + 4, y < 1 ? L.turf[0] : y < t ? L.turf[2] : ramp(L.stone, 0.62 - y * 0.05 + (hash2(x >> 2, y >> 1) - 0.5) * 0.3, x, y)); }
     if(hash2(x, k + 70) < 0.12) for(let y = 0; y < 6; y++) T.set(x, y + 4 + low, L.earth[2]); if(hash2(x, k + 80) < 0.2) T.set(x, 3, L.turf[1]); }
   for(let y = 1, x = 9 + hash2(k, 3) * 12; y < 9; y++){ T.set(x, y + 4, '#0a0b12'); x += hash2(k, y + 20) < 0.5 ? 1 : -1; } return T.done(); });
-function rnGive(s){ const f = Math.max(0, s.t - RN.HOLD); if(f > 70) return; const a = rnGiveArt((s.i * 3 + s.r) % 5), j = s.t && !f ? (s.t >> 1) % 2 : 0; ctx.save(); if(f > 40) ctx.globalAlpha = 1 - (f - 40) / 30; ctx.translate(s.x + RN.SEG / 2 + j, s.y - 4 + Math.round(f * f * 0.09)); ctx.rotate(f * 0.012 * (s.i & 1 ? 1 : -1)); ctx.drawImage(a, -RN.SEG / 2, 0); ctx.restore(); }
+function rnGive(s){ const f = Math.max(0, s.t - GIVE.HOLD); if(f > 70) return; const a = rnGiveArt((s.i * 3 + s.r) % 5), j = s.t && !f ? (s.t >> 1) % 2 : 0; ctx.save(); if(f > 40) ctx.globalAlpha = 1 - (f - 40) / 30; ctx.translate(s.x + RN.SEG / 2 + j, s.y - 4 + Math.round(f * f * 0.09)); ctx.rotate(f * 0.012 * (s.i & 1 ? 1 : -1)); ctx.drawImage(a, -RN.SEG / 2, 0); ctx.restore(); }
 function runDraw(){ for(const a of RN_ARCH) if(rnSee(a.x)) rnArch(a); for(const s of RN_GIVE) if(rnSee(s.x)) rnGive(s); for(const l of RN_LEAF) if(rnSee(l.x)) rnLeaf(l); }

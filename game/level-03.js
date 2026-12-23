@@ -12,7 +12,7 @@
 // THE BOOTS  have no button: the longer he runs, the faster he goes, gold at his heels; stopping loses it. Then a long run, downhill, all the way to the lake
 // THE FIRST HALF, before any of that, is grass and an eye-plant and one door, as the last two levels were; and THE NIGHT, after it, is level-03-night.js
 //   S.boots  he has them    S.epic  frames of it    S.fails  times the pit has had him    S.flew  he's been at full tilt in them    S.lake  frames of the end
-const L3 = {X: 13090, WALL: 12990, BLACK: 40, UP: 200, CARD: 130, FREE: 230, TRIES: 1, FAST: 1.1, MORE: 0.35, HILL: 0.3, BEAT: 20, wall: {x: 12980, y: -999, w: 10, h: 900, t: 'g'}};
+const L3 = {X: 13090, WALL: 12990, BLACK: 40, UP: 200, CARD: 130, FREE: 230, TRIES: 1, HILL: 0.3, BEAT: 20, wall: {x: 12980, y: -999, w: 10, h: 900, t: 'g'}};
 F1.colliders.push(L3.wall);
 const l3On = () => CUR && CUR.L === F1 && CUR.num === 3;
 const l3Clamp = v => Math.max(0, Math.min(1, v));
@@ -68,23 +68,9 @@ Object.assign(F1_C.moonDoes, {
   gaze(M, px0, py0){ M.x += (px0 + 3 - M.x) * 0.06; M.y += (py0 - 5 - M.y) * 0.06; return 4; },
 });
 
-// ── the boots ── no button. Scott: "He runs, and the longer he runs, the faster he goes, with gold at his heels... stopping feels like a loss."
-function l3Boots(){ const S = F1_S, up = S.boots && !S.lake ? TK.ease((P.runT - 24) / 130) : 0, more = up > 0 ? TK.ease((P.runT - 170) / 260) : 0, moving = Math.abs(P.vx) > 0.4;
-  F1.grace = S.boots ? 5 : 0;                                                      // (at this speed a jump pressed a moment late still counts: engine/player.js)
-  F1.pace.run = RUN_MAX + L3.FAST * up + L3.MORE * more + more * Math.max(RN.HIGH * S.high, L3.HILL * TK.ease((l1Mid() - F3.marks.last) / 500)); S.tilt += ((moving ? up : 0) - S.tilt) * (moving ? 0.1 : 0.05); if(S.tilt > 0.8) S.flew = true;
-  const dark = S.lake > 90; S.lit += ((S.boots && !dark ? 1 : 0) - S.lit) * (dark ? 0.025 : 0.05);
-  S.heel.unshift([l1Mid() - P.dir * 3, P.y + P.h - 1]); if(S.heel.length > 22) S.heel.pop();
-  if(S.boots && P.grnd && S.tilt > 0.25 && frame % (S.tilt > 0.7 ? 2 : 4) === 0) S.motes.push({x: l1Mid() - P.dir * 5, y: P.y + P.h - 2, vx: -P.dir * Math.random() * 0.8, vy: -0.2 - Math.random() * 0.8, t: 0, n: 20 + Math.random() * 24});
-  for(const p of S.motes){ p.t++; p.x += p.vx; p.y += p.vy; p.vy *= 0.96; } S.motes = S.motes.filter(p => p.t < p.n);
-  S.lead += (P.dir * (74 * S.tilt + 26 * more) - S.lead) * 0.035; }
-const L3_SHOD = new WeakMap();
-function l3Shod(img){ let c = L3_SHOD.get(img); if(!c){ c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); const top = 8 + STAND_H - 4; g.globalCompositeOperation = 'source-atop'; g.fillStyle = COL.gold[1]; g.globalAlpha = 0.72; g.fillRect(0, 0, img.width, img.height); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, img.width, top); L3_SHOD.set(img, c); } return c; }
-function l3BootsDraw(){ const S = F1_S; if(S.lit < 0.02) return; const F = playerFrame(), x = l1Mid(), y = P.y + P.h - 1, t = S.tilt;
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  if(t > 0.05) for(let i = 1; i < S.heel.length; i++){ const [ax, ay] = S.heel[i - 1], [bx, by] = S.heel[i], a = t * S.lit * (1 - i / S.heel.length); ctx.globalAlpha = a * 0.75; ctx.strokeStyle = i < 6 ? COL.gold[2] : COL.gold[1]; ctx.lineWidth = 2.6 * (1 - i / S.heel.length) + 0.4; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
-  for(const p of S.motes){ ctx.globalAlpha = 0.9 * (1 - p.t / p.n); ctx.fillStyle = COL.gold[p.t < 8 ? 2 : 1]; ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); } ctx.restore();
-  ctx.globalAlpha = S.lit; ctx.drawImage(l3Shod(F.img), F.x, F.y); ctx.globalAlpha = 1;
-  glow(x, y, {size: 11 + 15 * t, colour: COL.gold[1], intensity: (0.3 + 0.35 * t) * S.lit, pulse: 0}); }
+// ── the boots ── game/boots.js. Faster still on the high road, and down the last hill
+function l3Boots(){ const S = F1_S, dark = S.lake > 90; bootsTick(S, S.boots && !S.lake, S.boots && !dark, dark ? 0.025 : 0.05, more => more * Math.max(RN.HIGH * S.high, L3.HILL * TK.ease((l1Mid() - F3.marks.last) / 500)));
+  F1.grace = S.boots ? BOOTS.GRACE : 0; if(S.tilt > 0.8) S.flew = true; }
 
 // ── the boots, given ── S.epic counts it: he sits; everything stops, and the flowers look at the ground in front of him; the view goes back till he's a speck
 // under the sky; a point of gold on the far horizon, and it comes, underground, along roots nobody knew were there; a beat; then the sky answers
@@ -143,7 +129,7 @@ function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three 
   // the world's far below where the first two levels' were by the end, and what's behind it shouldn't rise up the screen by as much: from here the hills go by at a quarter
   const high = cy => F1_S.three ? cy < 320 ? cy : 320 + (cy - 320) * 0.24 : cy;
   play.start = function(){ start.call(this); const S = F1_S, on = l3On(); F1.grace = 0; S.three = on ? 1 : 0; nightStart(); runStart(); L3.wall.y = on ? 0 : -999;
-    Object.assign(S, {boots: false, epic: 0, fails: 0, down: 0, flew: false, lake: 0, sulk: 0, taps: 0, first: false, armT: 0, scale: 0, still: 0, tapped: null, awake: new Set(), tilt: 0, lit: 0, stars: 0, lead: 0, heel: [], motes: [], roots: []});
+    bootsStart(S); Object.assign(S, {boots: false, epic: 0, fails: 0, down: 0, flew: false, lake: 0, sulk: 0, taps: 0, first: false, armT: 0, scale: 0, still: 0, tapped: null, awake: new Set(), stars: 0, roots: []});
     for(const j of L3_JAWS){ Object.assign(j, {o: 0, shut: on, hot: false, open: false, q: 0}); j.c.y = on ? j.g - j.c.h + 2 : -999; } if(!on) return;
     Object.assign(S, {take: 1, show: 4, settled: 0.5, look: -1, walked: true, jumped: true, crawled: true, found: true, free2: true});
     Object.assign(LG_S, {win: 0, shove: null, support: null, earned: 0, rescue: 0, pend: null}); GM_STATE.flash = 0;
@@ -158,7 +144,7 @@ function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three 
   play.camX = function(){ const S = F1_S; if(!S.three) return camx.call(this); const x = l1Mid() - VW / 2 + S.lead + (S.lake ? 96 * TK.ease((S.lake - 40) / 160) : 0), at = f1Glance(); return x + (at ? (at.g.x - VW / 2 - x) * at.k : 0); };
   play.camY = function(){ return camy.call(this) + (F1_S.three ? 30 * TK.ease(F1_S.high) : 0); };                       // (on the high road he can see the low one)
   play.drawWorld = function(){ if(F1_S.three) runDraw(); world.call(this); if(F1_S.three) l3Water(); for(const j of L3_JAWS) if(j.x > camX - 60 && j.x < camX + VW + 60) l3Jaw(j); };
-  play.drawWorldFront = function(){ if(F1_S.three){ l3BootsDraw(); for(const j of L3_JAWS) if(j.x > camX - 60 && j.x < camX + VW + 60) l3Jaw(j, true); } front.call(this); l3Coming(); };
+  play.drawWorldFront = function(){ if(F1_S.three){ bootsDraw(F1_S); for(const j of L3_JAWS) if(j.x > camX - 60 && j.x < camX + VW + 60) l3Jaw(j, true); } front.call(this); l3Coming(); };
   play.drawBackground = function(cx, cy){ const S = F1_S, y = high(cy), now = frame; if(S.three && S.lake) frame = now + S.sky; try { nightSun(() => back.call(this, cx, y)); } finally { frame = now; } l3Far(cx, y); };
   play.drawWeather = function(){ if(weather) weather.call(this); if(F1_S.three && F1_S.lake) nightDawn(); };
   play.drawFG = function(cx, cy){ fg.call(this, cx, cy); const k = F1_S.three && !NT.day && !NT.drawing ? 0.55 * TK.ease((l1Mid() - LK.SHORE + 12000) / 11500) : 0; if(k > 0){ ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = k; ctx.fillStyle = '#5a5e9c'; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } if(F1_S.three && F1_S.lake){ nightShade(); nightHer(cx, cy); } };   // night, coming

@@ -133,7 +133,7 @@ let nagAt=-999, unlocked=false;
 let orbs, parts, score, gameover, win, frame, blink, camX, camY, toast, toastT;
 const STAND_H=22, CROUCH_H=19;                       // his height standing, and crouched or crawling (room for what he carries)
 const P={x:0,y:0,vx:0,vy:0,w:10,h:STAND_H,crouch:false,slide:0,skim:0,crawlF:0,runT:0,runDir:0,grnd:false,dir:1,anim:0,at:0,inv:0,drop:0,on:'',
-         apexY:0,push:0,pushV:0};
+         apexY:0,push:0,pushV:0,afloat:false};
 let SPAWN = null;
 
 function reset(){
@@ -144,9 +144,10 @@ function reset(){
   viewReset();                                        // the view as ever (engine/view.js)
   depthFocusReset();                                  // the focus back to the level's own (engine/depth.js)
   { const B=levelPlay(); if(B.start) B.start(LEVEL); }    // and the level sets itself up
+  groundReset();                                      // springs still, ledges whole (engine/ground.js)
   unlocked=false; nagAt=-999;
   Object.assign(P,{x:SPAWN.x,y:SPAWN.y,vx:0,vy:0,grnd:false,dir:1,anim:0,at:0,inv:0,drop:0,on:'',
-                   apexY:SPAWN.y,wet:false,push:0,pushV:0,h:STAND_H,crouch:false,slide:0,skim:0,runT:0,runDir:0});
+                   apexY:SPAWN.y,wet:false,push:0,pushV:0,afloat:false,h:STAND_H,crouch:false,slide:0,skim:0,runT:0,runDir:0});
   abilities('reset');
   camX=Math.max(0,Math.min(WW-VW,SPAWN.x-VW/2)); camY=Math.max(0,Math.min(CAM_MAXY,SPAWN.y-VH*0.55));   // start framed on him
   if(GAME.onPlayerReset) GAME.onPlayerReset();       // (after the framing: a game can place him and the camera its own way)
@@ -197,6 +198,7 @@ function update(){
   if(toastT>0) toastT--;
   parts=parts.filter(p=>p.life>0);
   parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.1;p.life--;});
+  groundTick(levelPlay());                                   // springs, and ground that gives
   if(levelPlay().tick) levelPlay().tick();                   // runs even after the level is over: endings play out here
   if(GAME.tick) GAME.tick();                                 // the game's own every-frame state (held moments too)
   if(gameover) return;
