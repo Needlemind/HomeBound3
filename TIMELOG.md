@@ -52,3 +52,13 @@ MEASURING.md.
 | 2026-12-22 | Phase 3 level design | 14:05–15:20 | 75 | art | Level 1's art pass: one day from morning to dusk, no dithering, the world behind hazed, lit by the hour (one version rolled back) |
 | 2026-12-22 | Phase 3 level design | 15:20–16:00, 16:31–16:41 | 55 | music | Level 1's morning music: tubular bells, a wetter harp, a recorded guitar in chords; strumming in the music engine (session still running) |
 | 2026-12-22 | Measuring | 19:18–19:30 | 17 | measuring | The sessions since yesterday afternoon measured; the playtest's bugs logged |
+| 2026-12-22 | Phase 3 level design | 19:18–19:29, 22:37–22:51 | 28 | music | Level 1's drums timed to the chase; then the drum solo dropped for a bigger score under it |
+| 2026-12-22 | Phase 3 level design | 20:14–20:21 | 11 | testing | Merged to main; Scott's playtest: the drums come in late |
+| 2026-12-23 | Phase 3 level design | 05:23–05:34 | 15 | music | Level 1's chase music: a pulse racing |
+| 2026-12-23 | Phase 3 level design | 05:34–06:09, 08:16–10:06, 10:32–11:03, 12:41–13:05, 15:48–16:06 | 229 | levels | Level 1 rebuilt as the Kestrel's pursuit; level 2 (Moon slips off, the blades, the tunnel); level names; level 3, Boots, drafted, built and rebuilt as a long sprint with more variety; level 4, the Lake, begun |
+| 2026-12-23 | Phase 3 level design | 06:09–06:21 | 12 | planning | The road brought up to date; level 2's rough build planned |
+| 2026-12-23 | Phase 3 level design | 10:06–10:32, 14:17–14:58 | 67 | engine | The view drawing back, in the engine for any level; floating, springs and giving ground; the engine and its docs kept in step |
+| 2026-12-23 | Phase 3 level design | 11:03–11:43 | 40 | testing | Scott playing level 3: the way in, the lake's edge, the timelapse, the jukebox, the Snappers' sound |
+| 2026-12-23 | Phase 3 level design | 13:41–14:17 | 41 | story | Immortal's first appearance, far off at the night by the lake; why she stops short (the bible) |
+| 2026-12-23 | Phase 3 level design | 14:59–15:48 | 49 | art | Level 3's art: the Stop Snapper's look and place, the root arches, the dusk; the pit's edge fixed; level 3 approved |
+| 2026-12-23 | Measuring | 19:03–19:15 | 17 | measuring | Phase 3's time since yesterday evening measured and logged |
