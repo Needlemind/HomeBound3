@@ -105,7 +105,7 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 - **78 Snappers, one Stop Point,** and that's before the boots.
 - **Someone who doesn't dawdle takes about three and a half minutes,** nearly two of it in the boots.
 - **From the pit to the water he drops more than 1,100 pixels,** over five screens, and more than a third of that is the last hill.
-- **The high road saves about four seconds** for someone who stays on it. Missing a third of what's coming costs about forty.
+- **The high road saves about four seconds** for someone who stays on it. Missing a third of what's coming costs thirty to forty.
 - **The pit:** 80 pixels across. At his fastest on foot a jump covers 56; in the boots, 97. A step on the near side to climb out by.
 - **The boots:** a walk is 1.1 pixels a frame, a run 1.65. The boots build to 2.86 over three seconds, to 3.25 for anyone who keeps going, and faster again on the last hill. At that speed a jump pressed up to five frames late, after running off an edge, still counts.
 - **They come at the first fall.** Or for a player who stands still for twenty seconds.
