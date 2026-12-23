@@ -48,7 +48,7 @@ Object.assign(GAME, {
   drawEnd(t){
     ctx.fillStyle = FRM.bg + '0.85)'; ctx.fillRect(60, 150, VW - 120, 25);
     pxc(CUR.name, 155, FRM.gold[1]);                    // the level's name: Immortal's gold, as on its card (Visual Dictionary: Level card)
-    if(t > 60 && (blink >> 4) & 1) pxc(TOUCH ? 'TAP TO GO ON' : 'FIRE TO GO ON', 165, FRM.help);
+    if(t > 60 && (blink >> 4) & 1) pxc(TOUCH ? 'TAP TO GO ON' : 'SPACE TO GO ON', 165, FRM.help);
   },
   drawStars(t){ ctx.fillStyle = '#02040c'; ctx.fillRect(0, 0, VW, VH);
     for(let i = 0; i < 60; i++){ ctx.fillStyle = (t + i * 11) % 120 < 5 ? '#ffffff' : '#3a4a70'; ctx.fillRect((i * 97) % VW, (i * 37) % VH, 1, 1); } },

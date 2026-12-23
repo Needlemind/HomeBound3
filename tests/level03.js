@@ -111,6 +111,9 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     r.up = nightUp(); while (!gameover) run([], 1); r.gone = nightUp() === 0; r.sounds = spy.filter(n => ['tell', 'creep', 'slither', 'farCall', 'farGo'].includes(n)); SND.sfx = was; return r; });
   check('nightSmooth', lapse.jumps >= 40 && lapse.moves >= 40 && lapse.up === 1 && lapse.gone && !lapse.clock && lapse.sounds.join() === 'farCall,farGo', lapse);
   // N: straight to the lake, from the start, from the pit and from the middle of being given the boots; and the night plays to its end
+  // the morning's screen: it offers the way on, and Space takes it (the last level so far, so back to the title)
+  const end = await E(() => { beginLevel(3); run([], L3.FREE + 5); LEVEL.play.key({ code: 'KeyN' }); for (let i = 0; i < 6000 && !gameover; i++) run(i < 400 ? ['ArrowRight'] : [], 1); const was = overAt; run([], 130); return { held: overAt === was, can: canReplay() }; });
+  await p.keyboard.press('Space'); end.mode = await E(() => mode); check('goesOn', end.held && end.can && end.mode === 'title', end);
   const go = await E(() => [() => { beginLevel(3); run([], L3.FREE + 5); }, () => { put(F3.pit.x + 40); run([], 30); }, () => { put(F3.marks.gives, 1); viewTo(0.5, { frames: 10 }); run([], 20); }].map(at => { at(); LEVEL.play.key({ code: 'KeyN' }); for (let i = 0; i < 400 && !F1_S.lake; i++) run(['ArrowRight'], 1); const near = F1_S.lake > 0; draw(); for (let i = 0; i < 1700 && !gameover; i++) run([], 1); return near && win; }));
   const pack = await E(() => { beginLevel(3); run([], L3.FREE + 5); LEVEL.play.key({ code: 'KeyN' }); run([], 30); return F1_S.moon.mode === 'pack' && Math.hypot(F1_S.moon.x - l1Mid(), F1_S.moon.y - P.y - 10) < 24 || [F1_S.moon.mode, F1_S.moon.x - l1Mid(), F1_S.moon.y - P.y]; });
   check('nightKey', go.every(q => q) && pack === true, { go, pack });

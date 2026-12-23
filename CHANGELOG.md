@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 2 goes dark at its end and runs straight on into level 3 | Scott: "there's no way to get from level 2 to level 3?" A bug; and level 1 already hands over to level 2 this way |
 | 2026-12-23 | Level 3's art, first pass: roots that look like roots, a pit with a back to it, three kinds of Snapper, boulders seated in the turf, reeds and the far-off lake on the way down | Asked for by Scott; the choices are Claude's, for him to judge |
 | 2026-12-23 | No underwater levels: where it's too deep to stand, Barnes floats, to his waist (bible, Visual Dictionary, and the engine: `GAME.floats`). The skim's middle settings chosen. The weed holds him, never pulls him under | Scott's; the weed's change follows from it |
 | 2026-12-23 | Tidying: springs and ground that gives moved into the engine (`engine/ground.js`); the boots in one place for every level (`game/boots.js`); level 3 unchanged, frame for frame. Visual Dictionary: Boots, Ground that gives, Springing leaves, Water, and root knots | Asked for by Scott |

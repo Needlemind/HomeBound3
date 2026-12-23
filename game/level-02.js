@@ -16,7 +16,7 @@
 //   8 out         he looks back at it, and it's perfectly still
 // Decided (Scott, 2026-12-23): the grass always spares Moon, and it's never explained; the first strike can be avoided, just; Barnes's hand gets there.
 //   S.found  he's back    S.give  frames of 4    S.struck  the grass has struck    S.out  frames of 8
-const L2 = {X: 7823, WALL: 7700, BLACK: 40, UP: 210, CARD: 150, CALL: 326, GO: 350, UPAT: 726, FREE: 786, LOOK: 170, BACK: 12985, wall: {x: 7690, y: -999, w: 10, h: 900, t: 'g'}};
+const L2 = {SHUT: 80, X: 7823, WALL: 7700, BLACK: 40, UP: 210, CARD: 150, CALL: 326, GO: 350, UPAT: 726, FREE: 786, LOOK: 170, BACK: 12985, wall: {x: 7690, y: -999, w: 10, h: 900, t: 'g'}};
 F1.colliders.push(L2.wall);                                                 // (he can't walk back into the morning)
 const l2On = () => CUR && CUR.L === F1 && CUR.num === 2;
 const l2Near = (x, r = 0) => x > camX - 20 - r && x < camX + VW + 20 + r;
@@ -118,7 +118,7 @@ function l2KeysDraw(){ const L = faLight(); for(const k of F1_S.keys){ const a =
 
 // ── the end ── over the last crest he stops, and looks back at a meadow that did nothing
 function l2Out(){ const S = F1_S; if(!S.out){ if(l1Mid() < L2.BACK || !P.grnd) return; S.out = 1; S.evx = camX; } const t = ++S.out; l2Hold(); if(t === 34) P.dir = -1; if(t === 236) P.dir = 1;
-  if(t > 280){ gameover = win = true; overAt = frame; P.vx = 0; } }
+  if(t >= 280 + L2.SHUT) advance(); }                                // dark, and straight on into level 3, which comes up out of it in the same place (as level 1 does into this one)
 
 // the arrow, for a player who's stood still eight seconds: never while Moon's missing
 function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
@@ -154,6 +154,7 @@ function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
   F1.pose = () => F1_S.two && F1_S.two < L2.UPAT ? 'b_idle' : pose();
   play.drawHUD = function(){ const S = F1_S, t = S.two; if(!t) return hud.apply(this, arguments);
     const a = 1 - TK.ease((t - L2.BLACK) / (L2.UP - L2.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; }
+    { const b = TK.ease((S.out - 280) / (L2.SHUT - 10)); if(b > 0){ ctx.globalAlpha = b; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } }
     if(t > L2.CARD && t < L2.CARD + 200) l2Card(t - L2.CARD);
     else if(S.seenGo && t > L2.UP && t < L2.UPAT) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 11, FRM.help); };
-  play.hidePauseBtn = () => F1_S.end === 3 || F1_S.two > 0 && F1_S.two < L2.UP; }
+  play.hidePauseBtn = () => F1_S.end === 3 || F1_S.two > 0 && (F1_S.two < L2.UP || F1_S.out > 280); }

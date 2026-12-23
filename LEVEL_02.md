@@ -22,7 +22,7 @@ Three things:
 | 5. Together | The happiest stretch: Moon presses the button, the door's open, there are crumbs to fetch, and his tune and Barnes's play together. The trail of the ship goes on ahead. Winged seeds spin down round them, pretty and harmless (Airborne, met here first). About half a minute, with nothing wrong at all |
 | 6. One Moon | The puzzle, below. A door to learn it on, then the hollow |
 | 7. **The field** | **A field of the attacking blades, with no obvious way through. The puzzle is finding another way past.** See below. They lean with no wind; Moon ducks behind Barnes's shoulder; they snap flat, and knock Barnes back (48 px at most, **pale flash**, nothing else can hit him for 1.5 seconds) |
-| 8. Out | Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk |
+| 8. Out | Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk. It goes dark, and straight on into level 3, in the same place |
 
 ## The puzzle: one Moon (Claude's, for Scott to judge)
 

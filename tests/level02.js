@@ -84,8 +84,10 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('under', under.in && under.open && under.shut && under.up && under.left && under.out && under.unhurt && ['pack', 'fetch'].includes(under.moon), under);
   const early2 = await E(() => { put(8190); return { read: careful(8420) && !F1_S.hits }; });
   check('read', early2.read, { ...early2 });
-  const out = await E(() => { put(12880); const S = F1_S, r = {}; for (let i = 0; i < 400 && !S.out; i++) run(['ArrowRight'], 1); run([], 150); r.dir = P.dir; r.sees = FI.E[1] - Math.round(camX); r.over = gameover; run([], 200); r.ends = gameover && win; return r; });
+  const out = await E(() => { put(12880); const S = F1_S, r = {}; for (let i = 0; i < 400 && !S.out; i++) run(['ArrowRight'], 1); run([], 150); r.dir = P.dir; r.sees = FI.E[1] - Math.round(camX); r.over = gameover || F1_S.out > 280; run([], 130); return r; });
   await shot('back');
+  // and on into level 3 by itself, with nothing pressed
+  const on = await E(() => { run([], 160); return { ends: CUR.num === 3 && mode === 'play' && !gameover && F1_S.three > 0 && !F1_S.two }; }); Object.assign(out, on);
   check('out', out.dir === -1 && out.sees > 80 && !out.over && out.ends, out);
   const skip = await E(() => { beginLevel(2); run([], 360); LEVEL.play.key({ code: 'Space' }); run([], 70); const r = { two: F1_S.two, mode: F1_S.moon.mode }; run([], 700); r.arrowWhileLost = !!F1.guide(); return r; });
   check('skip', skip.two > 750 && skip.mode === 'grass' && !skip.arrowWhileLost, skip);

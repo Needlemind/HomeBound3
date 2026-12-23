@@ -24,7 +24,7 @@ function l3Lake(){ const S = F1_S, m = l1Mid(); if(!S.lake){ if(m < LK.SHORE - 1
   if(t === 130) F1K.moon('gaze'); if(t === NT.LAP) F1K.moon('nestle'); if(t === NT.RISE - 60) SND.sfx('farCall'); if(t === NT.HOLD - 20) SND.sfx('farGo');
   if(t === NT.MOON){ F1K.moon('early'); SND.sfx('moonNear', {gain: 0.5}); }
   if(t === NT.DAY){ NT.day = true; faSet(0); CUR.terrain = NT.terrain; }                  // the morning's the only light now
-  if(t > NT.END){ SAVE.set('sawNight', 1); gameover = win = true; overAt = frame; P.vx = 0; } }
+  if(t > NT.END && !gameover){ SAVE.set('sawNight', 1); gameover = win = true; overAt = frame; P.vx = 0; } }
 function nightSkip(){ const S = F1_S; if(S.seenNight && S.lake > NT.SIT + 30 && S.lake < NT.LIGHT){ S.lake = NT.DAY - 60; S.dip = 30; S.turn = 0.8; F1K.moon('early'); S.moon.x = NT_EDGE - 7; } }
 // straight to it, while Scott's looking at it: N, or a tap on its label, anywhere in level 3 (to come out again with L, V and Z)
 const nightCan = () => F1_S.three > L3.FREE && !F1_S.lake && !gameover && !paused;

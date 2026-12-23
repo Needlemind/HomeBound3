@@ -39,6 +39,7 @@ the top of the next session's work.
 | 2026-12-22 | Scott | game | all | Pressing 1 on the title typed into the chat instead of starting the level (the game now keeps its own keys; Space starts level 1) |
 | 2026-12-22 | Scott | game | Field 1 | The cliff creeper vanished instead of drawing back |
 | 2026-12-22 | Scott | music | all | No sound at all on the iPhone (the silent switch, and audio not resumed after an interruption) |
+| 2026-12-23 | Scott | game | Levels 2, 3 | No way on from the end of level 2 (or level 3): the end's clock was set again every frame, so its screen never came and no key worked |
 | open | Scott | music | Field 1 | On the phone the music's cues didn't fire as he went, and no drum solo in the chase |
 
 ## Recovered from history
