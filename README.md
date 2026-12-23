@@ -13,7 +13,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 
 - `BIBLE.md`: the story's rules (a copy of Scott's doc; edit the doc, not this)
 - `LEVELS.md`: the road, level by level: a working draft (phase 3)
-- `LEVEL_01.md`: level 1's design (one file per level, as each is designed)
+- `LEVEL_01.md`, `LEVEL_02.md`: each level's design (one file per level, as each is designed)
 - `reports/road.html`: LEVELS.md as a picture, drawn by `python3 tools/road.py` (page: `tools/road-template.html`)
 - `NOTES.md`, `CHANGELOG.md`: options weighed, and every decision with its date
 - `MEASURING.md`: how the game is measured and reported: time, decisions, bugs, the play log, the report

@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the bible
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the bible"
-> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-22 (doc rev 3494).
+> (https://claude.ai/artifact/GChjKZ6tKhCumBwxnqsk39). Last copied: 2026-12-23 (doc rev 3495).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 # **Purpose**
@@ -137,7 +137,7 @@ Middle:
 
 End:
 
-**Decided.** Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player’s last action is to catch him. Only then does the ground open, and the planet’s vines give back the ship Barnes had stopped looking for. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
+**Decided.** Final scenes. Barnes alone in a frozen forest: injured, cold, his borrowed powers spent as Immortal weakens. Moon is elsewhere, pulled towards the ice by her call. Moon finds him and carries him as a kite, from the Cliff out over the Frozen Sea: Barnes steers, Moon flies. The planet throws everything at them; only tethered together do they get through. Reaching Immortal, bound to the planet by dark tendrils, Barnes lets out the string and Moon climbs higher. Watching a father let his son fly, the planet learns to let go: the tendrils loosen and Immortal rises free. The planet keeps its mind and stands on its own. Back at full strength, Immortal gives Barnes his powers for good, one at a time: golden wings, a sword of flame, boots that speed him along. She points him towards home, in the right direction at least. Then her call lets go of Moon. He is free to stay with her. He chooses his father. The player’s last action is to catch him. Only then does the ground open, and the planet’s vines give back the ship Barnes had stopped looking for. The Kestrel comes back scarred, still missing what she lost in level 1. They leave together in the Kestrel, as equals: more independence for Moon, a new freedom for Barnes. Not home. Not yet.
 
 **Decided.** The planet’s last attack is to hold on. Over Immortal, dark tendrils rise through the frozen waves and grab the tether and Barnes. Pulling against them fails. Only by letting out the line does Moon climb clear, and the planet sees a father let go. If Barnes is knocked loose, Moon catches him.
 

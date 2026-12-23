@@ -1,0 +1,49 @@
+# Level 2: Field 2
+
+**Only its opening is built** (2026-12-23): `game/level-02.js`. On the title, press 2, or play on from level 1.
+A draft for Scott (2026-12-23). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give.
+
+**What the level is for (proposed):** the grass. It hides his son, gives him back, and then hits him. The player should finish it unable to look at
+a harmless meadow in the same way.
+
+Three things:
+- **Moon** wanders off because his father has gone quiet; hides; is found. Then he's the one who notices the grass.
+- **Barnes** has stopped paying attention, and it costs him: a minute without his son. Then he's hurt for the first time, by something he trusted.
+- **The player** learns to listen. Then has to unlearn level 1: grass is no longer safe.
+
+**Size:** about 6,000 px, and three minutes.
+
+| Part | What happens |
+|---|---|
+| 1. **The hilltop** | **Sunset, up out of level 1's darkness, in the same place. Barnes has stood there all day, and it's never explained.** Two far notes of Immortal's theme. **Moon slips off down the slope while Barnes is still staring after the ship; the player sees it before Barnes does.** Barnes lifts his head, and the player has control. The pack's empty |
+| 2. Without him | The first door, with its eye-plant in plain sight. Barnes pokes it, it folds, and there's nobody to press the button. The plant opens again and looks about for Moon |
+| 3. The tall grass | **The player finds Moon by his flute.** Every few seconds a phrase of his tune, from where he is. With the sound off, the flowers all face him. Twice the grass shivers and he's gone from there, giggling, a little further on. The third time he's found |
+| 4. **Given back** | **The grass gives him back unharmed:** it parts round him by itself. Barnes's hand goes out, as it did twice for the ship. This time it gets there |
+| 5. Together | The happiest stretch: Moon opens the door behind them, there are crumbs to fetch, and his tune and Barnes's play together. The trail of the ship goes on ahead. Winged seeds spin down round them, pretty and harmless (Airborne, met here first). About half a minute, with nothing wrong at all |
+| 6. **The strike** | **The same grass, leaning with no wind, as it did in level 1.** Moon ducks down behind Barnes's shoulder. It snaps flat, and knocks Barnes back (48 px at most, blue flash, nothing else can hit him for 1.5 seconds) |
+| 7. Reading it | It stands up again, innocent. Now it has to be read: stop short, or jump as it snaps. One patch alone; then two close together; then an eye-plant sitting in the middle of one |
+| 8. Out | The meadow ends. Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk |
+
+**Decided (Scott, 2026-12-23), to Claude's three questions, "Yes to all three":** Barnes has stood there all day; Moon goes early, on the way down
+the slope, while Barnes is still staring; he's found by his flute, in the tall grass, which gives him back unharmed and later strikes.
+
+## Details worth protecting
+
+- **The tell never lies.** The grass that strikes leans exactly as it did in level 1, where it meant nothing.
+- **The grass never touches Moon.** Not when he hides in it, and not when it strikes. (Proposed.) Nobody says so. A planet that can't let go has
+  seen something it would like to keep.
+- **Found by ear, with help.** The flowers point the way here. In level 9's dark there are none, and it's the flute alone.
+- **He's glad, not cross.** Cross is saved for level 9; panic, fog and silence for level 10.
+- **No hit until he's happy.** Nothing hints at the strike before part 6.
+- **Always the same hiding places.** So a second try isn't luck.
+
+## Already built, to be used
+
+Moon hiding, calling and being found (`game/field-kit.js`); the grass, its lean and its strike (`game/study-grass.js`); the knockback and its cap
+(`game/study-lost-ground.js`); the eye-plants and doors (`game/field-seek.js`).
+
+## For Scott to settle
+
+1. Does the grass spare Moon, always?
+2. Can the first strike be avoided?
+3. Does Barnes's hand reach Moon, when it couldn't reach the ship?

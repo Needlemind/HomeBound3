@@ -24,9 +24,9 @@ text{font-family:"Nunito Sans",system-ui,sans-serif;font-size:13px;fill:var(--in
 #key{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--dim);font-size:14px;padding-block:10px 18px}
 #key svg{display:inline-block;vertical-align:-3px;margin-right:6px}
 #panel{position:sticky;bottom:0;z-index:5;background:var(--panel);border-top:3px solid var(--line)}
-#panel .in{display:grid;grid-template-columns:200px minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px 28px;padding-block:14px;align-items:start}
+#panel .in{display:grid;grid-template-columns:130px minmax(0,5fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px 22px;padding-block:10px;font-size:15px;line-height:1.4;align-items:start}
 #panel h3{font-size:21px;line-height:1.2;margin:0}
-#panel small{display:block;color:var(--dim);font-size:14px}#panel .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 20px;margin-bottom:8px}
+#panel small{display:block;color:var(--dim);font-size:14px}#panel .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 20px;margin-bottom:6px}
 button{font:700 20px/1 "Nunito Sans",sans-serif;width:44px;height:44px;border:0;border-radius:6px;background:#24324f;color:var(--ink);cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
 details{border-top:1px solid var(--line);margin-top:28px}summary{padding:14px 0;cursor:pointer;font-weight:700}
@@ -96,9 +96,9 @@ function draw(){
  const bar=`M0 ${B}H${c(10)} C${c(10)+h} ${B} ${c(10)+h} ${B+12} ${c(11)} ${B+12}H${c(15)} C${c(15)+h*1.4} ${B+12} ${c(15)+h} ${B} ${c(16)} ${B}H${c(18)} C${c(18)+h} ${B} ${c(18)+h*.8} ${B+12} ${c(19)-h*.6} ${B+12} S${c(19)+h*.3} ${B} ${W-3} ${B}`;
  o+=`<path d="${bar}" fill="none" stroke="${C.silver}" stroke-width="5"/>`;
  const P=(d,sw)=>`<path d="${d}" fill="none" stroke="${C.moon}" stroke-width="${sw}" stroke-linecap="round"/>`;
- o+=P(`M2 ${M} ${loop(1,M-34,.6)} ${loop(9,M-46,.75)} L${c(10)} ${M}`,3)+P(`M${c(10)} ${M} C${c(10)+h} ${M} ${c(10)+h} ${U1} ${c(11)} ${U1} H${c(14)}`,5)+P(`M${c(14)} ${U1} H${c(15)} C${c(15)+h*1.4} ${U1} ${c(15)+h} ${M} ${c(16)} ${M} H${c(18)} C${c(18)+h} ${M} ${c(18)+h*.7} ${U1} ${c(19)-h*.6} ${U1} S${c(19)+h*.4} ${M} ${W-4} ${M}`,8);
+ o+=P(`M2 ${M} ${loop(2,M-34,.6)} ${loop(9,M-46,.75)} L${c(10)} ${M}`,3)+P(`M${c(10)} ${M} C${c(10)+h} ${M} ${c(10)+h} ${U1} ${c(11)} ${U1} H${c(14)}`,5)+P(`M${c(14)} ${U1} H${c(15)} C${c(15)+h*1.4} ${U1} ${c(15)+h} ${M} ${c(16)} ${M} H${c(18)} C${c(18)+h} ${M} ${c(18)+h*.7} ${U1} ${c(19)-h*.6} ${U1} S${c(19)+h*.4} ${M} ${W-4} ${M}`,8);
  for(let n=1;n<=N;n++){const m=n===12||n===14,y=m?U1:n>10&&n<16?B+12:n===19?B+6:B;o+=`<circle cx="${c(n)}" cy="${y}" r="6" fill="${m?C.moon:C.silver}" stroke="#fff" stroke-width="2"/>`}
- for(const [n,y,t] of [[1,272,'Runaway 1'],[9,262,'Runaway 2'],[10,Y.b0+16,'Runaway 3: gone'],[12,248,'Jelly’s vision'],[14,248,'Immortal seen'],[16,Y.b0+16,'Reunion'],[18,248,'Pulled away'],[19,Y.b0+16,'The kite']])o+=T(Math.max(38,c(n)),y,t);
+ for(const [n,y,t] of [[2,272,'Runaway 1'],[9,262,'Runaway 2'],[10,Y.b0+16,'Runaway 3: gone'],[12,248,'Jelly’s vision'],[14,248,'Immortal seen'],[16,Y.b0+16,'Reunion'],[18,248,'Pulled away'],[19,Y.b0+16,'The kite']])o+=T(Math.max(38,c(n)),y,t);
  // the powers she lends
  [[3,10,0],[15,18,0],[13,18,1],[17,18,2]].forEach(([a,b,i],k)=>{const y=Y.pow+i*24;o+=(k===1?'':`<path d="M0 ${y}H${W}" stroke="${C.line}"/>`)+`<rect x="${(a-1)*cw+8}" y="${y-7}" width="${(b-a+1)*cw-16}" height="14" rx="4" fill="${C.gold}"/><path d="M${W-14} ${y-7}l7 7-7 7-7-7z" fill="${C.gold}"/>`});
  o+=T(W-4,Y.pow+76,'all three fail in the forest, then hers to give for good','end',`style="fill:${C.dim}"`);

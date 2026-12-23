@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Bible, final scenes: the Kestrel comes back scarred, still missing what she lost in level 1 | Scott |
+| 2026-12-23 | Level 2: Barnes has stood on the hill all day; Moon slips off early, unnoticed; found by his flute in the tall grass, which later strikes. First draft of the level (`LEVEL_02.md`) | Scott; the rest of the draft proposed by Claude |
 | 2026-12-23 | Level 1 ends in black and stays there; level 2 fades up from it at sunset, on the same hilltop, with no card between. Only level 2's opening is built | Scott; built by Claude |
 | 2026-12-23 | Level 1: Barnes notices the first piece of the Kestrel. What she loses there she's lost for good: she comes back to him scarred in level 19 | Scott; built by Claude |
 | 2026-12-23 | Level 1: the torn ground comes in slowly, with five bits of the Kestrel left along it, as scenery; the middle music turns uneasy; and at the end she and the creepers sit at the hills' own depth | Scott; built by Claude |

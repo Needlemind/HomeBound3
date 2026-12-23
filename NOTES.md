@@ -496,3 +496,5 @@ I will make is that I liked the newer eyeball plant visual."
 **The first piece, and the scar (Scott):** "Yes, Barnes should notice the first piece, and keep her scarred"
 
 **Level 1's end, level 2's beginning (Scott):** "All good now, the only comment is that we get a fade to black at the end, then the level pops back into view. can we leave this level in blackness, the fade up in sunset? We could continue level 2 directly from this location couldn't we?"
+
+**Level 2, first answers (Scott):** "Yes to all three, and add the bible line" (Barnes has stood there all day, never explained; Moon goes early, on the way down the slope, while Barnes is still staring; he's found by his flute in the tall grass, which gives him back unharmed and later strikes. The bible line: the Kestrel comes back scarred.)
