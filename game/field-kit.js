@@ -10,6 +10,7 @@
 //   rocks [{x, g, small}], flowers [{x, g, turn, late}]
 //   (a bud's up, rise, look, blink and x, S.meek, S.hint and S.reach are set by the hide and seek: game/field-seek.js.
 //   held: not to be pressed yet; ask: Moon goes and presses it without being told)
+//   (a bud with hold: Moon must stay on it. A level that has them gives him 'sit' in moonDoes, and lets him off by making it not pressed)
 //   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
 //   moonDoes          (optional) {mode: M => lean}: more things for Moon to do, a level's own. While he's in one, he's away from Barnes
 // (S.cower, 0 to 1: he's down behind his father's shoulder)
@@ -89,7 +90,7 @@ function fieldKit(L, C){
     } else if(M.mode === 'press'){
       const k = ease(Math.min(1, M.t / 18)); M.x = M.fx + (M.bud.x - M.fx) * k; M.y = M.fy + (M.bud.g - 7 - M.fy) * k - Math.sin(k * Math.PI) * 6;
       if(M.t === 20){ M.bud.pressed = true; SND.sfx('moonYes'); burst(M.bud.x, M.bud.g - 8, COL.cold[1], 8); }
-      if(M.t > 26) l1Moon('joy');
+      if(M.t > 26) l1Moon(M.bud.hold ? 'sit' : 'joy');
     } else if(M.mode === 'joy'){                                                                             // back to the pack, bouncing
       const k = Math.min(1, M.t / 14); M.x = M.fx + (px0 - M.fx) * k; M.y = M.fy + (py0 - M.fy) * k - Math.abs(Math.sin(M.t / 5)) * 6;
       if(M.t > 48){ if(M.bud.runaway && C.runAt) S.call = true; l1Moon(M.bud.runaway && !C.runAt ? 'hear' : 'pack'); }   // (C.runAt: the call waits until he's that far on)
@@ -134,7 +135,9 @@ function fieldKit(L, C){
       b.open += ((b.pressed ? 1 : 0) - b.open) * 0.12;
       b.shy += ((alone && S.near === b && P.crouch ? 1 : 0) - b.shy) * 0.1;                                  // without Moon it only closes tighter
       const g = C.gates[b.gate]; if(b.pressed) b.lit++; if(b.pressed && b.lit > (b.fuse || 0) && g.k < 1){ if(!g.k) SND.sfx('drop');   // (fuse: frames before its door stirs, for the view to get there)
-        g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; } }
+        g.k = Math.min(1, g.k + 1 / 45); if(g.k > 0.7) g.c.y = -999; }
+      else if(b.hold && !b.pressed && g.k > 0){ g.k = Math.max(0, g.k - 1 / 270);                               // he's off it: the roots come slowly down again, never through Barnes
+        if(g.c.y < 0 && g.k < 0.42){ if(ov(P.x, P.y, P.w, P.h, g.x - 1, g.y, 10, g.h)) g.k = 0.42; else { g.c.y = g.y; SND.sfx('drop'); } } } }
     for(const f of C.flowers){                                                                              // they turn to him; with Moon gone, to Moon
       let want = Math.max(-1, Math.min(1, ((alone ? S.moon.x : l1Mid()) - f.x) / 30)) * (alone ? 4 : 2.5), k = 0.05;
       if(f.late){ if(l1Mid() > f.x + 30) f.seen = (f.seen || 0) + 1; want = f.seen > f.late ? 4 : -2.5; k = 0.09; }   // (the way out: they let him pass, then turn, one by one)

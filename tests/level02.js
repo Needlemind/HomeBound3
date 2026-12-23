@@ -1,5 +1,5 @@
 // Level 2, played from start to finish (game/level-02.js): Moon goes while Barnes stares; nobody can press a button without him; the grass gives him back;
-// it strikes, never by more than the cap; it can be read and got past unhurt; the last meadow does nothing. Screenshots go to tests/out/.
+// then doors only he can hold open, one at a time, and no wrong move that can't be undone; and the grass strikes, once, never by more than the cap. Screenshots go to tests/out/.
 //   node tests/level02.js        Passing: every line PASS, last line [] (no page errors).
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
@@ -24,7 +24,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // the hilltop: he doesn't look up till Moon's out of sight
   const top = await E(() => { const S = F1_S, r = { moved: 0 }; const x = l1Mid(); while (S.two < L2.UPAT){ run(['ArrowRight', 'Space'], 1); if (S.two < L2.UPAT && !/^b_/.test(LEVEL.pose())) r.looked = S.two; if (S.moon.mode === 'slip' && S.moon.x > camX + VW + 6 && !r.gone) r.gone = S.two; if (S.moon.mode === 'grass' && !r.gone) r.gone = S.two; }
     r.moved = Math.abs(l1Mid() - x); run([], L2.FREE - S.two + 5); r.mode = S.moon.mode; const m = l1Mid(); run(['ArrowRight'], 40); r.free = l1Mid() - m > 20; return r; });
-  check('hilltop', !top.looked && top.gone < 626 && !top.moved && top.mode === 'grass' && top.free, top);
+  check('hilltop', !top.looked && top.gone < 726 && !top.moved && top.mode === 'grass' && top.free, top);
   // without him: the poke works, the button's bare, and nobody presses it. The door holds
   const alone = await E(() => { const b = F1_C.buds[3], r = {}; go(8438); run(['ArrowDown'], 50); r.bare = b.bare; run([], 240); r.pressed = b.pressed; r.up = b.rise > 12; T.n = T.heard.filter(n => n === 'moonNear').length;
     r.spots = []; const S = F1_S, u = update; T.off = () => { update = u; }; update = () => { u(); if (r.spots[r.spots.length - 1] !== S.spot) r.spots.push(S.spot); }; r.door = !go(9300, { max: 700 }); r.faces = F1_C.flowers.filter(f => Math.abs(f.x - 9050) < 60).map(f => +f.turn.toFixed(1)); r.cue = F1.musicNow(); r.found = S.found; T.off(); return r; });
@@ -33,29 +33,45 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     for (let i = 0; i < 170; i++){ run([], 1); r.arm = Math.max(r.arm, S.arm); if (S.arm === 1) r.touch = Math.min(r.touch, Math.abs(S.moon.x - l1Mid())); } r.gap = x - 8590; r.mode = S.moon.mode; r.found = S.found; r.cue = F1.musicNow(); r.hits = S.hits; return r; });
   await shot('found');
   check('givenBack', back.flutes > 3 && back.opens && back.arm === 1 && back.touch < 16 && back.mode === 'pack' && back.found && back.cue === 'walk' && !back.hits, back);
-  const door = await E(() => { go(8452); run([], 10); run(['ArrowDown'], 14); run([], 130); const r = { pressed: F1_C.buds[3].pressed }; r.through = go(9400); go(9660, { jumps: [9612] }); run([], 10); go(9750, { jumps: [9688] }); run([], 60); go(10035, { jumps: [9995] }); go(10110, { jumps: [10058] }); go(10230, { jumps: [10172] }); run([], 80); go(10880); r.hits = F1_S.hits; r.got = F1_S.got; r.quiet = !F1_S.struck; return r; });
+  const door = await E(() => { go(8452); run([], 10); run(['ArrowDown'], 14); run([], 130); const r = { pressed: F1_C.buds[3].pressed }; r.through = go(9400); go(9660, { jumps: [9612] }); run([], 10); go(9750, { jumps: [9688] }); run([], 60); go(10035, { jumps: [9995] }); go(10110, { jumps: [10058] }); go(10230, { jumps: [10172] }); run([], 80); go(10760); r.hits = F1_S.hits; r.got = F1_S.got; r.quiet = !F1_S.struck; return r; });
   check('together', door.pressed && door.through && !door.hits && door.quiet && door.got === 4, door);
-  // the first strike, on a player who only runs: Moon's down before it stirs; blue; the cap; and nothing more for a second and a half
-  const hit = await E(() => { const S = F1_S, q = F2_GRASS[1].patches[0], r = {}; while (!q.t) run(['ArrowRight'], 1); r.moonFirst = +S.cower.toFixed(2); while (!S.hits && S.two < 9e4) run(['ArrowRight'], 1); const x = LG_S.shove.from + P.w / 2; r.after = q.t; r.flash = GM_STATE.flash > 0; r.safe = LG_S.win; let lo = x; for (let i = 0; i < 40; i++){ run([], 1); lo = Math.min(lo, l1Mid()); } r.lost = Math.round(x - lo); r.cue = F1.musicNow(); return r; });
+  // the card: up while the picture's still brightening, gone before Moon goes
+  const card = await E(() => { const c = frCard, seen = []; frCard = t => { seen.push(F1_S.two); c(t); }; beginLevel(2); let still = true; const x = l1Mid(); for (let i = 0; i < 420; i++){ run([], 1); draw(); if (seen[seen.length - 1] === F1_S.two && F1_S.moon.mode !== 'pack') still = false; } frCard = c; return { from: seen[0], to: seen[seen.length - 1], name: FR_CARD.name, num: FR_CARD.num, still }; });
+  check('card', card.from < 160 && card.to < 352 && card.still && card.num === 'LEVEL 2', card);
+  await E(() => { window.poke = () => { run([], 8); run(['ArrowDown'], 14); }; window.B = i => F1_C.buds[i]; window.shut = i => F1_C.gates[i].c.y > 0; });
+  // a door to learn it on: he stays; Barnes goes through alone; then he comes, and it shuts behind them
+  const learn = await E(() => { const r = {}; put(10800); r.shut = !go(11060, { max: 200 }); go(10856); poke(); run([], 500); r.stays = F1_S.moon.mode === 'sit' && !shut(4); r.through = go(11060); run([], 160); r.back = F1_S.moon.mode; run([], 200); r.shutAfter = shut(4); return r; });
+  check('learn', learn.shut && learn.stays && learn.through && learn.back === 'pack' && learn.shutAfter, learn);
+  // the hollow. Each button opens its own door and no other; standing to watch, he's shut out; going at once, he's in; the shelf can't be reached from below
+  const hollow = await E(() => { const r = {}, open = () => [6, 7, 5].filter(i => !shut(i)).join(); put(11380); r.none = open(); go(HO.B + 4); poke(); run([], 400); r.b = open(); go(HO.A - 5); poke(); run([], 500); r.a = open();
+    go(HO.B + 4); poke(); run([], 400); r.watched = !go(11720, { max: 300 }); r.high = 999; for (const x of [11500, 11560, 11620]){ go(x, { max: 200 }); for (let i = 0; i < 50; i++){ run(['ArrowUp'], 1); if (P.grnd) r.high = Math.min(r.high, P.y + 24); } }
+    run([], 60); go(HO.A - 5); poke(); run([], 400); go(HO.B + 4); poke(); let t = 0; while (l1Mid() < HO.D1 + 14 && t < 400){ run(['ArrowRight'], 1); t++; } r.race = t; r.spare = +(F1_C.gates[6].k - 0.42).toFixed(2) * 270; run([], 300); r.b2 = open(); return r; });
+  check('hollow', hollow.none === '' && hollow.b === '7' && hollow.a === '6' && hollow.watched && hollow.high > 600 && hollow.race < 200 && hollow.spare > 20 && hollow.b2 === '7', hollow);
+  const last = await E(() => { const r = {}, up = () => { go(HO.D2 + 188, { flat: 1 }); run([], 5); go(11900, { jumps: [11944] }); run([], 15); go(11836, { jumps: [11880] }); run([], 15); go(11760, { jumps: [11820] }); run([], 15); go(HO.C + 6, { jumps: [11656] }); run([], 10); return P.y + 24 < 515; };
+    r.up = up(); poke(); run([], 330); r.opens = !shut(5) && shut(6) && shut(7) && F1_S.moon.mode === 'sit';
+    // the wrong way down: shut out, with him up there. It can all be done again
+    go(11500); run([], 40); r.wrong = !go(11720, { max: 200 }); go(HO.A - 5); poke(); run([], 300); r.again = !shut(6); go(HO.B + 4); poke(); r.in = go(HO.D1 + 20, { max: 300, flat: 1 }); run([], 200); r.up2 = up(); poke(); run([], 200);
+    go(11750, { jumps: [11618] }); go(11840); r.out = go(12110); run([], 260); r.moon = F1_S.moon.mode; return r; });
+  await shot('hollow');
+  check('letGo', last.up && last.opens && last.wrong && last.again && last.in && last.up2 && last.out && ['pack', 'fetch'].includes(last.moon), last);
+  // stood in a doorway as it shuts: the roots wait for him, and he can walk out
+  const stuck = await E(() => { const r = { bad: [] }; for (const [x, g] of [[HO.D1 + 4, 6], [HO.D2 + 4, 7]]){ put(11400); const b = F1_C.buds.find(b => b.gate === g); b.pressed = true; F1K.moon('sit'); F1_S.moon.bud = b; run([], 80); P.x = x - 5; P.y = f1y(x) - 24; l2Up(b); F1_S.moon.mode = 'join'; run([], 400); const a = l1Mid(), y = P.y; const out = go(a < HO.D1 + 20 ? 11600 : a + 20, { max: 200, flat: 1 }); if (!out || Math.abs(y - (f1y(a) - 24)) > 3) r.bad.push([x, Math.round(a), Math.round(y), out]); } return r; });
+  check('doorways', stuck.bad.length <= 0, stuck);
+  // the strike, on a player who only runs: Moon's down before it stirs; blue; the cap; and never again, however often he goes back
+  const hit = await E(() => { const S = F1_S, q = F2_GRASS[1].patches[0], r = { struckBefore: S.struck }; put(12240); while (!q.t) run(['ArrowRight'], 1); r.moonFirst = +S.cower.toFixed(2); while (!S.hits && l1Mid() < 12680) run(['ArrowRight'], 1); const x = LG_S.shove.from + P.w / 2; r.after = q.t; r.flash = GM_STATE.flash > 0; r.safe = LG_S.win; let lo = x; for (let i = 0; i < 40; i++){ run([], 1); lo = Math.min(lo, l1Mid()); } r.lost = Math.round(x - lo); r.cue = F1.musicNow(); return r; });
   await shot('struck');
-  check('strike', hit.moonFirst > 0.5 && hit.after < 45 && hit.flash && hit.safe >= 88 && hit.lost > 15 && hit.lost <= 48 && hit.cue === 'trail2', hit);
-  // read it: all three meadows without a scratch. And a player who never learns still gets through
-  const read = await E(() => { const r = {}; put(10700); r.first = careful(11300); r.hits1 = F1_S.hits; put(11350); r.second = careful(11980); r.hits2 = F1_S.hits;
-    put(11350); r.runner = go(12740, { max: 2500 }); r.runnerHits = F1_S.hits; return r; });
-  check('canBeRead', read.first && read.second && !read.hits1 && !read.hits2 && read.runner && read.runnerHits >= 3 && read.runnerHits < 9, read);
-  // the eye-plant in the grass: wait for the snap, then in. The door holds till then
-  const eye = await E(() => { put(12700); const r = { shut: !go(12900, { max: 300 }) }, S = F1_S, q = F2_GRASS[3].patches[1]; run([], 5); for (let i = 0; i < 600 && !q.t; i++) run(['ArrowLeft'], 1); go(12440); while (q.t) run([], 1); go(12368); run(['ArrowDown'], 14); run([], 70); r.pressed = F1_C.buds[4].pressed; r.hits = S.hits; go(12460); r.out = go(13000); return r; });
-  check('eyeInTheGrass', eye.shut && eye.pressed && !eye.hits && eye.out, eye);
-  // the last meadow does nothing, with all its reasons to; he looks back, and that's the level
-  const out = await E(() => { const S = F1_S, r = {}; const n = S.hits, h = T.heard.length; go(13460); r.did = S.hits - n; r.tells = T.heard.slice(h).filter(n => n === 'tell').length; for (let i = 0; i < 400 && !S.out; i++) run(['ArrowRight'], 1); run([], 150); r.dir = P.dir; r.sees = 13450 - Math.round(camX); r.over = gameover; run([], 200); r.ends = gameover && win; return r; });
+  check('strike', !hit.struckBefore && hit.moonFirst > 0.5 && hit.after < 45 && hit.flash && hit.safe >= 88 && hit.lost > 15 && hit.lost <= 48 && hit.cue === 'trail2', hit);
+  const once = await E(() => { const r = {}; const h = T.heard.filter(n => n === 'tell').length; go(12200); go(12680); go(12200); go(12680); r.more = T.heard.filter(n => n === 'tell').length - h; r.hits = F1_S.hits; put(12240); r.read = careful(12680); r.unhurt = !F1_S.hits; r.struck = F1_S.struck; return r; });
+  check('once', !once.more && once.hits === 1 && once.read && once.unhurt && once.struck, once);
+  const out = await E(() => { const S = F1_S, r = {}; for (let i = 0; i < 400 && !S.out; i++) run(['ArrowRight'], 1); run([], 150); r.dir = P.dir; r.sees = 12690 - Math.round(camX); r.over = gameover; run([], 200); r.ends = gameover && win; return r; });
   await shot('back');
-  check('out', !out.did && !out.tells && out.dir === -1 && out.sees > 100 && !out.over && out.ends, out);
-  const skip = await E(() => { beginLevel(2); run([], 260); LEVEL.play.key({ code: 'Space' }); run([], 70); const r = { two: F1_S.two, mode: F1_S.moon.mode }; run([], 700); r.arrowWhileLost = !!F1.guide(); return r; });
-  check('skip', skip.two > 650 && skip.mode === 'grass' && !skip.arrowWhileLost, skip);
-  const land = await E(() => { let worst = 0; for (let x = 8300; x < F1.w; x++) worst = Math.max(worst, Math.abs(F1_Y[x] - F1_Y[x - 1])); const stuck = []; for (const [a, z] of [[7850, 8520], [8520, 7850], [9240, 10760], [10760, 9240], [11200, 11390], [11990, 12120], [12120, 11920], [12880, 13500], [13500, 12880]]){ put(a); if (!go(z, { max: 1500 })) stuck.push([a, z, Math.round(l1Mid())]); } return { worst, stuck }; });
+  check('out', out.dir === -1 && out.sees > 100 && !out.over && out.ends, out);
+  const skip = await E(() => { beginLevel(2); run([], 360); LEVEL.play.key({ code: 'Space' }); run([], 70); const r = { two: F1_S.two, mode: F1_S.moon.mode }; run([], 700); r.arrowWhileLost = !!F1.guide(); return r; });
+  check('skip', skip.two > 750 && skip.mode === 'grass' && !skip.arrowWhileLost, skip);
+  const land = await E(() => { let worst = 0; for (let x = 8300; x < F1.w; x++) worst = Math.max(worst, Math.abs(F1_Y[x] - F1_Y[x - 1])); const stuck = []; for (const [a, z] of [[7850, 8520], [8520, 7850], [9240, 10760], [10760, 9240], [11040, 11640], [11640, 11060], [12060, 12780], [12780, 12060]]){ put(a); if (!go(z, { max: 1500 })) stuck.push([a, z, Math.round(l1Mid())]); } return { worst, stuck }; });
   check('ground', land.worst <= 3 && !land.stuck.length, land);
   const rnd = await E(() => { let s = 7, err = '', lo = 0; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; let held = []; beginLevel(2);
-    for (let t = 0; t < 6000 && !gameover; t++){ if (t % 16 === 0) held = [R() < 0.65 ? 'ArrowRight' : 'ArrowLeft', ...(R() < 0.4 ? ['ArrowUp'] : []), ...(R() < 0.2 ? ['ArrowDown'] : [])]; if (t === 2500) put(10700); if (t === 4200) put(12200); run(held, 1); lo = Math.max(lo, P.y); if (t % 40 === 0) try { draw(); } catch (e) { err = e.message; break; } } return { x: Math.round(P.x), lowest: Math.round(lo), err }; });
+    for (let t = 0; t < 6000 && !gameover; t++){ if (t % 16 === 0) held = [R() < 0.65 ? 'ArrowRight' : 'ArrowLeft', ...(R() < 0.4 ? ['ArrowUp'] : []), ...(R() < 0.2 ? ['ArrowDown'] : [])]; if (t === 1500) put(10800); if (t === 2500) put(11400); if (t === 5000) put(12200); run(held, 1); lo = Math.max(lo, P.y); if (t % 40 === 0) try { draw(); } catch (e) { err = e.message; break; } } return { x: Math.round(P.x), lowest: Math.round(lo), err }; });
   check('random', !rnd.err && rnd.lowest < 800, rnd);
   // back to level 1: nothing of this left behind
   const one = await E(() => { beginLevel(1); run([], 30); return { two: F1_S.two, wall: L2.wall.y, light: faLight().name, crumbs: F1_C.crumbs.filter(c => c.got).length, mode: F1_S.moon.mode, cue: F1.musicNow() }; });

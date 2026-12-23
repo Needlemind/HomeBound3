@@ -9,7 +9,7 @@
 // A patch is spent once it has moved; walk back out of the meadow's near end and it's ready again. A study, not art.
 
 // A meadow can also have:  tall (blades that much longer)   wild [x, half as wide]: a patch that isn't spent; it wakes whenever he's near, and rests a while after
-//   gap [x, r]: no blades there   push(x): how hard something else is leaning on them, and which way
+//   once: spent, it stays spent   gap [x, r]: no blades there   push(x): how hard something else is leaning on them, and which way
 const GR = {tell: 40, reach: [16, 100], ground: 300,                       // frames of lean; the patch, from him, in px
   meadows: [{x0: LB_GR + 40, x1: LB_GR + 320, label: 'LEVEL 1', strikes: false, at: [130]},
             {x0: LB_GR + 380, x1: LB_GR + 730, label: 'LEVEL 2', strikes: true, at: [110, 240]}]};
@@ -25,7 +25,7 @@ const grMid = () => P.x + P.w / 2, grLow = m => P.y + P.h > grAt(m, grMid()) - 6
 
 const grAt = (m, x) => m.gy ? m.gy(x) : m.g ?? GR.ground;                      // (gy: a meadow on rolling ground)
 function grTick(m){
-  if(P.x < m.x0 - 12) for(const p of m.patches){ p.spent = false; p.t = 0; }
+  if(P.x < m.x0 - 12 && !m.once) for(const p of m.patches){ p.spent = false; p.t = 0; }
   for(const p of m.patches){
     if(p.wild){ if(p.cool > 0) p.cool--; if(!p.t && !p.cool && P.grnd && Math.abs(grMid() - p.x) < p.half + 8){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; p.dir = Math.sign(p.x - grMid()) || 1; (m.tell || plTell)(); } }
     else if(!p.spent && !p.t && P.grnd && grMid() > p.x && grMid() < m.x1){

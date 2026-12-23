@@ -40,7 +40,7 @@ const F1_ROCKS = [[482, 604, 78, 38, 13, 0],                              // the
   [950, 262, 100, 118, 34, 44],                             // a boulder to crawl under (Down, learnt here)
   [2680, 410, 114, 30, 16, 0],                                             // the roof of a little tunnel, with a crumb in it, level with the bank behind
   [3300, 410, 12, 50, 8, 0], [3308, 410, 74, 30, 0, 16],                   // the bowl's last ledge, a hole under it, open only on its far side
-  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]])];
+  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]]), ...F2.slabs];
 const f1Top = ([x, y, w, , a, b], X) => { const l = X - x, r = x + w - 1 - X, c = (R, e) => e < R ? R - Math.sqrt(R * R - (R - e) * (R - e)) : 0; return Math.round(y + c(a, l) + c(b, r)); };
 for(const k of F1_ROCKS) for(let x = k[0], a = x; x <= k[0] + k[2]; x++) if(x === k[0] + k[2] || f1Top(k, x) !== f1Top(k, a)){ const y = f1Top(k, a); F1.solids.push({x: a, y, w: x - a, h: k[1] + k[3] - y, t: 'g', slope: true}); a = x; }
 // and the ledges, which are ledges
@@ -61,8 +61,8 @@ F1.music = [[0, 'dawn', ['trail']], [590, 'trail'], [1980, 'trail2']];
 const F1_RUN = [3880, 8320];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
-  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}, ...F2.buds.map(b => ({...b, g: f1y(b.x)}))],
-  gates: F1_DOORS.map(([x, g]) => ({x: x + 16, y: g - 50, h: 50})),
+  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}, ...F2.buds.map(b => ({g: f1y(b.x), ...b}))],
+  gates: [...F1_DOORS.map(([x, g]) => [x + 16, g - 50]), ...F2.gates].map(([x, y]) => ({x, y, h: 50})),
   crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472], ...F2.crumbs].map(([x, y]) => ({x, y})),   // six: his whole tune
   hides: [{x: 3195, g: 360}],                                              // (nobody hides here now: level 2)
   rocks: [{x: 2300, g: 426}, {x: 3064, g: 415}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: f1y(3510) + 1},
@@ -72,7 +72,7 @@ const F1_C = {
     .map(f => ({g: f1y(f.x), turn: 0, ...f})),
 };
 const F1K = fieldKit(F1, F1_C), F1_S = F1K.S;
-F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mates: [1903, 1914, 1927]}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}, ...F1_C.buds.slice(3).map(bud => ({kind: 'still', bud}))];
+F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mates: [1903, 1914, 1927]}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}, ...F1_C.buds.slice(3).map(bud => ({kind: 'still', bud, sought: bud.g !== f1y(bud.x)}))];
 F1_C.ground = f1y; F1_C.tangles = [[772, 782, 793], [3560, 3571]].map(x => ({x, k: 1}));                                    // more of them, at it elsewhere
 const F1Q = fieldSeek(F1K, F1_C);
 const F1E = fieldEcho(F1K, {from: 4020, runs: [[4600, 5200], [6950, 9999]], snag: 5200, end: 8180, chase: true, ground: f1y, every: 1080, hush: () => F1E.R.on && l1Mid() > 3820 && !F1E.R.broke});

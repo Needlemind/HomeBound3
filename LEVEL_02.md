@@ -11,18 +11,34 @@ Three things:
 - **Barnes** has stopped paying attention, and it costs him: a minute without his son. Then he's hurt for the first time, by something he trusted.
 - **The player** learns to listen. Then has to unlearn level 1: grass is no longer safe.
 
-**Size:** about 5,700 px; a little over two minutes for a player who knows the way.
+**Size:** about 5,000 px.
 
 | Part | What happens |
 |---|---|
-| 1. **The hilltop** | **Sunset, up out of level 1's darkness, in the same place. Barnes has stood there all day, and it's never explained.** Two far notes of Immortal's theme. **Moon slips off down the slope while Barnes is still staring after the ship; the player sees it before Barnes does.** Barnes lifts his head, and the player has control. The pack's empty |
+| 1. **The hilltop** | **The level card, over the held view, as the picture comes up out of black.** **Sunset, up out of level 1's darkness, in the same place. Barnes has stood there all day, and it's never explained.** Two far notes of Immortal's theme. **Moon slips off down the slope while Barnes is still staring after the ship; the player sees it before Barnes does.** Barnes lifts his head, and the player has control. The pack's empty |
 | 2. Without him | An eye-plant in plain sight, by the path; its door is beyond the grass. Barnes pokes it, it folds, and there's nobody to press the button. The plant opens again and looks about for Moon |
 | 3. The tall grass | **The player finds Moon by his flute.** Every few seconds a phrase of his tune, from where he is. With the sound off, the flowers all face him. Twice the grass shivers and he's gone from there, giggling, a little further on. The third time he's found |
 | 4. **Given back** | **The grass gives him back unharmed:** it parts round him by itself. Barnes's hand goes out, as it did twice for the ship. This time it gets there |
 | 5. Together | The happiest stretch: Moon presses the button, the door's open, there are crumbs to fetch, and his tune and Barnes's play together. The trail of the ship goes on ahead. Winged seeds spin down round them, pretty and harmless (Airborne, met here first). About half a minute, with nothing wrong at all |
-| 6. **The strike** | **The same grass, leaning with no wind, as it did in level 1.** Moon ducks down behind Barnes's shoulder. It snaps flat, and knocks Barnes back (48 px at most, blue flash, nothing else can hit him for 1.5 seconds) |
-| 7. Reading it | It stands up again, innocent. Now it has to be read: stop short, or jump as it snaps. One patch alone; then two close together; then an eye-plant sitting in the middle of one |
-| 8. Out | One last meadow, which does nothing. Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk |
+| 6. One Moon | The puzzle, below. A door to learn it on, then the hollow |
+| 7. **The strike** | **Once, near the end, and never again.** The same grass, leaning with no wind, as it did in level 1. Moon ducks down behind Barnes's shoulder. It snaps flat, and knocks Barnes back (48 px at most, blue flash, nothing else can hit him for 1.5 seconds) |
+| 8. Out | Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk |
+
+## The puzzle: one Moon (Claude's, for Scott to judge)
+
+Scott, 2026-12-23: "there's no real puzzle here at all, it's incredibly linear, can we please fix that."
+
+**One new rule.** These eye-plants spring up again. To hold a door open, Moon has to stay sitting on the button, and Barnes has to go on without him.
+Bare another button, and he's off to that one; the roots of the first door come slowly down again. No new controls: Barnes still only pokes.
+He has just lost his son and got him back. Now the way on is to leave him behind on purpose.
+
+1. **Stay.** One plant, one door, on one screen. Moon sits on the button; go through, and he comes after.
+2. **The hollow.** Three buttons (A, B, C), three doors (1, 2, 3), one Moon. A long rock has a passage under it, with door 1 at the near end and door 2 at the far end.
+   - A opens 1. B opens 2, and is further back. So whichever he sits on, the other's shut. **The way: put him on A, go back and bare B, and run for door 1 while Moon's crossing and its roots are still coming down.**
+   - Beyond the passage is door 3, shut, and nothing there to open it. But there are stones up, onto the long rock and back over it, to the shelf that hung over the way in from the start. C is on it.
+   - C opens 3 (the view goes to see it, the first time). **The way: leave Moon up there and go back over the top.** Drop off the shelf the easy way, and doors 1 and 2 are shut, and it's all to do again.
+
+Nothing in it can trap Barnes: roots never come down through him, and every wrong turn can be done again.
 
 **Decided (Scott, 2026-12-23), to Claude's three questions, "Yes to all three":** Barnes has stood there all day; Moon goes early, on the way down
 the slope, while Barnes is still staring; he's found by his flute, in the tall grass, which gives him back unharmed and later strikes.
@@ -34,7 +50,7 @@ the slope, while Barnes is still staring; he's found by his flute, in the tall g
   seen something it would like to keep.
 - **Found by ear, with help.** The flowers point the way here. In level 9's dark there are none, and it's the flute alone.
 - **He's glad, not cross.** Cross is saved for level 9; panic, fog and silence for level 10.
-- **No hit until he's happy.** Nothing hints at the strike before part 6.
+- **No hit until he's happy.** Nothing hints at the strike before part 7.
 - **Always the same hiding places.** So a second try isn't luck.
 
 ## Already built, to be used
@@ -48,11 +64,17 @@ Moon hiding, calling and being found (`game/field-kit.js`); the grass, its lean 
 2. **The first strike can be avoided,** by a sharp player: Moon ducks a moment before the grass leans. Most will be hit.
 3. **Barnes's hand reaches Moon,** the third time he holds it out.
 
+## Scott, after playing it (2026-12-23)
+
+- The puzzle: above. The grass: "it is a shock and a betrayal, but there's too much of it. Save it so that it only happens once, near the end of this level."
+- "the transition from Level 1 to 2 should still present a level card at the start (after fading back up from black)."
+- **Protected:** "The Moon leave is perfect, and hiding in the grass only to come out when Barnes is forced to double back is a stroke of genius. Keep that."
+
 ## What the rough version tries (Claude's, for Scott to judge)
 
 - **Moon tries first.** He hops down in front of his father, looks up at him, jumps to be noticed, and then goes; once, he looks back.
 - **The first eye-plant is by the path, and its door is beyond the grass.** So a player who runs past Moon meets the shut door, and has to go back for him.
 - **Moon's second dash is back past Barnes's feet,** the way he came.
-- **The last meadow does nothing at all.** It's there for a player who no longer trusts it. That's the one he looks back at.
 - **Music:** level 1's, lent. Quiet while Moon's gone (so the flute carries), the warm walking tune once he's back, uneasy after the strike.
+- **Taken out after play (Scott: "there's too much of it"):** the other two striking meadows, the eye-plant in the grass, and the last meadow that did nothing.
 - **Not done:** its own music, an art pass, and a proper way into level 3 (it ends on a card for now).

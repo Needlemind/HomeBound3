@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 2 has a puzzle: one Moon to hold three doors, and Barnes has to leave him behind. The grass strikes once, near the end. A level card as it opens | Scott; puzzle designed and built by Claude |
 | 2026-12-23 | Level 2's rough version, start to finish. The grass always spares Moon, unexplained; its first strike can be avoided, just; Barnes's hand reaches him | Scott; built by Claude |
 | 2026-12-23 | Bible, final scenes: the Kestrel comes back scarred, still missing what she lost in level 1 | Scott |
 | 2026-12-23 | Level 2: Barnes has stood on the hill all day; Moon slips off early, unnoticed; found by his flute in the tall grass, which later strikes. First draft of the level (`LEVEL_02.md`) | Scott; the rest of the draft proposed by Claude |
