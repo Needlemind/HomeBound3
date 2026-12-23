@@ -5,14 +5,14 @@
 LEVELS.push(
   {L: PG, num: 0, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
    vistas: PG_VISTAS, build(){ this.terrain = tiledTerrain(PG, pgPaint); }},   // (in tiles: engine/terrain.js)
-  {L: F1, num: 1, name: 'FIELD 1', password: 'FIELD', hint: '',   // (it teaches the controls itself)
-   song: 'morning',      // (Scott's to name; the music a sketch, V for the old stand-in: game/score.js)
+  {L: F1, num: 1, name: 'KESTREL CAPTURED', password: 'FIELD', hint: '',   // (it teaches the controls itself)
+   song: 'morning',      // (the music a sketch, V for the old stand-in: game/score.js)
    light: 0, from: {...F1.spawn}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
-  {L: F1, num: 2, name: 'FIELD 2', password: 'SUNSET', hint: '', song: 'morning',   // (the rough version: game/level-02.js. Level 1's music, for now)
+  {L: F1, num: 2, name: 'GRASS', password: 'SUNSET', hint: '', song: 'morning',   // (the rough version: game/level-02.js. Level 1's music, for now)
    light: 1, from: {x: L2.X - 5, y: f1y(L2.X) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
-const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, THE FIELD', 1], ['THE PLAYGROUND', 0]]};
+const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, KESTREL CAPTURED', 1], ['THE PLAYGROUND', 0]]};
 Object.assign(GAME, {
   id: 'homebound3',                        // save keys: homebound3-best, homebound3-progress
   titleSong: 'title',

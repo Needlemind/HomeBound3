@@ -512,3 +512,5 @@ I will make is that I liked the newer eyeball plant visual."
 **The field's puzzle, made harder (Scott, 2026-12-23):** "We're getting somewhere now, though that final puzzle is too easy. The player can simply wanders down into the hole beneath the angry blades. A better challenge would be to present then with a vine-blocked door at the start of that tunnel (as well as the end), and have them figure out that the eyeball plant they need is actually behind them, tucked up and away out of sight."
 
 **What "no more planet blue" means (Scott, 2026-12-23):** "Ok that all works for me. No more planet blue only means when inflicting damage, as i prefer the pale Barnes / brighter coloured enemies option."
+
+**Level 2 approved, and the first three names (Scott, 2026-12-23):** "1. Yes, leave it in. 2. Yes approved.3. Level naming: Level 1 = Kestrel Captured, Level 2 = Grass, Level 3 = Boots" (1 is the hollow.)

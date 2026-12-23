@@ -1,7 +1,7 @@
-# Level 2: Field 2
+# Level 2: Grass
 
-**The rough version is playable** (2026-12-23): `game/level-02.js`, on ground carried on from level 1's (`game/level-02-land.js`). On the title, press 2, or play on from level 1. Its test: `tests/level02.js`.
-A draft for Scott (2026-12-23). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give.
+**Rough version approved by Scott (2026-12-23),** the hollow included; playable: `game/level-02.js`, on ground carried on from level 1's (`game/level-02-land.js`). On the title, press 2, or play on from level 1. Its test: `tests/level02.js`.
+A draft for Scott (2026-12-23). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's (2026-12-23).
 
 **What the level is for (proposed):** the grass. It hides his son, gives him back, and then hits him. The player should finish it unable to look at
 a harmless meadow in the same way.

@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 2's rough version approved, with the hollow left in. Names: level 1 is Kestrel Captured, level 2 is Grass, level 3 is Boots | Scott |
 | 2026-12-23 | "No more planet blue" is about damage only: attackers turn brighter and Barnes flashes pale, in every level. Blue scenery stays (the shelter's veins, the crystals, the blue planet), and the planet's life darkens to blue-black again | Scott |
 | 2026-12-23 | Level 2's field: the tunnel under it is shut at both ends, and the eye-plant that opens the way in is behind him, high up and out of sight | Scott; built by Claude |
 | 2026-12-23 | No more planet blue, anywhere, in any level: Barnes flashes pale for every knockback, and the planet's life darkens to near-black instead of blue-black. Replaces the "cold blue" of the Visual Dictionary | Scott |

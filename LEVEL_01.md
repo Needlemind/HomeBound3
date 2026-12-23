@@ -1,8 +1,8 @@
-# Level 1: Field 1
+# Level 1: Kestrel Captured
 
 **The rough version is playable** (2026-12-22): `game/level-01.js`. On the title, press Space, or click it.
-A draft for Scott (2026-12-21). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give, and so
-is the story he writes into the bible.
+A draft for Scott (2026-12-21). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's (2026-12-23). So is
+the story he writes into the bible.
 
 **What the level is for (Decided, 2026-12-23):** the pursuit of the Kestrel. Scott: "Kestrel stolen away (as per now), then the whole level is
 about persuing the Kestrel, slowly at first then at pace... ending the level on a sad note, as we see the Kestrel dragged away and we're not

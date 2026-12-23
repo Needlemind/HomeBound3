@@ -1,4 +1,4 @@
-// ═══ Level 2: Field 2, the rough version (LEVEL_02.md) ═══
+// ═══ Level 2: Grass, the rough version (LEVEL_02.md) ═══
 // The grass hides his son, gives him back, and then hits him. It comes up at sunset out of level 1's darkness, in the same place, and carries on over
 // the same ground (level-02-land.js), so it's level 1's world, F1, with S.two counting: 0 in level 1; in level 2, frames since it began.
 // Scott: "can we leave this level in blackness, the fade up in sunset? We could continue level 2 directly from this location couldn't we?"
