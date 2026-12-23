@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 1 ends in black and stays there; level 2 fades up from it at sunset, on the same hilltop, with no card between. Only level 2's opening is built | Scott; built by Claude |
 | 2026-12-23 | Level 1: Barnes notices the first piece of the Kestrel. What she loses there she's lost for good: she comes back to him scarred in level 19 | Scott; built by Claude |
 | 2026-12-23 | Level 1: the torn ground comes in slowly, with five bits of the Kestrel left along it, as scenery; the middle music turns uneasy; and at the end she and the creepers sit at the hills' own depth | Scott; built by Claude |
 | 2026-12-23 | Level 1 is the pursuit of the Kestrel: her trail, slowly; a chase three times as long, in which he all but has her; and a sad end, watching her dragged away. She isn't glimpsed in the middle any more | Scott; built by Claude |

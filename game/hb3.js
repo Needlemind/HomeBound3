@@ -7,7 +7,9 @@ LEVELS.push(
    vistas: PG_VISTAS, build(){ this.terrain = tiledTerrain(PG, pgPaint); }},   // (in tiles: engine/terrain.js)
   {L: F1, num: 1, name: 'FIELD 1', password: 'FIELD', hint: '',   // (it teaches the controls itself)
    song: 'morning',      // (Scott's to name; the music a sketch, V for the old stand-in: game/score.js)
-   build(){ this.terrain = faBuild(); }},
+   light: 0, from: {...F1.spawn}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
+  {L: F1, num: 2, name: 'FIELD 2', password: 'SUNSET', hint: '', song: 'none',      // (its opening only, and no music yet: game/level-02.js)
+   light: 1, from: {x: L2.X - 5, y: f1y(L2.X) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
 const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, THE FIELD', 1], ['THE PLAYGROUND', 0]]};
@@ -20,12 +22,13 @@ Object.assign(GAME, {
   // the title's menu, while the game's being made: up and down choose, Space or Enter starts, or click one; 1 is still level 1. A click
   // anywhere else only gives the game the keyboard (Scott: a click used to start the Playground, so 1 could never be pressed)
   titleKey(e){ const go = n => { testRun = true; beginLevel(n); return true; };
-    if(e.code === 'Digit1') return go(1);
+    if(e.code === 'Digit1') return go(1); if(e.code === 'Digit2') return go(2);
     if(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowDown' || e.code === 'KeyS'){ TITLE.at = 1 - TITLE.at; return true; }
     return e.code === 'Space' || e.code === 'Enter' ? go(TITLE.rows[TITLE.at][1]) : false; },
   titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * 13 - 3) < 7);
     if(i >= 0){ TITLE.at = i; return this.titleKey({code: 'Space'}); }
     if(Math.abs(p.y - 163) < 7 && Math.abs(p.x - VW / 2) < 70){ if(p.x < VW / 2) openSelect(true); else openPass(); } return true; },   // (T and P, where they're written)
+  onBeginLevel(n){ const E = LEVELS[n]; if(E.from){ E.L.spawn = E.from; faSet(E.light); } },   // (the time of day, and where he starts)
   tick(){ SND.cue(); },                    // the music follows him (game/sound.js)
   goal(){
     const ex = LEVEL.exit;

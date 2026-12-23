@@ -3,20 +3,20 @@
 // Below is a whole country, and she's a long way out across it, small, still going. A held scene like her taking (field-taken.js), and its other half:
 //   S.end 1  he pulls up at the top. She comes out on the far hills, hauled along; his hand goes out, as it did at the brink
 //         2  it calls, out where she's going. Moon goes a little way after her, and comes back. She goes over, and he lets his hand fall
-//         3  dark. The level's done
+//         3  dark, and it stays dark: level 2 comes up out of it, in the same place (level-02.js)
 // Seen once, a jump skips it.
-const FE = {X: 7820, SEEN: 70, GONE: 430, HAND: 480, DARK: 560, OUT: 640};
+const FE = {X: 7820, SEEN: 70, GONE: 430, HAND: 480, DARK: 560, OUT: 640, ON: 700, CAM: 7739};
 const feK = (a, b) => TK.ease((F1_S.et - a) / (b - a));
 
 function feTick(){ const S = F1_S, m = l1Mid();
-  if(!S.end){ if(m < FE.X || !P.grnd || !F1E.R.gone) return; S.end = 1; S.et = 0; S.evx = camX; S.evy = camY; S.endAgain = !!SAVE.get('sawKestrelGone', 0); }
+  if(S.two) return; if(!S.end){ if(m < FE.X || !P.grnd || !F1E.R.gone) return; S.end = 1; S.et = 0; S.evx = camX; S.evy = camY; S.endAgain = !!SAVE.get('sawKestrelGone', 0); }
   const t = ++S.et; toastT = 0; for(const q in K) K[q] = false; if(typeof setTouchCrouch === 'function') setTouchCrouch(false); if(t > 20) P.dir = 1;
   if(t < 24 && P.grnd && Math.abs(P.vx) > 0.6 && t % 4 === 0) FL.dust.push({x: m + 4, y: P.y + P.h - 1, vx: 0.6, vy: -0.3, t: 0, life: 20, w: 2, g: false});       // (skidding to a stop)
   S.arm = t > 105 && t < FE.HAND ? Math.min(1, S.arm + 0.04) : Math.max(0, S.arm - 0.025);
   if(t === 200) F1E.call(); if(t === 236 && S.moon.mode === 'pack') { S.moon.mode = 'after'; S.moon.t = 0; }
   S.shut = Math.min(1, S.shut + 1 / 30);
   if(t >= FE.DARK && S.end < 3) S.end = 3;
-  if(t >= FE.OUT && !gameover){ SAVE.set('sawKestrelGone', 1); gameover = true; win = true; overAt = frame; P.vx = 0; } }
+  if(t >= FE.ON){ SAVE.set('sawKestrelGone', 1); advance(); } }
 function feSkip(){ if(F1_S.endAgain && F1_S.et > 20 && F1_S.et < FE.DARK) F1_S.et = FE.DARK; }
 
 // her, far off. She and the creepers belong to the hill she's crossing (the nearest range, L.layers[4]), so they get what it gets (Scott: "make sure Kestrel
@@ -26,8 +26,8 @@ const FF = {H: 96, W: 58, AIR: 0.2, X0: 108, W0: 212};
 const feShip = () => faGet('farShip', () => { const s = litSprite(KESTREL, LEVEL.shipLit()), h = Math.round(FF.W * 50 / s.width), cv = document.createElement('canvas'); cv.width = FF.W; cv.height = h; const g = cv.getContext('2d');       // (no feet: she's left one behind, and the rest are under the turf)
   g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, s.width, 50, 0, 0, FF.W, h); g.clearRect(0, h * 0.94, FF.W * 0.43, h); return cv; });
 const feSheet = i => FF['s' + i] || (FF['s' + i] = Object.assign(document.createElement('canvas'), {width: FF.W0 * SCALE, height: FF.H * SCALE}));
-function feFar(cx, cy){ const S = F1_S, t = S.et; if(!S.end || t < FE.SEEN - 20) return;
-  const L = faLight(), D = L.layers[4], lift = (cy - 400) * 0.1, line = x => D.y - FA.TOP - lift * (0.6 + D.k * 3) + faTop(D, (((x + cx * D.k) % FA.W) + FA.W) % FA.W);
+function feFar(cx, cy){ const S = F1_S, t = S.two ? FE.OUT : S.et; if(!S.two && (!S.end || t < FE.SEEN - 20)) return;
+  const L = faLight(), D = L.layers[4], lift = (cy - 400) * 0.1, slide = Math.round((FE.CAM - cx) * D.k * SCALE) / SCALE, line = x => D.y - FA.TOP - lift * (0.6 + D.k * 3) + faTop(D, (((x + FE.CAM * D.k) % FA.W) + FA.W) % FA.W);        // (pinned to the hill: it slides as the hill does)
   const k = Math.max(0, Math.min(1, (t - FE.SEEN) / (FE.GONE - FE.SEEN))), x0 = 142, x = x0 + 150 * k + Math.sin(t / 11) * 0.5, z = 1 - 0.3 * k, w = FF.W * z, up = TK.ease((t - FE.SEEN + 20) / 50) * (1 - TK.ease((k - 0.86) / 0.14)), y = line(x), Y0 = Math.round(line(x0 + 75)) - 66;
   const sheet = feSheet(0), g = sheet.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, sheet.width, sheet.height); g.setTransform(SCALE, 0, 0, SCALE, -FF.X0 * SCALE, -Y0 * SCALE);
   // the trail she's leaving, thin as a thread from here
@@ -43,14 +43,14 @@ function feFar(cx, cy){ const S = F1_S, t = S.et; if(!S.end || t < FE.SEEN - 20)
   // out of focus: soft copies summed, across and then down (the hill's own blur is the browser's, which some phones haven't got for a moving picture)
   const o = D.blur * SCALE * 0.5 * Math.SQRT2; for(const [from, to, i, j] of [[0, 1, o, 0], [1, 2, 0, o]]){ const src = feSheet(from), b = feSheet(to).getContext('2d'); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(0, 0, src.width, src.height);
     b.globalCompositeOperation = 'lighter'; for(const k of [-1, 0, 1]){ b.globalAlpha = k ? 0.25 : 0.5; b.drawImage(src, i * k, j * k); } }
-  ctx.drawImage(feSheet(2), FF.X0, Y0, FF.W0, FF.H); }
+  ctx.drawImage(feSheet(2), FF.X0 + slide, Y0, FF.W0, FF.H); }
 
 { const play = F1.play, tick = play.tick, start = play.start, key = play.key, cam = play.camera, back = play.drawBackground, hud = play.drawHUD, ease = k => k * k * (3 - 2 * k), guide = F1.guide;
-  play.start = function(){ start.call(this); Object.assign(F1_S, {end: 0, et: 0, shut: 0}); };
+  play.start = function(){ start.call(this); Object.assign(F1_S, {end: 0, et: 0, shut: 0, two: 0}); };
   play.tick = function(){ tick.call(this); feTick(); };
   play.key = function(e){ if(F1_S.end){ if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) feSkip(); return; } key.call(this, e); };
   play.camera = function(){ const S = F1_S; if(!S.end) return cam.call(this); const k = 0.02 + 0.03 * Math.min(1, S.et / 60);
-    S.evx += (l1Mid() - 84 - S.evx) * k; S.evy += (P.y - 138 - S.evy) * k; camX = Math.max(0, Math.min(WW - VW, S.evx)); camY = Math.max(0, Math.min(CAM_MAXY, S.evy)); };
+    S.evx += (FE.CAM - S.evx) * k; S.evy += (f1y(FE.X) - 160 - S.evy) * k; camX = Math.max(0, Math.min(WW - VW, S.evx)); camY = Math.max(0, Math.min(CAM_MAXY, S.evy)); };
   F1.guide = () => F1_S.end ? null : guide();
   play.drawBackground = function(cx, cy){ back.call(this, cx, cy); feFar(cx, cy); };
   play.drawHUD = function(){ const S = F1_S; if(!S.end) return hud.apply(this, arguments);

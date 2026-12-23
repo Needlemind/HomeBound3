@@ -16,7 +16,7 @@
 //   5 the hilltop    he runs out of hill, and sees her a long way off, dragged away (field-end.js). (Moon's first runaway was here till 2026-12-23:
 //                    now it's level 2's)
 
-const F1 = newLevel(8320, 800, {x: 8310, y: 660});
+const F1 = newLevel(8320, 800, {x: 8310, y: -999});                     // (no way out to walk to: it ends by itself, field-end.js)
 // the lie of the land: [x, y] points, gently curved between. Scott: "I want the ground to be sloping, no hard square edges". Uphill,
 // about 1 in 2 is all he can walk. The one cliff is out of the dell, so he climbs beside the ship: sheer to him, craggy to look at
 const F1_LAND = [[0, 590], [130, 632], [290, 640], [560, 640], [560, 492], [640, 480], [860, 401], [930, 400], [1060, 400], [1170, 388], [1290, 398], [1430, 408], [1560, 404], [1690, 394], [1790, 402], [1870, 410],
@@ -103,7 +103,7 @@ function f1Tick(){
   if(F1_S.take >= 1 && F1_S.watched > 0) F1_S.watched--;
   if(Math.abs(P.x - F1.spawn.x) > 30) F1_S.walked = true; if(!P.grnd && P.vy < -1) F1_S.jumped = true; if(P.crouch && l1Mid() > 960) F1_S.crawled = true;
   const say = f1Teach(); if(say) showToast(say, 20);
-  const u = Math.max(0, Math.min(1, (l1Mid() - F1_RUN[0]) / 700)) * (l1Mid() < F1_RUN[1] ? 1 : 0);
+  const u = Math.max(0, Math.min(1, (l1Mid() - F1_RUN[0]) / 700)) * (l1Mid() < F1_RUN[1] && !F1_S.two ? 1 : 0);
   F1.pace.run += (RUN_MAX + 0.55 * u - F1.pace.run) * 0.03;
   for(const c of F1_C.tangles){ const near = Math.abs(l1Mid() - c.x[1]) < 44 && Math.abs(P.y + P.h - f1y(c.x[1])) < 60; c.k += ((near ? 0.3 : 1) - c.k) * (near ? 0.2 : 0.02); }
   for(const v of F1_VINES){ const near = Math.abs(l1Mid() - v.x) < 38 && Math.abs(P.y + P.h - v.g) < 60; v.k += ((near ? 0.25 : 0.8) - v.k) * (near ? 0.2 : 0.02); }

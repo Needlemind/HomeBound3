@@ -494,3 +494,5 @@ I will make is that I liked the newer eyeball plant visual."
 **Level 1, the pursuit, played (Scott):** "1. Heartbroken, not cheated - though we need to make sure the depth matches the background, to make sure she reads as far away (don't change the background blur, just make sure Kestrel and the creepers match the right level of depth). 2. The torn ground is too much to start with, I think we need to introduce it slowly, and yes leaving a few bits of ship behind (as level decoration not collectibles) is a good clue to leave behind. 3. Yes, that may help" (3: the middle music turning uneasy.)
 
 **The first piece, and the scar (Scott):** "Yes, Barnes should notice the first piece, and keep her scarred"
+
+**Level 1's end, level 2's beginning (Scott):** "All good now, the only comment is that we get a fade to black at the end, then the level pops back into view. can we leave this level in blackness, the fade up in sunset? We could continue level 2 directly from this location couldn't we?"
