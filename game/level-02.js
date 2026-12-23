@@ -25,7 +25,6 @@ const l2Noise = i => 0.12 + 1.1 * i * i;
 // ── the tall grass ──
 // what else moves it: Moon in it (a shiver where he plays, a wake where he runs), and at the last, itself, opening to let him go
 function l2Push(x){ const S = F1_S, M = S.moon, d = x - M.x, a = Math.abs(d); if(M.mode === 'join' && M.y < FI.TOP + 4 && M.x > FI.A[0]) return a < 20 ? Math.sign(d) * 0.9 * (1 - a / 20) : 0;     // (it parts for him)
-  if(x > 12232 && x < 12296) return Math.max(0, Math.sin(frame / 26 - (12296 - x) / 14)) * -0.55;                       // (a draught, out of the way in)
   if(S.found && !S.give) return 0;
   if(M.mode === 'given') return a < 34 ? (Math.sign(d) || 1) * 1.15 * TK.ease(M.t / 34) * (1 - TK.ease((S.give - 170) / 40)) * (1 - a / 60) : 0;
   if(M.mode === 'dart') return a < 26 ? Math.sin(frame * 0.9 + x) * 0.5 * (1 - a / 26) - S.way * 0.5 * (1 - a / 26) : 0;
@@ -67,7 +66,7 @@ F1_C.moonDoes = {
   // sat on a button, keeping a door open: small bounces, looking after his father. Another button bared, and he's off to it; no longer needed, he comes
   sit(M){ const b = M.bud, d = l1Mid() - b.x, next = F1_C.buds.find(o => o !== b && o.hold && o.ask && !o.pressed); M.x = b.x; M.y = b.g - 5 - Math.max(0, Math.sin(M.t / 9)) * (M.t % 170 < 57 ? 3 : 0);
     if(M.t % 170 === 90) SND.sfx('moonNear', {gain: Math.max(0.08, 0.4 - Math.abs(d) / 900)});
-    if(next || b.done && P.grnd && l1Mid() > b.done){ l2Up(b); SND.sfx('moonYes'); M.to = next || null; F1K.moon(next ? 'hop' : 'join'); } return Math.sign(d) * 3; },
+    if(next || b.done && P.grnd && l1Mid() > b.done && P.y > (b.under || 0)){ l2Up(b); SND.sfx('moonYes'); M.to = next || null; F1K.moon(next ? 'hop' : 'join'); } return Math.sign(d) * 3; },
   hop(M){ const b = M.to, d = b.x - M.x, v = Math.min(3.2, 0.6 + M.t * 0.12), k = Math.max(0, 1 - Math.abs(d) / 60), way = l2Way(M) - 2, high = b.g < f1y(b.x) - 20;               // along the ground, and up to it
     const q = F1Q.games.find(q => q.bud === b); q.down = Math.min(q.down, 200);                                                                                // (it stays down till he's there: or both ends of the passage could be shut)
     M.x += Math.sign(d) * Math.min(v, Math.abs(d)); const y = high ? way + (b.g - 7 - way) * TK.ease(k) : way - Math.abs(Math.sin(M.t / 4)) * 3; M.y += Math.max(-7, Math.min(7, y - M.y));
@@ -78,8 +77,8 @@ F1_C.moonDoes = {
 // a button he's got off: the plant gets up again (its door follows: field-kit.js)
 function l2Up(b){ const q = F1Q.games.find(q => q.bud === b); b.pressed = b.ask = b.bare = false; b.held = true; b.lit = 0; q.down = 0; SND.sfx('budPeek'); }
 // the last door's a long way from its button: the first time, the view goes to see it open, and comes back
-const L2_FAR = [[7, HO.D3, HO.G], [8, FI.GATE - 30, FI.FLOOR]];
-function l2Glance(){ const S = F1_S; if(l1Mid() > FI.A[0] + 14 && l1Mid() < FI.END && P.y > 636) S.open = true; S.cover += ((S.open ? 0 : 1) - S.cover) * 0.07;
+const L2_FAR = [[7, HO.D3, HO.G], [8, FI.GATE - 30, FI.FLOOR], [9, FI.IN, FI.FLOOR]];
+function l2Glance(){ const S = F1_S; const low = P.y > 636; if(F1_C.gates[9].k > 0.1 || low && l1Mid() > FI.A[0] + 14 && l1Mid() < FI.END) S.open = true; if(low && P.grnd && l1Mid() > 12196 && l1Mid() < FI.IN) S.saw = true; S.cover += ((S.open ? 0 : 1) - S.cover) * 0.07;
   if(!S.glance) for(const f of L2_FAR) if(F1_C.buds[f[0]].pressed && !S.seen.includes(f)){ S.seen.push(f); S.glance = 1; S.look2 = f; }
   if(S.glance){ S.glance++; l2Hold(); if(S.glance >= L2.LOOK) S.glance = 0; } }
 // the ground under Moon as he runs: the top of the field, if that's where he is
@@ -89,9 +88,9 @@ const l2In = () => P.y + P.h > FI.TOP - 24 && P.y + P.h <= FI.TOP + 2 && [FI.W, 
 // (and the shove never takes him off the bank he's on: down there is the way in, and he should find it, not be thrown into it)
 function l2Wade(){ if(P.grnd){ const s = Math.abs(P.y + P.h - FI.TOP) < 2 && [FI.A, FI.B].find(s => P.x + P.w > s[0] && P.x < s[0] + s[2]); LG_S.support = s ? {a: s[0], b: s[0] + s[2], top: FI.TOP} : null; }
   if(!l2In() || P.push > 0 || LG_S.shove) return; P.vx = Math.max(-0.36, Math.min(0.36, P.vx)); if(P.vy < -3.4) P.vy = -3.4; }
-// from outside there's nothing to say it's hollow: it's earth, like the rest, till he's in there. (The ground's own painter, told the ground's higher than it is)
+// from outside there's nothing to say how far it goes: behind the roots it's earth, like the rest, till they open. (The ground's own painter, told the ground's higher than it is)
 let l2Earth = null;
-function l2Cover(){ const S = F1_S, x0 = FI.A[0] + 16, x1 = FI.END - 2, y0 = 640, h = 74; if(S.cover < 0.01 || camX + VW < x0) return;
+function l2Cover(){ const S = F1_S, x0 = FI.IN + 12, x1 = FI.END - 2, y0 = 640, h = 74; if(S.cover < 0.01 || camX + VW < x0) return;
   if(!l2Earth){ const T = new Pix(x1 - x0, h), keep = F1_Y.slice(x0 - 20, x1 + 20); F1_Y.fill(590, x0 - 20, x1 + 20); const put = T.set.bind(T); faPaint({set: (x, y, c) => { x = Math.round(x) - x0; y = Math.round(y) - y0; if(x >= 0 && y >= 0 && x < x1 - x0 && y < h) put(x, y, c); }}, x0, y0, x1, y0 + h); F1_Y.set(keep, x0 - 20);
     T.done(); const g = T.cv.getContext('2d'); g.globalCompositeOperation = 'destination-in'; let f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#000'); f.addColorStop(0.7, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, 0, x1 - x0, h);
     f = g.createLinearGradient(0, 0, 18, 0); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000'); g.fillStyle = f; g.fillRect(0, 0, x1 - x0, h); l2Earth = T.cv; }
@@ -123,12 +122,13 @@ function l2Out(){ const S = F1_S; if(!S.out){ if(l1Mid() < L2.BACK || !P.grnd) r
 
 // the arrow, for a player who's stood still eight seconds: never while Moon's missing
 function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
-  if(m > 12100 && m < FI.GATE && !B[8].pressed) return S.hits > 6 && m < FI.W[1] && P.y + P.h < FI.TOP + 20 ? {x: 12236, y: 640} : null;       // (sent back again and again: look down there. He needn't stand still for it; nobody charging does)
+  if(m > 12010 && m < FI.GATE && !B[8].pressed && S.free2){ if(B[9].pressed || S.open) return null;                                              // the field. First, sent back again and again: look down there
+    if(!S.saw) return S.hits > 6 && m > 12180 ? {x: 12236, y: 640} : null; return S.idle > 900 && P.y + P.h > 600 ? {x: 12133, y: 552} : null; }        // then, stood a long while, having seen the roots: the first stone up. No more than that
   if(S.idle < 480 || !S.free2 || S.out) return null; const b = !B[3].pressed ? B[3] : m < 10986 && m > 10700 && !B[4].pressed ? B[4] : null;
   if(!b && m > 11300 && m < HO.D3) return null; return b ? {x: b.x, y: b.g - 30} : {x: m + 90, y: f1y(m + 90) - 30}; }
 
 { const play = F1.play, start = play.start, tick = play.tick, key = play.key, cam = play.camera, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, fg = play.drawFG, guide = F1.guide, pose = F1.pose, now = F1.musicNow;
-  play.start = function(){ start.call(this); const S = F1_S, two = l2On(); S.two = two ? 1 : 0; L2.wall.y = two ? 0 : -999; Object.assign(S, {found: false, free2: false, give: 0, spot: 0, way: 1, struck: false, hits: 0, out: 0, glance: 0, seen: [], look2: L2_FAR[0], lead: 0, open: false, cover: 1, keys: [], seenGo: false});
+  play.start = function(){ start.call(this); const S = F1_S, two = l2On(); S.two = two ? 1 : 0; L2.wall.y = two ? 0 : -999; Object.assign(S, {found: false, free2: false, give: 0, spot: 0, way: 1, struck: false, hits: 0, out: 0, glance: 0, seen: [], look2: L2_FAR[0], lead: 0, open: false, cover: 1, saw: false, keys: [], seenGo: false});
     for(const m of F2_GRASS) for(const p of m.patches) Object.assign(p, {t: 0, spent: false, cool: 0}); if(!two) return;
     Object.assign(LG_S, {win: 0, shove: null, support: null, earned: 0, rescue: 0, pend: null}); GM_STATE.flash = 0; S.seenGo = !!SAVE.get('sawMoonGo', 0);
     Object.assign(S, {take: 1, show: 4, settled: 0.5, look: -1, walked: true, jumped: true, crawled: true});                                     // all that's behind him
@@ -136,6 +136,7 @@ function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
   play.tick = function(){ const S = F1_S; if(S.two){ S.two++; l2Grass(); } tick.call(this); if(!S.two) return;
     if(S.two < L2.FREE){ if(TOUCH && K.Space) l2Skip(); l2Hold(); if(S.two === L2.CALL) SND.sfx('call'); if(S.two === L2.GO) F1K.moon('slip'); if(S.two === L2.UPAT + 14) P.dir = -1; if(S.two === L2.UPAT + 40) P.dir = 1; }   // his head comes up; the pack's light; he looks round
     if(S.two === L2.FREE){ SAVE.set('sawMoonGo', 1); if(S.moon.mode !== 'grass') l2Hide(0); }
+    if(S.saw && !S.open) for(const f of F1_C.flowers) if(f.x > 12090 && f.x < 12180) f.turn += (-6 - f.turn) * 0.16;                                    // (he's seen the roots: these two stop watching him, and look back, at what opens them)
     l2Knock(); l2Give(); l2Glance(); l2Keys(); l2Out(); };
   play.beforeStep = () => { if(F1_S.two){ l2Wade(); lgBeforeStep(); } };
   play.key = function(e){ const S = F1_S; if(!S.two) return key.call(this, e); if(e.code === 'KeyL') key.call(this, e);

@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 2's field: the tunnel under it is shut at both ends, and the eye-plant that opens the way in is behind him, high up and out of sight | Scott; built by Claude |
 | 2026-12-23 | No more planet blue, anywhere, in any level: Barnes flashes pale for every knockback, and the planet's life darkens to near-black instead of blue-black. Replaces the "cold blue" of the Visual Dictionary | Scott |
 | 2026-12-23 | Level 2 ends on a field of attacking blades with no obvious way through; the puzzle is finding another way past. Replaces the single strike near the end | Scott; the way under it designed and built by Claude |
 | 2026-12-23 | The Field's rule: whatever strikes is a slightly lighter green than its harmless twin, and never by colour alone (the blades stand stiffer and taller too). A small patch early in level 2 teaches it. On trial there: Barnes flashes pale, not blue | Scott |

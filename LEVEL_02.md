@@ -49,10 +49,13 @@ obvious way through. The puzzle will then be how he gets passed (finding an alte
 
 - **What he sees:** a ditch, a stone across it, and a long bank thick with the lighter blades. In the middle, on a bare island, an eye-plant.
 - **Force doesn't work.** He can only wade in that grass, and it strikes again and again, wherever he is in it. Running and jumping end the same way: back where he started, never more than 48 px at a time, and never off the bank.
-- **The way is underneath,** through ordinary dark grass in the ditch he hopped over: the harmless kind, the kind Moon hid in. It stirs every so often in a draught. The hollow looks like solid earth until he's in it.
-- **The hole.** Daylight comes down it to the island. Roots shut the far end. So: up to the island, poke the plant, and **leave Moon there, alone in the middle of all of it.**
+- **The way is underneath,** in the ditch he hopped over. **But it's shut: roots across the way in, as well as the way out (Scott).** Behind them it looks like solid earth, so nothing says how far it goes.
+- **What opens it is behind him, tucked up and away out of sight (Scott):** an eye-plant on a floating ledge, back over his head, off the top of the view. From the ground only two floating stones show, and they look like all the others. He has to climb to see it.
+- **Moon stays up there** while Barnes drops down and goes in. Then Moon dives after him as the roots come down.
+- **The clue:** once Barnes has stood at the roots, the two flowers on the bank stop watching him and look back the other way.
+- **The hole.** Daylight comes down it to the island. Roots shut the far end. So: up to the island, poke the plant, and **leave Moon again, this time alone in the middle of all of it.**
 - **It never touches him.** When Barnes is out, Moon comes to him over the top, straight through the blades, and they part for him. Nobody says why.
-- **Help:** after seven hits, the hint arrow points down into the ditch.
+- **Help:** after seven hits, the hint arrow points down into the ditch. After fifteen seconds stood still, having seen the roots, it points at the first stone up, and no further.
 
 **Decided (Scott, 2026-12-23), to Claude's three questions, "Yes to all three":** Barnes has stood there all day; Moon goes early, on the way down
 the slope, while Barnes is still staring; he's found by his flute, in the tall grass, which gives him back unharmed and later strikes.
@@ -84,6 +87,7 @@ Moon hiding, calling and being found (`game/field-kit.js`); the grass, its lean 
 
 - **The lesson comes early:** "the player learns the lesson too late. Have a very early patch of grass on this level also follow the new threat rule". 
 - **The flash:** "Pale flash, yes. For all levels, for all time. No more planet blue anywhere."
+- **The field was too easy:** "The player can simply wanders down into the hole beneath the angry blades. A better challenge would be to present then with a vine-blocked door at the start of that tunnel (as well as the end), and have them figure out that the eyeball plant they need is actually behind them, tucked up and away out of sight."
 - **Finding Moon stays exactly as it is:** "Finding Moon in the grass still works as a playful moment."
 - The puzzle: above. The grass: "it is a shock and a betrayal, but there's too much of it. Save it so that it only happens once, near the end of this level." (Replaced the same day by the field.)
 - "the transition from Level 1 to 2 should still present a level card at the start (after fading back up from black)."
