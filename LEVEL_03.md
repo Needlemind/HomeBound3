@@ -18,7 +18,7 @@ Three things:
 3. **The tap travels.** If Barnes runs, it goes ahead of him down the row and each opens just before he gets there, until a **Stop Point**, which only opens to a tap of its own. We choose where the Stop Points are.
 4. **Each snaps shut behind him once he's clear,** never on him.
 
-So nothing here can trap him: standing still is always enough. They sound like plants, not bells (Scott: "the snapper "ding" is a bit off putting, not plant-like enough"): wet leaves clapped together, and a hollow pod behind them. A Stop Point is bigger and older, on two stalks, crowned with thorns and bound shut with roots: a different shape, not just a different colour.
+So nothing here can trap him: standing still is always enough. They sound like plants, not bells (Scott: "the snapper "ding" is a bit off putting, not plant-like enough"): wet leaves clapped together, and a hollow pod behind them. A Stop Point is the same plant and about the same size (Scott: the first was "too tied up, too big compared to the rest"). Its mouth is clamped shut, the lip pulled down over it, with no teeth showing until it's tapped: a different shape, not just a different colour.
 
 ## The path (Scott)
 
@@ -118,6 +118,7 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 
 `game/level-03-art.js`. The dusk itself is as it was.
 - **The roots** are a knot of thick, twisting roots, each its own, mossy on top. Before, they looked like a brick kiln, and their pale hanging tips like teeth.
+- **He slides through the roots,** behind the right leg, not across the front (Scott's). Stood still behind it, he shows through. If he goes over the top, he comes down in front.
 - **The pit is a hole,** with an earth wall behind it and roots hanging down. Before, the sky and trees showed through it, and the biggest moment in the game
   happens at the bottom.
 - **The Snappers** come in three kinds (narrow, plump, tall), and lean either way. No two the same side by side. What they do hasn't changed.

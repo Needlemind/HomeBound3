@@ -28,6 +28,10 @@ rnArchArt = w => faGet('roots' + w, () => { const M = 34, W = w + 2 * M, B = 14,
   return T.done(); });
 const noise2ish = (x, s) => { const f = v => { const i = Math.floor(v), u = v - i, k = u * u * (3 - 2 * u); return hash2(i, s + 60) * (1 - k) + hash2(i + 1, s + 60) * k; }; return f(x / 9) * 0.7 + f(x / 4 + 40) * 0.3; };
 rnArch = a => { ctx.drawImage(rnArchArt(a.w), a.x - 34, a.g - RN.GAP - RN.TALL - 14); };
+// he goes through it, not across the front of it (Scott): its right leg is drawn again over him. Stood still behind it, he shows through; and if he's come over the top, he comes down in front
+const L3_LEG = {a: 1};
+function rnLeg(a, y = a.g - RN.GAP - RN.TALL - 14, h = RN.TALL + RN.GAP + 23){ const cut = 34 + a.w, over = P.x + P.w > a.x + a.w - 6 && P.x < a.x + a.w + 30, art = rnArchArt(a.w); if(P.x + P.w < a.x - 34 || P.x > a.x + a.w + 34) a.top = false; else if(P.y + P.h < y + 24) a.top = true; if(a.top) return; if(over) L3_LEG.a += ((Math.abs(P.vx) < 0.2 ? 0.4 : 1) - L3_LEG.a) * 0.12;
+  ctx.globalAlpha = over ? L3_LEG.a : 1; ctx.drawImage(art, cut, 0, art.width - cut, art.height, a.x + a.w, y, art.width - cut, h); ctx.globalAlpha = 1; }
 
 // ── the boulders ── the turf comes up over their feet
 const L3_FOOT = F3.stones.map(([x, w]) => ({x: x - w / 2 - 9, w: w + 18, bx: x - w / 2, bw: w}));
@@ -46,9 +50,9 @@ F1.backs = (T, x0, y0, x1, y1) => { const p = F3.pit, L = faLight(), a = p.x - 1
       T.set(x, y, ramp(L.earth, 0.5 - deep * 0.36 + mid * 0.1 - (bed ? 0.1 : 0) - (d < E[2] + 4 ? 0.2 : 0) + (noise2ish(x * 1.7 + y * 0.6, 12) - 0.5) * 0.16, x, y)); } }
   for(let k = 0; k < 11; k++){ const X = p.x + 2 + k * 8 + hash2(k, 310) * 5, n = 12 + hash2(k, 311) * 46; for(let i = 0; i < n; i++) T.set(X + Math.sin(i * 0.13 + k * 2) * (1 + i * 0.05), p.y + 12 + i, ramp(L.earth, 0.95 - i / n * 0.35, 0, 0)); } };                // roots, hanging down it
 
-// ── the snappers ── the three kinds: how wide, how tall its hood
-const L3_KIND = [[1, 1], [0.82, 1.2], [1.16, 0.88]];
-l3Jaw = (j, part) => { const J = j.stop ? JX : JW, k = j.stop ? 0 : [0, 1, 2, 0, 2, 1][j.i % 6], a = l3JawArt(Math.max(0, Math.min(23, Math.round(j.o * 20))), j.hot, !!j.stop, k), flip = !j.stop && hash2(j.i, 41) < 0.45, y = j.g - J.G, x = j.x - J.X + (j.q ? j.q % 4 < 2 ? 1 : -1 : 0);
+// ── the snappers ── the three kinds, and the Stop Point: how wide, how tall its hood
+const L3_KIND = [[1, 1], [0.82, 1.2], [1.16, 0.88], [1.14, 1.12]];
+l3Jaw = (j, part) => { const J = JW, k = j.stop ? 3 : [0, 1, 2, 0, 2, 1][j.i % 6], a = l3JawArt(Math.max(0, Math.min(23, Math.round(j.o * 20))), j.hot, k), flip = hash2(j.i, 41) < 0.45, y = j.g - J.G, x = j.x - J.X + (j.q ? j.q % 4 < 2 ? 1 : -1 : 0);
   ctx.save(); if(flip){ ctx.translate(2 * j.x + 1, 0); ctx.scale(-1, 1); } if(part) ctx.drawImage(a, 0, J.G - 2, J.W, 6, x, y + J.G - 2, J.W, 6); else ctx.drawImage(a, x, y); ctx.restore(); };
 
 // ── the reeds ── tall, thin, dark: the lake's own. Harmless (LEVELS.md, level 5), so never brighter than the turf
@@ -70,7 +74,7 @@ F1.hills = (i, cx, y) => { if(!F1_S.three || i !== 2 || FA.i !== 2) return; cons
   for(let j = 0; j < 16; j++){ const u = 0.12 + 0.76 * hash2(j, 930), a = Math.max(0, Math.sin(frame / 40 + j * 2.1)); ctx.globalAlpha = k * a * 0.8; ctx.fillStyle = '#f4dcd8'; ctx.fillRect(Math.round(x + u * w), Y + 1 + Math.round(hash2(j, 932) * h * 0.6), 3 + hash2(j, 931) * 8, 1); } ctx.restore(); };
 
 // all of it painted a piece a frame from the moment the level starts, so nothing's painted in the middle of the run
-const L3_WARM = [...[...new Set(F3.arches.map(a => a.w))].map(w => () => rnArchArt(w)), ...L3_FOOT.map(b => () => l3Foot(b, true)), ...[0, 1, 2].flatMap(k => [false, true].flatMap(hot => Array.from({length: 24}, (_, n) => () => l3JawArt(n, hot, false, k)))), ...[0, 1, 2, 3].flatMap(k => [0, 1, 2].flatMap(s => [0, 1, 2].map(f => () => l3ReedArt(k, s, f))))];
+const L3_WARM = [...[...new Set(F3.arches.map(a => a.w))].map(w => () => rnArchArt(w)), ...L3_FOOT.map(b => () => l3Foot(b, true)), ...[0, 1, 2, 3].flatMap(k => [false, true].flatMap(hot => Array.from({length: 24}, (_, n) => () => l3JawArt(n, hot, k)))), ...[0, 1, 2, 3].flatMap(k => [0, 1, 2].flatMap(s => [0, 1, 2].map(f => () => l3ReedArt(k, s, f))))];
 let l3Warm = 0;
 const l3RunDraw = runDraw; runDraw = () => { if(FA.i === 2 && l3Warm < L3_WARM.length) L3_WARM[l3Warm++](); l3Reeds(); l3RunDraw(); };
-{ const front = F1.play.drawWorldFront; F1.play.drawWorldFront = function(){ if(F1_S.three) for(const b of L3_FOOT) if(b.x > camX - 80 && b.x < camX + VW + 20) l3Foot(b); front.call(this); }; }
+{ const front = F1.play.drawWorldFront; F1.play.drawWorldFront = function(){ if(F1_S.three) for(const b of L3_FOOT) if(b.x > camX - 80 && b.x < camX + VW + 20) l3Foot(b); front.call(this); if(F1_S.three) for(const a of RN_ARCH) if(rnSee(a.x)) rnLeg(a); }; }

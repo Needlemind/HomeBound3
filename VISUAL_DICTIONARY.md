@@ -374,7 +374,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided.** Until they strike, Snappers answer Moon and never Barnes. When Barnes stands still, Moon taps the nearest shut one, from either side, and it opens. If Barnes then runs, the tap travels ahead of him down the row, opening each one just before he gets there. The first time they strike, they open by themselves.
 
-**Decided.** A **Stop Point** is a Snapper chosen by level design to end a run. The travelling tap doesn’t open it; only a tap of its own does, once Barnes has stopped. It looks different by shape, not just colour: bigger and older, its hood clamped shut.
+**Decided.** A **Stop Point** is a Snapper chosen by level design to end a run. The travelling tap doesn’t open it; only a tap of its own does, once Barnes has stopped. It’s the same plant and about the same size as the rest. What’s different is its mouth, not just its colour: clamped shut, the hood’s lip pulled down over it, and no teeth showing until it’s tapped.
 
 *See also:* Planet life, Prodding, Tell.
 

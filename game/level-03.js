@@ -38,28 +38,29 @@ function l3Rows(){ const S = F1_S, m = l1Mid(), v = P.vx, moving = Math.abs(v) >
 
 const l3Leaf = hot => hot ? ['#2f6a58', '#62b08a', '#b8eeb6'] : (faLight().life || {leaf: PL_LEAF[0]}).leaf;
 // one of them: a hooded jaw hung from a thorned stalk, and its other half in the turf below; he goes between
-// A Stop Point is another shape, so he can tell it a long way off, and not by its colour: half as big again, on two stalks, crowned with spines, its hood
-// bound shut by roots until it's tapped
-const JW = {W: 68, H: 108, X: 27, G: 102}, JX = {W: 112, H: 152, X: 56, G: 146};
-const l3JawArt = (n, hot, big, kind = 0) => faGet('jaw' + n + (hot ? 'h' : '') + (big ? 'b' : kind), () => { const J = big ? JX : JW, z = big ? 1.5 : 1, [wide, tall] = L3_KIND[kind], T = new Pix(J.W, J.H), o = n / 20, C = l3Leaf(hot), D = ['#0c1626', ...C], cx = J.X, G = J.G, H = (35 - 7 * Math.min(1, o)) * z * tall, yb = Math.round(G - 20 * z - 28 * o), yr = Math.round(G - 2 - 20 * Math.max(0, 1 - o)), tip = faLight().life ? faLight().life.tips : PL_TIPS;
-  for(const e of big ? [-1, 1] : [1]){ const p0 = [cx + e * (big ? 38 : 20), G + 3], p1 = [cx + e * (big ? 56 : 30), G - 98 * z], p2 = [cx + e * 2, yb - H + 2];
+// A Stop Point is the same plant and about the same size (Scott: the first, half as big again and bound in roots, was "too tied up, too big compared to the
+// rest"). What tells him, a long way off and not by its colour, is its mouth: clamped shut, the hood's lip down over the rest, and not a tooth to be seen
+// until it's tapped. That's kind 3 (level-03-art.js: L3_KIND)
+const JW = {W: 68, H: 108, X: 27, G: 102};
+const l3JawArt = (n, hot, kind = 0) => faGet('jaw' + n + (hot ? 'h' : '') + kind, () => { const J = JW, tight = kind === 3, [wide, tall] = L3_KIND[kind], T = new Pix(J.W, J.H), o = n / 20, C = l3Leaf(hot), D = ['#0c1626', ...C], cx = J.X, G = J.G, H = (35 - 7 * Math.min(1, o)) * tall, yb = Math.round(G - 20 - 28 * o), yr = Math.round(G - 2 - 20 * Math.max(0, 1 - o)), tip = faLight().life ? faLight().life.tips : PL_TIPS;
+  const p0 = [cx + 20, G + 3], p1 = [cx + 30, G - 98], p2 = [cx + 2, yb - H + 2];
   for(let i = 0; i <= 90; i++){ const t = i / 90, x = (1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * p1[0] + t * t * p2[0], y = (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * p1[1] + t * t * p2[1], w = t < 0.5 ? 2 : 1;
-    for(let q = -w; q <= w; q++) for(let s = 0; s < 2; s++) T.set(x + q, y + s, q === w ? C[2] : q === -w ? D[0] : C[1]); if(i % (big ? 9 : 14) === 7){ T.set(x + e * (w + 1), y - 1, C[2]); T.set(x + e * (w + 2), y - 2, tip[0]); if(big) T.set(x + e * (w + 3), y - 3, tip[0]); } } }
-  for(const [d, up] of [[-9, 7], [8, 6], [13, 3]]) for(let i = 0; i <= Math.abs(d); i++){ const u = i / Math.abs(d); const q = cx + (big ? 38 : 20) + d * u; T.set(q, G - up * Math.sin(u * 2.4), C[1]); T.set(q, G + 1 - up * Math.sin(u * 2.4), C[0]); }
+    for(let q = -w; q <= w; q++) for(let s = 0; s < 2; s++) T.set(x + q, y + s, q === w ? C[2] : q === -w ? D[0] : C[1]); if(i % 14 === 7){ T.set(x + w + 1, y - 1, C[2]); T.set(x + w + 2, y - 2, tip[0]); } }
+  for(const [d, up] of [[-9, 7], [8, 6], [13, 3]]) for(let i = 0; i <= Math.abs(d); i++){ const u = i / Math.abs(d); const q = cx + 20 + d * u; T.set(q, G - up * Math.sin(u * 2.4), C[1]); T.set(q, G + 1 - up * Math.sin(u * 2.4), C[0]); }
   const lobe = (y, w, v, dark) => { for(let x = -Math.round(w); x <= Math.round(w); x++){ const u = x / Math.max(1, w), rib = Math.abs(((u * 2.6 + 9.5) % 1) - 0.5) > 0.4; T.set(cx + x, y, ramp(D, 0.5 + u * 0.22 + v * 0.3 - (rib ? 0.2 : 0) - dark, x, y)); } };
-  for(let y = Math.round(yb - H); y <= yb; y++){ const v = (yb - y) / H; lobe(y, 16 * z * wide * Math.sqrt(Math.max(0, 1 - v * v)), v, Math.abs(y - yb) < 2 ? 0.1 : 0); }
-  for(let y = yr; y <= G + 3; y++){ const v = (y - yr) / Math.max(1, G + 3 - yr); lobe(y, 17 * z * wide * (1 - 0.3 * v * v), -v * 0.6, 0.08); }
-  for(let x = -Math.round(15 * z * wide); x <= 15 * z * wide; x++){ T.set(cx + x, yb + 1, '#6a2c48'); T.set(cx + x, yr - 1, '#6a2c48'); }                                              // the inside of the lip
-  for(let i = big ? -9 : -6; i <= (big ? 9 : 6); i++){ const L = Math.round(9 * z * (1 - Math.abs(i) / (big ? 16 : 11))); for(let k = 0; k < L; k++){ const out = Math.sign(i) * k * 0.28 * o; T.set(cx + i * 2.4 * wide + out, yb + 1 + k, tip[k > L - 3 ? 0 : 1]);
+  for(let y = Math.round(yb - H); y <= yb; y++){ const v = (yb - y) / H; lobe(y, 16 * wide * Math.sqrt(Math.max(0, 1 - v * v)), v, Math.abs(y - yb) < 2 ? 0.1 : 0); }
+  for(let y = yr; y <= G + 3; y++){ const v = (y - yr) / Math.max(1, G + 3 - yr); lobe(y, 17 * wide * (1 - 0.3 * v * v), -v * 0.6, 0.08); }
+  const show = tight ? l3Clamp((o - 0.15) * 2.5) : 1;                              // how much of its teeth it's showing
+  if(show > 0) for(let x = -Math.round(15 * wide); x <= 15 * wide; x++){ T.set(cx + x, yb + 1, '#6a2c48'); T.set(cx + x, yr - 1, '#6a2c48'); }                                              // the inside of the lip
+  for(let i = -6; i <= 6; i++){ const L = Math.round(9 * show * (1 - Math.abs(i) / 11)); for(let k = 0; k < L; k++){ const out = Math.sign(i) * k * 0.28 * o; T.set(cx + i * 2.4 * wide + out, yb + 1 + k, tip[k > L - 3 ? 0 : 1]);
       if(k < (o > 0.5 ? L - 4 : L)) T.set(cx + (i * 2.4 + 1.2) * wide + out, yr - 1 - k, tip[k > L - 3 ? 0 : 1]); } }
-  if(big){ for(let i = -4; i <= 4; i++){ const x = cx + i * 5, top = yb - H * Math.sqrt(1 - (i / 5.4) ** 2), L = 13 - Math.abs(i) * 1.6; for(let k = 0; k < L; k++){ T.set(x + i * k * 0.13, top - k, k > L - 4 ? tip[0] : C[2]); if(k < L * 0.6) T.set(x + 1 + i * k * 0.13, top - k, C[0]); } }                     // its crown
-    if(n < 4) for(const e of [-1, 1]) for(let i = 0; i <= 60; i++){ const t = i / 60, x = cx + e * (26 - 52 * t), y = G - 4 - t * (H + 8) + Math.sin(t * 9) * 2; for(let q = 0; q < 3; q++) T.set(x, y + q, COL.wood[q ? 1 : 2]); if(i % 12 === 6){ T.set(x, y - 1, COL.wood[2]); T.set(x + e, y - 2, tip[1]); } } }                // and the roots that bind it
+  if(tight && show < 1){ const W = Math.round(17 * wide); for(let x = -W; x <= W; x++){ const u = x / W, drop = Math.round((5 + 4 * (1 - u * u) + 1.6 * Math.abs(Math.sin(u * Math.PI * 2.5))) * (1 - show)); for(let d = 0; d <= drop; d++) T.set(cx + x, yb + d, d === drop ? C[2] : ramp(D, 0.52 + u * 0.22 - d * 0.015, x, d)); if(drop > 1) for(let d = 1; d < 3; d++) T.set(cx + x, yb + drop + d, D[0]); } }     // the lip, down over it
   return T.done(); });
 let l3Jaw;                                                                  // drawing one: level-03-art.js
 
 // ── Moon ──
 Object.assign(F1_C.moonDoes, {
-  prod(M, px0, py0){ const S = F1_S, j = S.tapped, t = M.t, first = !S.taps || S.first; if(!j && t < 12){ M.bud = {}; F1K.moon('joy'); return 4; } if(j){ M.jx = j.x; M.jy = j.g - (j.stop ? 32 : 24); S.first = !S.taps; }          // out, a tap, and back: from whichever side he's on
+  prod(M, px0, py0){ const S = F1_S, j = S.tapped, t = M.t, first = !S.taps || S.first; if(!j && t < 12){ M.bud = {}; F1K.moon('joy'); return 4; } if(j){ M.jx = j.x; M.jy = j.g - 24; S.first = !S.taps; }          // out, a tap, and back: from whichever side he's on
     const e = Math.sign(M.jx - px0) || 1, k = t < 12 ? TK.ease(t / 12) : 1 - TK.ease((t - 14) / 14), tx = px0 + e * Math.min(48, Math.max(0, Math.abs(M.jx - px0) - 14)), b = TK.ease(t / 10);
     M.x = M.fx + (px0 + (tx - px0) * k - M.fx) * b; M.y = M.fy + (py0 + (M.jy - py0) * k - M.fy) * b; if(t === 12 && j){ MUSIC.tap('podOpen', 0.8); burst(M.jx - e * 12, M.jy, PL_TIPS[1], 5); l3Tap(j); if(first) S.armT = 64; }
     if(t > 28){ M.bud = {}; F1K.moon('joy'); } return 4 * e; },
