@@ -50,7 +50,7 @@ function feFar(cx, cy){ const S = F1_S, t = S.two ? FE.OUT : S.et; if(!S.two && 
   play.tick = function(){ tick.call(this); feTick(); };
   play.key = function(e){ if(F1_S.end){ if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) feSkip(); return; } key.call(this, e); };
   play.camera = function(){ const S = F1_S; if(!S.end) return cam.call(this); const k = 0.02 + 0.03 * Math.min(1, S.et / 60);
-    S.evx += (FE.CAM - S.evx) * k; S.evy += (f1y(FE.X) - 160 - S.evy) * k; camX = Math.max(0, Math.min(WW - VW, S.evx)); camY = Math.max(0, Math.min(CAM_MAXY, S.evy)); };
+    S.evx += (FE.CAM - viewSpare() - S.evx) * k; S.evy += (f1y(FE.X) - 160 - S.evy) * k; camX = Math.max(0, Math.min(WW - VW, S.evx)); camY = Math.max(0, Math.min(CAM_MAXY, S.evy)); };
   F1.guide = () => F1_S.end ? null : guide();
   play.drawBackground = function(cx, cy){ back.call(this, cx, cy); feFar(cx, cy); };
   play.drawHUD = function(){ const S = F1_S; if(!S.end) return hud.apply(this, arguments);

@@ -102,3 +102,12 @@ function l4Top(){ const S = F1_S, day = '#ffffff';
 // the water in front of his legs; and a ribbon, round them for a moment
 function l4Front(){ const S = F1_S; if(P.y + P.h > LK.Y + 1 && !P.skim){ const h = S.hold; if(h > 0.05) for(let i = 0; i < 3; i++) l4Ribbon(l1Mid() - P.dir * 9 + i * 5, P.y + P.h + 5, 17 * h, i * 2, P.dir * 0.7, 0); ctx.fillStyle = 'rgba(62,112,124,0.42)'; for(let x = Math.floor(P.x) - 2; x < P.x + 12; x++){ const d = Math.min(f1y(x) - LK.Y, P.y + P.h - LK.Y); if(d > 0) ctx.fillRect(x, LK.Y + 1, 1, d - 1); } ctx.fillStyle = '#eaf6f0'; ctx.fillRect(Math.round(P.x) - 3, LK.Y, 16, 1); } }
 F1.waterLook = {deep: 'rgba(0,0,0,0)', tint: 'rgba(0,0,0,0)', surf: ['#ffffff', '#e4f2ea', '#b4d8d4']};
+// a phone's buttons fade while there's a scene to watch, and he isn't the player's to move
+F1.play.watching = () => { const S = F1_S; return S.show === 1 || S.show === 2 || S.end > 0 || S.epic > 0 || S.lake > NT.SIT || S.two > 0 && S.two < L2.FREE && !S.fresh || S.three > 0 && S.three < L3.FREE && !S.fresh || S.four > 0 && S.four < L4.FREE && !S.fresh4; };
+// ── a very wide screen (a phone on its side, engine/core.js) ──
+// Standing at a shut door he never sees its bud: "sought", not spotted. Past about 436 across he would, so there the view leans toward the door while he's at it.
+const F1_SIGHT = 218;                                       // as far behind him as he may see from a door
+function f1Lean(){ const over = VW / 2 - F1_SIGHT; if(over <= 0) return 0; const m = l1Mid(); let k = 0;
+  for(const b of F1_C.buds){ const g = F1_C.gates[b.gate]; if(!g || b.pressed || g.x - b.x < 200 || g.x - b.x > 280) continue; k = Math.max(k, 1 - TK.ease(l3Clamp((Math.abs(m - g.x) - 50) / 90))); }
+  return over * k; }
+{ const camx = F1.play.camX; F1.play.camX = function(){ return camx.call(this) + f1Lean(); }; }

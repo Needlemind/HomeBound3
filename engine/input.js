@@ -79,10 +79,19 @@ function hold(el,code,real){                                                 // 
 }
 // the touch Jump button's word: JUMP, unless the level says otherwise (L.play.jumpLabel(), e.g. the Deep Run's FAST while he dives)
 let jumpLabelNow='JUMP';
+let watchNow=false;
+function syncWatch(on){ if(on===watchNow) return; watchNow=on; for(const id of ['padL','padR']){ const d=document.getElementById(id); if(d) d.classList.toggle('watch',on); } }     // (still there to tap: Jump skips)
 function syncJumpLabel(w){ w=w||'JUMP'; if(w===jumpLabelNow) return; jumpLabelNow=w; const b=document.getElementById('bJ'); if(!b) return;
   const s=b.querySelector('span'); if(s) s.textContent=w; b.setAttribute('aria-label',w[0]+w.slice(1).toLowerCase()); }
 hold(document.getElementById('bL'),'ArrowLeft');
 hold(document.getElementById('bR'),'ArrowRight');
+// the thumb can slide from Left to Right and back without lifting: whichever side of the gap between them it's on is the one that's pressed
+{ const L=document.getElementById('bL'), R=document.getElementById('bR'), on=new Map(), put=(right,v)=>{ K[right?'ArrowRight':'ArrowLeft']=v; (right?R:L).classList.toggle('down',v); };
+  for(const el of [L,R]){
+    el.addEventListener('pointerdown',e=>{ if(mode==='play'&&!paused) on.set(e.pointerId,el===R); });
+    el.addEventListener('pointermove',e=>{ if(!on.has(e.pointerId)||mode!=='play'||paused) return; const was=on.get(e.pointerId), mid=(L.getBoundingClientRect().right+R.getBoundingClientRect().left)/2;
+      const right=e.clientX>mid+(was?-6:6); if(right===was) return; on.set(e.pointerId,right); put(was,false); put(right,true); });
+    for(const ev of ['pointerup','pointercancel','lostpointercapture']) el.addEventListener(ev,e=>{ if(!on.has(e.pointerId)) return; const right=on.get(e.pointerId); on.delete(e.pointerId); if(right!==(el===R)&&![...on.values()].includes(right)) put(right,false); }); } }
 hold(document.getElementById('bJ'),'Space');
 { const b=document.getElementById('bD'); if(b) hold(b,'ArrowDown'); }          // (a page needn't have it, if it has Action)
 // Action, for a game whose page has the button (#bA): Down, held like a key, under the other thumb. The thumb that's on Left or Right can't press

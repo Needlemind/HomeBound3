@@ -43,7 +43,8 @@ function drawTerrainTiles(TT, cx, cy, vh){
     const [i0, j0, i1, j1] = terrainSpan(TT, cx, cy, VW, vh);
     for(let j = j0; j <= j1; j++) for(let i = i0; i <= i1; i++){ const t = terrainTile(TT, i, j); ctx.drawImage(t.cv, t.x0 - cx, t.y0 - cy); }
     terrainAhead(TT, cx, cy); return; }
-  if(!TT.view){ TT.view = document.createElement('canvas'); TT.view.width = VW; TT.view.height = VH; }
+  if(!TT.view) TT.view = document.createElement('canvas');
+  if(TT.view.width !== VW || TT.view.height !== VH){ TT.view.width = VW; TT.view.height = VH; TT.viewAt = ''; }
   const key = cx + ',' + cy + ',' + vh;
   const [i0, j0, i1, j1] = terrainSpan(TT, cx, cy, VW, vh);
   TT.fresh = false;

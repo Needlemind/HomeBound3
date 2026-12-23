@@ -190,7 +190,7 @@ function drawSelect(t){
 
 // ── Pause menu: the II button on screen, or Esc on a keyboard ──
 let paused=false, pauseCur=0;
-const PAUSE_BTN={x:VW-13,y:0,w:13,h:10};
+const PAUSE_BTN={get x(){ return VIEW_W-13-viewEdge; },y:0,w:13,h:10};
 const PAUSE_OPTS=['RESUME','RESTART LEVEL','PASSWORDS','QUIT TO TITLE'];
 let pausePw=false;                                   // the list of passwords he's earned, for those of us who forget
 const PAUSE_ROW=i=>({x:(VW-120)>>1,y:52+i*18,w:120,h:14});

@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | The phone's buttons redesigned: round glass, bigger, Jump biggest, Action below it on the thumb's curve, music up by pause; the thumb slides between Left and Right | Scott: "directional (left and right) are skinny and the jump action are squat... can we use some best practice design on these buttons to make them pretty and useable?" |
+| 2026-12-23 | A phone on its side: the game fills the screen (it sees more of the world, nothing is stretched), the buttons sit lower, over its bottom corners, and fade during scenes. At a shut door the widest screens lean toward the door, so its eye-plant stays out of sight (`game/level-04.js`, `f1Lean`) | Scott: "Could we move the buttons down a bit on landscape, and make the play window stretch right the way across?" |
 | 2026-12-23 | The phone's buttons are the engine's, not this game's page (`engine/pads.js`) | Scott: "this goes into the engine, right? Not stuck in any particular levels code" |
 | 2026-12-23 | Phones lose the Down button: Action does all it did, menus too. Left and Right are bigger. Jump and Action stay stacked | Scott: "I agree with your points 1 & 2" |
 | 2026-12-23 | Phones get one Action button, on the right beside Jump: it slides, skims, crawls and pokes the eye-plants. It always says ACTION, so it never gives an eye-plant away | Scott: "Can it be an action button, and we use that for poking the eyeball plants as well?"; the unchanging word is Claude's |

@@ -143,7 +143,7 @@ function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
     if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) l2Skip(); };
   play.camera = function(){ const S = F1_S; if(!S.two) return cam.call(this); const k = TK.ease((S.two - L2.FREE) / 120);                       // from exactly where level 1 left it, to his shoulder
     if(S.out){ S.evx += (L2.BACK - 290 - S.evx) * 0.03; camX = S.evx; return; }
-    camX = FE.CAM + (Math.min(WW - VW, Math.max(L2.WALL - 60, l1Mid() - VW / 2)) - FE.CAM) * k; camY += (f1y(L2.X) - 160 - camY) * (1 - k);
+    const from = FE.CAM - viewSpare(); camX = from + (Math.min(WW - VW, Math.max(L2.WALL - 60 - viewSpare(), l1Mid() - VW / 2)) - from) * k; camY += (f1y(L2.X) - 160 - camY) * (1 - k);
     const e = l2Eye(S.glance); if(e > 0){ camX += (S.look2[1] - VW * 0.6 - camX) * e; camY += (S.look2[2] - 150 - camY) * e; }
     S.lead += ((l1Mid() > 12200 && l1Mid() < FI.W[1] && P.y + P.h < FI.TOP + 8 ? 64 : 0) - S.lead) * 0.04; camX += S.lead; };                                       // (at the field's edge, far enough on to see the island)
   play.drawWorld = function(){ const here = F1_S.two || F1_S.fresh; if(here && camX + VW > FI.A[0]) l2Under(); world.call(this); if(here) l2Cover(); if(F1_S.two || F1_S.three) faInLight(() => { for(const m of F2_GRASS) grBlades(m, false); }); };
