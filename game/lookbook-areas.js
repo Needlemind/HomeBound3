@@ -1,7 +1,7 @@
 // ═══ The Lookbook: the Area Strip ═══
 // The seven areas (Visual Dictionary: Areas), a short run of ground and background each, side by side and in order, so
 // the drift between them shows: the road begins ordinary and twists further with every area, and the sky
-// deepens from the first to the last, nearly to black. First sketches, not the art
+// deepens from the first to the last, to inky blue-black. First sketches, not the art
 // (phase 4): what each area is made of and how it sits beside the next.
 
 const AS_X = LB_AS + 20, AS_W = 220, AS_TOP = 140, AS_G = 300;   // the strip's start, a panel's width, the sky's top, the ground

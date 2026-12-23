@@ -86,7 +86,7 @@ Moon hiding, calling and being found (`game/field-kit.js`); the grass, its lean 
 ## Scott, after playing it (2026-12-23)
 
 - **The lesson comes early:** "the player learns the lesson too late. Have a very early patch of grass on this level also follow the new threat rule". 
-- **The flash:** "Pale flash, yes. For all levels, for all time. No more planet blue anywhere."
+- **The flash:** "Pale flash, yes. For all levels, for all time. No more planet blue anywhere." (Then: "No more planet blue only means when inflicting damage".)
 - **The field was too easy:** "The player can simply wanders down into the hole beneath the angry blades. A better challenge would be to present then with a vine-blocked door at the start of that tunnel (as well as the end), and have them figure out that the eyeball plant they need is actually behind them, tucked up and away out of sight."
 - **Finding Moon stays exactly as it is:** "Finding Moon in the grass still works as a playful moment."
 - The puzzle: above. The grass: "it is a shock and a betrayal, but there's too much of it. Save it so that it only happens once, near the end of this level." (Replaced the same day by the field.)

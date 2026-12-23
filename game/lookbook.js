@@ -93,7 +93,7 @@ const COL = {
   white: ['#fff8ec'],                                   // her white: warm, a touch of cream, always light
   cold: ['#a8c8e8', '#cfe4ff', '#eef6ff'],              // the world's white: cool, a touch of blue, a surface (snow, ice, frost)
   wood: ['#1a1210', '#2a1c14', '#3e2a1c'],              // the planet: dark, woody, thorned
-  turned: ['#a88a5c', '#9ccc5c'],                       // whatever of it turns on him: a lighter shade of what it is already (wood, leaf). Never blue
+  turned: ['#a88a5c', '#9ccc5c'],                       // whatever of it turns on him: a lighter shade of what it is already (wood, leaf). Never blue: blue's for scenery
   hit: '#e6ead6',                                       // and Barnes, the moment he's hit: pale. Every knockback, every level
 };
 const JELLY_PAL = ['#0a3a36', '#1a8a80', '#2ab8a4', '#4ae0c4', '#a8fff0'];

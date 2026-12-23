@@ -274,8 +274,8 @@ function rootsDraw(o, s){
 }
 
 // ── FUNGI AND MOSS: soft life, taking away his footing ──
-const PL_MOSS = [['#3a6a2a', '#5a8a3a', '#7aa84a'], ['#3a5a3a', '#4e7248', '#6a8a5a'], ['#3a4a40', '#4e6052', '#6a7c6c'], ['#343834', '#484e48', '#666c64']];
-const PL_CAP = ['#c8a070', '#b0906c', '#8a8a84', '#82827a'];
+const PL_MOSS = [['#3a6a2a', '#5a8a3a', '#7aa84a'], ['#3a5a3a', '#4e7248', '#6a8a5a'], ['#2e4a48', '#3e5e5a', '#58787a'], ['#2a3442', '#3a4656', '#56647a']];
+const PL_CAP = ['#c8a070', '#b0906c', '#8a8a84', '#7a8494'];
 function plCap(x, h, r, turn, s, shiver){                // a cap on its stem; it turns its gills to him
   const sh = shiver ? plShake() * 0.5 : 0, cx = Math.round(x + 1 + turn * 2 + sh), ch = Math.max(2, Math.round(r * 0.8)), top = PL_G - h - ch;
   ctx.fillStyle = '#b8ac90'; ctx.fillRect(x, PL_G - h, 2, h); ctx.fillStyle = '#d8ccb0'; ctx.fillRect(x, PL_G - h, 1, h);
@@ -367,7 +367,7 @@ function crystalsDraw(o, s){
 }
 
 // ── WATER WEED: the lake's ribbons ──
-const PL_WEED = [['#2a5a3a', '#3e7a4a'], ['#22483a', '#346448'], ['#1e3a2c', '#2e523e'], ['#161f1a', '#2a3a30']], PL_SURF = PL_G - 14;
+const PL_WEED = [['#2a5a3a', '#3e7a4a'], ['#22483a', '#346448'], ['#1e3a3a', '#2e5252'], ['#18283a', '#28405a']], PL_SURF = PL_G - 14;
 function weedInit(o, s){ o.w = [-26, -16, -6, 4, 14, 24].map((dx, i) => ({x: o.x + dx, len: 10 + (i * 5) % 7, ph: i * 1.3})); o.t = 0; o.cool = 0; }
 function plLegs(){ return [plMid(), P.y + P.h - 4]; }
 function weedTick(o, s){

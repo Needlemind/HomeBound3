@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 861).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 871).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -52,7 +52,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Blades** *(noun)*. Grasses and reeds.
 
-**Decided.** Thin upright blades, green early in the game and near-black late; in water, tall reeds. Their tell: they all lean one way, as if a wind had come. Watching: they part as he passes and close behind him. Warning: they stiffen and rattle; at the lake, reeds hide a shape. Striking: they snap flat to trip him or flick him back. Hunting: a wave ripples through the grass towards him. The blades that strike are always a slightly lighter green than the harmless ones, before, during and after, so a player can learn what the colour means. They also stand stiffer and a little taller, so their shape tells a player who can’t see the colour. They never flash. A whole field of them, with no obvious way through, is a wall: the way past is round it.
+**Decided.** Thin upright blades, green early in the game and blue-black late; in water, tall reeds. Their tell: they all lean one way, as if a wind had come. Watching: they part as he passes and close behind him. Warning: they stiffen and rattle; at the lake, reeds hide a shape. Striking: they snap flat to trip him or flick him back. Hunting: a wave ripples through the grass towards him. The blades that strike are always a slightly lighter green than the harmless ones, before, during and after, so a player can learn what the colour means. They also stand stiffer and a little taller, so their shape tells a player who can’t see the colour. They never flash. A whole field of them, with no obvious way through, is a wall: the way past is round it.
 
 *See also:* Planet life, Tell.
 
@@ -60,7 +60,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Blood orange** *(noun)*. Moon’s colour. See Moon.
 
-**Blue** *(noun)*. Not the planet’s colour. No attack, plant or knockback is blue, in any level. See Colour.
+**Blue** *(noun)*. Scenery, never damage. What attacks, and Barnes when he’s hit, are never blue, in any level. See Colour.
 
 ## C
 
@@ -70,7 +70,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 - **The family (Barnes, Moon, Jelly):** Barnes’s suit as in HB2, with his helmet now gold; Moon a deep, red blood orange; Jelly as she was in HB2. So their colours are precious metals: silver, bronze, and gold (the gold is the tie to Immortal). With the exception of Jelly who is teal, and Moon who is blood-orange.
 - **Immortal: Gold and White.** Translucent, glowing and warm.
-- **The planet: dark wood and thorn.** Its vines and tendrils are dark, woody and thorned. It has no colour of its own for hostility: no blue, anywhere, in any level. What turns against you keeps the colour of what it is, or a slightly lighter shade of it. The planet’s life darkens as the game goes on, nearly to black at the end.
+- **The planet: dark wood and thorn.** Its vines and tendrils are dark, woody and thorned. Blue never means damage, in any level: whatever attacks is a brighter shade of what it already is, and Barnes flashes pale when he’s hit. Blue is for scenery: ice, water, crystals, the veins in the shelter. The planet’s life darkens as the game goes on, to a real inky blue-black at the end.
 
 *See also:* Blue, Glow, Gold.
 
@@ -116,7 +116,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Fungi and moss** *(noun)*. Soft life: caps, mats and lichen.
 
-**Decided.** Spongy, dull and damp: green early, grey late. They take away footing; clouds are the Puffers’. Their tell: the mat ripples and the caps shiver. Watching: caps turn their gills to him. Warning: moss creeps towards his foot. Striking: a mat grows over a foothold or a ledge’s edge, so it slips or vanishes. Hunting: moss spreads ahead of him and takes his footholds, one after another.
+**Decided.** Spongy, dull and damp: green early, blue-grey late. They take away footing; clouds are the Puffers’. Their tell: the mat ripples and the caps shiver. Watching: caps turn their gills to him. Warning: moss creeps towards his foot. Striking: a mat grows over a foothold or a ledge’s edge, so it slips or vanishes. Hunting: moss spreads ahead of him and takes his footholds, one after another.
 
 *See also:* Planet life, Tell.
 
@@ -164,7 +164,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Ice Forest** *(noun)*. The forest of the last area and the final level. It has obsidian glass redwoods, crystal forms and rock arches under snow. Barnes is left alone here, and Moon finds him.
 
-**Decided.** Scott’s reference, for the vibe only (“Obviously don’t replicate this exactly but the vibe is what I’m after”): still, ordered and silent; tall columns cut off by the top of the screen; snow in heavy rounded lumps with the dark showing underneath; a slate sky with a few stars; long low shadows across the snow; stippled edges. The stillness is what makes it creepy. The forest looks too quiet and too perfect, and the twist comes from the planet moving inside it. The needles under the snow are near-black, so the forest is slate, black and cool white (the world’s white, never Immortal’s). The light is the planet’s sun: “The planet still orbits a sun, so there would be sunlight. Low angled would work well for atmosphere.” It comes in low from the left, so every shadow, his included, lies long to the right. The obsidian redwoods stay real glass, and their lit side catches the light in hard, flat stripes rather than a soft sheen.
+**Decided.** Scott’s reference, for the vibe only (“Obviously don’t replicate this exactly but the vibe is what I’m after”): still, ordered and silent; tall columns cut off by the top of the screen; snow in heavy rounded lumps with the dark showing underneath; a slate sky with a few stars; long low shadows across the snow; stippled edges. The stillness is what makes it creepy. The forest looks too quiet and too perfect, and the twist comes from the planet moving inside it. The needles under the snow are blue-black, so the forest is slate, black and cool white (the world’s white, never Immortal’s). The light is the planet’s sun: “The planet still orbits a sun, so there would be sunlight. Low angled would work well for atmosphere.” It comes in low from the left, so every shadow, his included, lies long to the right. The obsidian redwoods stay real glass, and their lit side catches the light in hard, flat stripes rather than a soft sheen.
 
 *See also:* Areas, Trees, Crystals, Kite.
 
@@ -268,7 +268,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 Everything is alive (Bible Rule #8), so the planet acts through movement, never words.
 
-**Decided.** Dark, woody and thorned, and never blue: see Colour.
+**Decided.** Dark, woody and thorned: see Colour.
 
 **Decided.** The planet never glows.
 
@@ -278,11 +278,11 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Planet life** *(noun)*. Everything that lives on the planet: plants, rocks, trees and the rest. No animals.
 
-**Decided.** The planet learns, so every family climbs the same four stages across the game. **Watching**: it notices him; it turns, twists and stirs, and does no harm. **Warning**: it shows what it could do; it twitches, reaches and stops short. **Striking**: it acts; it grabs, snaps and shoves, and Barnes flashes pale on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and takes the way from him, each family in its own way: only Crystals and Snappers block a path. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning. Decided: the planet learns family by family, not area by area. Each family is harmless when he first meets it, and strikes at a later meeting; the gap between the two varies, so it never becomes predictable. Its tell shows at the first meeting too, when nothing comes of it. The Blades are the first to strike, in the field’s second level, in grass he walked through unhurt in the first. The Creepers are the one exception, an immediate danger: they take the Kestrel in the first level, then act scared of Barnes until they strike him. Hunting waits for areas 6 and 7. Decided: one Hunting move for each family. Plants darken across the game, from green in the field to near-black in the ice forest: they go over to the planet as the game goes on (Decided).
+**Decided.** The planet learns, so every family climbs the same four stages across the game. **Watching**: it notices him; it turns, twists and stirs, and does no harm. **Warning**: it shows what it could do; it twitches, reaches and stops short. **Striking**: it acts; it grabs, snaps and shoves, and Barnes flashes pale on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and takes the way from him, each family in its own way: only Crystals and Snappers block a path. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning. Decided: the planet learns family by family, not area by area. Each family is harmless when he first meets it, and strikes at a later meeting; the gap between the two varies, so it never becomes predictable. Its tell shows at the first meeting too, when nothing comes of it. The Blades are the first to strike, in the field’s second level, in grass he walked through unhurt in the first. The Creepers are the one exception, an immediate danger: they take the Kestrel in the first level, then act scared of Barnes until they strike him. Hunting waits for areas 6 and 7. Decided: one Hunting move for each family. Plants darken across the game, from green in the field to blue-black in the ice forest: they go over to the planet as the game goes on (Decided).
 
 **Decided.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
 
-**Decided.** The Field’s rule: anything there that strikes is always a slightly lighter green than its harmless twin. Colour is never the only sign: its shape or the way it moves shows it too, for players who can’t tell the two greens apart.
+**Decided.** The brighter rule, in every level: anything that strikes is a slightly brighter shade than its harmless twin (in the Field, a lighter green). Colour is never the only sign: its shape or the way it moves shows it too, for players who can’t tell the two colours apart.
 
 *See also:* Knockback, Planet, Tell.
 
@@ -374,7 +374,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Tell** *(noun)*. What planet life shows just before it acts.
 
-**Decided.** Every family has one, and it is always visible, so a player always gets a warning. A tell is movement, never words. Families’ tells are given in their own entries. Under every tell plays the same short, low sound, so a player learns it once for the whole planet; outside the Field there is no shared look (see Planet life), and the pale flash belongs to Barnes, when he’s hit (Decided).
+**Decided.** Every family has one, and it is always visible, so a player always gets a warning. A tell is movement, never words. Families’ tells are given in their own entries. Under every tell plays the same short, low sound, so a player learns it once for the whole planet; what strikes is also a brighter shade of itself (see Planet life), and the pale flash belongs to Barnes, when he’s hit (Decided).
 
 *See also:* Planet life.
 

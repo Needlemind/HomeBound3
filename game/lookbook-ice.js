@@ -2,12 +2,12 @@
 // A mood study for the final level's forest (Visual Dictionary: Ice Forest). Scott's reference, for the vibe only:
 // still, ordered, silent; tall columns cropped by the frame; snow in heavy rounded lumps with the dark showing
 // underneath; a slate sky; long low shadows across the snow; stippled edges. Decided: the stillness is the creepy (the
-// twist comes from the planet moving inside it); the needles under the snow are near-black; the light is
+// twist comes from the planet moving inside it); the needles under the snow are blue-black; the light is
 // the planet's own sun, low and from one side (the left), so every shadow lies long to the right; the obsidian
 // redwoods stay real glass, their lit side caught in hard flat stripes. A study, not the art (phase 4).
 const IF = {x: LB_IF + 20, w: 580};
 const IF_SNOW = ['#f2f6fc', '#dfe7f2', '#c2cee0', '#9aaac4', '#74849f'];   // the world's white: cool, painted, never glowing
-const IF_NEEDLE = ['#2a322e', '#1a201d', '#0f1311'];                      // near-black, under the snow
+const IF_NEEDLE = ['#24324a', '#182234', '#0e1420'];                      // blue-black, under the snow
 const IF_SKY = ['#0e131c', '#161d28', '#1e2734', '#283342', '#34414f', '#46525e'];   // slate, paler down to the low sun's horizon
 const IF_SHADE = '#8796b2';                                                // a shadow on the snow: the sky's blue, lying in it
 const IF_HZ = IF_SKY[4];
