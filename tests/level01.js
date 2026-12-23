@@ -40,7 +40,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { go(350, { jumps: [428] }); run([], 25); T1.over = F1_S.take; }); await shot('02_over');
   await E(() => { go(480, { jumps: [402] }); go(615, { jumps: [526] }); run([], 95); }); await shot('03_kestrel');
   await E(() => run([], 95)); await shot('04_sinking');
-  await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.trail = F1E.R.done.length; }); await shot('05_trail');
+  await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.trail = [700, 1500, 2300, 3400].map((a, i, A) => { const b = A[i + 1] || 4000; let s = 0, n = 0; for (let x = a; x < b; x++) if (!FT.stone.some(([p, q]) => x >= p && x <= q)){ s += FT.torn[x]; n++; } return +(s / n).toFixed(2); }); T1.cue1 = LEVEL.music.filter(z => z[0] <= P.x).pop()[1]; }); await shot('05_trail');
   await E(() => { T1.off(); T1.glimpsed = 0; T1.away = 0; const u0 = update; update = () => { u0(); if (F1E.R.on && l1Mid() < 3860) T1.glimpsed++; if (F1K.away()) T1.away++; }; go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
   // 1, look back: he passes it, meets the door, runs back; the creeper pokes it and pushes the button, and the view shows the door open
   await E(() => { mark('meadow'); window.sees = b => b.x > camX - 8 && b.x < camX + VW + 8 && b.g - b.rise - 8 < camY + VH && b.g - b.rise > camY;
@@ -70,7 +70,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     T1.stays0 = Math.abs(l1Mid() - x); T1.lasts = F1_S.et; T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; T1.moonAfter = T1.modes.has('after') && F1_S.moon.mode === 'pack'; T1.modes = 0; mark('end'); });
   const r = await E(() => ({ ...T1, off: 0, says: [...T1.says], still: [...T1.still], won: win, got: F1_S.got, x: Math.round(P.x), buds: F1_C.buds.map(b => b.pressed) }));
   check('finished', r.won && !r.stuck, { stuck: r.stuck, x: r.x, seconds: r.at });
-  check('scenes', r.trail > 0 && !r.glimpsed && !r.away && r.lastCall && r.got >= 4 && r.buds.every(Boolean), { trail: r.trail, seenBeforeTheChase: r.glimpsed, moonAway: r.away, lastCall: r.lastCall, crumbs: r.got, buds: r.buds });
+  check('scenes', r.trail[0] < 0.2 && r.trail.every((v, i, a) => !i || v > a[i - 1] + 0.1) && r.trail[3] > 0.8 && r.cue1 === 'trail' && !r.glimpsed && !r.away && r.lastCall && r.got >= 4 && r.buds.every(Boolean), { tornGroundByStretch: r.trail, cue: r.cue1, seenBeforeTheChase: r.glimpsed, moonAway: r.away, lastCall: r.lastCall, crumbs: r.got, buds: r.buds });
   check('seek', r.passes && !r.early && !r.seen1 && !r.seen2 && !r.seen3 && r.shut2 && r.shut3 && r.still.length === 1, { seenAsHePasses: r.passes, onScreenFromItsDoor: [r.seen1, r.seen2, r.seen3], everMoves: r.still.length > 1 });
   check('shown', r.sees && r.folds < 1 && Math.abs(r.glance - 2126) < 30 && r.shown > 0.4, { onScreen: r.sees, folds: r.folds < 1, viewGoesTo: r.glance, theDoorAt: 2126 });
   check('poked', !r.idle2 && r.took < 120 && r.opens2 === 1 && r.stays < 30, { justStanding: !!r.idle2, pressedAfter: r.took, doorOpens: r.opens2 === 1, viewStays: Math.round(r.stays) });

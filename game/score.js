@@ -487,9 +487,11 @@ const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'
 // Everything high and thin to begin with, and the bass kept back, so there's a place for the sun to come up into. No kit, no
 // electric guitars. The chords leave out what would settle them (ninths, a fourth, D held under them).
 //   dawn   the dell: dew (harp and glockenspiel, a few drops), a held D high up; Barnes starts his theme and stops; Moon has his whole. A horn
-//   walk   she's taken, and he's after her: guitar strummed, a light bass, Barnes's theme through, Moon's over the top of it. No bells: they
-//          stop when she's taken. They come back as she does, for the chase (`chase`, `surge`, `gone`)
-//   water  hide and seek: Moon's, over the harp         view   (not played yet) the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
+//   trail  she's taken, and he's following (Scott, asked if the middle should turn uneasy: "Yes, that may help"). The morning with the comfort taken
+//          out: no bass, no strum. Barnes's theme goes the way it always did, but its last note comes to rest a semitone low
+//   trail2 further in: the ground's gone from under it, there's a second wrong note, and a slow heart, which is the chase's to come. Moon's tune is
+//          as it ever was: he hasn't understood yet. No bells in either: they come back as she does (`chase`, `surge`, `gone`)
+//   walk, water  (not played now) what those were, when it was only a morning's walk         view   (not played yet) the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
 Object.assign(SC, {mD: [50, 57, 62, 64, 69], mG: [50, 59, 62, 67, 69], mB: [47, 54, 62, 64, 66], mA: [45, 52, 57, 62, 64], mE: [40, 47, 55, 57, 62]});
 Object.assign(SC.V, {mD: [69, 74, 76], mG: [67, 71, 74], mB: [66, 69, 74], mA: [64, 69, 74], mE: [67, 71, 74]});
 Object.assign(SC.root, {mD: 38, mG: 43, mB: 47, mA: 45, mE: 40});
@@ -532,6 +534,23 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'sunHorn', notes: [[42, 50, 7, 0.4], [42, 57, 13.5, 0.45], [49, 62, 6.5, 0.45]]},                                       // the light
     {inst: 'bellsFar', notes: [[42, 74, 7, 0.5], [49, 69, 7, 0.4]]},                                                               // and bells, a long way off
     {inst: 'steelL', notes: scShift(moGuitar(['mD', 'mG', 'mB', 'mA'], 0.42, MO_ROLL), 28)},                                          // (a chord or two, left to ring)
+  ]},
+  trail: {bars: 8, tracks: [
+    {inst: 'steelL', notes: moGuitar(['mD', 'mG', 'mB', 'mA', 'mD', 'mG', 'mB', 'mE'], 0.42, MO_ROLL).filter(n => n[0] % 14 < 7)},             // a chord, and a bar of nothing
+    {inst: 'harpWet', notes: moDrops([...MO_CH, 'mD', 'mG', 'mB', 'mE'], 0.34).filter((n, i) => i % 3 !== 1)},
+    {inst: 'sun', notes: [[0, 81, 26, 0.2], [28, 81, 20, 0.2], [49, 80, 7, 0.2]]},                                                     // (the light, thin; it slips as his tune does)
+    {inst: 'cello', notes: [[14, 47, 7, 0.26], [21, 45, 7, 0.26], [42, 47, 7, 0.28], [49, 40, 7, 0.32]]},
+    {inst: 'piano', pan: -0.4, notes: moVel([...moBarnes.slice(0, 4), ...moBarnes.map((n, i) => [n[0] + 28, i === moBarnes.length - 1 ? n[1] - 1 : n[1], n[2], n[3]])], 1.05)},   // begun; then whole, and the last note's wrong
+    {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 14, ...n.slice(1)]), 0.75)},
+  ]},
+  trail2: {bars: 8, tracks: [
+    {inst: 'steelL', notes: moGuitar(['mB', 'mB', 'mG', 'mG', 'mE', 'mE', 'mB', 'mB'], 0.4, MO_ROLL, 2).filter(n => n[0] % 14 < 7)},
+    {inst: 'harpWet', notes: moDrops(['mB', 'mE', 'mG', 'mE', 'mE', 'mB', 'mG', 'mE'], 0.3).filter((n, i) => i % 3 !== 1)},
+    {inst: 'sun', notes: [[0, 78, 24, 0.2], [28, 79, 14, 0.2], [42, 78, 14, 0.22]]},
+    {inst: 'cello', notes: [[0, 47, 13, 0.36], [14, 46, 7, 0.3], [21, 45, 7, 0.3], [28, 40, 13, 0.36], [42, 43, 7, 0.32], [49, 42, 7, 0.36]]},          // (down by half steps, under everything)
+    {inst: 'piano', pan: -0.4, notes: moVel([...moBarnes.slice(0, 4).map((n, i) => [n[0], i === 3 ? n[1] - 1 : n[1], n[2], n[3]]), ...moBarnes.slice(4).map((n, i, a) => [n[0] + 28, i === a.length - 1 ? n[1] - 1 : n[1], n[2], n[3]])], 1)},
+    {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 21, ...n.slice(1)]), 0.85)},
+    {inst: 'piano', pan: 0, notes: moHeart([0, 14, 28, 42, 49].map(a => [a, 0.9, 1]), 0.34)}, {inst: 'timpani', notes: moHeart([0, 14, 28, 42, 49].map(a => [a, 0.9, 1]), 0.4)},
   ]},
   walk: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.7)},

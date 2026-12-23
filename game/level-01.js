@@ -56,7 +56,7 @@ F1.colliders = [...F1.solids];
 F1.spawn = {x: 400, y: 616};
 F1.dust = '#8aa860';
 F1.pace = {run: RUN_MAX};
-F1.music = [[0, 'dawn', ['walk']], [590, 'walk'], [1980, 'water'], [2910, 'walk']];
+F1.music = [[0, 'dawn', ['trail']], [590, 'trail'], [1980, 'trail2']];
 
 const F1_RUN = [3880, 8320];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
@@ -76,9 +76,8 @@ F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mat
 F1_C.ground = f1y; F1_C.tangles = [[772, 782, 793], [3560, 3571]].map(x => ({x, k: 1}));                                    // more of them, at it elsewhere
 const F1Q = fieldSeek(F1K, F1_C);
 const F1E = fieldEcho(F1K, {from: 4020, runs: [[4600, 5200], [6950, 9999]], snag: 5200, end: 8180, chase: true, ground: f1y, every: 1080, hush: () => F1E.R.on && l1Mid() > 3820 && !F1E.R.broke});
-// where she was dragged, before that: torn ground, all the way from the dell to the chase (but for the tunnel and the hole, which are stone)
-const F1_TRAIL = [[700, 942], [1062, 2640], [2812, 3280], [3398, 4020]];
-// and now and then it stirs again, just ahead of him. Nothing to see
+// (where she was dragged before that, and what's come off her: field-trail.js)
+// Now and then it stirs again, just ahead of him. Nothing to see
 const F1_STIRS = [1130, 2200, 2960, 3420].map(x => ({x, t: 0}));
 // the ground the ship throws up behind it as it runs: heaps to jump. Running into one costs him his speed, nothing more
 const F1_HEAPS = [4230, 4345, 4460, 4575, 4690, 4805, 4930, 5090, 5230, 5410, 5520, 5575, 5700, 5820, 5930, 6060, 6112, 6250, 6370, 6500, 6640, 6694, 6830, 6950, 7070, 7190, 7310, 7364, 7490].map((x, i) => ({x, h: 13 + i % 3 * 3, k: 0, c: {x: x - 9, y: -999, w: 18, h: 40, t: 'g'}}));
@@ -100,8 +99,7 @@ function f1Tick(){
   F1E.tick(); F1Q.tick(); F1K.tick(); grTick(F1_GRASS);
   for(const m of F1_HEAPS){ if(m.k < 1 && F1E.R.x > m.x + 62 && (F1E.R.on || F1E.R.gone)){ if(!m.k) burst(m.x, f1y(m.x) - 4, COL.wood[2], 6); m.k = Math.min(1, m.k + 0.08); }
     if(m.k >= 1 && m.c.y < 0 && (P.x + P.w < m.c.x - 1 || P.x > m.c.x + m.c.w + 1 || P.y + P.h < f1y(m.x) - m.h)) m.c.y = f1y(m.x) - m.h; }
-  if(F1_S.take >= 1 && !F1E.R.done.length) F1E.R.done = F1_TRAIL;
-  if(F1_S.take >= 1) for(const s of F1_STIRS) if(l1Mid() > s.x && s.t < 80){ if(!s.t++) SND.sfx('drop'); const x = s.x + 60 + s.t * 3.4; if(s.t % 2) burst(x, f1y(x) - 2, COL.wood[2], 2); }
+  if(F1_S.take >= 1) for(const s of F1_STIRS) if(l1Mid() > s.x && s.t < 80){ if(!s.t++) SND.sfx('drop'); const x = s.x + 60 + s.t * 3.4; if(s.t % (s.x < 2000 ? 6 : s.x < 2900 ? 3 : 2) === 1) burst(x, f1y(x) - 2, COL.wood[2], 2); }
   if(F1_S.take >= 1 && F1_S.watched > 0) F1_S.watched--;
   if(Math.abs(P.x - F1.spawn.x) > 30) F1_S.walked = true; if(!P.grnd && P.vy < -1) F1_S.jumped = true; if(P.crouch && l1Mid() > 960) F1_S.crawled = true;
   const say = f1Teach(); if(say) showToast(say, 20);

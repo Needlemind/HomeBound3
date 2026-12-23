@@ -19,22 +19,31 @@ function feTick(){ const S = F1_S, m = l1Mid();
   if(t >= FE.OUT && !gameover){ SAVE.set('sawKestrelGone', 1); gameover = true; win = true; overAt = frame; P.vx = 0; } }
 function feSkip(){ if(F1_S.endAgain && F1_S.et > 20 && F1_S.et < FE.DARK) F1_S.et = FE.DARK; }
 
-// her, far off: the same ship, made small (a pixel's still a pixel), and paled by the air between
-const feShip = w => faGet('far' + w, () => { const L = faLight(), s = litSprite(KESTREL, LEVEL.shipLit()), h = Math.round(w * s.height / s.width), cv = document.createElement('canvas'); cv.width = w + 2; cv.height = h + 2; const g = cv.getContext('2d');
-  g.imageSmoothingQuality = 'high'; g.drawImage(s, 1, 1, w, h); const D = g.getImageData(0, 0, w + 2, h + 2), O = D.data.slice(), solidAt = i => i >= 0 && i < O.length && O[i + 3] > 110, A = hex(L.air);
-  for(let i = 0; i < D.data.length; i += 4){ const on = solidAt(i), rim = !on && [4, -4, (w + 2) * 4, -(w + 2) * 4].some(d => solidAt(i + d)); D.data[i + 3] = on || rim ? 255 : 0;       // (a dark edge, or a white ship's lost against a pale hill)
-    for(let c = 0; c < 3; c++) D.data[i + c] = rim ? [38, 50, 62][c] + (A[c] - 60) * 0.12 : O[i + c] + (A[c] - O[i + c]) * 0.06; } g.putImageData(D, 0, 0); return cv; });
+// her, far off. She and the creepers belong to the hill she's crossing (the nearest range, L.layers[4]), so they get what it gets (Scott: "make sure Kestrel
+// and the creepers match the right level of depth"): its size (things are D.k as big out there), its softness (D.blur), and the air between. They're painted
+// together on a sheet of their own, washed with the air's colour, and put down out of focus by exactly as much as the hill is.
+const FF = {H: 96, W: 58, AIR: 0.2, X0: 108, W0: 212};
+const feShip = () => faGet('farShip', () => { const s = litSprite(KESTREL, LEVEL.shipLit()), h = Math.round(FF.W * 50 / s.width), cv = document.createElement('canvas'); cv.width = FF.W; cv.height = h; const g = cv.getContext('2d');       // (no feet: she's left one behind, and the rest are under the turf)
+  g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, s.width, 50, 0, 0, FF.W, h); return cv; });
+const feSheet = i => FF['s' + i] || (FF['s' + i] = Object.assign(document.createElement('canvas'), {width: FF.W0 * SCALE, height: FF.H * SCALE}));
 function feFar(cx, cy){ const S = F1_S, t = S.et; if(!S.end || t < FE.SEEN - 20) return;
   const L = faLight(), D = L.layers[4], lift = (cy - 400) * 0.1, line = x => D.y - FA.TOP - lift * (0.6 + D.k * 3) + faTop(D, (((x + cx * D.k) % FA.W) + FA.W) % FA.W);
-  const k = Math.max(0, Math.min(1, (t - FE.SEEN) / (FE.GONE - FE.SEEN))), x0 = 142, x = x0 + 150 * k + Math.sin(t / 11) * 0.8, w = 68 - 6 * Math.floor(k * 4.99), s = feShip(w), up = TK.ease((t - FE.SEEN + 20) / 50) * (1 - TK.ease((k - 0.86) / 0.14)), y = line(x);
+  const k = Math.max(0, Math.min(1, (t - FE.SEEN) / (FE.GONE - FE.SEEN))), x0 = 142, x = x0 + 150 * k + Math.sin(t / 11) * 0.5, z = 1 - 0.3 * k, w = FF.W * z, up = TK.ease((t - FE.SEEN + 20) / 50) * (1 - TK.ease((k - 0.86) / 0.14)), y = line(x), Y0 = Math.round(line(x0 + 75)) - 66;
+  const sheet = feSheet(0), g = sheet.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, sheet.width, sheet.height); g.setTransform(SCALE, 0, 0, SCALE, -FF.X0 * SCALE, -Y0 * SCALE);
   // the trail she's leaving, thin as a thread from here
-  for(let X = Math.round(x0 - 26); X < x - w * 0.3; X++){ const Y = Math.round(line(X)); ctx.fillStyle = L.earth[X & 1 ? 2 : 3]; ctx.fillRect(X, Y, 1, 1); if(hash2(X, 5) < 0.3) ctx.fillRect(X, Y - 1, 1, 1); }
-  if(up <= 0) return; const a = Math.atan2(line(x + 9) - line(x - 9), 18);
-  ctx.save(); ctx.beginPath(); ctx.moveTo(x - 60, y - 70); for(let X = Math.round(x) - 60; X <= x + 60; X += 2) ctx.lineTo(X, line(X) + 1); ctx.lineTo(x + 60, y - 70); ctx.clip();
-  ctx.translate(Math.round(x), Math.round(y + 6 + (1 - up) * 30)); ctx.rotate(Math.round(a * 12) / 12 + 0.08); ctx.drawImage(s, -(w >> 1), -Math.round(s.height * 0.92)); ctx.restore();
-  if(up > 0.45) for(let i = 0; i < 5; i++){ const q = (t / 34 + i * 0.37) % 1, hx = x + (i - 2.2) * w * 0.17, fx = hx + w * (0.36 - q * 0.46), fy = line(fx) - (q < 0.25 ? Math.sin(q * 4 * Math.PI) * 4 : 0), top = y - (21 + i % 2 * 4) * up * w / 68;      // the creepers, striding along on her
-    for(let j = 0; j <= 44; j++){ const u = j / 44, px0 = hx + (fx - hx) * u, py0 = u < 0.45 ? y - 8 * up + (top - y + 8 * up) * Math.sin(u / 0.45 * Math.PI / 2) : top + (fy - top) * (1 - Math.cos((u - 0.45) / 0.55 * Math.PI / 2)); ctx.fillStyle = COL.wood[i & 1]; ctx.fillRect(Math.round(px0), Math.round(py0), u < 0.6 ? 2 : 1, 1); } }
-  for(let i = 0; i < 7; i++){ const q = ((t + i * 9) % 63) / 63; ctx.globalAlpha = 0.6 * (1 - q) * up; ctx.fillStyle = L.earth[3]; ctx.fillRect(Math.round(x + w * 0.4 - q * 22 + hash2(i, 3) * 8), Math.round(y - 2 - Math.sin(q * Math.PI) * (5 + hash2(i, 4) * 5)), 1, 1); } ctx.globalAlpha = 1; }
+  for(let X = Math.round(x0 - 22); X < x - w * 0.3; X++){ const Y = Math.round(line(X)); g.fillStyle = L.earth[X & 1 ? 1 : 2]; g.fillRect(X, Y, 1, 1); if(hash2(X, 5) < 0.3) g.fillRect(X, Y - 1, 1, 1); }
+  if(up > 0){ const a = Math.atan2(line(x + 9) - line(x - 9), 18), s = feShip();
+    g.save(); g.beginPath(); g.moveTo(x - 60, y - 70); for(let X = Math.round(x) - 60; X <= x + 60; X += 2) g.lineTo(X, line(X) + 1); g.lineTo(x + 60, y - 70); g.clip();
+    g.translate(x, y + 2 + (1 - up) * 26); g.rotate(a + 0.08); g.imageSmoothingEnabled = true; g.drawImage(s, -w / 2, -s.height * z, w, s.height * z); g.restore();
+    if(up > 0.45) for(let i = 0; i < 5; i++){ const q = (t / 34 + i * 0.37) % 1, hx = x + (i - 2.2) * w * 0.17, fx = hx + w * (0.36 - q * 0.46), fy = line(fx) - (q < 0.25 ? Math.sin(q * 4 * Math.PI) * 3 : 0), top = y - (18 + i % 2 * 4) * up * z;      // the creepers, striding along on her
+      g.fillStyle = COL.wood[i & 1]; for(let j = 0; j <= 60; j++){ const u = j / 60, px0 = hx + (fx - hx) * u, py0 = u < 0.45 ? y - 7 * up + (top - y + 7 * up) * Math.sin(u / 0.45 * Math.PI / 2) : top + (fy - top) * (1 - Math.cos((u - 0.45) / 0.55 * Math.PI / 2)), T = (u < 0.6 ? 1.5 : 1) * z; g.fillRect(px0 - T / 2, py0 - T / 2, T, T); } }
+    g.fillStyle = L.earth[3]; for(let i = 0; i < 7; i++){ const q = ((t + i * 9) % 63) / 63; g.globalAlpha = 0.7 * (1 - q) * up; g.fillRect(x + w * 0.4 - q * 20 + hash2(i, 3) * 7, y - 2 - Math.sin(q * Math.PI) * (4 + hash2(i, 4) * 4), 1, 1); } g.globalAlpha = 1; }
+  // the air
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = FF.AIR; g.fillStyle = L.air; g.fillRect(0, 0, sheet.width, sheet.height);
+  // out of focus: soft copies summed, across and then down (the hill's own blur is the browser's, which some phones haven't got for a moving picture)
+  const o = D.blur * SCALE * 0.5 * Math.SQRT2; for(const [from, to, i, j] of [[0, 1, o, 0], [1, 2, 0, o]]){ const src = feSheet(from), b = feSheet(to).getContext('2d'); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(0, 0, src.width, src.height);
+    b.globalCompositeOperation = 'lighter'; for(const k of [-1, 0, 1]){ b.globalAlpha = k ? 0.25 : 0.5; b.drawImage(src, i * k, j * k); } }
+  ctx.drawImage(feSheet(2), FF.X0, Y0, FF.W0, FF.H); }
 
 { const play = F1.play, tick = play.tick, start = play.start, key = play.key, cam = play.camera, back = play.drawBackground, hud = play.drawHUD, ease = k => k * k * (3 - 2 * k), guide = F1.guide;
   play.start = function(){ start.call(this); Object.assign(F1_S, {end: 0, et: 0, shut: 0}); };
