@@ -83,6 +83,11 @@ const SCORE_FEET = {grass: {step: [['swish', 0.42], ['tread', 0.5]], jump: [['sw
 MUSIC.instrument('podLeaf', {synth: 'scrape', gain: 1.1, pan: 0.05, len: 0.11, grains: 300, tick: 0.003, from: 1700, to: 420, q: 0.7, reverb: 0.1});
 ['podA', 'podB', 'podC'].forEach((n, i) => MUSIC.instrument(n, {synth: 'scrape', gain: 4.6, pan: 0.05, len: 0.075, grains: 220, tick: 0.007, from: [330, 285, 370][i], to: [190, 165, 215][i], q: 4.5, reverb: 0.14}));
 MUSIC.instrument('podOpen', {synth: 'scrape', gain: 3, pan: 0.05, len: 0.34, grains: 70, tick: 0.006, from: 260, to: 720, q: 5, reverb: 0.15});
+// the run (game/level-03-run.js): his hip along the turf; a big leaf letting go; stone breaking up behind him. None of them a note
+MUSIC.instrument('slideOn', {synth: 'scrape', gain: 0.8, pan: 0, len: 0.42, grains: 240, tick: 0.004, from: 1500, to: 520, q: 0.8, reverb: 0.08});
+MUSIC.instrument('leafUp', {synth: 'scrape', gain: 2.2, pan: 0, len: 0.2, grains: 260, tick: 0.006, from: 220, to: 900, q: 3, reverb: 0.16});
+MUSIC.instrument('crumble', {synth: 'scrape', gain: 1.5, pan: 0, len: 0.26, grains: 60, tick: 0.007, from: 620, to: 180, q: 1.6, reverb: 0.12});
+MUSIC.stinger('slideOn', {inst: 'slideOn', notes: [[0, 1, 2, 0.8]]});
 // Moon's crumbs: each one he brings back is the next note of his theme
 MUSIC.instrument('glint', {sample: 'glock', gain: 1.6, pan: 0.2, reverb: 0.5});
 [3, 5, 10, 9, 8, 9].forEach((d, i) => MUSIC.stinger('crumb' + (i + 1), {inst: 'glint', notes: [[0, d, 2, 0.8]], octave: 1}));
@@ -485,7 +490,7 @@ PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'wate
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
 const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell'],
   pingMoon: ['pingMoon'], pingFar: ['pingFar'], budDuck: ['budDuck'], budPeek: ['budPeek'], crumb1: ['crumb1'], crumb2: ['crumb2'], crumb3: ['crumb3'], crumb4: ['crumb4'], crumb5: ['crumb5'], crumb6: ['crumb6'],
-  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call'], creep: ['creep'], slither: ['slither']};
+  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call'], creep: ['creep'], slither: ['slither'], slide: ['slideOn']};
 
 // ── MORNING: a sketch for level 1 (Scott, 2026-12-22: "I want the music to have more of a morning feel"). For him to hear; not settled ──
 // The same tune, key and 7/8 as the Playground's piece, so it's still this game; what's changed is the light. Slower (150, from 216).

@@ -16,7 +16,7 @@
 //   5 the hilltop    he runs out of hill, and sees her a long way off, dragged away (field-end.js). (Moon's first runaway was here till 2026-12-23:
 //                    now it's level 2's)
 
-const F1 = newLevel(F3_W, 1450, {x: F3_W - 10, y: -999});                // (no way out to walk to: it ends by itself, field-end.js. The ground past 8,320 is level 2's, and past 13,240 level 3's: level-02-land.js, level-03-land.js)
+const F1 = newLevel(F3_W, 1690, {x: F3_W - 10, y: -999});                // (no way out to walk to: it ends by itself, field-end.js. The ground past 8,320 is level 2's, and past 13,240 level 3's: level-02-land.js, level-03-land.js)
 // the lie of the land: [x, y] points, gently curved between. Scott: "I want the ground to be sloping, no hard square edges". Uphill,
 // about 1 in 2 is all he can walk. The one cliff is out of the dell, so he climbs beside the ship: sheer to him, craggy to look at
 const F1_LAND = [[0, 590], [130, 632], [290, 640], [560, 640], [560, 492], [640, 480], [860, 401], [930, 400], [1060, 400], [1170, 388], [1290, 398], [1430, 408], [1560, 404], [1690, 394], [1790, 402], [1870, 410],
@@ -50,8 +50,8 @@ const F1_BOX = [
   [1546, 345, 70, 12], [1615, 290, 80, 12],                                // over the meadow, for a crumb
   [3120, 360, 160, 14],                                                    // in the bowl
   [1850, 354, 84, 14],                                                     // the first eye-plant's, back from its door
-  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12], ...F2.boxes, ...F3.boxes];         // the shelf the second lives on, and the way up to it
-for(const b of F1_BOX) solid(...b);
+  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12], ...F2.boxes, ...F3.boxes, ...F3.roads.map(b => [...b, 'p'])];         // the shelf the second lives on, and the way up to it
+for(const b of F1_BOX) b[4] ? F1.solids.push({x: b[0], y: b[1], w: b[2], h: 6, t: 'p'}) : solid(...b);          // (level 3's high road is stood on from above, and jumped up through)
 LEVEL = null;
 F1.colliders = [...F1.solids];
 F1.spawn = {x: 400, y: 616};

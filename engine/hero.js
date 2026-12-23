@@ -172,6 +172,8 @@ HERO_POSES.crouch1={lean:1, n:[55,135], f:[85,150], nArm:[35,50], fArm:[45,45]};
 // sat on the ground, knees up, arms round them (a level asks for it: LEVEL.pose)
 HERO_POSES.sit={lean:-1, n:[112,112], f:[104,108], nArm:[58,38], fArm:[50,42], head:[2,2], down:true};
 HERO_POSES.doze={...HERO_POSES.sit, lean:0, head:[3,4]};      // and asleep like that, his head on his knees
+// sliding on his hip: one leg out in front, the other tucked, an arm trailing (engine/player.js: Sliding)
+HERO_POSES.slide={lean:-2, n:[84,2], f:[104,96], nArm:[-58,-12], fArm:[62,20]};
 // carrying something in both hands at his chest (c_ + the pose it's carried in): the legs as ever, the arms
 // forward and bent, hands together in front (a game draws the thing between them: CARRY_HANDS)
 for(const k of Object.keys(HERO_POSES)) if(/^(idle|jump|fall|run\d)$/.test(k)) HERO_POSES['c_'+k]={...HERO_POSES[k], nArm:[30,70], fArm:[24,76]};

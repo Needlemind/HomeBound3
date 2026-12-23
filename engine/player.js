@@ -55,6 +55,11 @@ function setCrouch(on){
   if(on&&!P.crouch){ P.y+=P.h-CROUCH_H; P.h=CROUCH_H; P.crouch=true; }
   else if(!on&&P.crouch){ P.y-=STAND_H-P.h; P.h=STAND_H; P.crouch=false; }
 }
+// Sliding: Down at speed, in a level with LEVEL.slide = {from, keep, min, max, roll, stop}. As fast as `from` or faster he goes down
+// on his hip and carries on, as low as a crouch: losing a little speed each frame (`keep`), gaining it downhill (`roll`, up to `max`).
+// He's up again when Down's let go (but not before `min` frames, so a tap is enough), or with a jump; under something too low to
+// stand beneath he keeps all his speed, so he always comes out the other side. Slower than `stop`, he's just crouching. P.slide counts it.
+function slideStart(v){ P.slide=1; P.slideV=v; P.slideY=P.y+P.h; SND.sfx('slide'); }
 const isHidden=()=>P.crouch&&(LEVEL.hides||[]).some(h=>P.x+1>=h.x&&P.x+P.w-1<=h.x+h.w&&P.y>=h.y-2&&P.y+P.h<=h.y+h.h+2);
 
 // how much he's running: 0 (a walk) to 1 (full speed), eased in
@@ -78,12 +83,16 @@ function movePlayer(B){
   spd=spd*(inWater?0.5:1)*(P.crouch?0.45:1)*(B.speed?B.speed():1);
   // running (core.js): build up while he keeps on one way; on the ground stopping resets it, in the air he keeps it
   { const dir=(K['ArrowLeft']||K['KeyA'])?-1:(K['ArrowRight']||K['KeyD'])?1:0;
-    if(inWater||P.crouch||P.push>0||dir!==P.runDir||(P.grnd&&!dir)) P.runT=0;
+    if(P.slide&&!inWater&&P.push<=0) ;                                      // (a slide keeps the run he had)
+    else if(inWater||P.crouch||P.push>0||dir!==P.runDir||(P.grnd&&!dir)) P.runT=0;
     else if(P.grnd) P.runT++;
     if(dir) P.runDir=dir;
     spd*=paceNow(); }
   const ice=B.onIce&&B.onIce();
   if(P.push>0){ P.push--; P.vx=P.pushV; }
+  else if(P.slide){ const S=LEVEL.slide, s=Math.sign(P.slideV), y=P.y+P.h, back=s>0?(K['ArrowLeft']||K['KeyA']):(K['ArrowRight']||K['KeyD']);
+    let v=Math.abs(P.slideV); if(S&&canStand()) v=(v+Math.max(0,Math.min(2,y-P.slideY))*S.roll)*(back?0.9:S.keep);
+    P.slideY=y; P.slide++; P.vx=P.slideV=s*Math.min(v,S?S.max:v); }
   else if(K['ArrowLeft']||K['KeyA']){P.vx=ice?P.vx+(-spd-P.vx)*0.05:-spd;P.dir=-1;moving=true;}
   else if(K['ArrowRight']||K['KeyD']){P.vx=ice?P.vx+(spd-P.vx)*0.05:spd;P.dir=1;moving=true;}
   else{P.vx*=ice?0.985:FRIC;if(Math.abs(P.vx)<0.08)P.vx=0;}
@@ -91,10 +100,15 @@ function movePlayer(B){
   if(P.drop>0) P.drop--;
   // LEVEL.grace: frames after running off an edge (never after a jump or a drop) in which a jump still counts. Unset, none
   P.off=P.grnd?0:(P.off||0)+1; const offEdge=!P.grnd&&P.off<=(LEVEL.grace||0)&&P.vy>=0&&!P.jumped&&P.drop<=0; if(P.grnd) P.jumped=false;
-  if(touchCrouch&&(K['Space']||K['ArrowUp']||K['KeyW'])){ setTouchCrouch(false); K['Space']=K['ArrowUp']=K['KeyW']=false; }   // Jump stands him up (and doesn't also jump)
+  if(touchCrouch&&!P.slide&&(K['Space']||K['ArrowUp']||K['KeyW'])){ setTouchCrouch(false); K['Space']=K['ArrowUp']=K['KeyW']=false; }   // Jump stands him up (and doesn't also jump)
   const down=(K['ArrowDown']||K['KeyS']||touchCrouch)&&!(B.downTaken&&B.downTaken());
-  if(down&&P.grnd&&P.on==='g'&&!LEVEL.noCrouch) setCrouch(true);
+  if(P.slide){ const S=LEVEL.slide, up=K['Space']||K['ArrowUp']||K['KeyW'];                 // (a tap on a phone's Down is over once he's had his slide)
+    if(!P.grnd||!S||P.push>0||Math.abs(P.slideV)<S.stop) P.slide=0;
+    else if(canStand()&&(up&&P.slide>4||P.slide>S.min&&(!down||touchCrouch&&P.slide>S.min*2))){ P.slide=0; setCrouch(false); if(touchCrouch) setTouchCrouch(false); } }
+  else if(down&&P.grnd&&!P.crouch&&LEVEL.slide&&P.push<=0&&Math.abs(P.vx)>=LEVEL.slide.from){ setCrouch(true); slideStart(P.vx); }
+  else if(down&&P.grnd&&P.on==='g'&&!LEVEL.noCrouch) setCrouch(true);
   else if(P.crouch&&(!down||!P.grnd)&&canStand()) setCrouch(false);
+  if(!P.grnd&&P.crouch&&canStand()) setCrouch(false);
   if(touchCrouch&&!P.grnd) setTouchCrouch(false);                 // off the ground (dropped through, fell): the tap's done
   if(P.crouch) ;
   else if(down&&P.grnd&&P.on==='p'){
@@ -112,7 +126,7 @@ function movePlayer(B){
   if(B.beforeStep) B.beforeStep();
   const wind=B.wind?B.wind():0; P.vx+=wind;
   const r=step(P);
-  if(moving&&r.vx===0) P.runT=0;                             // ran into a wall
+  if((moving||P.slide)&&r.vx===0){ P.runT=0; P.slide=0; }                             // ran into a wall
   P.x=r.x;P.y=r.y;P.vx=r.vx;P.vy=r.vy;P.grnd=r.grnd;P.on=r.on;
   if(wind&&P.vx!==0) P.vx-=wind;
   if(LEVEL.wrapX){ const ox=P.x; P.x=((P.x%WW)+WW)%WW; if(P.x>=WW) P.x=0; if(P.x!==ox){ const d=P.x-ox; parts.forEach(p=>p.x+=d); } }   // a level whose left and right edges join
@@ -146,6 +160,7 @@ function drawPlayer(){
 function playerFrame(){
   let f=abilityFirst('pose')||(LEVEL.pose&&LEVEL.pose());   // (or the level's own: a moment he's part of)
   if(f) ;
+  else if(P.slide) f='slide';
   else if(P.crouch) f=P.vx!==0?'crawl'+((P.anim>>1)&3):canStand()?'crouch0':'crawl'+P.crawlF;   // hands and knees to move,
                                                                                       // and to stop where he can't rise
   else if(!P.grnd) f=P.vy<0?'jump':'fall';

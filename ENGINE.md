@@ -42,7 +42,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `core.js` | Screen and font, `plot`/`line`, the state (`P`, `frame`, `camX`…), `LEVELS`/`GAME`/`MODES`, `loadLevel`, `reset`, `beginLevel`, `startAt`, `advance`, toasts, particles, rain, `update()`, `draw()`, the loop |
 | `abilities.js` | `defineAbility()` and the hooks a power can answer (listed at its top) |
 | `save.js` | `SAVE` (localStorage under `GAME.id`), the furthest level reached, and `PROGRESS`: `gainPower`, `hasPower`, `areaState` |
-| `player.js` | Collisions (`step`), walking, running, jumping, crouching and hiding (`L.hides`, `isHidden()`), slopes, wading (`movePlayer`), `drawPlayer`, `playerFrame` |
+| `player.js` | Collisions (`step`), walking, running, jumping, crouching and hiding (`L.hides`, `isHidden()`), slopes, wading (`movePlayer`), `drawPlayer`, `playerFrame` **Sliding**: Down at speed, in a level with `LEVEL.slide = {from, keep, min, max, roll, stop}` |
 | `input.js` | Keys (`K`), the touch pads, the wheel, locking a phone's page to the game, tap-to-crouch |
 | `water.js` | A level's water (`L.water`): the dark below, the surface line, air pockets, reflections, bubbles, its colours (`L.waterLook`) |
 | `lighting.js` | Darkness and the head torch |

@@ -39,9 +39,35 @@ So nothing here can trap him: standing still is always enough. They sound like p
 | 5. **The pit** | Too wide to jump, even at a run. **He falls, once.** No Snapper is to blame |
 | 6. **The boots** | He stays down there. Below |
 | 7. The jump | The same pit, the same run-up, and he sails over it |
-| 8. **The run** | **Downhill, and no Stop Points at all:** a clear stretch to feel it; boulders; ditches; a high road along ledges; drops; all of it at once; then the last long hill, faster still |
+| 8. **The run** | **Downhill, and no Stop Points at all.** Below |
 | 9. The lake | The ground runs out at the water. He skids to a stop. The boots go dark |
 | 10. **The night** | `LEVELS.md`: Night at the lake |
+
+## The run
+
+**Scott, 2026-12-23: "Level 3 is a little repetitious... we should try and up the challenge the further right Barnes gets. I know we're travelling at speed, so thinking time needs to be kept to a minimum (players should react based upon instinct)... Can't we mix it up a little?"** Proposed by Claude, and agreed ("Yes to all four, rebuild the run around them"):
+
+- **The slide.** Down, at speed: under a knot of roots too tall to jump. So everything asks *over, or under?* A tap is enough. Downhill it's faster than running. Only in the boots; on foot he crawls, as ever.
+- **The springing leaves.** Broad ones that bend under him and fling him up. Harmless, and never brighter than the turf: bright means it strikes.
+- **The high road and the low road.** The leaves throw him up to the high one: quicker, with crumbs on it, and easy to fall off. The low one always gets there.
+- **The ground that gives.** Stretches of the high road that drop out behind him. Keep running and it's as good as any other.
+
+**Moon sees them coming:** he ducks before something low, and stretches up before a leaf. Nobody says so.
+
+| Stretch | What it asks |
+|---|---|
+| 1 | Nothing. Feel the speed |
+| 2 | Over: boulders, and a ditch |
+| 3 | Under, on its own: the one new control, named once. The last one's long |
+| 4 | Over, or under? Closer together as it goes |
+| 5 | The first leaf, up to a high road with nothing wrong with it |
+| 6 | The ground that gives, on the way to a crumb |
+| 7 | Three drops, each a flight. A breath |
+| 8 | Two roads, all the way: slides and falling ground above, and a leaf to a third road higher still; boulders, ditches and roots below, with a leaf back up halfway |
+| 9 | All of it, and quick |
+| 10 | The last hill: nothing in the way, as fast as he can go |
+
+**Rules for it:** each thing comes alone and safe first. What comes next is always in sight for more than a second. A mistake on the high road costs the high road, nothing else. Boulders are only on the low one once there are two. Left out on purpose: enemies to bounce on (nothing new strikes in this level), and anything chasing him (level 10 needs that).
 
 ## The moment he gets them
 
@@ -76,9 +102,10 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 
 ## As built
 
-- **90 Snappers, one Stop Point,** and that's before the boots.
-- **Someone who doesn't dawdle takes about three and a half minutes,** nearly two of it in the boots. Someone who keeps missing jumps loses about ten seconds.
-- **From the pit to the water he drops nearly 900 pixels,** four and a half screens.
+- **78 Snappers, one Stop Point,** and that's before the boots.
+- **Someone who doesn't dawdle takes about three and a half minutes,** nearly two of it in the boots.
+- **From the pit to the water he drops more than 1,100 pixels,** over five screens, and more than a third of that is the last hill.
+- **The high road saves about four seconds** for someone who stays on it. Missing a third of what's coming costs about forty.
 - **The pit:** 80 pixels across. At his fastest on foot a jump covers 56; in the boots, 97. A step on the near side to climb out by.
 - **The boots:** a walk is 1.1 pixels a frame, a run 1.65. The boots build to 2.86 over three seconds, to 3.25 for anyone who keeps going, and faster again on the last hill. At that speed a jump pressed up to five frames late, after running off an edge, still counts.
 - **They come at the first fall.** Or for a player who stands still for twenty seconds.

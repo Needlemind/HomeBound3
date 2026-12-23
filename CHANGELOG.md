@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 3's run rebuilt around four new things: the slide, springing leaves, a high and a low road, and ground that gives way; each alone first, then all together. Moon ducks or stretches before what's coming. The slide is the engine's (`LEVEL.slide`), and comes with the boots | Scott asked for variety and agreed all four; proposed and built by Claude, with Moon's warnings |
 | 2026-12-23 | Level 3: the first half has grass, an eye-plant and one vine-door, like levels 1 and 2; then a single fall; then the boots, to the first part of Immortal's piece with no drift; then flat out and downhill to the water | Scott; course by Claude, who took the later Stop Points out |
 | 2026-12-23 | The night by the lake is built (`game/level-03-night.js`): about 20 seconds, the stars turning, water weed reaching for Moon, and morning | Scott asked for it; the beats by Claude |
 | 2026-12-23 | The jukebox, on the title: every level's music, from the start (`game/jukebox.js`, its working from HOMEBOUND 2's) | Scott |
