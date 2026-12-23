@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 838).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 841).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -52,7 +52,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Blades** *(noun)*. Grasses and reeds.
 
-**Decided.** Thin upright blades, green early in the game and blue-black late; in water, tall reeds. Their tell: they all lean one way, as if a wind had come. Watching: they part as he passes and close behind him. Warning: they stiffen and rattle; at the lake, reeds hide a shape. Striking: they snap flat to trip him or flick him back. Hunting: a wave ripples through the grass towards him. The blades that strike are always a slightly lighter green than the harmless ones, before, during and after, so a player can learn what the colour means. They don’t flash blue.
+**Decided.** Thin upright blades, green early in the game and blue-black late; in water, tall reeds. Their tell: they all lean one way, as if a wind had come. Watching: they part as he passes and close behind him. Warning: they stiffen and rattle; at the lake, reeds hide a shape. Striking: they snap flat to trip him or flick him back. Hunting: a wave ripples through the grass towards him. The blades that strike are always a slightly lighter green than the harmless ones, before, during and after, so a player can learn what the colour means. They also stand stiffer and a little taller, so their shape tells a player who can’t see the colour. They don’t flash blue.
 
 *See also:* Planet life, Tell.
 
@@ -282,6 +282,8 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
 
+**Decided.** The Field’s rule: anything there that strikes is always a slightly lighter green than its harmless twin. Colour is never the only sign: its shape or the way it moves shows it too, for players who can’t tell the two greens apart.
+
 *See also:* Knockback, Planet, Tell.
 
 *Playground: Planet Life, a ladder per family, its four stages left to right, set off by walking past.*
@@ -372,7 +374,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Tell** *(noun)*. What planet life shows just before it acts.
 
-**Decided.** Every family has one, and it is always visible, so a player always gets a warning. A tell is movement, never words. Families’ tells are given in their own entries. Under every tell plays the same short, low sound, so a player learns it once for the whole planet; there is no shared look, so the planet’s blue stays the hit’s (Decided).
+**Decided.** Every family has one, and it is always visible, so a player always gets a warning. A tell is movement, never words. Families’ tells are given in their own entries. Under every tell plays the same short, low sound, so a player learns it once for the whole planet; outside the Field there is no shared look (see Planet life), so the planet’s blue stays the hit’s (Decided).
 
 *See also:* Planet life.
 

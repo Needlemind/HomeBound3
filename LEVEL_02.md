@@ -16,12 +16,12 @@ Three things:
 | Part | What happens |
 |---|---|
 | 1. **The hilltop** | **The level card, over the held view, as the picture comes up out of black.** **Sunset, up out of level 1's darkness, in the same place. Barnes has stood there all day, and it's never explained.** Two far notes of Immortal's theme. **Moon slips off down the slope while Barnes is still staring after the ship; the player sees it before Barnes does.** Barnes lifts his head, and the player has control. The pack's empty |
-| 2. Without him | An eye-plant in plain sight, by the path; its door is beyond the grass. Barnes pokes it, it folds, and there's nobody to press the button. The plant opens again and looks about for Moon |
+| 2. Without him | **A small patch of the lighter grass, on the way down the hill, strikes him:** what the colour means, learned early. An eye-plant in plain sight, by the path; its door is beyond the grass. Barnes pokes it, it folds, and there's nobody to press the button. The plant opens again and looks about for Moon |
 | 3. The tall grass | **The player finds Moon by his flute.** Every few seconds a phrase of his tune, from where he is. With the sound off, the flowers all face him. Twice the grass shivers and he's gone from there, giggling, a little further on. The third time he's found |
 | 4. **Given back** | **The grass gives him back unharmed:** it parts round him by itself. Barnes's hand goes out, as it did twice for the ship. This time it gets there |
 | 5. Together | The happiest stretch: Moon presses the button, the door's open, there are crumbs to fetch, and his tune and Barnes's play together. The trail of the ship goes on ahead. Winged seeds spin down round them, pretty and harmless (Airborne, met here first). About half a minute, with nothing wrong at all |
 | 6. One Moon | The puzzle, below. A door to learn it on, then the hollow |
-| 7. **The strike** | **Once, near the end, and never again.** The same grass, leaning with no wind, as it did in level 1. Moon ducks down behind Barnes's shoulder. It snaps flat, and knocks Barnes back (48 px at most, blue flash, nothing else can hit him for 1.5 seconds) |
+| 7. **The strike** | **Once, near the end.** The same grass, leaning with no wind, as it did in level 1. Moon ducks down behind Barnes's shoulder. It snaps flat, and knocks Barnes back (48 px at most, blue flash, nothing else can hit him for 1.5 seconds) |
 | 8. Out | Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk |
 
 ## The puzzle: one Moon (Claude's, for Scott to judge)
@@ -51,7 +51,8 @@ the slope, while Barnes is still staring; he's found by his flute, in the tall g
   seen something it would like to keep.
 - **Found by ear, with help.** The flowers point the way here. In level 9's dark there are none, and it's the flute alone.
 - **He's glad, not cross.** Cross is saved for level 9; panic, fog and silence for level 10.
-- **No hit until he's happy.** Nothing hints at the strike before part 7.
+- **The first patch is small, and Moon isn't there.** With him gone there's nobody to duck; the second time, there is.
+- **Never colour alone** (Scott: "incredibly valid"). The blades that strike also stand straighter and taller, they lean, there's the low sound, and Moon ducks.
 - **Always the same hiding places.** So a second try isn't luck.
 
 ## Already built, to be used
@@ -67,6 +68,7 @@ Moon hiding, calling and being found (`game/field-kit.js`); the grass, its lean 
 
 ## Scott, after playing it (2026-12-23)
 
+- **The lesson comes early:** "the player learns the lesson too late. Have a very early patch of grass on this level also follow the new threat rule". On trial with it: Barnes flashes pale when he's hit, not blue.
 - The puzzle: above. The grass: "it is a shock and a betrayal, but there's too much of it. Save it so that it only happens once, near the end of this level."
 - "the transition from Level 1 to 2 should still present a level card at the start (after fading back up from black)."
 - **Protected:** "The Moon leave is perfect, and hiding in the grass only to come out when Barnes is forced to double back is a stroke of genius. Keep that."

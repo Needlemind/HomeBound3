@@ -25,6 +25,8 @@ function grSow(m){
   m.blades = [];
   for(let x = m.x0; x < m.x1; x += 2) if(!m.gap || Math.abs(x - m.gap[0]) > m.gap[1]) m.blades.push({x: x + (hash2(x, 3) * 2 | 0), h: 9 + (m.tall || 0) + (hash2(3, x) * 8 | 0), lean: 0, front: hash2(x, 7) < 0.4, bow: m.tall ? (hash2(x, 9) - 0.42) * 11 : 0});
   for(const b of m.blades){ const x = b.x + hash2(b.x, 11) * 10 - 5; b.pale = m.strikes && m.patches.some(p => p.wild ? Math.abs(x - p.x) < p.half : x > p.x + GR.reach[0] && x < p.x + GR.reach[1]); }   // (ragged at its edges)
+  // and they stand stiff: straighter than the rest, and a little taller, so their shape gives them away to someone who can't tell the two greens apart
+  for(const b of m.blades) if(b.pale){ b.h += 4; b.bow *= 0.15; }
   return m;
 }
 GR.meadows.forEach(grSow);
@@ -42,7 +44,7 @@ function grTick(m){
       if(p.t > GR.tell + 50){ p.t = 0; if(p.wild) p.cool = 150; } } }
   for(const b of m.blades){
     const p = m.patches.find(p => p.t && b.x > p.a && b.x < p.b), d = grMid() - b.x;
-    let want = Math.sin(frame / 40 + b.x * 0.06) * 0.8, k = 0.12;
+    let want = Math.sin(frame / 40 + b.x * 0.06) * (b.pale ? 0.15 : 0.8), k = 0.12;
     if(Math.abs(d) < 8 && grLow(m)){ want = -Math.sign(d) * 4; k = 0.25; }                                  // it parts as he passes
     if(p && p.t < GR.tell){ want = p.dir * (m.tall ? 11 : 4); k = 0.2; }                                                    // the tell: the same both times
     else if(p && m.strikes && p.t < GR.tell + 16){ want = -p.dir * 11; k = 0.7; }                          // the snap, back at him

@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | The Field's rule: whatever strikes is a slightly lighter green than its harmless twin, and never by colour alone (the blades stand stiffer and taller too). A small patch early in level 2 teaches it. On trial there: Barnes flashes pale, not blue | Scott |
 | 2026-12-23 | Blades that strike are a slightly lighter green, always, and no longer flash blue. Barnes still does, when he's hit | Scott |
 | 2026-12-23 | Level 2 has a puzzle: one Moon to hold three doors, and Barnes has to leave him behind. The grass strikes once, near the end. A level card as it opens | Scott; puzzle designed and built by Claude |
 | 2026-12-23 | Level 2's rough version, start to finish. The grass always spares Moon, unexplained; its first strike can be avoided, just; Barnes's hand reaches him | Scott; built by Claude |

@@ -3,13 +3,14 @@
 // the same ground (level-02-land.js), so it's level 1's world, F1, with S.two counting: 0 in level 1; in level 2, frames since it began.
 // Scott: "can we leave this level in blackness, the fade up in sunset? We could continue level 2 directly from this location couldn't we?"
 //   1 hilltop     Barnes has stood there all day (never explained). Two far notes. Moon hops down, tries to be noticed, and goes; the player sees, Barnes doesn't
-//   2 without him the eye-plant's by the path. Barnes can poke it, and there's nobody to press the button. Its door's beyond the tall grass
+//   2 without him a small patch of grass, lighter and stiffer than the rest, strikes him on the way down: that's what the colour means. Scott: "the player
+//                 learns the lesson too late". Then the eye-plant's by the path. Barnes can poke it, and there's nobody to press the button. Its door's beyond the tall grass
 //   3 the grass   Moon's in it, playing his flute. Come near and he's off, twice; the second time it's back the way Barnes came
 //   4 given back  the grass opens round him by itself. Barnes's hand goes out, as it did twice for the ship, and gets there
 //   5 together    nothing wrong at all. Crumbs, and winged seeds spinning down
 //   6 one Moon    these eye-plants spring up again, so to hold a door open he has to stay on the button, and Barnes has to go on without him.
 //                 A door to learn it on; then the hollow, with three doors and three buttons, and only one of him
-//   7 the strike  near the end, once, and never again: the same grass leans as it did in level 1. Moon's down behind Barnes before it moves. It snaps
+//   7 the strike  near the end, once: the same grass leans as it did in level 1. Moon's down behind Barnes before it moves. It snaps
 //                 flat, and knocks him back. Scott: "Save it so that it only happens once, near the end of this level."
 //   8 out         he looks back at it, and it's perfectly still
 // Decided (Scott, 2026-12-23): the grass always spares Moon, and it's never explained; the first strike can be avoided, just; Barnes's hand gets there.
@@ -32,7 +33,7 @@ function l2Grass(){ const S = F1_S; let duck = 0;
   for(const m of F2_GRASS){ if(!l2Near(m.x0, 0) && !l2Near(m.x1, 0) && !(m.x0 < camX && m.x1 > camX)) continue; grTick(m);
     if(m.strikes) for(const p of m.patches){ const d = p.x - l1Mid();
       if(p.t && p.t < GR.tell + 20 || !p.t && !p.spent && !p.cool && (p.wild ? Math.abs(d) < p.half + 34 : d > 0 && d < 34)) duck = 1;            // Moon knows, a moment before it stirs
-      if(p.t === GR.tell + 2){ S.struck = true; SND.sfx('slither'); if(LG_S.win === CAP.window) S.hits++; } } }
+      if(p.t === GR.tell + 2){ S.struck = S.found; SND.sfx('slither'); if(LG_S.win === CAP.window) S.hits++; } } }
   S.cower += (duck - S.cower) * (duck ? 0.22 : 0.05); if(S.cower < 0.01) S.cower = 0; }
 // a knock: the cap from the Playground's Lost Ground (no more than 48 pixels, and nothing for a second and a half after). On slopes there's no ledge to keep him on
 function l2Knock(){ const G = LG_S; if(G.win > 0) G.win--; if(GM_STATE.flash > 0) GM_STATE.flash--; G.pend = null; if(G.shove){ G.shove.t++; if(G.shove.t > 2 && P.grnd && P.push === 0 && P.vx * G.shove.away < 0.08) G.shove = null; } }
@@ -116,7 +117,7 @@ function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid(); if(S.idle < 480 
     camX = FE.CAM + (Math.min(WW - VW, Math.max(L2.WALL - 60, l1Mid() - VW / 2)) - FE.CAM) * k; camY += (f1y(L2.X) - 160 - camY) * (1 - k);
     const e = l2Eye(S.glance); if(e > 0){ camX += (HO.D3 - VW * 0.6 - camX) * e; camY += (HO.G - 150 - camY) * e; } };
   play.drawWorld = function(){ world.call(this); if(F1_S.two) faInLight(() => { for(const m of F2_GRASS) grBlades(m, false); }); };
-  play.drawWorldFront = function(){ front.call(this); if(!F1_S.two) return; faInLight(() => { for(const m of F2_GRASS) grBlades(m, true); }); l2KeysDraw(); gmFlashDraw(); };
+  play.drawWorldFront = function(){ front.call(this); if(!F1_S.two) return; faInLight(() => { for(const m of F2_GRASS) grBlades(m, true); }); l2KeysDraw(); gmFlashDraw('#e6ead6', 0.8); };
   play.drawFG = function(cx, cy){ fg.call(this, cx, cy); const k = F1_S.two ? TK.ease((l1Mid() - 12040) / 800) : 0; if(k > 0){ ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.5 * k; ctx.fillStyle = '#6a62a8'; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } };   // the light's going
   F1.guide = () => F1_S.two ? l2Guide() : guide();
   F1.musicNow = () => { const S = F1_S; return !S.two ? now() : S.two < L2.FREE ? 'gone' : !S.found ? 'under' : !S.struck ? 'walk' : S.out ? 'trail' : 'trail2'; };        // (level 1's, lent: its own comes later)

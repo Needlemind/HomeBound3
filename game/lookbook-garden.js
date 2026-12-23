@@ -154,12 +154,12 @@ function gmDark(img){ if(GM_DARK.has(img)) return GM_DARK.get(img);
 
 // ── his flash of the planet's blue, after knockback ──
 const GM_FLASH = document.createElement('canvas'), GM_FG = GM_FLASH.getContext('2d');
-function gmFlashDraw(){
+function gmFlashDraw(colour = COL.blue[0], most = 0.85){                     // (level 2 is trying a pale one)
   if(GM_STATE.flash <= 0) return;
   const F = playerFrame(); GM_FLASH.width = F.img.width; GM_FLASH.height = F.img.height;
-  GM_FG.drawImage(F.img, 0, 0); GM_FG.globalCompositeOperation = 'source-in'; GM_FG.fillStyle = COL.blue[0]; GM_FG.fillRect(0, 0, GM_FLASH.width, GM_FLASH.height);
+  GM_FG.drawImage(F.img, 0, 0); GM_FG.globalCompositeOperation = 'source-in'; GM_FG.fillStyle = colour; GM_FG.fillRect(0, 0, GM_FLASH.width, GM_FLASH.height);
   GM_FG.globalCompositeOperation = 'source-over';
-  ctx.save(); ctx.globalAlpha = Math.min(1, GM_STATE.flash / 6) * 0.85; ctx.drawImage(GM_FLASH, F.x, F.y); ctx.restore();
+  ctx.save(); ctx.globalAlpha = Math.min(1, GM_STATE.flash / 6) * most; ctx.drawImage(GM_FLASH, F.x, F.y); ctx.restore();
 }
 
 // ── a backdrop of the verdant field: the planet's dark wood and hostile blue read against green, as they will there ──
