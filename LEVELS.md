@@ -8,12 +8,12 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | # | Level | Planet life | What happens | What's new to play |
 |---|---|---|---|---|
 | | **Act 1: baby Moon, on the pack** | | | |
-| 1 | **Kestrel Captured** (Field 1) | **Watching** | **Morning mist. Moon pings, and something answers. The planet drags the Kestrel underground once Barnes is too far to get back. The whole level is the pursuit of her: slowly, along her trail, then at pace; and it ends sadly, with her dragged away and Barnes unable to catch her. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons: living buds and root-knots that open the way** |
+| 1 | **Kestrel** (Field 1) | **Watching** | **Morning mist. Moon pings, and something answers. The planet drags the Kestrel underground once Barnes is too far to get back. The whole level is the pursuit of her: slowly, along her trail, then at pace; and it ends sadly, with her dragged away and Barnes unable to catch her. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons: living buds and root-knots that open the way** |
 | 2 | **Grass** (Field 2) | **Blades strike** | **Fades up out of level 1's darkness, on the same hilltop, at honey sunset. Barnes has stood there all day, never explained. The first runaway: Moon slips off early, while Barnes is still staring after the ship; easily found, by his flute, in the tall grass, which gives him back unharmed. The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back: a small patch early on teaches what the lighter blades mean, and **near the end there's a whole field of them, with no obvious way through. The puzzle is finding the way past: a shut door under it, and what opens it is behind him, high up and out of sight.** Before it, one Moon to hold three doors teaches Barnes to leave him behind on purpose. | **The first knockback** |
-| 3 | **Boots** (Field 3) | Snappers snap, but only when Moon prods them | **Dusk.** **Moon's prodding sets off a gauntlet of jaws, snapping shut one after another. Barnes tries and fails, until the boots are the answer: Immortal's first help, and it should feel "as though something universally important has happened". He's getting a little fed up with Moon by now.** **It ends at the lake's edge. Then night passes in a short scene nobody plays, and something comes out of the water.** | **Moon's prodding; speed boots** |
+| 3 | **Boots** (Field 3) | Snappers bar the way, and open only to Moon's tap | **Dusk.** **Grass, an eye-plant and one door first, to ease the way in. Then Moon's tap opens the jaws, and travels ahead of Barnes as he runs; they force him down the path, and the path tries to catch him out. A pit he can't jump: one fall, and the boots are the answer: Immortal's first help, and it should feel "as though something universally important has happened". He's getting a little fed up with Moon by now.** **Then a long sprint downhill to the water, the freedom of speed: over, under, up to a high road, and across ground that falls away behind him.** **It ends at the lake's edge. Then night passes in a short scene nobody plays, and Immortal reaches out of the water for Moon, and stops short.** | **Moon's tap; speed boots; the slide** |
 | 4 | Lake 1 | Water weed met | **Morning again, at the water's edge.** Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
-| 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
-| 6 | Lake 3 | Snappers strike, unprovoked | Out of the valley, the mountains ahead. One of them moves. The jaws that only ever snapped for Moon now snap by themselves. | Boots and prodding together |
+| 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now takes hold of him, and won't let go. | Prodding used on purpose, to solve something |
+| 6 | Lake 3 | Snappers strike, unprovoked | Out of the valley, the mountains ahead. One of them moves. **The jaws that only ever opened for Moon now open by themselves, just before they strike.** | Boots and prodding together |
 | 7 | Mountains, up 1 | Rocks strike | **The stone giants fight in the background.** Each blow shakes the path. | Ground that moves |
 | 8 | Mountains, up 2 | Creepers and Airborne strike | Higher, and the path is breaking. The vines aren't scared any more. A giant gold tendril holds up falling rock: the player sees it, Barnes doesn't. | Long climbs; her root as the catch |
 | 9 | **The shelter (one level)** | Nothing strikes; Fungi and moss met | A warm, still night. Then **the second runaway, in the dark.** Barnes finds him by the flute, near a faint gold leaking through the rock. | Finding Moon by ear |
@@ -55,7 +55,7 @@ words. (The answers are Claude's proposals, for Scott to change; **bold** is Dec
 |---|---|---|---|---|
 | 1 | He helps, and he's good at it: every door is his to open | He loses the ship, all but gets her back, and loses her again | Learns to look, then to run; and that you can do everything right and still not win | The trail of torn ground, and bits of the ship along it; the ship, just out of reach; his hand held out, twice |
 | 2 | He wanders off because his father's gone quiet, hides, and is found; and he notices the grass before his father does | He loses his son for a minute, and gets him back; he's hurt for the first time, by something he trusted | Learns to let Moon go: he holds one door while Barnes goes through alone. Then unlearns level 1: grass like the grass he hid in strikes, and force won't get through a field of it | The same grass, leaning with no wind |
-| 3 | His mischief turns out to be useful, and he's delighted | He's given the boots, and doesn't ask who by | Speed; and using Moon's mischief to get past the jaws | Jaws that follow Moon, not Barnes; golden light at his feet |
+| 3 | His mischief turns out to be useful, and he's delighted | He's given the boots, and doesn't ask who by | Speed, and loving it; and standing still to let Moon help | Jaws that answer Moon, not Barnes; golden light at his feet |
 | 4 | Something in the water plays with him | Out of his depth: the water decides where he goes | Moves with a current, not against it | The ship's wake on the lake; weed brushing past |
 | 5 | He prods things because he's asked to, and starts to get it wrong on purpose | He leans on Moon's help, and stops noticing it's help | Sets one plant against another | Bubbles, rising where the ship passes |
 | 6 | He gets bored of being carried | He says no for the first time: he turns away from what Moon leans at | Two skills at once: boots and prodding | Moon leaning one way, Barnes going the other |
@@ -88,14 +88,42 @@ level 4 starts, it's morning again, by the waters edge?"
 **Decided (Scott, 2026-12-22):** something does come out of the water: "Yes something comes out." It can be skipped, "but only after first
 viewing."
 
-**Proposed (Claude):** about 14 seconds, no words, one still view. Barnes keeps the place he stopped in.
-- **Dusk:** he sits down at the edge; Moon settles on him. The stars come out, and turn.
-- **Deep night:** both asleep. Out on the black water something rises, dark, no light of its own, and reaches in towards the shore, slowly.
-  Only the player sees it. (It's water weed: level 4's danger.) It stops short of Moon.
-- **First light:** it slides back under. Mist, then the morning's colours. A ring spreads on the flat water.
+**Built, for Scott to judge (2026-12-23):** `game/level-03-night.js`. About 20 seconds (14 was proposed; what comes out of the lake needed longer to be slow), no words, one still view. Barnes keeps the place he stopped in.
+- **Dusk:** he sits down at the edge; Moon settles down against him. The stars come out, and turn.
+- **Deep night:** both asleep. A gold glow under the black water, and Immortal's tendrils rise out of it; one reaches in towards the shore,
+  slowly. It stops short of Moon, and his glow brightens. Only the player sees it. **Scott, 2026-12-23:** "the tendrils in the lake need to be
+  Immortal not creepers". (It was water weed, until then.)
+- **Her sound:** the sitar from her own piece, nearly all echo: the start of her theme as she comes, and the end of it, unresolved, as she
+  goes. **Scott:** "a very echoy reverb heavy version of Immortal's sound... as though it's coming from far away."
+- **First light:** she slides back under. Mist, then the morning's colours. A ring spreads on the flat water.
 - **Morning:** Moon's awake first, already at the water, leaning over just where it was. Barnes gets up, and it's level 4, without a cut.
 
+**Why she stops short** (Scott, 2026-12-23): "She stops short because Moon is so small, she's not sure if he'll be able to help or even be
+able to do the things she needs. This is why she calls him, and accelerates his growth, in aid of helping her to escape."
+
+**It runs smoothly from night to day.** A choppy, held-picture timelapse was tried and taken out: "Judder feels like a glitch" (Scott).
+
 The three things: Moon is drawn to the water. Barnes trusts the place enough to sleep. The player knows something they don't.
+
+## The slide, through the lake levels
+
+**Asked for by Scott, 2026-12-23:** "We will now need to find lots of fun ways to use it and challenge it throughout the Lake levels".
+Proposed, for him to choose from. Each level changes what the slide is *for*:
+
+| Level | The slide is | How it's used | What challenges it |
+|---|---|---|---|
+| 4, Lake 1 | **Play** | Slide off the bank at speed and he skims across the water like a flat stone. Under low branches, over the shallows. Moon loves it | He slows as he skims, and where he stops he's in it up to his waist, wading. How far he gets is how fast he came in |
+| 5, Lake 2 | **Escape** | The weed takes hold of whatever's slow. Skimming, it can't | Lily pads that tip under him, so each slide is aimed at the next. Reeds that hide where the water ends |
+| 6, Lake 3 | **Nerve** | Through the jaws while they're closing, underneath them | The jaws open by themselves now, just before they strike: go too early and they're shut, too late and they've shut |
+
+**The skim, tried out (2026-12-23):** Scott: "I like the skim idea, if we can make the physics of it work well enough." It has a test of its own on the
+title, THE SKIM (`game/study-skim.js`): a short crossing, one that needs a hill, a log to leap and roots to stay under, and lily pads. At the middle
+settings, running speed carries him about 430 pixels and a long hill more than 730. **Decided (Scott):** those settings ("I like the initial settings the best"), and sinking to his waist where he stops ("it's perfect").
+
+**No underwater levels (Scott, 2026-12-23):** "we must make sure the lake doesn't get too deep, or if it does he doesn't sink down but floats - no underwater
+levels in this game (we've done that to death in HB1 and 2)." So the weed holds him; it never pulls him under.
+
+The slide goes with the boots in level 10. So by then it should be something the player does without thinking, and misses.
 
 ## Moon's crumbs
 
@@ -120,10 +148,10 @@ to distrust whatever was safe last time. The tell never lies: it's shown the fir
 | Family | First met | Strikes | Gap | Hunts | How the meeting plays |
 |---|---|---|---|---|---|
 | Blades | **1** | **2** | 1 | 17 | **He walks through unhurt; then the same grass strikes.** Quiet again for the rest of the field |
-| Water weed | 4 | 5 | 1 | 14 | Brushes his legs, then pulls him under. Forgotten until it rises for Moon at the sea's edge |
+| Water weed | 4 | 5 | 1 | 14 | Brushes his legs, then holds him where he is. Forgotten until it rises for Moon at the sea's edge |
 | Crystals | 11 | 13 | 2 | 19 | The prettiest thing on the river, turning to catch him |
 | Roots | 6 | 10 | 4 | 18 | A ridge in the ground follows his steps |
-| Snappers | 1 | 6 | 5 | 17 | Jaws opening and closing like breathing. From level 3 they snap when Moon prods, so he takes the blame |
+| Snappers | 1 | 6 | 5 | 17 | Jaws opening and closing like breathing. In level 3 they open for Moon and never for Barnes; without Moon they're a much harder threat |
 | Puffers | 6 | **15** | 9 | 17 | Small, harmless puffs. The first burst blinds him when he has nobody with him |
 | Rocks | 1 | 7 | 6 | **14** | They twist to watch him: odd, never dangerous. At the sea's edge, frozen boulders roll after Moon |
 | Airborne | 2 | 8 | 6 | 19 | Pretty keys spinning down in the field; then they dive at him on a high ledge |

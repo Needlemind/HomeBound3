@@ -39,7 +39,14 @@ the top of the next session's work.
 | 2026-12-22 | Scott | game | all | Pressing 1 on the title typed into the chat instead of starting the level (the game now keeps its own keys; Space starts level 1) |
 | 2026-12-22 | Scott | game | Field 1 | The cliff creeper vanished instead of drawing back |
 | 2026-12-22 | Scott | music | all | No sound at all on the iPhone (the silent switch, and audio not resumed after an interruption) |
-| open | Scott | music | Field 1 | On the phone the music's cues didn't fire as he went, and no drum solo in the chase |
+| 2026-12-21 | Claude | game | Playground | Lost Ground: holding forward after a hit caught Barnes for a moment where he'd been hit, and the ruler read 0 (c17a2c7; logged late) |
+| 2026-12-22 | Scott | music | Field 1 | The drum solo came in late, not as the creepers kicked up the dirt (6b8cd59; logged late; the solo has since been dropped) |
+| 2026-12-22 | Scott | music | Field 1 | On the phone the music's cues didn't fire as he went, and no drum solo in the chase (c701e3d; Scott confirmed it on 2026-12-23) |
+| 2026-12-23 | Scott | game | Level 1 | The end faded to black, then the level popped back into view (519e38a; logged late) |
+| 2026-12-23 | Scott | game | Level 3 | A hard upright line at the lake's edge, where the water was laid over the land (fb0882b; logged late) |
+| 2026-12-23 | Claude | game | Level 3 | A dark seam across the crown of the new root arches (9677bf3; logged late) |
+| 2026-12-23 | Scott | game | Levels 2, 3 | No way on from the end of level 2 (or level 3): the end's clock was set again every frame, so its screen never came and no key worked |
+| 2026-12-23 | Scott | game | Level 3 | Jumping back up out of the pit, Barnes caught on the very edge of its left side, standing on thin air, and couldn't walk left onto the ground |
 
 ## Recovered from history
 

@@ -13,6 +13,7 @@
 //   (a bud with hold: Moon must stay on it. A level that has them gives him 'sit' in moonDoes, and lets him off by making it not pressed)
 //   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
 //   moonDoes          (optional) {mode: M => lean}: more things for Moon to do, a level's own. While he's in one, he's away from Barnes
+// (S.brace: Moon's seen something coming at a run: -1, he ducks; 1, he stretches up)
 // (S.cower, 0 to 1: he's down behind his father's shoulder)
 // (S.pull, S.pullAt(x): the echo washing over Moon, and over a place; set by game/field-echo.js)
 // It gives back {S (its state), reset, tick, draw, drawFront, away, watching, duck}. LEVEL_01.md says what each is for.
@@ -77,6 +78,7 @@ function fieldKit(L, C){
       if(near && !lean){ lean = Math.sign(near.x - px0) * 3; ty -= 2; }
       if(!bud && S.meek > 0.02){ ty += 4 * S.meek; lean = S.hint ? Math.sign(S.hint - px0) * 4 : 0; }          // hide and seek: he keeps low, and leans to where it is
       if(!bud && S.reach && S.fear < 0.02){ ty -= S.reach > 0 ? 5 + Math.sin(frame / 5) * 2 : -5; }           // there's something up there; or down there
+      if(S.brace){ ty += S.brace < 0 ? 6 : -10 - Math.sin(frame / 2); tx += P.dir * (S.brace < 0 ? 1 : 4); lean = P.dir * (S.brace < 0 ? 1 : 4); }           // at a run, he's seen what's coming: down, or up (level 3)
       if(S.pull > 0.05 && S.fear < 0.02){ lean = 4 * S.pull; ty -= 4 * S.pull; }                             // the echo: up, and towards it
       M.x += (tx - M.x) * 0.35; M.y += (ty - M.y) * 0.45;
       if(Math.abs(M.x - tx) > 30){ M.x = tx; M.y = ty; }
@@ -84,7 +86,7 @@ function fieldKit(L, C){
       else if(S.crouchT > 10 || bud && bud.ask){ M.bud = bud; l1Moon('press'); }
       else if(S.call && P.grnd && mid > C.runAt){ S.call = false; l1Moon('hear'); }
     } else if(M.mode === 'fetch'){                                                                           // off by himself, there and back
-      const c = M.crumb, tx = c.got ? px0 : c.x, ty = c.got ? py0 : c.y + 5, dx = tx - M.x, dy = ty - M.y, d = Math.hypot(dx, dy), v = Math.min(3, 0.6 + M.t * 0.12);
+      const c = M.crumb, tx = c.got ? px0 : c.x, ty = c.got ? py0 : c.y + 5, dx = tx - M.x, dy = ty - M.y, d = Math.hypot(dx, dy), v = Math.min(3 + Math.max(0, Math.abs(P.vx) - 1.7) * 2.5, 0.6 + M.t * 0.12);          // (quicker when his father's quicker: level 3)
       if(d > v){ M.x += dx / d * v; M.y += dy / d * v + Math.sin(M.t / 4) * 0.5; } lean = Math.sign(dx) * 3;
       if(d <= v + 1){ if(!c.got){ c.got = true; S.got++; M.t = 8; SND.sfx('crumb' + ((S.got - 1) % 6 + 1)); burst(c.x, c.y, '#f4efe6', 8); } else { M.bud = {}; l1Moon('joy'); M.t = 14; } }
     } else if(M.mode === 'press'){
@@ -194,7 +196,7 @@ function fieldKit(L, C){
     ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(hx + Math.sign(Math.round(f.turn)), top - 1, 1, 1);
   }
   function l1MoonDraw(){
-    const M = S.moon, lit = C.moonLit ? C.moonLit(M) : null, s = litSprite(MOON_SPR[0], lit), small = Math.round(Math.max(S.fear, S.meek || 0, S.cower) * 2), x = Math.round(M.x - s.width / 2), y = Math.round(M.y - s.height); if(lit) castShadow(M.x, M.y, 8, lit);
+    const M = S.moon, lit = C.moonLit ? C.moonLit(M) : null, s = litSprite(MOON_SPR[0], lit), small = Math.round(Math.max(S.fear, S.meek || 0, S.cower, S.brace < 0 ? 1.4 : 0) * 2), x = Math.round(M.x - s.width / 2), y = Math.round(M.y - s.height); if(lit) castShadow(M.x, M.y, 8, lit);
     for(let r = small; r < s.height; r++) ctx.drawImage(s, 0, r - small * (r < small + 2 ? 1 : 0), s.width, 1, x + Math.round(M.lean * (1 - r / s.height)), y + r, s.width, 1);   // (he has no face: his lean says where he's looking)
   }
   function l1Rock(r){                                                                                       // a rock, its cleft sliding round to keep him in sight

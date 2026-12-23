@@ -11,7 +11,7 @@ FT.torn = (() => { const out = new Float32Array(F1.w), at = (i, s) => hash2(i, s
   for(let x = FT.from; x <= FT.to; x++){ if(FT.stone.some(([a, b]) => x >= a && x <= b)) continue; const n = 0.75 * wave(x, 74, 61) + 0.25 * wave(x, 23, 62);
     out[x] = Math.max(0, Math.min(1, (0.2 + ftNear(x) * 0.95 - n) / 0.22)) * (0.3 + 0.7 * ftNear(x)); }
   // on into level 2 (drawn only then): she's gone deep again. A torn stretch here and there, and none in the grass
-  for(let x = 8180; x < F1.w - 1; x++){ if(F2.meadows.some(m => x > m.x0 - 30 && x < m.x1 + 30) || F1_DOORS.some(([d]) => x > d - 20 && x < d + 70)) continue; out[x] = 0.5 * Math.max(0, Math.min(1, (0.34 + 0.3 * Math.max(0, 1 - (x - 8180) / 300) - 0.75 * wave(x, 90, 61) - 0.25 * wave(x, 23, 62)) / 0.2)); }
+  for(let x = 8180; x < F1.w - 1; x++){ if([...F2.meadows, ...F3.meadows].some(m => x > m.x0 - 30 && x < m.x1 + 30) || [...F1_DOORS, ...F3.doors].some(([d]) => x > d - 20 && x < d + 70)) continue; out[x] = 0.5 * Math.max(0, Math.min(1, (0.34 + 0.3 * Math.max(0, 1 - (x - 8180) / 300) - 0.75 * wave(x, 90, 61) - 0.25 * wave(x, 23, 62)) / 0.2)); }
   return out; })();
 function ftTrail(){ const E = faLight().earth, lo = Math.max(FT.from, Math.floor(camX) - 14), hi = Math.min(F1_S.two ? F1.w : FT.to, camX + VW + 14);
   for(let x = lo; x < hi; x++){ const k = FT.torn[x]; if(k <= 0.02) continue; const y = f1y(x);

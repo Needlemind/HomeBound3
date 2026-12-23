@@ -1,7 +1,7 @@
 // ═══ Level 2: its ground (LEVEL_02.md) ═══
 // Level 2 begins where level 1 ends, on the same hilltop, so it's the same ground carried on: level-01.js adds this to its own and builds both.
 // The level itself, what happens on it, is game/level-02.js.
-const F2_W = 13240;                                                        // where the world ends
+const F2_W = 13240;                                                        // where its ground ends, and level 3's begins (level-03-land.js)
 // The hollow: one Moon, three doors (LEVEL_02.md: The puzzle). A long rock with a passage under it, a door at each end; a shelf high over the way in; and a last door
 const HO = {G: 626, B: 11470, SHELF: [11528, 508, 96, 12], C: 11566, A: 11630, ROCK: [11648, 496, 154, 80, 26, 22], D1: 11662, D2: 11780, D3: 11998};
 // The field: a bank of the grass that strikes, too thick to wade and too wide to jump; and the way under it (LEVEL_02.md: The field). Its top, its two

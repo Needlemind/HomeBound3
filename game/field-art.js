@@ -82,11 +82,11 @@ function faBank(L){ const cv = depthCanvas(FA.W, 60), g = cv.getContext('2d'), C
 function faGlow(x, y, r, col, stops){ const g = ctx.createRadialGradient(x, y, 0, x, y, r), C = hex(col); for(const [at, a] of stops) g.addColorStop(at, `rgba(${C},${a})`); ctx.fillStyle = g; const X = Math.max(0, x - r), Y = Math.max(0, y - r); ctx.fillRect(X, Y, Math.min(VW, x + r) - X, Math.min(VH, y + r) - Y); }
 
 function faBackground(cx, cy){ const L = faLight(), lift = (cy - 400) * 0.1, sky = ctx.createLinearGradient(0, 0, 0, 140); L.sky.forEach((c, i) => sky.addColorStop(i / (L.sky.length - 1), c)); ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
-  if(L.stars) for(let i = 0; i < 46; i++){ ctx.globalAlpha = (0.35 + 0.5 * hash2(i, 3)) * (0.75 + 0.25 * Math.sin(frame / 40 + i)); ctx.fillStyle = '#e4e8ff'; ctx.fillRect(hash2(i, 1) * VW | 0, hash2(i, 2) * 74 | 0, 1, 1); } ctx.globalAlpha = 1;
+  if(L.stars && !(F1_S.turn > 0.1)) for(let i = 0; i < 46; i++){ ctx.globalAlpha = (1 - Math.min(1, (F1_S.turn || 0) * 10)) * (0.35 + 0.5 * hash2(i, 3)) * (0.75 + 0.25 * Math.sin(frame / 40 + i)); ctx.fillStyle = '#e4e8ff'; ctx.fillRect(hash2(i, 1) * VW | 0, hash2(i, 2) * 74 | 0, 1, 1); } ctx.globalAlpha = 1; if(F1.sky) F1.sky(cx, cy);                 // (and whatever else a level has up there: level 3's stars)
   if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5; faGlow(x, Y, r * (L.low ? 10 : 7), L.sunCol, L.low ? [[0, 0.9], [0.12, 0.5], [0.4, 0.2], [1, 0]] : [[0, 0.8], [0.15, 0.42], [1, 0]]); ctx.fillStyle = L.low ? '#fff0d8' : '#fffaf0'; ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fill(); }
   depthLayer(1, () => {
   faWrap(faGet('clouds', () => faClouds(L)), cx * 0.012 + frame * 0.02, -lift * 0.4, 1.1, 0.12);
-  L.layers.forEach((D, i) => { faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, D.y - FA.TOP - lift * (0.6 + D.k * 3), D.blur, D.haze);
+  L.layers.forEach((D, i) => { faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, D.y - FA.TOP - lift * (0.6 + D.k * 3), D.blur, D.haze); if(F1.hills) F1.hills(i, cx, D.y - lift * (0.6 + D.k * 3));
     if(i > 0 && i < 4){ ctx.globalAlpha = L.bank; faWrap(faGet('bank', () => faBank(L)), cx * (D.k + 0.03) + frame * (0.03 + i * 0.02) + i * 300, D.y - 26 + i * 5 - lift * (0.6 + D.k * 3)); ctx.globalAlpha = 1; }
     if(L.sun && (i === 1 || i === 3)){ const [sx, sy, r] = L.sun; ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(sx, sy + 8, r * 6, L.sunCol, [[0, i === 1 ? 0.5 : L.low ? 0.36 : 0.28], [1, 0]]); ctx.restore(); } }); }, {baked: true});                 // the sun, bleeding over the hills' edges
 }
@@ -108,6 +108,7 @@ function faPaint(T, x0, y0, x1, y1){
   for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
     const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
     T.set(x, y, ramp([L.earth[0], L.earth[1]], 0.1 + N(x, y) * 0.4 + Math.max(0, 1 - (m > 0 ? x - ax : bx - x) / 40) * 0.5, x, y)); }
+  if(F1.backs) F1.backs(T, x0, y0, x1, y1);                                  // (and the backs of holes: level 3's pit)
   // undergrowth behind him (the grass out in the open is drawn live: field-life.js): grass in tufts, ferns, daisies (white: the only yellow heads are the Turners')
   for(let x = x0 - 14; x < x1 + 14; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(g < y0 - 4 || g - 28 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
     const thick = N(x * 0.7, 9);
@@ -171,9 +172,11 @@ const faBuild = () => F1_TERRAIN = tiledTerrain(F1, faPaint, 64);          // (s
 { F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length),
     tune = () => `${TOUCH ? 'TAP' : 'V'}  ${SND.want === 'morning' ? 'NEW' : 'OLD'} MUSIC`, swap = () => { const to = SND.want === 'morning' ? 'playground' : 'morning'; LEVELS[lv].song = to; SND.want = to; if(MUSIC.context) MUSIC.play(to, {at: 'bar', section: to === 'playground' && {trail: 'walk', trail2: 'water'}[MUSIC.state.sec] || MUSIC.state.sec, fade: 1}); };   // (while Scott's choosing)
   play.drawFG = (cx, cy) => faFront(cx, cy);
+  const far = 'VIEW (Z)', back = () => { if(F1_S.epic) return; VIEW && !VIEW.to.home ? viewHome(120) : viewTo(0.35, {frames: 150}); };               // (to try the drawn-back view while playing: engine/view.js)
   play.drawHUD = () => { const s = label(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(s) + 6, 10); px(s, 7, 7, FRM.text);
-    const m = tune(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 16, textW(m) + 6, 10); px(m, 7, 19, FRM.text); };
-  play.key = e => { if(e.code === 'KeyL' && !e.repeat) next(); if(e.code === 'KeyV' && !e.repeat) swap(); };
-  c.addEventListener('pointerdown', e => { if(mode !== 'play' || LEVEL !== F1 || paused) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH; if(x < textW(label()) + 14 && y < 15) next(); else if(x < textW(tune()) + 14 && y < 28) swap(); });
+    const m = tune(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 16, textW(m) + 6, 10); px(m, 7, 19, FRM.text); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 28, textW(far) + 6, 10); px(far, 7, 31, FRM.text); };
+  const lake = () => typeof nightCan === 'function' && nightCan();                    // (level 3: straight to the lake. level-03-night.js)
+  play.key = e => { if(e.code === 'KeyN' && !e.repeat && lake()) nightGo(); if(e.code === 'KeyL' && !e.repeat) next(); if(e.code === 'KeyV' && !e.repeat) swap(); if(e.code === 'KeyZ' && !e.repeat) back(); };
+  c.addEventListener('pointerdown', e => { if(mode !== 'play' || LEVEL !== F1 || paused) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH; if(F1_S.three){ if(lake() && x < textW(nightTag()) + 14 && y < 18) nightGo(); return; } if(x < textW(label()) + 14 && y < 15) next(); else if(x < textW(tune()) + 14 && y < 28) swap(); else if(x < textW(far) + 14 && y < 40) back(); });
   faSet(0);
 }

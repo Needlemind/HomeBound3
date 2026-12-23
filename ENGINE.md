@@ -42,11 +42,13 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `core.js` | Screen and font, `plot`/`line`, the state (`P`, `frame`, `camX`…), `LEVELS`/`GAME`/`MODES`, `loadLevel`, `reset`, `beginLevel`, `startAt`, `advance`, toasts, particles, rain, `update()`, `draw()`, the loop |
 | `abilities.js` | `defineAbility()` and the hooks a power can answer (listed at its top) |
 | `save.js` | `SAVE` (localStorage under `GAME.id`), the furthest level reached, and `PROGRESS`: `gainPower`, `hasPower`, `areaState` |
-| `player.js` | Collisions (`step`), walking, running, jumping, crouching and hiding (`L.hides`, `isHidden()`), slopes, wading (`movePlayer`), `drawPlayer`, `playerFrame` |
+| `player.js` | Collisions (`step`), walking, running, jumping, crouching and hiding (`L.hides`, `isHidden()`), slopes, wading, and **floating** where it's too deep to stand (`GAME.floats`, how deep his feet hang; HB3 has no underwater levels) (`movePlayer`), `drawPlayer`, `playerFrame`. **Sliding**: Down at speed, in a level with `LEVEL.slide = {from, keep, min, max, roll, stop}`. **Skimming** over water, sliding into it at speed: `LEVEL.skim = {from, keep, hop, grav, stop, leap}` (needs `LEVEL.slide`; `play.onSkim`, `play.skimOn`) |
 | `input.js` | Keys (`K`), the touch pads, the wheel, locking a phone's page to the game, tap-to-crouch |
 | `water.js` | A level's water (`L.water`): the dark below, the surface line, air pockets, reflections, bubbles, its colours (`L.waterLook`) |
+| `ground.js` | **Ground that does something**, for any level: `LEVEL.springs = [{x, y, up, half}]` throw him into the air; `LEVEL.footing` is how many pixels of him an edge needs to hold him (fewer, and he slips off); `LEVEL.gives = [{x, y, w, c}]` are pieces of ledge that hold for a moment, then fall, and come back once he's away. The level draws them, and can answer with `onSpring(s)`, `onGive(g)`, `onGone(g)` |
 | `lighting.js` | Darkness and the head torch |
 | `depth.js` | Depth: `depthLayer(z, fn)` softens, hazes and paces a layer for its distance; focus pulls; baked blurs. Costs nothing in a level without `LEVEL.depth` |
+| `view.js` | **The view drawing back**: `viewTo(z, {frames, wait, x, y, at, sky})` draws the view back until his plane is `z` of its size (0.2 at most), `viewHome(frames)` brings it home, and the game goes on being played meanwhile. It's the real level, not a picture of it, and any level can ask for it. What's far off keeps its size. While the world is drawn, `VW`, `VH`, `camX` and `camY` are the wider view's, so a level that draws with them needs nothing new. `viewPoint(x, y)`: where a place is on the screen. In the field's levels, Z tries it |
 | `vistas.js` | Views: stand still on a spot and the camera drifts out, bars close in, the music ducks. Each spot can carry `lines`; HB3 shows no story text, so its spots carry none (`lines: []`) |
 | `menus.js` | Password screen and list, pause menu, the level select (with test starts), menu headings, the hint arrow. `FRM` holds the Frame's colours (Visual Dictionary: Frame): Barnes's silver and bronze for every menu and the toast; Immortal's gold and white, with her deep gold edge, for the hint arrow |
 | `bridges.js` | Scenes between levels |
@@ -56,7 +58,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | File | What it is |
 |---|---|
 | `sound.js` | `SND`, answered by the music: a level's song, its sections following him through the level (`LEVEL.music`), stingers for effects the score names. Other sound effects and rain are still silent |
-| `score.js` | **The score**: the instruments, Barnes's and Moon's themes, the stingers, the title piece and the Playground's test piece, and where in the Playground each section plays |
+| `score.js` | **The score**: the instruments, the characters' themes, the stingers and the small sounds, the title piece, the morning piece levels 1 to 3 share for now, Immortal's and the planet's sketches, the Playground's test piece, and where each section plays |
 | `playground.js` | **The Playground** (Bible Rule #5): one stretch for each thing the engine does: ground, ledges, a crawlway, a hiding place, a pool, a view, the way on. Painted in tiles (`pgPaint`). Placeholder colours until the Visual Dictionary |
 | `telemetry.js` | **The play log** (MEASURING.md): `TELE`, anonymous rows to HB3's Google Sheet, fed by `TL()`; off until `LOG_URL` is set, in tests, and with `?nolog`. Loaded before `hb3.js`. `GAME.hero()` and `GAME.logState()`, if the game sets them, say who's played and the game's state |
 | `lookbook.js` | **The Lookbook**: the Visual Dictionary's spots, at the Playground's start, newest first (Panic, the Area Strip, the Frame Room, the Garden, the Colour Wall, the Glow Bench, the Scale Line), so the latest is found first; the Playground's own run follows at `PG_O`. So far the Scale Line, the Glow Bench (each glow over the field's green and the planet's dark wood) and the Colour Wall (a board per family, a character from another family before each). The Scale Line: Moon at three sizes (studies drawn in code, blood orange), Barnes, and Immortal's bell as added light (`'lighter'`: translucent gold painted over dark blue goes olive). Studies, not the art |
@@ -68,7 +70,11 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `lookbook-sights.js` | The next three spots: **the entrance** (one crisp granite rock beside one soft gold glow: the look in one line), **the Stone giants** (two granite giants fighting in the background, bigger than the screen, hazed, slower than his ground) and **the Kite** (Moon spread thin as a sail over the Frozen Sea, Barnes hanging below on one of Moon's tentacles). |
 | `lookbook-land.js` | **Planet Life**, the rest of the planet, and the ladders' layout: Rocks (each stage in its area's stone), then every stone in every size (pebble, small, medium, large, boulder; field stone to obsidian), twisting to keep him in sight; Trees (bush, broadleaf, the lashing bush, the obsidian glass redwoods, which refract what's behind them as a real glass rod does: each column a ray traced through a cylinder by Snell's law, so the world behind shows flipped and narrowed, and one stands in front of him so he's seen in it; each row's rays and its skin (smoke, dark rims, hard stripes of light) are worked out once for each width), then the kinds of tree; Roots; Fungi and moss; Crystals (they catch light, never give it); Water weed (it slows him through the `speed()` hook). Nothing here is solid: these are looks, not abilities. |
 | `lookbook-panic.js` | **Panic**, on the player himself: baby Moon rides along, drifts up out of sight, and Barnes panics (his breath fogs the visor from his mouth, a soft cloud spreading up and back across the glass; each breath adds fog and the glass clears steadily, so faster breathing, with panic and when running, means more fog; standing, he searches left and right; running, 6% faster through the level's `speed()` hook) until Moon comes back and it clears. The music ducks out as the panic grows (`MUSIC.duck`), his breathing is heard in the helmet (filtered noise on `MUSIC.context`, in time with the fog's breaths), and the camera hangs on him, unsteady, through the level's `camX()` hook. |
-| `hb3.js` | The wiring: `LEVELS` (the Playground alone for now), `GAME` (`id: 'homebound3'`, the way on, the end card, a plain title), start-up |
+| `boots.js` | **The boots**, the same in every level that has them (3 to 9, and from 15): how they build speed, their glow and trail, and the figures for the slide and the skim (`BOOTS`). A level calls `bootsStart`, `bootsTick` and `bootsDraw` |
+| `study-skim.js` | **The Skim**, a test on the title (4): four stretches of water, the last too deep to stand in |
+| `jukebox.js` | The jukebox (J on the title): every song and its parts |
+| `level-0N….js`, `field-….js` | The levels and the Field's art: README.md lists them, `LEVEL_0N.md` explains them |
+| `hb3.js` | The wiring: `LEVELS` (levels 1 to 3 and the Playground), `GAME` (`id: 'homebound3'`, the way on, the end card, the title's menu), start-up |
 
 ## How a frame runs, and where the game plugs in
 
@@ -78,7 +84,8 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 3. Particles and toasts, then the level's **`tick()`** (runs after the level ends too: endings play out here), then **`GAME.tick()`**.
 4. Level over: stop. **`hold()`** true also stops the frame (scenes, respawns).
 5. He moves: the level's **`move()`**, or the engine's `movePlayer()`, which asks the level for **`speed`**,
-   **`onIce`**, **`wind`**, **`downTaken`**, **`beforeStep`**, and every ability in turn.
+   **`onIce`**, **`wind`**, **`downTaken`**, **`beforeStep`**, and every ability in turn. **`grace`** (default 0) is
+   how many frames after running off an edge a jump still counts: for levels played at speed.
 6. The camera follows (**`camX()`**, **`camY()`**; views pull it out), then **`camera()`** has the last word.
 7. The level's own world: **`update()`**; true stops the frame.
 8. **`GAME.goal()`**: reaching the way on.
@@ -91,10 +98,10 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 the level is over, `GAME.drawEnd(t)`.
 
 Other level hooks: `start(L)`, `key(e)`, `restart()`, `final`, `hideHUD()`, `hidePlayer()`, `hideToast()`,
-`hidePauseBtn()`, `endDelay()`, `jumpLabel()`. Game hooks: `id`, `titleSong`, `plannedLevels`, `testPlay`,
+`hidePauseBtn()`, `endDelay()`, `jumpLabel()`, `onSpring(s)`, `onGive(g)`, `onGone(g)`, `onSkim(x, speed, bounces)`, `skimOn(on)`. Game hooks: `id`, `titleSong`, `plannedLevels`, `testPlay`,
 `opening()`, `newRun(n)`, `onBeginLevel(n)`, `onReset()`, `onPlayerReset()`, `drawTitle(t)` (**required**),
 `menuBackdrop(t)`, `menuBars(t)`, `titleKey(e)`, `titleTap(p)`, `password(word)`, `morePasswords(i, rows)`,
-`heroSprites()`, `vistaHint`. A `LEVELS` entry: `L`, `num`, `name`, `hint`, `password`, `song`, `bridge`, `vistas`,
+`heroSprites()`, `vistaHint`, `floats`. A `LEVELS` entry: `L`, `num`, `name`, `hint`, `password`, `song`, `bridge`, `vistas`,
 `build()`, `noJukebox`, `testStarts`.
 
 What the engine needs from the game: `LEVELS` with one level or more, `GAME.drawTitle`, and an `SND` with `start`,
@@ -141,9 +148,12 @@ instrument. **Strumming**: `MUSIC.strum(chords, shapes, hand,
 {vel, seed})` plays chord shapes as a hand does, strokes crossing the strings, each ringing till it's struck again. **Calm**: a section's `sting` (0..1) sets how loud stingers play in it, so a near-silent section keeps its
 stingers near-silent.
 
+**Small sounds**: `MUSIC.tap(instrument, velocity, note, length)` plays one note at once, off the beat, for something that must sound the moment it
+happens (a footfall, a leaf, a bounce on water). A stinger waits for the beat; a tap doesn't.
+
 **Time** is the audio clock's, not the frames': notes are queued 0.2s ahead, so a slow frame never makes the music
 stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
-at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
+at its worst). `MUSIC.spectrum(bins)` says how loud it is just now, low to high, and `MUSIC.seconds(piece, section)` how long a section lasts. `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
 
 **The Playground test piece** (`game/score.js`): D major, 7/8, two acoustic guitars throughout, played as a person would
 (`scPicked`, `scStrummed`: a hand's looseness in time and touch): one fingerpicked, left, one strummed, right. *dawn* (the fingerpicked guitar alone, a pad under it) grows into *walk* (bass, harp, the strummed guitar, a shaker,
@@ -297,11 +307,26 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   bigger than the Lost City walked and climbed through, its tiles under the limit and every frame under 16.7ms.
   Run it after any change to `engine/terrain.js`. Passing: every line `PASS`.
 
-- `music.js`: the music. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
+- `view.js`: the view drawing back (`engine/view.js`), in every level: out, walked about in, to somewhere else, and
+  home, with nothing left behind. Run it after any change to `engine/view.js` or to `draw()`. Passing: every line
+  `PASS`, the last `[]`.
+
+- `music.js`: the music. **Only when it's needed** (Scott, 2026-12-23: "Why would you need to test that every time on
+  music that hasn't changed?"): new or changed music, check that piece; a shared instrument, the pieces that use it; the
+  music engine, everything, once; anything else, not at all. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
   changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; wide in stereo; the drums play where they're written
   (none underground), every hit on the beat; the piece builds. In the game:
   the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
-  listen to. Run it after any change to the music or the score. Passing: every line `PASS`, the last `[]`.
+  listen to. Passing: every line `PASS`, the last `[]`.
+
+- `jukebox.js`: the jukebox (`game/jukebox.js`), by key and by touch, listening in real time: about 40 seconds. Run it after any
+  change to the jukebox, or to a section's name or length. Passing: every line `PASS`, the last `[]`.
+
+- `level01.js`, `level02.js`, `level03.js`: each level, played start to finish by a bot, and everything in it that matters. Run a level's after any change to
+  it, and all three after a change to the engine's movement. Passing: every line `PASS`, the last `[]`.
+
+- `skim.js`: the skim, floating, and the boots on water (`engine/player.js`, `game/boots.js`): what it crosses, that he's never under, that he can always get
+  out. Passing: every line `PASS`, the last `[]`.
 
 - `log.js`: the play log (`game/telemetry.js`, MEASURING.md): off in tests, with `?nolog` and with no address; its
   rows, posted to a stand-in (nothing reaches a sheet), checked one by one, and nothing personal in them. Run it after

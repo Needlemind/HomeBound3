@@ -5,7 +5,8 @@
 // loop() → update() → draw(). The engine knows nothing about any particular game: the game fills in
 // LEVELS and GAME (see game/hb2.js), and gives every level a behaviour, L.play, whose hooks the
 // frame calls at fixed points. The hooks, in the order a frame calls them, are listed in ARCHITECTURE.md.
-const SCALE = 3, VW = 320, VH = 200;
+const SCALE = 3, VIEW_W = 320, VIEW_H = 200;
+let VW = VIEW_W, VH = VIEW_H;                    // (let: wider while a drawn-back view's world is drawn, engine/view.js; the screen's own otherwise)
 const c = document.getElementById('c');
 c.width = VW*SCALE; c.height = VH*SCALE;
 function fitScreen(){
@@ -131,8 +132,8 @@ let scoreAtStart=0;
 let nagAt=-999, unlocked=false;
 let orbs, parts, score, gameover, win, frame, blink, camX, camY, toast, toastT;
 const STAND_H=22, CROUCH_H=19;                       // his height standing, and crouched or crawling (room for what he carries)
-const P={x:0,y:0,vx:0,vy:0,w:10,h:STAND_H,crouch:false,crawlF:0,runT:0,runDir:0,grnd:false,dir:1,anim:0,at:0,inv:0,drop:0,on:'',
-         apexY:0,push:0,pushV:0};
+const P={x:0,y:0,vx:0,vy:0,w:10,h:STAND_H,crouch:false,slide:0,skim:0,crawlF:0,runT:0,runDir:0,grnd:false,dir:1,anim:0,at:0,inv:0,drop:0,on:'',
+         apexY:0,push:0,pushV:0,afloat:false};
 let SPAWN = null;
 
 function reset(){
@@ -140,11 +141,13 @@ function reset(){
   score=scoreAtStart; gameover=false; win=false; frame=0; blink=0; parts=[];
   orbs = LEVEL.orbs.map((o,i)=>({...o, got:false, type:(i*7+(o.x>>4))%4, cool:0, loose:false, scored:false}));
   if(GAME.onReset) GAME.onReset();                   // the game clears whatever the last level left behind
+  viewReset();                                        // the view as ever (engine/view.js)
   depthFocusReset();                                  // the focus back to the level's own (engine/depth.js)
   { const B=levelPlay(); if(B.start) B.start(LEVEL); }    // and the level sets itself up
+  groundReset();                                      // springs still, ledges whole (engine/ground.js)
   unlocked=false; nagAt=-999;
   Object.assign(P,{x:SPAWN.x,y:SPAWN.y,vx:0,vy:0,grnd:false,dir:1,anim:0,at:0,inv:0,drop:0,on:'',
-                   apexY:SPAWN.y,wet:false,push:0,pushV:0,h:STAND_H,crouch:false,runT:0,runDir:0});
+                   apexY:SPAWN.y,wet:false,push:0,pushV:0,afloat:false,h:STAND_H,crouch:false,slide:0,skim:0,runT:0,runDir:0});
   abilities('reset');
   camX=Math.max(0,Math.min(WW-VW,SPAWN.x-VW/2)); camY=Math.max(0,Math.min(CAM_MAXY,SPAWN.y-VH*0.55));   // start framed on him
   if(GAME.onPlayerReset) GAME.onPlayerReset();       // (after the framing: a game can place him and the camera its own way)
@@ -195,6 +198,7 @@ function update(){
   if(toastT>0) toastT--;
   parts=parts.filter(p=>p.life>0);
   parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.1;p.life--;});
+  groundTick(levelPlay());                                   // springs, and ground that gives
   if(levelPlay().tick) levelPlay().tick();                   // runs even after the level is over: endings play out here
   if(GAME.tick) GAME.tick();                                 // the game's own every-frame state (held moments too)
   if(gameover) return;
@@ -232,8 +236,30 @@ function draw(){
   if(mode==='select'){ drawSelect(titleT); return; }
   const B=levelPlay(), [cx,cy]=camPixels();
   if(B.preDraw) B.preDraw();                                          // e.g. shaking the screen
-  if(B.drawBackground) B.drawBackground(cx,cy);
+  const far=viewWhere(); viewWarm();                 // drawn back? the world's drawn in the wider view (engine/view.js)
+  if(B.drawBackground) B.drawBackground(cx,far?far.sky:cy);
   else { ctx.fillStyle='#000'; ctx.fillRect(0,0,VW,VH); }
+  if(far){ viewBegin(); try{ drawPlane(B,viewNow.cx,viewNow.cy); drawOver(B,viewNow.cx,viewNow.cy); } finally{ viewEnd(); } drawNear(B,cx,cy); }
+  else { drawPlane(B,cx,cy); drawNear(B,cx,cy); drawOver(B,cx,cy); }
+  if(B.drawWeather) B.drawWeather();
+  if(GAME.drawBanners) GAME.drawBanners();
+
+  { const g=GAME.guide?GAME.guide():null; if(g){ const q=viewWide()?viewPoint(g.x,g.y):null; drawGuideArrow(q?q[0]+camX:g.x,q?q[1]+camY:g.y); } }
+  if(!(B.hideHUD&&B.hideHUD())&&GAME.drawHUD) GAME.drawHUD();
+  if(B.drawHUD&&!gameover) B.drawHUD();
+  if(toastT>0&&!gameover&&!paused&&!(B.hideToast&&B.hideToast())){ const w=textW(toast)+8; ctx.fillStyle=FRM.bg+'0.8)'; ctx.fillRect((VW-w)>>1,170,w,11); pxc(toast,173,toastStory?FRM.bronze[3]:FRM.text); }   // the Frame's colours (engine/menus.js)
+  if(B.drawCaption) B.drawCaption();
+  drawVistaOverlay();
+  if(!gameover&&!(B.hidePauseBtn&&B.hidePauseBtn())) drawPauseBtn();
+  if(B.drawOverlay) B.drawOverlay();
+  if(paused) drawPause(titleT);
+  if(B.drawTop) B.drawTop();                         // over everything, even the pause menu
+  if(GAME.drawTop) GAME.drawTop();                   // the game's, over the level's (its cards: it says when, paused or not)
+  if(gameover&&frame-overAt>endDelay()&&GAME.drawEnd) GAME.drawEnd(frame-overAt-endDelay());
+}
+
+// his plane: the ground, everything on it, and him
+function drawPlane(B,cx,cy){
   if(LEVEL.water) drawWaterBack(cx,cy);
   const vh=Math.min(VH,WH-cy);                       // the camera can sink below the level in the ending
   // the world, his plane, is a depth layer (engine/depth.js): drawn as ever while it's in focus; softened when a
@@ -258,26 +284,15 @@ function draw(){
     if(B.drawWorldFront) B.drawWorldFront();
     ctx.restore();                                   // screen space from here
   });
+}
+function drawNear(B,cx,cy){
   if(B.drawFG) B.drawFG(cx,cy);                      // things nearer than he is
   drawVistaSharp(cx,cy);                             // a view's sharp things, over the softened world (engine/vistas.js)
+}
+function drawOver(B,cx,cy){
   if(B.drawLight) B.drawLight(cx,cy);                // darkness, lamps, tints
   if(B.drawGlow) B.drawGlow(cx,cy);                  // things that glow through the dark
   if(LEVEL.water) drawWaterFront(cx,cy);
-  if(B.drawWeather) B.drawWeather();
-  if(GAME.drawBanners) GAME.drawBanners();
-
-  { const g=GAME.guide?GAME.guide():null; if(g) drawGuideArrow(g.x,g.y); }
-  if(!(B.hideHUD&&B.hideHUD())&&GAME.drawHUD) GAME.drawHUD();
-  if(B.drawHUD&&!gameover) B.drawHUD();
-  if(toastT>0&&!gameover&&!paused&&!(B.hideToast&&B.hideToast())){ const w=textW(toast)+8; ctx.fillStyle=FRM.bg+'0.8)'; ctx.fillRect((VW-w)>>1,170,w,11); pxc(toast,173,toastStory?FRM.bronze[3]:FRM.text); }   // the Frame's colours (engine/menus.js)
-  if(B.drawCaption) B.drawCaption();
-  drawVistaOverlay();
-  if(!gameover&&!(B.hidePauseBtn&&B.hidePauseBtn())) drawPauseBtn();
-  if(B.drawOverlay) B.drawOverlay();
-  if(paused) drawPause(titleT);
-  if(B.drawTop) B.drawTop();                         // over everything, even the pause menu
-  if(GAME.drawTop) GAME.drawTop();                   // the game's, over the level's (its cards: it says when, paused or not)
-  if(gameover&&frame-overAt>endDelay()&&GAME.drawEnd) GAME.drawEnd(frame-overAt-endDelay());
 }
 
 // ── Main loop ─────────────────────────────

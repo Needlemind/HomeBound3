@@ -9,6 +9,7 @@
 // A patch is spent once it has moved; walk back out of the meadow's near end and it's ready again. A study, not art.
 
 // A meadow can also have:  tall (blades that much longer)   wild [x, half as wide]: a patch that isn't spent; it wakes whenever he's near, and rests a while after
+//   strip: a narrow one, that roams: nothing beside it is ever struck
 //   once: spent, it stays spent   roam: all of it strikes, wherever he is in it, as often as the Lost Ground window lets it   gap [x, r]: no blades there   push(x): how hard something else is leaning on them, and which way
 const GR = {tell: 40, reach: [16, 100], ground: 300,                       // frames of lean; the patch, from him, in px
   meadows: [{x0: LB_GR + 40, x1: LB_GR + 320, label: 'LEVEL 1', strikes: false, at: [130]},
@@ -37,7 +38,7 @@ const grAt = (m, x) => m.gy ? m.gy(x) : m.g ?? GR.ground;                      /
 function grTick(m){
   if(P.x < m.x0 - 12 && !m.once) for(const p of m.patches){ p.spent = false; p.t = 0; }
   for(const p of m.patches){
-    if(p.roam){ if(!p.t){ p.x = Math.max(m.x0, Math.min(m.x1, grMid())); if(P.y + P.h > grAt(m, p.x) - 26 && P.y + P.h < grAt(m, p.x) + 3 && grMid() > m.x0 && grMid() < m.x1 && LG_S.win < GR.tell - 3){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; p.dir = Math.sign(P.vx) || P.dir; (m.tell || plTell)(); } } }
+    if(p.roam){ if(!p.t){ p.x = Math.max(m.x0, Math.min(m.x1, grMid())); if(P.y + P.h > grAt(m, p.x) - 26 && P.y + P.h < grAt(m, p.x) + 3 && grMid() > m.x0 && grMid() < m.x1 && LG_S.win < GR.tell - 3){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; if(m.strip){ p.a = m.x0 - 2; p.b = m.x1 + 2; } p.dir = Math.sign(P.vx) || P.dir; (m.tell || plTell)(); } } }
     else if(p.wild){ if(p.cool > 0) p.cool--; if(!p.t && !p.cool && P.grnd && Math.abs(grMid() - p.x) < p.half + 8){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; p.dir = Math.sign(p.x - grMid()) || 1; (m.tell || plTell)(); } }
     else if(!p.spent && !p.t && P.grnd && grMid() > p.x && grMid() < m.x1){
       p.t = 1; p.spent = true; p.dir = 1; p.a = grMid() + GR.reach[0]; p.b = Math.min(m.x1, grMid() + GR.reach[1]); (m.tell || plTell)(); }

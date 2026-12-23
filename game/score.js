@@ -78,6 +78,17 @@ MUSIC.instrument('swish', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.1, grains:
 MUSIC.instrument('swishLong', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.2, grains: 420, tick: 0.0018, from: 2400, to: 900, q: 0.5, reverb: 0.05});
 MUSIC.instrument('tread', {synth: 'scrape', gain: 1, pan: 0, len: 0.07, grains: 300, tick: 0.006, from: 170, to: 90, q: 0.9, reverb: 0.02});
 const SCORE_FEET = {grass: {step: [['swish', 0.42], ['tread', 0.5]], jump: [['swish', 0.55]], land: [['swishLong', 0.5], ['tread', 0.8]]}};
+// a Snapper shutting, and one opening at Moon's tap (level 3). Scott: "the snapper 'ding' is a bit off putting, not plant-like enough". So no note in it: big wet leaves clapped
+// together, and a hollow pod behind them, three sizes of it in turn; and a stalk creaking as it's eased open
+MUSIC.instrument('podLeaf', {synth: 'scrape', gain: 1.1, pan: 0.05, len: 0.11, grains: 300, tick: 0.003, from: 1700, to: 420, q: 0.7, reverb: 0.1});
+['podA', 'podB', 'podC'].forEach((n, i) => MUSIC.instrument(n, {synth: 'scrape', gain: 4.6, pan: 0.05, len: 0.075, grains: 220, tick: 0.007, from: [330, 285, 370][i], to: [190, 165, 215][i], q: 4.5, reverb: 0.14}));
+MUSIC.instrument('podOpen', {synth: 'scrape', gain: 3, pan: 0.05, len: 0.34, grains: 70, tick: 0.006, from: 260, to: 720, q: 5, reverb: 0.15});
+// the run (game/level-03-run.js): his hip along the turf; a big leaf letting go; stone breaking up behind him. None of them a note
+MUSIC.instrument('slideOn', {synth: 'scrape', gain: 0.8, pan: 0, len: 0.42, grains: 240, tick: 0.004, from: 1500, to: 520, q: 0.8, reverb: 0.08});
+MUSIC.instrument('skimHop', {synth: 'fm', ratio: 1.41, index: 1.1, mdecay: 0.04, decay: 0.22, ring: true, gain: 0.5, pan: 0, reverb: 0.25});   // (a stone off water: a note each bounce, going up as they quicken)
+MUSIC.instrument('leafUp', {synth: 'scrape', gain: 2.2, pan: 0, len: 0.2, grains: 260, tick: 0.006, from: 220, to: 900, q: 3, reverb: 0.16});
+MUSIC.instrument('crumble', {synth: 'scrape', gain: 1.5, pan: 0, len: 0.26, grains: 60, tick: 0.007, from: 620, to: 180, q: 1.6, reverb: 0.12});
+MUSIC.stinger('slideOn', {inst: 'slideOn', notes: [[0, 1, 2, 0.8]]});
 // Moon's crumbs: each one he brings back is the next note of his theme
 MUSIC.instrument('glint', {sample: 'glock', gain: 1.6, pan: 0.2, reverb: 0.5});
 [3, 5, 10, 9, 8, 9].forEach((d, i) => MUSIC.stinger('crumb' + (i + 1), {inst: 'glint', notes: [[0, d, 2, 0.8]], octave: 1}));
@@ -263,6 +274,11 @@ MUSIC.motif('immortal', [[0, 5, 1.5], [1.5, 6, 0.5], [2, 5, 1], [3, 3, 1], [4, 4
 MUSIC.instrument('sitar', {synth: 'sitar', symp: [52, 59, 64, 71], gain: 1.3, pan: -0.3, reverb: 0.45, fx: {phaser: {rate: 0.15, depth: 500, mix: 0.35}}});
 MUSIC.instrument('sitarRiff', {synth: 'sitar', symp: [52, 64], decay: 2.5, ring: 0.8, gain: 0.8, pan: 0.3, reverb: 0.4, fx: {pan: {rate: 0.3, depth: 0.85}, echo: {time: 0.341, feedback: 0.3, mix: 0.25}}});   // (circling the head)
 MUSIC.instrument('sitarFar', {synth: 'sitar', symp: [52, 64], gain: 0.6, pan: 0.5, reverb: 0.8, fx: {echo: {time: 0.75, feedback: 0.55, mix: 0.5}}});
+// and hers from under a lake, at night (level 3's end): the same sitar with its edge gone, nearly all echo and hall, off to the right. The start of her theme, slow; then
+// the end of it, which never quite gets home (Scott, 2026-12-23: "very echoy reverb heavy... make it sound as though it's coming from far away")
+MUSIC.instrument('sitarLake', {synth: 'sitar', symp: [50, 57, 62, 69], decay: 6, ring: 5, gain: 0.34, pan: 0.45, reverb: 3.2, fx: {lowpass: 1700, tape: {rate: 0.35, depth: 0.0014}, echo: {time: 0.625, feedback: 0.62, mix: 0.75}}});
+MUSIC.stinger('farCall', {inst: 'sitarLake', notes: [[0, 5, 1.5, 0.8], [1.5, 6, 0.5, 0.6], [2, 5, 1, 0.7], [3, 3, 3, 0.75]]});
+MUSIC.stinger('farGo', {inst: 'sitarLake', notes: [[0, 4, 0.5, 0.6], [0.5, 3, 0.5, 0.55], [1, 1, 1.5, 0.7], [2.5, 2, 0.5, 0.5], [3, 0, 5, 0.7]]});
 MUSIC.instrument('tanpura', {synth: 'sitar', buzz: 0.75, decay: 6, ring: 4, gain: 0.5, pan: 0.25, reverb: 0.6, fx: {pan: {rate: 0.07, depth: 0.5}}});
 MUSIC.instrument('tabla', {synth: 'tabla', gain: 0.55, pan: 0.3, reverb: 0.3});
 MUSIC.instrument('hand', {sample: 'perc', gain: 0.6, pan: -0.35, reverb: 0.3});
@@ -480,7 +496,7 @@ PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'wate
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
 const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell'],
   pingMoon: ['pingMoon'], pingFar: ['pingFar'], budDuck: ['budDuck'], budPeek: ['budPeek'], crumb1: ['crumb1'], crumb2: ['crumb2'], crumb3: ['crumb3'], crumb4: ['crumb4'], crumb5: ['crumb5'], crumb6: ['crumb6'],
-  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call'], creep: ['creep'], slither: ['slither']};
+  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call'], creep: ['creep'], slither: ['slither'], slide: ['slideOn'], farCall: ['farCall'], farGo: ['farGo']};
 
 // ── MORNING: a sketch for level 1 (Scott, 2026-12-22: "I want the music to have more of a morning feel"). For him to hear; not settled ──
 // The same tune, key and 7/8 as the Playground's piece, so it's still this game; what's changed is the light. Slower (150, from 216).
@@ -491,7 +507,7 @@ const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'
 //          out: no bass, no strum. Barnes's theme goes the way it always did, but its last note comes to rest a semitone low
 //   trail2 further in: the ground's gone from under it, there's a second wrong note, and a slow heart, which is the chase's to come. Moon's tune is
 //          as it ever was: he hasn't understood yet. No bells in either: they come back as she does (`chase`, `surge`, `gone`)
-//   walk, water  (not played now) what those were, when it was only a morning's walk         view   (not played yet) the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
+//   walk, water  (level 3's, for now) what those were, when it was only a morning's walk         view   (level 3's, once he has the boots) the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
 Object.assign(SC, {mD: [50, 57, 62, 64, 69], mG: [50, 59, 62, 67, 69], mB: [47, 54, 62, 64, 66], mA: [45, 52, 57, 62, 64], mE: [40, 47, 55, 57, 62]});
 Object.assign(SC.V, {mD: [69, 74, 76], mG: [67, 71, 74], mB: [66, 69, 74], mA: [64, 69, 74], mE: [67, 71, 74]});
 Object.assign(SC.root, {mD: 38, mG: 43, mB: 47, mA: 45, mE: 40});
@@ -608,6 +624,19 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'piano', pan: 0, notes: moHeart([[1, 0.42, 1], [2.6, 0.45, 0.85], [4.5, 0.5, 0.7], [6.8, 0.56, 0.55], [9.6, 0.62, 0.42], [13, 0.7, 0.3]], 0.55)},  // (the same, where a phone can play it)
     {inst: 'sun', notes: [[3, 78, 36, 0.26]]},
     {inst: 'cello', notes: moVel(MUSIC.theme('barnes', {key: 47, mode: 'minor', at: 14}).slice(0, 4), 0.62)},
+  ]},
+  // level 3 (LEVEL_03.md): everything stops; and then, as he's given the boots, the start of Immortal's own piece (Scott: "the first part of Immortals psychedelic music play
+  // here, no drift, just beauty and oddness"): its own notes and players, borrowed, but always in tune, and without the crash at the end that leads into her rush. Its
+  // scale has just the notes this piece has, so the two sit side by side
+  still: {bars: 8, bpm: 120, beats: 4, sting: 0.8, tracks: [{inst: 'sun', notes: [[2, 93, 30, 0.07]]}]},
+  lure: {bars: 8, bpm: 72, beats: 4, key: 52, mode: 'dorian', drift: 0, driftOver: 0.5, tracks: MUSIC.pieces.immortal.sections.lure.tracks.filter(t => t.inst !== 'revcrash')},
+  // the night by the lake: Moon's tune, slow, going to sleep; a harp under it; and very low, something that isn't either of them
+  night: {bars: 5, bpm: 72, beats: 4, tracks: [
+    {inst: 'sun', notes: [[0, 74, 10, 0.2], [10, 73, 10, 0.18], [4, 81, 14, 0.1]]},
+    {inst: 'harpWet', notes: [[0, 50], [1, 57], [2, 62], [3, 66], [5, 47], [6, 57], [7, 62], [10, 43], [11, 55], [12, 62], [15, 45], [16, 57], [17, 61]].map(([b, m]) => [b, m, 5, 0.34])},
+    {inst: 'flute', pan: 0.3, notes: moVel(MUSIC.theme('moon', {key: 62, octave: 1, at: 1, speed: 0.9}), 0.5)},
+    {inst: 'dew', notes: [[8, 86, 3, 0.2], [13.5, 90, 3, 0.16], [18, 88, 3, 0.14]]},
+    {inst: 'cello', notes: [[10, 38, 9, 0.3]]},
   ]},
   view: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},

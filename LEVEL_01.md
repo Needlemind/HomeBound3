@@ -1,4 +1,4 @@
-# Level 1: Kestrel Captured
+# Level 1: Kestrel
 
 **The rough version is playable** (2026-12-22): `game/level-01.js`. On the title, press Space, or click it.
 A draft for Scott (2026-12-21). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's (2026-12-23). So is

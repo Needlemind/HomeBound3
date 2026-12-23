@@ -27,6 +27,8 @@
 //   written in scale degrees (1 the tonic, 8 the tonic an octave up; 1.5 a sharpened 1, 2.5 a sharpened 2...). It's
 //   played in the key and mode of what's playing, on the next beat: MUSIC.sting(name, {at}). duck: how far the music
 //   dips under it (0 to 1).
+// SMALL SOUNDS  MUSIC.tap(instrument, velocity, note, length): one note at once, not on the beat, for something that must sound the moment it happens.
+// LISTENING  MUSIC.spectrum(bins): how loud it is just now, low to high. MUSIC.seconds(piece, section): how long a section lasts, once round.
 // LEITMOTIFS  MUSIC.motif(name, [[beat, degree, length, velocity]]) defines a theme in scale degrees;
 //   MUSIC.theme(name, {key, mode, octave, at, speed}) gives its notes, ready for a track, in any key and mode, from beat
 //   `at`, `speed` times as fast (2: twice). A stinger can quote one: {motif: 'moon'} in place of notes.
@@ -621,10 +623,16 @@ const MUSIC = (() => {
   function start(){
     if(!ac){ try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}   // (an iPhone's silent switch mutes a web page's sound unless it says it's playing music)
       try { ac = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'interactive'}); } catch(e){ return; }
-      out = graph(ac); out.music.gain.value = M.on ? 1 : 0; }   // (music turned off before the first touch stays off)
+      out = graph(ac); out.music.gain.value = M.on ? 1 : 0;
+      scope = ac.createAnalyser(); scope.fftSize = 512; scope.smoothingTimeConstant = 0.72; out.duck.connect(scope); out.hall.connect(scope); }   // (music turned off before the first touch stays off)
     if(ac.state !== 'running' && ac.state !== 'closed') ac.resume().catch(() => {});                  // (suspended; or, on an iPhone, 'interrupted' by a call or the lock screen)
     if(!timer) timer = setInterval(tick, TICK);
   }
+  // MUSIC.spectrum(bins): how loud the music is just now, low to high, into a Uint8Array of 256. False until there's sound. (It only listens: nothing it hears is changed)
+  let scope = null;
+  function spectrum(bins){ if(!scope || ac.state !== 'running') return false; scope.getByteFrequencyData(bins); return true; }
+  // MUSIC.seconds(piece, section): how long a section is, once round
+  function seconds(name, sec){ const P = PIECES[name], S = P && P.sections[sec]; return S ? S.bars * beatsOf(P, S) * 60 / (S.bpm ?? P.bpm) : 0; }
   const now = () => NOW != null ? NOW : (ac ? ac.currentTime : 0);   // (offline: the script's time)
   const songSamples = P => [...new Set([...allTracks(P).map(tr => tr.inst), ...Object.values(STINGERS).map(s => s.inst)].map(n => INST[n] && INST[n].sample).filter(Boolean))];
   // a song's recordings, and every stinger's, fetched before they're needed: one asked for only as it's played is silent the first time
@@ -633,7 +641,7 @@ const MUSIC = (() => {
     if(need.every(s => SAMPLES[s] && SAMPLES[s].notes)) return; M.ready = false; M.hold = now() + 6; Promise.all(need.map(loadSample)).then(() => { M.ready = true; }); load(P.name); }
   function play(name, o = {}){
     const P = PIECES[name]; if(!P) return; warm(P);   // (now, while the level loads, not at the bar line it starts on)
-    if(!M.piece || o.at === 'now' || !M.playing){ if(M.piece) tails(now(), o.fade ?? 0.6); startPiece(P, o.section, now() + 0.05); M.playing = true; hold(P); return; }
+    if(!M.piece || o.at === 'now' || !M.playing){ if(M.piece) tails(now(), o.fade ?? 0.6); M.pending = null; startPiece(P, o.section, now() + 0.05); M.playing = true; hold(P); return; }
     if(M.piece === P && !o.section) return;          // (already playing it)
     M.pending = {piece: P, section: o.section, at: o.at || 'bar', fade: o.fade ?? 0.6};
   }
@@ -641,7 +649,7 @@ const MUSIC = (() => {
     if(!M.piece || !M.piece.sections[name]) return;
     if(name === M.sec && o.at !== 'now'){ if(M.pending && !M.pending.piece) M.pending = null; return; }   // (stay: a waiting change is called off)
     if(M.hold){ M.sec = name; M.beat = 0; M.pending = null; enter(M.piece, name, now()); return; }     // (not begun yet: it begins there)
-    if(o.at === 'now'){ tails(now(), o.fade ?? 0.6); M.sec = name; M.beat = 0; M.beatT = now() + 0.05; enter(M.piece, name, M.beatT); return; }
+    if(o.at === 'now'){ tails(now(), o.fade ?? 0.6); M.pending = null; M.sec = name; M.beat = 0; M.beatT = now() + 0.05; enter(M.piece, name, M.beatT); return; }
     M.pending = {section: name, at: o.at || 'bar', fade: o.fade ?? 0.6};
   }
   function sting(name, o = {}){                     // on the next beat (or bar) of what's playing; o.gain: louder or softer
@@ -720,7 +728,7 @@ const MUSIC = (() => {
     return hits.map((h, i) => { const next = hits.slice(i + 1).find(n => n[3] === h[3]); return [h[0], h[1], Math.max(0.2, Math.min(9, (next ? next[0] : end) - h[0] - 0.02)), h[2]]; });
   }
 
-  const api = {start, play, arp, strum, tap, load, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, render, instrument, piece, stinger, motif, theme, degree,
+  const api = {start, play, arp, strum, tap, load, drift, tapeStop, get driftLevel(){ return driftAt(now()); }, get driftTarget(){ return DR.to; }, section, sting, stop, setOn, duck, spectrum, seconds, render, instrument, piece, stinger, motif, theme, degree,
     loadSample, state: M, MODES, get context(){ return ac; }, get pieces(){ return PIECES; }, get instruments(){ return INST; }};
   return api;
 })();

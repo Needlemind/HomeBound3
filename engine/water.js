@@ -2,7 +2,7 @@
 // A level has water if LEVEL.water is set (the surface's height). LEVEL.waterX=[left,right] limits it to a span;
 // LEVEL.surfX=[[left,right],…] draws the surface line only in those spans (a flooded cave, open only in its air pockets);
 // LEVEL.lights (neon signs and lamps) are reflected in it; LEVEL.waterBubbles sends bubbles up from the depths.
-// Wading and swimming at the surface are in player.js (inLevelWater).
+// Wading, and floating where it's deep (GAME.floats), are in player.js (inLevelWater).
 // LEVEL.waterLook={deep, tint, surf:[bright,mid,dark], back(cx,cy,x0,x1,wy), front(...)} sets its colours (dark night
 // water if not given); back and front, if given, paint the depths behind everything and the light over it.
 // LEVEL.waterHoles(cx,cy) returns [[x,y,w,h],…] on screen: air pockets below the waterline (a dome's planted air),

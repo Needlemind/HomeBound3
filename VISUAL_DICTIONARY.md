@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 871).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 874).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -61,6 +61,14 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 **Blood orange** *(noun)*. Moon’s colour. See Moon.
 
 **Blue** *(noun)*. Scenery, never damage. What attacks, and Barnes when he’s hit, are never blue, in any level. See Colour.
+
+**Boots** *(noun)*. Immortal’s first gift to Barnes, from the pit in level 3.
+
+**Decided.** Dark until they’re given, then gold. The faster he runs, the brighter they are: a line of gold trails from his heels, with sparks coming off it, and both fade as he slows. Sliding, he goes down on one hip with his boots out in front. Skimming across water, each bounce throws up white spray and leaves a ring that spreads. The gold is hers, the water is only water: spray and rings are never gold.
+
+*See also:* Gold, Water.
+
+*Playground: The Skim, on the title.*
 
 ## C
 
@@ -156,6 +164,12 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 *Playground: the Colour Wall.*
 
+**Ground that gives** *(noun)*. Ledges that drop away once he’s stood on them.
+
+**Decided.** Separate clods with daylight between them, each hanging a little crooked and narrowing to nothing underneath, cracked right through. What grew on them has dried out and died, and they drop crumbs before he ever gets there. So it can be told apart by its shape, not just its colour, before he reaches it. It shivers and crumbles as he crosses, then falls behind him. It isn’t an attack: it never turns brighter, and there’s always another way below. It’s back once he has gone.
+
+*See also:* Falls, Roots.
+
 ## H
 
 **Hint arrow** *(noun)*. See Frame. The arrow itself should be drawn in Immortal’s colour range.
@@ -174,7 +188,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit. Any time we see her though, she is highly detailed. And ancient being, and she looks it.
 
-**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over dark blue she turns a muddy olive (seen on the Scale Line). The one exception is her deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape so she still reads. It is the only part of her that is painted. Her tendrils carry a thin warm-white highlight down their lit side, for character depth (not focal depth): she reads as round and alive, not a flat line. It fades out as a tendril thins to its tip.
+**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over dark blue she turns a muddy olive (seen on the Scale Line). The one exception is her deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape so she still reads. It is the only part of her that is painted. Her tendrils carry a thin warm-white highlight down their lit side, for character depth (not focal depth): she reads as round and alive, not a flat line. It fades out as a tendril thins to its tip. Her tendrils are smooth: no hairs, nothing sticking out of them.
 
 *See also:* Glow, Gold, Scale.
 
@@ -280,6 +294,8 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Decided.** The planet learns, so every family climbs the same four stages across the game. **Watching**: it notices him; it turns, twists and stirs, and does no harm. **Warning**: it shows what it could do; it twitches, reaches and stops short. **Striking**: it acts; it grabs, snaps and shoves, and Barnes flashes pale on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and takes the way from him, each family in its own way: only Crystals and Snappers block a path. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning. Decided: the planet learns family by family, not area by area. Each family is harmless when he first meets it, and strikes at a later meeting; the gap between the two varies, so it never becomes predictable. Its tell shows at the first meeting too, when nothing comes of it. The Blades are the first to strike, in the field’s second level, in grass he walked through unhurt in the first. The Creepers are the one exception, an immediate danger: they take the Kestrel in the first level, then act scared of Barnes until they strike him. Hunting waits for areas 6 and 7. Decided: one Hunting move for each family. Plants darken across the game, from green in the field to blue-black in the ice forest: they go over to the planet as the game goes on (Decided).
 
+**Decided.** No two plants of a kind are quite the same. “Subtle variation is important to making the world feel truly alive.” Height, width, lean, which way it faces and how many leaves it has all vary a little from one plant to the next. What never varies is the family’s outline, its tell and its size next to Barnes, so he always knows what he’s looking at. It’s subtle: a difference big enough to notice first is a different plant, and has to mean something, as a Stop Point’s clamped mouth does. This goes for every plant type.
+
 **Decided.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
 
 **Decided.** The brighter rule, in every level: anything that strikes is a slightly brighter shade than its harmless twin (in the Field, a lighter green). Colour is never the only sign: its shape or the way it moves shows it too, for players who can’t tell the two colours apart.
@@ -290,7 +306,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Prodding** *(noun)*. Baby Moon poking the planet’s plants.
 
-**Decided in the bible.** Baby Moon prods a plant and it snaps.
+**Decided in the bible.** Baby Moon prods a plant and it snaps. Snappers are the exception: they open at his tap.
 
 **Decided.** The same snap, kept for every prod, so the player learns it once.
 
@@ -330,7 +346,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Roots** *(noun)*. The planet’s hands under the ground.
 
-**Decided.** Thick, woody, dark and thorned, seen breaking the surface. Never gold: gold roots are Immortal’s (see Falls). Their tell: the ground bulges and cracks, and soil jumps. Watching: a ridge in the ground follows his steps from below. Warning: roots heave up just behind him. Striking: they burst up under him and throw him. Hunting: they tear the ground away, opening holes and pulling ledges down.
+**Decided.** Thick, woody, dark and thorned, seen breaking the surface. Never gold: gold roots are Immortal’s (see Falls). Their tell: the ground bulges and cracks, and soil jumps. Watching: a ridge in the ground follows his steps from below. Warning: roots heave up just behind him. Striking: they burst up under him and throw him. Hunting: they tear the ground away, opening holes and pulling ledges down. Roots also heave themselves up into great arching knots across a path, mossy on top, with pale root tips hanging in the gap beneath: harmless, and there to slide under.
 
 *See also:* Falls, Planet life, Tell.
 
@@ -356,11 +372,21 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Snappers** *(noun)*. Trap plants with jaws.
 
-**Decided.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly towards him, like breathing. Warning: they snap shut in the air beside him; this is the snap Moon’s prodding sets off (Decided). Striking: they snap at him. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
+**Decided.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly, like breathing. Warning: they snap shut behind him once he’s clear, never on him. Striking: they snap at him. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
+
+**Decided.** Until they strike, Snappers answer Moon and never Barnes. When Barnes stands still, Moon taps the nearest shut one, from either side, and it opens. If Barnes then runs, the tap travels ahead of him down the row, opening each one just before he gets there. The first time they strike, they open by themselves.
+
+**Decided.** A **Stop Point** is a Snapper chosen by level design to end a run. The travelling tap doesn’t open it; only a tap of its own does, once Barnes has stopped. It’s the same plant and about the same size as the rest. What’s different is its mouth, not just its colour: clamped shut, the hood’s lip pulled down over it, and no teeth showing until it’s tapped.
 
 *See also:* Planet life, Prodding, Tell.
 
 *Playground: Planet Life, the Snappers ladder.*
+
+**Springing leaves** *(noun)*. Broad leaves that throw Barnes into the air.
+
+**Decided.** Two wide, cupped halves off a thick rib, on a short coiled stalk. They bend flat under him and fling him up, then wobble to a stop. They are harmless in every level, so they are never brighter than the turf: bright means it strikes.
+
+*See also:* Colour, Planet life.
 
 **Stone giants** *(noun)*. The moving mountains’ own: the land itself, fighting (area 3).
 
@@ -406,9 +432,15 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 *Playground: the Garden of Moods.*
 
+**Water** *(noun)*. Always seen from the bank or the surface, never from underneath.
+
+**Decided.** There are no underwater levels in this game. Barnes wades, up to his waist. Where it’s deeper than that he floats, treading water, still only in it to his waist. His helmet never goes under.
+
+*See also:* Boots, Water weed.
+
 **Water weed** *(noun)*. The lake’s: long ribbons under the surface.
 
-**Decided.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and pull him down. Hunting: they rise above the surface and reach for the bank.
+**Decided.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank.
 
 *See also:* Planet life, Tell.
 
