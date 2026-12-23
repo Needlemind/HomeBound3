@@ -46,6 +46,7 @@ the slope, while Barnes is still staring; he's found by his flute, in the tall g
 ## Details worth protecting
 
 - **The tell never lies.** The grass that strikes leans exactly as it did in level 1, where it meant nothing.
+- **The colour never lies either.** The blades that strike are a slightly lighter green, always, instead of flashing blue (Scott). The grass Moon hides in has none. They stay lighter afterwards, and that's what Barnes looks back at.
 - **The grass never touches Moon.** Not when he hides in it, and not when it strikes. **(Decided.)** Nobody says so. A planet that can't let go has
   seen something it would like to keep.
 - **Found by ear, with help.** The flowers point the way here. In level 9's dark there are none, and it's the flute alone.
