@@ -1,3 +1,4 @@
+// WIDE=1068 (or 1560) before the command plays it on a widescreen (or the widest) view, 356 (or 520) across
 // Level 4, played from start to finish (game/level-04.js, level-04-land.js): the morning, the five waters, the current, the eye-plant on the hill, and the end.
 // No traps: from anywhere in any of the water, doing nothing at all puts him on dry land. Nothing ever hurts him. Each water can be crossed by its own run-up, and not without it.
 //   NODE_PATH=$(npm root -g) node tests/level04.js        Passing: every line PASS, last line [] (no page errors).
@@ -41,6 +42,6 @@ const parts = {
   wild: () => { fresh(); let s = 7; const R = () => (s = s * 16807 % 2147483647) / 2147483647, bad = []; for (const x of [LK.SHORE, M.b, M.w2 - 50, M.drift, M.strip, M.w5]){ put(x - 40); for (let i = 0; i < 60; i++){ run([R() < 0.6 ? 'ArrowRight' : 'ArrowLeft', ...(R() < 0.3 ? ['ArrowUp'] : []), ...(R() < 0.3 ? ['ArrowDown'] : [])], 5 + R() * 40 | 0); if (P.y > f1y(l1Mid()) + 2 || P.y + P.h > LK.Y + 30 && f1y(l1Mid()) > LK.Y + 32) bad.push(Math.round(l1Mid())); } } return [bad.length === 0, { bad }]; },
   others: () => { const r = {}; for (const n of [1, 2, 3]){ beginLevel(4); beginLevel(n); r[n] = F1_S.four === 0 && !F1.water && L4.wall.y < 0; run([], 30); } LEVEL.skim && (r.skim = false); return [[1, 2, 3].every(n => r[n]) && r.skim !== false, r]; },
 };
-(async () => { const b = await chromium.launch(), errs = [], names = Object.keys(parts), one = async () => { const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => errs.push(String(e.message))); await p.addInitScript(() => { window.requestAnimationFrame = () => 0; }); await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); await p.evaluate(setup);
+(async () => { const b = await chromium.launch(), errs = [], names = Object.keys(parts), one = async () => { const p = await b.newPage({ viewport: { width: +process.env.WIDE || 960, height: 600 } }); p.on('pageerror', e => errs.push(String(e.message))); await p.addInitScript(() => { window.requestAnimationFrame = () => 0; }); await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); await p.evaluate(setup);
     while (names.length){ const n = names.shift(), [ok, info] = await p.evaluate(parts[n]).catch(e => [false, String(e).slice(0, 400)]); console.log(JSON.stringify({ [n]: ok ? 'PASS' : 'FAIL', ...(typeof info === 'string' ? { info } : info) })); } };
   await Promise.all([one(), one()]); console.log(JSON.stringify(errs)); await b.close(); })();

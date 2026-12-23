@@ -6,21 +6,23 @@
 // LEVELS and GAME (see game/hb2.js), and gives every level a behaviour, L.play, whose hooks the
 // frame calls at fixed points. The hooks, in the order a frame calls them, are listed in ARCHITECTURE.md.
 const SCALE = 3, BASE_W = 320, WIDE_MAX = 520, VIEW_H = 200;
-let VIEW_W = BASE_W;                             // the screen's width in game pixels: 320, and more on a phone on its side, while a level's being played (fitScreen)
+let VIEW_W = BASE_W;                             // the screen's width in game pixels: 320, and more on any screen wider than that, while a level's being played (fitView)
 let VW = VIEW_W, VH = VIEW_H;                    // (let: wider while a drawn-back view's world is drawn, engine/view.js; the screen's own otherwise)
 const c = document.getElementById('c');
 c.width = VW*SCALE; c.height = VH*SCALE;
-// On a phone on its side the game fills the screen while it's played: more of the world is seen, left and right, up to WIDE_MAX; nothing's stretched.
-// The buttons lie over its bottom corners. The title and the menus are laid out for 320, so they stay that, between the buttons.
+// On a computer, or a phone on its side, the game fills the screen while it's played: more of the world is seen, left and right, up to WIDE_MAX; nothing's stretched.
+// (A phone's buttons lie over its bottom corners.) The title and the menus are laid out for 320, so they stay that, between the buttons.
 // So nothing may keep VW from when it loaded. A scene that fixes camX by hand takes viewSpare() off it, to keep what it frames in the middle.
 let viewEdge = 0;                                // how far in from the right the buttons sit (a notch, a round corner): the pause button keeps in line
 const viewSpare = () => (VIEW_W-BASE_W)/2;
-const wideNow = playing => playing&&matchMedia('(pointer:coarse)').matches&&innerWidth>innerHeight;
-function fitView(playing){ const w=wideNow(playing)?Math.max(BASE_W,Math.min(WIDE_MAX,Math.floor(VIEW_H*innerWidth/innerHeight/2)*2)):BASE_W; if(w===VIEW_W) return;
+const wideNow = playing => playing&&innerWidth>innerHeight;
+function fitView(playing){ const w=wideNow(playing)?Math.max(BASE_W,Math.min(WIDE_MAX,Math.round(VIEW_H*innerWidth/innerHeight/2)*2)):BASE_W; if(w===VIEW_W) return;
   camX+=(VIEW_W-w)/2; VIEW_W=VW=w; c.width=w*SCALE; ctx.setTransform(SCALE,0,0,SCALE,0,0); ctx.imageSmoothingEnabled=false; LIGHT_SCRATCH.width=w; fitScreen(); }
 function fitScreen(){
   viewEdge=0;
-  if(VIEW_W>BASE_W){ const sc=Math.min(innerWidth/VIEW_W,innerHeight/VIEW_H), r=document.getElementById('padR').getBoundingClientRect(); viewEdge=Math.ceil(Math.max(0,innerWidth-r.right-(innerWidth-VIEW_W*sc)/2)/sc); c.style.width=Math.floor(VIEW_W*sc)+'px'; c.style.height=Math.floor(VIEW_H*sc)+'px'; return; }
+  if(VIEW_W>BASE_W){ const sc=Math.min(innerWidth/VIEW_W,innerHeight/VIEW_H), r=document.getElementById('padR').getBoundingClientRect(); viewEdge=r.width?Math.ceil(Math.max(0,innerWidth-r.right-(innerWidth-VIEW_W*sc)/2)/sc):0; 
+    const fits=VIEW_W<WIDE_MAX;                      // (within half a game pixel of the screen's shape: so to its very edges)
+    c.style.width=(fits?innerWidth:Math.floor(VIEW_W*sc))+'px'; c.style.height=(fits?innerHeight:Math.floor(VIEW_H*sc))+'px'; return; }
   const coarse=matchMedia('(pointer:coarse)').matches, land=innerWidth>innerHeight;
   let aw=innerWidth, ah=innerHeight;
   if(coarse&&land) aw-=2*(document.getElementById('padR').offsetWidth+16);       // the title and menus: clear of the right-hand buttons (the left ones may lie over a corner)

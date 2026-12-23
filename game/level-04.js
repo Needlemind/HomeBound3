@@ -104,7 +104,7 @@ function l4Front(){ const S = F1_S; if(P.y + P.h > LK.Y + 1 && !P.skim){ const h
 F1.waterLook = {deep: 'rgba(0,0,0,0)', tint: 'rgba(0,0,0,0)', surf: ['#ffffff', '#e4f2ea', '#b4d8d4']};
 // a phone's buttons fade while there's a scene to watch, and he isn't the player's to move
 F1.play.watching = () => { const S = F1_S; return S.show === 1 || S.show === 2 || S.end > 0 || S.epic > 0 || S.lake > NT.SIT || S.two > 0 && S.two < L2.FREE && !S.fresh || S.three > 0 && S.three < L3.FREE && !S.fresh || S.four > 0 && S.four < L4.FREE && !S.fresh4; };
-// ── a very wide screen (a phone on its side, engine/core.js) ──
+// ── a very wide screen (engine/core.js, fitView) ──
 // Standing at a shut door he never sees its bud: "sought", not spotted. Past about 436 across he would, so there the view leans toward the door while he's at it.
 const F1_SIGHT = 218;                                       // as far behind him as he may see from a door
 function f1Lean(){ const over = VW / 2 - F1_SIGHT; if(over <= 0) return 0; const m = l1Mid(); let k = 0;

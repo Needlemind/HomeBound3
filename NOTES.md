@@ -546,3 +546,5 @@ I will make is that I liked the newer eyeball plant visual."
 **Phones: an Action button (Scott, 2026-12-23):** "Run then down at the water is impossible on a phone." Then, of a Slide button on the right: "Can it be an action button, and we use that for poking the eyeball plants as well?"
 
 **Phones: the buttons and the wide view (Scott, 2026-12-23):** "I agree with your points 1 & 2" (said of: the old Down button off phones, with Action working the menus too; Jump and Action staying stacked). "And this goes into the engine, right? Not stuck in any particular levels code." "Could we move the buttons down a bit on landscape, and make the play window stretch right the way across?" Then: "What are the best button dimensions now? It looks as though the directional (left and right) are skinny and the jump action are squat. Given that we're evolving away from that complete Amiga look, can we use some best practice design on these buttons to make them pretty and useable?"
+
+**Computers have the wide view too (Scott, 2026-12-23):** "Yes, give computers the wide view too" (asked so that everyone plays the same game, knowing it changes how approved levels are framed).

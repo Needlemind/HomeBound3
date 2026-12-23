@@ -3,13 +3,14 @@
 // saved by running back. Prints the seconds at each part. Screenshots go to tests/out/ (git ignores it).
 //   node tests/level01.js        Passing: every line PASS, last line [] (no page errors).
 const path = require('path'), fs = require('fs');
+// WIDE=1068 (or 1560) before the command plays it on a widescreen (or the widest) view, 356 (or 520) across
 const { chromium } = require('playwright');
 const PAGE = 'file://' + path.resolve(__dirname, '..', 'index.html');
 const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 960, height: 600 } });
+  const p = await b.newPage({ viewport: { width: +process.env.WIDE || 960, height: 600 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e.message)));
   await p.addInitScript(() => { window.requestAnimationFrame = () => 0; });
   await p.goto(PAGE); await p.waitForTimeout(300);

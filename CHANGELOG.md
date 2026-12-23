@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Computers have the wide view too: a level fills the window, seeing as much of the world as its shape allows | Scott: "Yes, give computers the wide view too" |
 | 2026-12-23 | The phone's buttons redesigned: round glass, bigger, Jump biggest, Action below it on the thumb's curve, music up by pause; the thumb slides between Left and Right | Scott: "directional (left and right) are skinny and the jump action are squat... can we use some best practice design on these buttons to make them pretty and useable?" |
 | 2026-12-23 | A phone on its side: the game fills the screen (it sees more of the world, nothing is stretched), the buttons sit lower, over its bottom corners, and fade during scenes. At a shut door the widest screens lean toward the door, so its eye-plant stays out of sight (`game/level-04.js`, `f1Lean`) | Scott: "Could we move the buttons down a bit on landscape, and make the play window stretch right the way across?" |
 | 2026-12-23 | The phone's buttons are the engine's, not this game's page (`engine/pads.js`) | Scott: "this goes into the engine, right? Not stuck in any particular levels code" |

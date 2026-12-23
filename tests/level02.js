@@ -2,10 +2,11 @@
 // then doors only he can hold open, one at a time, and no wrong move that can't be undone; and a field of grass that strikes, with a way under it, never by more than the cap. Screenshots go to tests/out/.
 //   node tests/level02.js        Passing: every line PASS, last line [] (no page errors).
 const path = require('path'), fs = require('fs');
+// WIDE=1068 (or 1560) before the command plays it on a widescreen (or the widest) view, 356 (or 520) across
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 960, height: 600 } }), errs = []; p.on('pageerror', e => errs.push(String(e.message)));
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +process.env.WIDE || 960, height: 600 } }), errs = []; p.on('pageerror', e => errs.push(String(e.message)));
   await p.addInitScript(() => { window.requestAnimationFrame = () => 0; });
   await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); await p.waitForTimeout(300);
   const E = f => p.evaluate(f), check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PASS' : 'FAIL', ...info }));
@@ -22,7 +23,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     window.careful = (x, max = 3000) => { const S = F1_S; let t = 0; for (; t < max && l1Mid() < x; t++){ const q = F2_GRASS.flatMap(m => m.strikes ? m.patches : []).find(q => q.t && q.t < GR.tell + 18); run(q ? (l1Mid() > (q.wild ? q.a : q.a - 8) - 6 ? ['ArrowLeft'] : []) : ['ArrowRight'], 1); } return l1Mid() >= x; };
   });
   // the hilltop: he doesn't look up till Moon's out of sight
-  const top = await E(() => { const S = F1_S, r = { moved: 0 }; const x = l1Mid(); while (S.two < L2.UPAT){ run(['ArrowRight', 'Space'], 1); if (S.two < L2.UPAT && !/^b_/.test(LEVEL.pose())) r.looked = S.two; if (S.moon.mode === 'slip' && S.moon.x > camX + VW + 6 && !r.gone) r.gone = S.two; if (S.moon.mode === 'grass' && !r.gone) r.gone = S.two; }
+  const top = await E(() => { const S = F1_S, r = { moved: 0 }; const x = l1Mid(); while (S.two < L2.UPAT){ run(['ArrowRight', 'Space'], 1); if (S.two < L2.UPAT && !/^b_/.test(LEVEL.pose())) r.looked = S.two; if (S.moon.mode === 'slip' && (S.moon.x > camX + VW + 6 || S.moon.y > camY + VH + 6) && !r.gone) r.gone = S.two; if (S.moon.mode === 'grass' && !r.gone) r.gone = S.two; }
     r.moved = Math.abs(l1Mid() - x); run([], L2.FREE - S.two + 5); r.mode = S.moon.mode; const m = l1Mid(); run(['ArrowRight'], 40); r.free = l1Mid() - m > 20; return r; });
   check('hilltop', !top.looked && top.gone < 726 && !top.moved && top.mode === 'grass' && top.free, top);
   // the small patch on the way down: it strikes a runner, once, within the cap; and it looks different from the rest, by shape as well as colour. Nothing else changes: the strike that matters is still to come

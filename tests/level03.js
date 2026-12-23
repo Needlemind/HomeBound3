@@ -2,10 +2,11 @@
 // No traps: beside every snapper, on either side, standing still is enough. The pit can't be crossed on foot by any means, and can always be climbed out of.
 //   node tests/level03.js        Passing: every line PASS, last line [] (no page errors).
 const path = require('path'), fs = require('fs');
+// WIDE=1068 (or 1560) before the command plays it on a widescreen (or the widest) view, 356 (or 520) across
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 960, height: 600 } }), errs = []; p.on('pageerror', e => errs.push(String(e.message)));
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +process.env.WIDE || 960, height: 600 } }), errs = []; p.on('pageerror', e => errs.push(String(e.message)));
   await p.addInitScript(() => { window.requestAnimationFrame = () => 0; });
   await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); await p.waitForTimeout(300);
   const E = f => p.evaluate(f), check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PASS' : 'FAIL', ...info }));
