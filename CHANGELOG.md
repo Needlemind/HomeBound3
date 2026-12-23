@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Bible: why Immortal stops short, calls Moon and speeds up his growth: she needs him to help her escape, and he's too small. The slide added to Barnes, with the boots. The night by the lake runs smoothly again. Ideas for the slide in levels 4 to 6 | Scott's, all but the ideas, which are proposed by Claude |
 | 2026-12-23 | Bible: Immortal comes into view in four steps, not three. The night by the lake is her first appearance, wanting something; level 8 is the first time she helps. And N (or a tap on its label) goes straight to the night, in level 3 | Scott agreed the bible change ("Yes, update the bible") and asked for the key |
 | 2026-12-23 | The night by the lake: what comes out of the water is Immortal, not water weed, with her sitar from very far away; and the timelapse is choppy, like a real one, except for her | Scott's; her moving smoothly, and Moon's glow answering, by Claude |
 | 2026-12-23 | Level 3's run rebuilt around four new things: the slide, springing leaves, a high and a low road, and ground that gives way; each alone first, then all together. Moon ducks or stretches before what's coming. The slide is the engine's (`LEVEL.slide`), and comes with the boots | Scott asked for variety and agreed all four; proposed and built by Claude, with Moon's warnings |

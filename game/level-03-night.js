@@ -6,15 +6,13 @@
 //                stops short of Moon, who glows a little brighter for it. Only the player sees her. (Scott, 2026-12-23. It was water weed, to begin with)
 //   first light  she slides back under. The morning comes up behind it all
 //   morning      Moon's awake first, and at the water already, leaning over where it was. Barnes gets up. It's level 4
-// It's a timelapse, and looks like one (Scott: "that distinctive choppy timelapse feel"): a picture every few frames, held till the next, and everything in it's jumped on
-// (S.shot: when the last was taken; S.shotF: the clock it's drawn by). The gaps close up as the morning slows to its own speed again.
+// It all runs smoothly. (A choppy, held-picture timelapse was tried, 2026-12-23, and taken out again: Scott: "Judder feels like a glitch".)
 // Seen once, a jump skips it. S.lake counts it, from the moment he starts to skid. The dark is drawn over the dusk; the morning is the same place painted again in
 // level 1's light (nightDay), laid over it, stronger and stronger, and once it's whole it's the only one drawn.
-const NT = {SIT: 280, LAP: 330, DARK: 340, NIGHT: 580, RISE: 570, REACH: 660, HOLD: 850, BACK: 900, UNDER: 1000, LIGHT: 960, DAY: 1230, MOON: 1130, STAND: 1290, END: 1450, X: LK.SHORE + 158, SHOT: 7, day: false, drawing: false, sheet: null, terrain: null};
+const NT = {SIT: 280, LAP: 330, DARK: 340, NIGHT: 580, RISE: 570, REACH: 660, HOLD: 850, BACK: 900, UNDER: 1000, LIGHT: 960, DAY: 1230, MOON: 1130, STAND: 1290, END: 1450, X: LK.SHORE + 158, day: false, drawing: false, sheet: null, terrain: null};
 const nkE = (a, b) => TK.ease((F1_S.lake - a) / (b - a));
-const nkS = (a, b) => TK.ease(((F1_S.shot || F1_S.lake) - a) / (b - a));                      // (by the last picture taken)
-const nightDay = () => F1_S.three && F1_S.lake ? nkS(NT.LIGHT, NT.DAY) : 0;                 // how much of the morning's come, 0 to 1
-const nightDark = () => F1_S.three && F1_S.lake ? nkS(NT.DARK, NT.NIGHT) * (NT.day || NT.drawing ? 0 : 1) : 0;
+const nightDay = () => F1_S.three && F1_S.lake ? nkE(NT.LIGHT, NT.DAY) : 0;                 // how much of the morning's come, 0 to 1
+const nightDark = () => F1_S.three && F1_S.lake ? nkE(NT.DARK, NT.NIGHT) * (NT.day || NT.drawing ? 0 : 1) : 0;
 const NT_EDGE = (() => { let x = LK.SHORE - 30; while(f1y(x) <= LK.Y) x++; return x; })();   // where the water starts
 
 function l3Lake(){ const S = F1_S, m = l1Mid(); if(!S.lake){ if(m < LK.SHORE - 150 || !P.grnd) return; S.lake = 1; S.skid = Math.max(1, P.vx); S.seenNight = !!SAVE.get('sawNight', 0); } const t = ++S.lake; l2Hold(); P.dir = 1;
@@ -22,20 +20,19 @@ function l3Lake(){ const S = F1_S, m = l1Mid(); if(!S.lake){ if(m < LK.SHORE - 1
   if(TOUCH && K.Space) nightSkip(); if(S.dip > 0) S.dip--;
   if(t > 60 && t % 7 === 0) nightReady(t); if(t > 200 && t < NT.LIGHT && !NT.day) nightLight(0, () => terrainWarm(NT.terrain, camX, camY, VW, VH, 3));
   // how fast the night's going by: the sky's own clock runs on ahead of his
-  const rush = nkE(NT.DARK - 40, NT.DARK + 80) * (1 - nkE(NT.DAY - 120, NT.DAY + 90)); S.skyOn += 26 * rush; S.turnOn += 0.00135 * rush;
-  if(rush < 0.02 || t < S.shot || t - S.shot >= 1 + (NT.SHOT - 1) * rush){ S.shot = t; S.shotF = frame; S.shots++; S.sky = S.skyOn; S.turn = S.turnOn; S.flick = rush; S.snap = rush > 0.5 && hash2(S.shots >> 2, 51) < 0.45 ? 1 : 0; }
+  const rush = nkE(NT.DARK - 40, NT.DARK + 80) * (1 - nkE(NT.DAY - 120, NT.DAY + 90)); S.sky += 26 * rush; S.turn += 0.00135 * rush;
   if(t === 130) F1K.moon('gaze'); if(t === NT.LAP) F1K.moon('nestle'); if(t === NT.RISE - 60) SND.sfx('farCall'); if(t === NT.HOLD - 20) SND.sfx('farGo');
   if(t === NT.MOON){ F1K.moon('early'); SND.sfx('moonNear', {gain: 0.5}); }
   if(t === NT.DAY){ NT.day = true; faSet(0); CUR.terrain = NT.terrain; }                  // the morning's the only light now
   if(t > NT.END){ SAVE.set('sawNight', 1); gameover = win = true; overAt = frame; P.vx = 0; } }
-function nightSkip(){ const S = F1_S; if(S.seenNight && S.lake > NT.SIT + 30 && S.lake < NT.LIGHT){ S.lake = NT.DAY - 60; S.dip = 30; S.turnOn = 0.8; S.shot = 0; F1K.moon('early'); S.moon.x = NT_EDGE - 7; } }
+function nightSkip(){ const S = F1_S; if(S.seenNight && S.lake > NT.SIT + 30 && S.lake < NT.LIGHT){ S.lake = NT.DAY - 60; S.dip = 30; S.turn = 0.8; F1K.moon('early'); S.moon.x = NT_EDGE - 7; } }
 // straight to it, while Scott's looking at it: N, or a tap on its label, anywhere in level 3 (to come out again with L, V and Z)
 const nightCan = () => F1_S.three > L3.FREE && !F1_S.lake && !gameover && !paused;
 const nightTag = () => `${TOUCH ? 'TAP' : 'N'}  THE NIGHT`;
 function nightTagDraw(){ if(!nightCan() || F1_S.epic) return; const n = nightTag(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(n) + 6, 10); px(n, 7, 7, FRM.text); }
 function nightGo(){ const S = F1_S; if(!nightCan()) return; VIEW = null; Object.assign(S, {epic: 0, boots: true, flew: true, first: true, lit: 1, stars: 1, sulk: 0, armT: 0, tapped: null}); for(const j of L3_JAWS) S.awake.add(j.sec);
   P.x = LK.SHORE - 330; P.y = f1y(P.x + 5) - P.h - 1; P.vx = P.vy = 0; P.dir = 1; if(P.crouch) setCrouch(false); P.slide = 0; S.moon.x = P.x; S.moon.y = P.y; F1K.moon('pack'); camX = P.x - VW / 2; camY = P.y - VH * 0.55; }
-function nightStart(){ NT.day = NT.drawing = false; NT.took = -1; Object.assign(F1_S, {sky: 0, turn: 0, skyOn: 0, turnOn: 0, shot: 0, shotF: 0, shots: 0, flick: 0, snap: 0, real: null, dip: 0, seenNight: false}); if(F1_TERRAIN) for(const E of LEVELS) if(E.L === F1) E.terrain = F1_TERRAIN; if(NT.terrain) terrainFree(NT.terrain); }
+function nightStart(){ NT.day = NT.drawing = false; Object.assign(F1_S, {sky: 0, turn: 0, dip: 0, seenNight: false}); if(F1_TERRAIN) for(const E of LEVELS) if(E.L === F1) E.terrain = F1_TERRAIN; if(NT.terrain) terrainFree(NT.terrain); }
 
 // ── the morning, painted ahead of time ── the place again in another light: whatever fn draws, it draws in that
 function nightLight(i, fn){ const was = FA.i, set = k => { FA.i = k; const L = faLight(); L.turf.forEach((c, n) => F1_TURF[n] = c); L.earth.forEach((c, n) => F1_EARTH[n] = c); }; if(!NT.terrain) NT.terrain = tiledTerrain(F1, faPaint, 64); set(i); try { fn(); } finally { set(was); } }
@@ -45,10 +42,10 @@ function nightReady(t){ const L = F1_LIGHTS[0], n = Math.floor((t - 60) / 7), jo
   nightLight(0, () => nightSheet(() => depthLayer(1, () => faWrap(faGet(j[0], j[1]), 0, 0, j[2], j[3]), {baked: true}))); }
 // and laid over the night, once it's drawn (the whole scene again, in the morning's light)
 function nightDawn(){ const k = nightDay(); if(k <= 0 || NT.day || NT.drawing) return; const B = levelPlay(), [cx, cy] = camPixels(), dusk = CUR.terrain;
-  if(NT.took !== F1_S.shot || F1_S.moon.mode === 'early') nightLight(0, () => nightSheet(() => { NT.took = F1_S.shot; NT.drawing = true; CUR.terrain = NT.terrain; try { B.drawBackground(cx, cy); drawPlane(B, cx, cy); drawNear(B, cx, cy); } finally { NT.drawing = false; CUR.terrain = dusk; } }));
+  nightLight(0, () => nightSheet(() => { NT.drawing = true; CUR.terrain = NT.terrain; try { B.drawBackground(cx, cy); drawPlane(B, cx, cy); drawNear(B, cx, cy); } finally { NT.drawing = false; CUR.terrain = dusk; } }));
   ctx.globalAlpha = k; ctx.drawImage(NT.sheet, 0, 0, VW, VH); ctx.globalAlpha = 1; }
 // the sun's below the hills to begin with, and rises (it's drawn behind them)
-function nightSun(fn){ const L = F1_LIGHTS[0], y = L.sun[1]; if(NT.day || NT.drawing) L.sun[1] = y + 74 * (1 - nkS(NT.LIGHT + 60, NT.END)); try { fn(); } finally { L.sun[1] = y; } }
+function nightSun(fn){ const L = F1_LIGHTS[0], y = L.sun[1]; if(NT.day || NT.drawing) L.sun[1] = y + 74 * (1 - nkE(NT.LIGHT + 60, NT.END)); try { fn(); } finally { L.sun[1] = y; } }
 
 // ── the lake ── it lies over the shore, so its edge is the slope's own: it starts at nothing where the ground goes under, and deepens with it
 const NT_WATER = {night: {deep: '4,5,14', a: 0.97, top: '70,78,140', ta: 0.4, line: '#6a72a2', glint: '#c4cced', ring: '#aab4dc'}, day: {deep: '34,84,100', a: 0.86, top: '214,232,226', ta: 0.62, line: '#f6f4e2', glint: '#ffffff', ring: '#ffffff'}};
@@ -62,8 +59,8 @@ function l3Water(){ if(camX + VW < NT_EDGE - 2) return; const S = F1_S, W = NT_W
   ring(NT.RISE - 30, 0.6, '#e0b45c'); ring(NT.UNDER - 30, 0.8, '#e0b45c'); ring(NT.MOON + 40, 0.8); ctx.globalAlpha = 1; }
 
 // ── what comes out of it ── Immortal: only ever a part of her. Light, never paint (Visual Dictionary: Immortal), so it's all drawn on a sheet of its own and added
-// once, over the dark; gold, with a warm white down the lit side that's gone by the tip. The night goes by in jumps and she doesn't: she's the one thing in it that
-// moves smoothly. r: how far up she is; q: how far in she's reached
+// once, over the dark; gold, with a warm white down the lit side that's gone by the tip. The night races by and she doesn't: she takes her
+// time. r: how far up she is; q: how far in she's reached
 const nightUp = () => { const t = F1_S.lake; return nkE(NT.RISE, NT.REACH + 40) * (1 - nkE(NT.BACK + 20, NT.UNDER + 30)); }, nightIn = () => nkE(NT.REACH, NT.HOLD) * (1 - nkE(NT.BACK, NT.UNDER));
 const NT_HER = [[-58, 40, 3.4], [-30, 74, 4.6], [22, 58, 4], [48, 96, 5.6], [76, 66, 4.4], [104, 112, 6.4], [134, 80, 5]];                          // the others, behind: from where, how tall, how thick
 function nightHer(cx, cy){ const S = F1_S, t = S.lake; if(!t || NT.day || NT.drawing || t < NT.RISE - 70 || t > NT.UNDER + 60) return; const r = nightUp(), q = nightIn(), wy = LK.Y - cy, x0 = NT.X - cx, lit = nkE(NT.RISE - 70, NT.RISE + 50) * (1 - nkE(NT.UNDER - 40, NT.UNDER + 60));
@@ -96,16 +93,12 @@ function nightSky(){ const n = nightDark(); if(n <= 0) return; const g = ctx.cre
 function nightShade(){ const n = nightDark(); if(n > 0){ const g = ctx.createLinearGradient(0, 40, 0, 130); g.addColorStop(0, 'rgba(52,60,124,0.5)'); g.addColorStop(1, 'rgba(34,42,92,0.72)'); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = n; ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); ctx.restore();
     const M = F1_S.moon, [cx, cy] = camPixels(), b = 0.5 + 0.5 * Math.sin(F1_S.lake / 46), a = nightIn(); ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(M.x - cx, M.y - 6 - cy, 26 + 4 * b + 8 * a, '#e08ca4', [[0, (0.34 + 0.12 * b + 0.3 * a) * n], [0.4, (0.13 + 0.12 * a) * n], [1, 0]]); ctx.restore(); }            // (and brighter, with her that near: he hears her in his sleep)
   if(NT.day || NT.drawing){ const [cx, cy] = camPixels(), L = F1_LIGHTS[0], a = 0.75 * (1 - 0.45 * nkE(NT.DAY, NT.END)); ctx.globalAlpha = a; faWrap(faGet('bank', () => faBank(L)), cx * 0.5 + frame * 0.12, LK.Y - cy - 34); ctx.globalAlpha = 1; } }      // mist, lying on the water
-// the held picture: the world's drawn by the clock it was taken at, run on; and no two are exposed quite alike (a little: it mustn't flash)
-function nightHold(){ const S = F1_S; if(S.three && S.lake && S.shot){ S.real = frame; frame = S.shotF + Math.round(S.sky * 0.25); } }
-function nightLet(){ const S = F1_S; if(S.real != null){ frame = S.real; S.real = null; } }
-function nightFlick(){ const S = F1_S, a = S.lake ? 0.07 * S.flick * hash2(S.shots, 52) : 0; if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } }
 const nightHUD = () => { const S = F1_S, t = S.lake; if(!t) return; const h = Math.round(9 * Math.min(nkE(NT.SIT, NT.SIT + 60), 1 - nkE(NT.END - 60, NT.END))); if(h > 0){ ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h); if(S.seenNight && t < NT.LIGHT && h > 7) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 7, FRM.help); }
   if(S.dip > 0){ ctx.globalAlpha = S.dip / 30; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } };
 
 // ── the two of them ──
 Object.assign(F1_C.moonDoes, {
-  nestle(M){ const k = TK.ease(M.t / 60), x = l1Mid() + 14, y = P.y + P.h - 1; M.x = M.fx + (x - M.fx) * k; M.y = M.fy + (y - M.fy) * k - Math.sin(Math.min(1, M.t / 60) * Math.PI) * 5 + (k >= 1 ? 0.5 + 0.5 * Math.sin(frame / 46) : 0); if(k >= 1) M.x += F1_S.snap; return M.t < 130 ? 2 * (1 - k) : -1; },          // down off his shoulder, and in against his father's shins
+  nestle(M){ const k = TK.ease(M.t / 60), x = l1Mid() + 14, y = P.y + P.h - 1; M.x = M.fx + (x - M.fx) * k; M.y = M.fy + (y - M.fy) * k - Math.sin(Math.min(1, M.t / 60) * Math.PI) * 5 + (k >= 1 ? 0.5 + 0.5 * Math.sin(frame / 46) : 0); return M.t < 130 ? 2 * (1 - k) : -1; },          // down off his shoulder, and in against his father's shins
   early(M){ const x = NT_EDGE - 7, u = Math.min(1, M.t / 74), k = u * u * (3 - 2 * u); if(M.x < x) M.x = M.fx + (x - M.fx) * k; M.y = (u < 1 ? M.fy + (f1y(M.x) - M.fy) * Math.min(1, u * 3) - Math.abs(Math.sin(M.t / 5)) * 4 : f1y(M.x)) - 1; return u < 1 ? 3 : 4 + Math.sin(M.t / 30); },     // and he's off to look
 });
 const nightPose = () => { const S = F1_S, t = S.lake; return P.vx > 0.3 ? 'reach0' : t < NT.SIT ? 'idle' : t < NT.NIGHT - 60 ? 'sit' : t < NT.STAND - 50 ? 'doze' : t < NT.STAND ? 'sit' : t < NT.STAND + 26 ? 'crouch0' : 'idle'; };

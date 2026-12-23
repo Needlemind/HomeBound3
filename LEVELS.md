@@ -10,7 +10,7 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | | **Act 1: baby Moon, on the pack** | | | |
 | 1 | **Kestrel** (Field 1) | **Watching** | **Morning mist. Moon pings, and something answers. The planet drags the Kestrel underground once Barnes is too far to get back. The whole level is the pursuit of her: slowly, along her trail, then at pace; and it ends sadly, with her dragged away and Barnes unable to catch her. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons: living buds and root-knots that open the way** |
 | 2 | **Grass** (Field 2) | **Blades strike** | **Fades up out of level 1's darkness, on the same hilltop, at honey sunset. Barnes has stood there all day, never explained. The first runaway: Moon slips off early, while Barnes is still staring after the ship; easily found, by his flute, in the tall grass, which gives him back unharmed. The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back: a small patch early on teaches what the lighter blades mean, and **near the end there's a whole field of them, with no obvious way through. The puzzle is finding the way past: a shut door under it, and what opens it is behind him, high up and out of sight.** Before it, one Moon to hold three doors teaches Barnes to leave him behind on purpose. | **The first knockback** |
-| 3 | **Boots** (Field 3) | Snappers bar the way, and open only to Moon's tap | **Dusk.** **Grass, an eye-plant and one door first, to ease the way in. Then Moon's tap opens the jaws, and travels ahead of Barnes as he runs; they force him down the path, and the path tries to catch him out. A pit he can't jump: one fall, and the boots are the answer: Immortal's first help, and it should feel "as though something universally important has happened". He's getting a little fed up with Moon by now.** **Then a long sprint downhill to the water, the freedom of speed: over, under, up to a high road, and across ground that falls away behind him.** **It ends at the lake's edge. Then night passes in a short scene nobody plays, and something comes out of the water.** | **Moon's tap; speed boots; the slide** |
+| 3 | **Boots** (Field 3) | Snappers bar the way, and open only to Moon's tap | **Dusk.** **Grass, an eye-plant and one door first, to ease the way in. Then Moon's tap opens the jaws, and travels ahead of Barnes as he runs; they force him down the path, and the path tries to catch him out. A pit he can't jump: one fall, and the boots are the answer: Immortal's first help, and it should feel "as though something universally important has happened". He's getting a little fed up with Moon by now.** **Then a long sprint downhill to the water, the freedom of speed: over, under, up to a high road, and across ground that falls away behind him.** **It ends at the lake's edge. Then night passes in a short scene nobody plays, and Immortal reaches out of the water for Moon, and stops short.** | **Moon's tap; speed boots; the slide** |
 | 4 | Lake 1 | Water weed met | **Morning again, at the water's edge.** Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
 | 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
 | 6 | Lake 3 | Snappers strike, unprovoked | Out of the valley, the mountains ahead. One of them moves. **The jaws that only ever opened for Moon now open by themselves, just before they strike.** | Boots and prodding together |
@@ -98,11 +98,25 @@ viewing."
 - **First light:** she slides back under. Mist, then the morning's colours. A ring spreads on the flat water.
 - **Morning:** Moon's awake first, already at the water, leaning over just where it was. Barnes gets up, and it's level 4, without a cut.
 
-**It looks like a timelapse** (Scott: "that distinctive choppy timelapse feel"): a new picture about nine times a second, held in between,
-each exposed very slightly differently. Sky, water, grass and sleepers all jump together. Immortal doesn't: she moves smoothly, on her own
-time. As the morning comes, the gaps close up until it's moving normally.
+**Why she stops short** (Scott, 2026-12-23): "She stops short because Moon is so small, she's not sure if he'll be able to help or even be
+able to do the things she needs. This is why she calls him, and accelerates his growth, in aid of helping her to escape."
+
+**It runs smoothly from night to day.** A choppy, held-picture timelapse was tried and taken out: "Judder feels like a glitch" (Scott).
 
 The three things: Moon is drawn to the water. Barnes trusts the place enough to sleep. The player knows something they don't.
+
+## The slide, through the lake levels
+
+**Asked for by Scott, 2026-12-23:** "We will now need to find lots of fun ways to use it and challenge it throughout the Lake levels".
+Proposed, for him to choose from. Each level changes what the slide is *for*:
+
+| Level | The slide is | How it's used | What challenges it |
+|---|---|---|---|
+| 4, Lake 1 | **Play** | Slide off the bank at speed and he skims across the water like a flat stone. Under low branches, over the shallows. Moon loves it | He slows as he skims, and where he stops he's in it up to his waist, wading. How far he gets is how fast he came in |
+| 5, Lake 2 | **Escape** | The weed takes hold of whatever's slow. Skimming, it can't | Lily pads that tip under him, so each slide is aimed at the next. Reeds that hide where the water ends |
+| 6, Lake 3 | **Nerve** | Through the jaws while they're closing, underneath them | The jaws open by themselves now, just before they strike: go too early and they're shut, too late and they've shut |
+
+The slide goes with the boots in level 10. So by then it should be something the player does without thinking, and misses.
 
 ## Moon's crumbs
 
