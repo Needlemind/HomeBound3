@@ -7,15 +7,17 @@ const FT = {from: 700, to: 4020, stone: [[942, 1062], [2640, 2812], [3280, 3398]
 // how near the surface she is at x, 0 to 1
 const ftNear = x => Math.pow(Math.max(0, Math.min(1, (x - FT.from) / 2900)), 1.15);
 // how torn the ground is at x, 0 (whole) to 1
-FT.torn = (() => { const out = new Float32Array(FT.to + 1), at = (i, s) => hash2(i, s), wave = (x, w, s) => { const i = Math.floor(x / w), k = x / w - i, e = k * k * (3 - 2 * k); return at(i, s) + (at(i + 1, s) - at(i, s)) * e; };
+FT.torn = (() => { const out = new Float32Array(F1.w), at = (i, s) => hash2(i, s), wave = (x, w, s) => { const i = Math.floor(x / w), k = x / w - i, e = k * k * (3 - 2 * k); return at(i, s) + (at(i + 1, s) - at(i, s)) * e; };
   for(let x = FT.from; x <= FT.to; x++){ if(FT.stone.some(([a, b]) => x >= a && x <= b)) continue; const n = 0.75 * wave(x, 74, 61) + 0.25 * wave(x, 23, 62);
     out[x] = Math.max(0, Math.min(1, (0.2 + ftNear(x) * 0.95 - n) / 0.22)) * (0.3 + 0.7 * ftNear(x)); }
+  // on into level 2 (drawn only then): she's gone deep again. A torn stretch here and there, and none in the grass
+  for(let x = 8180; x < F1.w - 1; x++){ if(F2.meadows.some(m => x > m.x0 - 30 && x < m.x1 + 30) || F1_DOORS.some(([d]) => x > d - 20 && x < d + 70)) continue; out[x] = 0.5 * Math.max(0, Math.min(1, (0.34 + 0.3 * Math.max(0, 1 - (x - 8180) / 300) - 0.75 * wave(x, 90, 61) - 0.25 * wave(x, 23, 62)) / 0.2)); }
   return out; })();
-function ftTrail(){ const E = faLight().earth, lo = Math.max(FT.from, Math.floor(camX) - 14), hi = Math.min(FT.to, camX + VW + 14);
+function ftTrail(){ const E = faLight().earth, lo = Math.max(FT.from, Math.floor(camX) - 14), hi = Math.min(F1_S.two ? F1.w : FT.to, camX + VW + 14);
   for(let x = lo; x < hi; x++){ const k = FT.torn[x]; if(k <= 0.02) continue; const y = f1y(x);
     if(k < 0.3){ if(hash2(x >> 2, 23) < 0.35 + k * 1.6){ ctx.fillStyle = E[hash2(x >> 1, 3) * 2 | 0]; ctx.fillRect(x, y, 1, 1 + (hash2(x, 24) * (1 + k * 9) | 0)); } continue; }            // cracked: dark nicks in the turf
     const up = Math.max(0, Math.round((1 + (hash2(x >> 2, 21) * 2.6 | 0)) * (k - 0.15) / 0.85)); ctx.fillStyle = E[3]; ctx.fillRect(x, y - up, 1, 1); ctx.fillStyle = E[hash2(x >> 1, 3) * 2 | 0]; ctx.fillRect(x, y - up + 1, 1, 1 + Math.round((up + 1) * k)); }
-  for(let i = Math.floor(lo / 31); i * 31 < hi; i++){ const x = Math.round(i * 31 + 6 + hash2(i, 5) * 16), k = FT.torn[Math.min(FT.to, Math.max(0, x))]; if(x < lo || k < 0.3 || hash2(i, 9) < 0.55 - k * 0.35) continue;
+  for(let i = Math.floor(lo / 31); i * 31 < hi; i++){ const x = Math.round(i * 31 + 6 + hash2(i, 5) * 16), k = FT.torn[Math.min(F1.w - 1, Math.max(0, x))]; if(x < lo || k < 0.3 || hash2(i, 9) < 0.55 - k * 0.35) continue;
     rgSlab(x, f1y(x) - 1 - 4 * k, 7 + Math.round((3 + hash2(i, 7) * 3) * k) * 2, k < 0.6 ? 6 : 8, hash2(i, 8) < 0.7 ? -0.35 : 0.3); } }
 
 // ── what's come off her ──

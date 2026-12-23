@@ -49,7 +49,7 @@ problem leads him to the second, and the second to the third.
 
 **Every level is about three things (Decided).** "The whole level should be about three things: What happens to Moon, what happens
 to Barnes, what happens to the Player. Keep those in mind for every subsequent level." The last column is how it's seen, with no
-words. (The answers are Claude's proposals, for Scott to change; **bold** is Decided. Only level 1's have been built.)
+words. (The answers are Claude's proposals, for Scott to change; **bold** is Decided. Levels 1 and 2 have been built, roughly.)
 
 | # | Moon | Barnes | The player | How it's shown |
 |---|---|---|---|---|

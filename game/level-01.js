@@ -16,14 +16,14 @@
 //   5 the hilltop    he runs out of hill, and sees her a long way off, dragged away (field-end.js). (Moon's first runaway was here till 2026-12-23:
 //                    now it's level 2's)
 
-const F1 = newLevel(8320, 800, {x: 8310, y: -999});                     // (no way out to walk to: it ends by itself, field-end.js)
+const F1 = newLevel(F2_W, 800, {x: F2_W - 10, y: -999});                // (no way out to walk to: it ends by itself, field-end.js. The ground past 8,320 is level 2's: level-02-land.js)
 // the lie of the land: [x, y] points, gently curved between. Scott: "I want the ground to be sloping, no hard square edges". Uphill,
 // about 1 in 2 is all he can walk. The one cliff is out of the dell, so he climbs beside the ship: sheer to him, craggy to look at
 const F1_LAND = [[0, 590], [130, 632], [290, 640], [560, 640], [560, 492], [640, 480], [860, 401], [930, 400], [1060, 400], [1170, 388], [1290, 398], [1430, 408], [1560, 404], [1690, 394], [1790, 402], [1870, 410],
   [1970, 418], [2080, 410], [2170, 410], [2320, 426], [2470, 410], [2548, 410], [2664, 462], [2776, 462], [2798, 410],
   [2900, 406], [2990, 442], [3064, 414], [3110, 416], [3225, 460], [3400, 460], [3500, 450], [3580, 458], [3710, 440], [3850, 440], [4100, 480], [4225, 500], [4428, 570], [4545, 582], [4764, 660], [4881, 682], [4990, 700],
   [5070, 700], [5230, 652], [5400, 610], [5560, 596], [5700, 600], [5860, 640], [6020, 668], [6200, 660], [6380, 610], [6560, 590], [6720, 600], [6900, 640], [7040, 652], [7220, 628], [7370, 636], [7520, 590], [7680, 536],
-  [7790, 510], [7880, 506], [7960, 520], [8080, 570], [8200, 630], [8320, 670]];
+  [7790, 510], [7880, 506], [7960, 520], [8080, 570], [8200, 630], [8320, 670], ...F2.land];
 const F1_CLIFF = 560;
 const F1_Y = (() => { const out = new Float32Array(F1.w), R = 14;
   for(let k = 1; k < F1_LAND.length; k++){ const [ax, ay] = F1_LAND[k - 1], [bx, by] = F1_LAND[k];
@@ -35,12 +35,12 @@ LEVEL = F1;
 for(let x = 0, a = 0; x <= F1.w; x++) if(x === F1.w || F1_Y[x] !== F1_Y[a]){ F1.solids.push({x: a, y: F1_Y[a], w: x - a, h: F1.h - F1_Y[a], t: 'g', slope: true}); a = x; }
 // what stands on it: rocks, their corners worn round [x, y, w, h, how round on the left, on the right]. A door is a tall one with a
 // low opening, shut by roots until its button is pressed
-const F1_DOORS = [[2110, 410], [2510, 410], [3790, 440]];
+const F1_DOORS = [[2110, 410], [2510, 410], [3790, 440], ...F2.doors];
 const F1_ROCKS = [[482, 604, 78, 38, 13, 0],                              // the first step out of the dell, against its bank
   [950, 262, 100, 118, 34, 44],                             // a boulder to crawl under (Down, learnt here)
   [2680, 410, 114, 30, 16, 0],                                             // the roof of a little tunnel, with a crumb in it, level with the bank behind
   [3300, 410, 12, 50, 8, 0], [3308, 410, 74, 30, 0, 16],                   // the bowl's last ledge, a hole under it, open only on its far side
-  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i * 6, 44, 140 - i * 6, [20, 14, 24][i], [13, 24, 16][i]])];
+  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]])];
 const f1Top = ([x, y, w, , a, b], X) => { const l = X - x, r = x + w - 1 - X, c = (R, e) => e < R ? R - Math.sqrt(R * R - (R - e) * (R - e)) : 0; return Math.round(y + c(a, l) + c(b, r)); };
 for(const k of F1_ROCKS) for(let x = k[0], a = x; x <= k[0] + k[2]; x++) if(x === k[0] + k[2] || f1Top(k, x) !== f1Top(k, a)){ const y = f1Top(k, a); F1.solids.push({x: a, y, w: x - a, h: k[1] + k[3] - y, t: 'g', slope: true}); a = x; }
 // and the ledges, which are ledges
@@ -49,7 +49,7 @@ const F1_BOX = [
   [1546, 345, 70, 12], [1615, 290, 80, 12],                                // over the meadow, for a crumb
   [3120, 360, 160, 14],                                                    // in the bowl
   [1850, 354, 84, 14],                                                     // the first eye-plant's, back from its door
-  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12]];         // the shelf the second lives on, and the way up to it
+  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12], ...F2.boxes];         // the shelf the second lives on, and the way up to it
 for(const b of F1_BOX) solid(...b);
 LEVEL = null;
 F1.colliders = [...F1.solids];
@@ -61,18 +61,18 @@ F1.music = [[0, 'dawn', ['trail']], [590, 'trail'], [1980, 'trail2']];
 const F1_RUN = [3880, 8320];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
-  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}],
+  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}, ...F2.buds.map(b => ({...b, g: f1y(b.x)}))],
   gates: F1_DOORS.map(([x, g]) => ({x: x + 16, y: g - 50, h: 50})),
-  crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472]].map(([x, y]) => ({x, y})),   // six: his whole tune
+  crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472], ...F2.crumbs].map(([x, y]) => ({x, y})),   // six: his whole tune
   hides: [{x: 3195, g: 360}],                                              // (nobody hides here now: level 2)
   rocks: [{x: 2300, g: 426}, {x: 3064, g: 415}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: f1y(3510) + 1},
-    ...[230, 850, 1255, 1840, 2950, 3950, 4090, 4194, 4319, 4412, 4514, 4646, 4740, 4849, 4943, 5205, 5330, 5470, 5760, 5890, 6165, 6330, 6455, 6600, 6780, 7010, 7120, 7290, 7420, 7610, 7740].map((x, i) => ({x, g: f1y(x) + 1, small: i % 3 !== 0}))],
-  flowers: [...[205, 262, 436, 474, 610, 880, 1130, 1225, 1805, 1830, 2215, 2360, 2470, 2935, 2965, 3002, 3120, 3150, 3270, 3410, 3450, 3550, 3580, 3700, 3920, 4040, 4147, 4365, 4584, 4693, 4818, 5030, 5085, 5190, 5300, 5450, 5600, 5745, 5880, 6000, 6190, 6330, 6470, 6590, 6780, 6920, 7030, 7130, 7250, 7340, 7450, 7560].map(x => ({x})),
+    ...[230, 850, 1255, 1840, 2950, 3950, 4090, 4194, 4319, 4412, 4514, 4646, 4740, 4849, 4943, 5205, 5330, 5470, 5760, 5890, 6165, 6330, 6455, 6600, 6780, 7010, 7120, 7290, 7420, 7610, 7740, ...F2.rocks].map((x, i) => ({x, g: f1y(x) + 1, small: i % 3 !== 0}))],
+  flowers: [...[205, 262, 436, 474, 610, 880, 1130, 1225, 1805, 1830, 2215, 2360, 2470, 2935, 2965, 3002, 3120, 3150, 3270, 3410, 3450, 3550, 3580, 3700, 3920, 4040, 4147, 4365, 4584, 4693, 4818, 5030, 5085, 5190, 5300, 5450, 5600, 5745, 5880, 6000, 6190, 6330, 6470, 6590, 6780, 6920, 7030, 7130, 7250, 7340, 7450, 7560, ...F2.flowers].map(x => ({x})),
     ...[7650, 7682, 7715, 7738, 7766, 7790].map((x, i) => ({x, late: 24 + (i * 7) % 22}))]
     .map(f => ({g: f1y(f.x), turn: 0, ...f})),
 };
 const F1K = fieldKit(F1, F1_C), F1_S = F1K.S;
-F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mates: [1903, 1914, 1927]}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}];
+F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mates: [1903, 1914, 1927]}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}, ...F1_C.buds.slice(3).map(bud => ({kind: 'still', bud}))];
 F1_C.ground = f1y; F1_C.tangles = [[772, 782, 793], [3560, 3571]].map(x => ({x, k: 1}));                                    // more of them, at it elsewhere
 const F1Q = fieldSeek(F1K, F1_C);
 const F1E = fieldEcho(F1K, {from: 4020, runs: [[4600, 5200], [6950, 9999]], snag: 5200, end: 8180, chase: true, ground: f1y, every: 1080, hush: () => F1E.R.on && l1Mid() > 3820 && !F1E.R.broke});
@@ -83,8 +83,8 @@ const F1_STIRS = [1130, 2200, 2960, 3420].map(x => ({x, t: 0}));
 const F1_HEAPS = [4230, 4345, 4460, 4575, 4690, 4805, 4930, 5090, 5230, 5410, 5520, 5575, 5700, 5820, 5930, 6060, 6112, 6250, 6370, 6500, 6640, 6694, 6830, 6950, 7070, 7190, 7310, 7364, 7490].map((x, i) => ({x, h: 13 + i % 3 * 3, k: 0, c: {x: x - 9, y: -999, w: 18, h: 40, t: 'g'}}));
 for(const m of F1_HEAPS) F1.colliders.push(m.c);
 const F1_GRASS = grSow({x0: 1290, x1: 1760, gy: f1y, strikes: false, at: [370], tell: () => SND.sfx('tell'), push: x => F1E.pull(x)});
-const F1_SNAP = [{x: 1230, s: 0}, {x: 2970, s: 40}, {x: 3280, s: 20}, {x: 3850, s: 70}].map(j => ({...j, g: f1y(j.x)}));    // off the path, breathing
-const F1_VINES = [322, 346, 380, 402, 915, 2840].map(x => ({x, g: f1y(x), k: 0.8, soil: x < 500}));   // twitching; they shrink from him. The first four only once the ship's gone
+const F1_SNAP = [{x: 1230, s: 0}, {x: 2970, s: 40}, {x: 3280, s: 20}, {x: 3850, s: 70}, ...F2.snappers.map(([x, s]) => ({x, s}))].map(j => ({...j, g: f1y(j.x)}));    // off the path, breathing
+const F1_VINES = [322, 346, 380, 402, 915, 2840, ...F2.vines].map(x => ({x, g: f1y(x), k: 0.8, soil: x < 500}));   // twitching; they shrink from him. The first four only once the ship's gone
 
 // while the ship's there, and a moment after, the view holds them both if they'll fit
 const f1Hold = () => (F1_S.take < 1 || F1_S.watched > 0) && Math.abs(l1Mid() - F1_C.ship) < 320 && P.y + P.h > 380;

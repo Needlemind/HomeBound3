@@ -8,13 +8,16 @@
 //             further on does it again, for the player who now knows. Stopping short, or jumping the snap, avoids it
 // A patch is spent once it has moved; walk back out of the meadow's near end and it's ready again. A study, not art.
 
+// A meadow can also have:  tall (blades that much longer)   wild [x, half as wide]: a patch that isn't spent; it wakes whenever he's near, and rests a while after
+//   gap [x, r]: no blades there   push(x): how hard something else is leaning on them, and which way
 const GR = {tell: 40, reach: [16, 100], ground: 300,                       // frames of lean; the patch, from him, in px
   meadows: [{x0: LB_GR + 40, x1: LB_GR + 320, label: 'LEVEL 1', strikes: false, at: [130]},
             {x0: LB_GR + 380, x1: LB_GR + 730, label: 'LEVEL 2', strikes: true, at: [110, 240]}]};
 function grSow(m){
   m.patches = m.at.map(at => ({x: m.x0 + at, t: 0, spent: false, a: 0, b: 0, dir: 1}));
+  if(m.wild) m.patches.push({x: m.wild[0], half: m.wild[1], wild: true, cool: 0, t: 0, spent: false, a: 0, b: 0, dir: 1});
   m.blades = [];
-  for(let x = m.x0; x < m.x1; x += 2) m.blades.push({x: x + (hash2(x, 3) * 2 | 0), h: 9 + (hash2(3, x) * 8 | 0), lean: 0, front: hash2(x, 7) < 0.4});
+  for(let x = m.x0; x < m.x1; x += 2) if(!m.gap || Math.abs(x - m.gap[0]) > m.gap[1]) m.blades.push({x: x + (hash2(x, 3) * 2 | 0), h: 9 + (m.tall || 0) + (hash2(3, x) * 8 | 0), lean: 0, front: hash2(x, 7) < 0.4, bow: m.tall ? (hash2(x, 9) - 0.42) * 11 : 0});
   return m;
 }
 GR.meadows.forEach(grSow);
@@ -24,24 +27,28 @@ const grAt = (m, x) => m.gy ? m.gy(x) : m.g ?? GR.ground;                      /
 function grTick(m){
   if(P.x < m.x0 - 12) for(const p of m.patches){ p.spent = false; p.t = 0; }
   for(const p of m.patches){
-    if(!p.spent && !p.t && P.grnd && grMid() > p.x && grMid() < m.x1){
+    if(p.wild){ if(p.cool > 0) p.cool--; if(!p.t && !p.cool && P.grnd && Math.abs(grMid() - p.x) < p.half + 8){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; p.dir = Math.sign(p.x - grMid()) || 1; (m.tell || plTell)(); } }
+    else if(!p.spent && !p.t && P.grnd && grMid() > p.x && grMid() < m.x1){
       p.t = 1; p.spent = true; p.dir = 1; p.a = grMid() + GR.reach[0]; p.b = Math.min(m.x1, grMid() + GR.reach[1]); (m.tell || plTell)(); }
     if(p.t){ p.t++;
-      if(m.strikes && p.t === GR.tell + 2 && grMid() > p.a && grMid() < p.b && grLow(m)) lgHit(grMid() + (P.vx || P.dir), true);
-      if(p.t > GR.tell + 50) p.t = 0; } }
+      if(m.strikes && p.t === GR.tell + 2 && grMid() > p.a && grMid() < p.b && grLow(m)) lgHit(grMid() + (p.wild ? p.dir : P.vx || P.dir), true);
+      if(p.t > GR.tell + 50){ p.t = 0; if(p.wild) p.cool = 150; } } }
   for(const b of m.blades){
     const p = m.patches.find(p => p.t && b.x > p.a && b.x < p.b), d = grMid() - b.x;
     let want = Math.sin(frame / 40 + b.x * 0.06) * 0.8, k = 0.12;
     if(Math.abs(d) < 8 && grLow(m)){ want = -Math.sign(d) * 4; k = 0.25; }                                  // it parts as he passes
-    if(p && p.t < GR.tell){ want = p.dir * 4; k = 0.2; }                                                    // the tell: the same both times
+    if(p && p.t < GR.tell){ want = p.dir * (m.tall ? 11 : 4); k = 0.2; }                                                    // the tell: the same both times
     else if(p && m.strikes && p.t < GR.tell + 16){ want = -p.dir * 11; k = 0.7; }                          // the snap, back at him
-    if(m.push){ const q = m.push(b.x); if(q > 0){ want += q * 9; k = 0.2; } }                                // (the echo washing over it)
+    if(m.push){ const q = m.push(b.x); if(q){ want += q * 9; k = 0.2; } }                                // (the echo washing over it)
     b.lean += (want - b.lean) * k; b.hit = !!(p && m.strikes && p.t >= GR.tell && p.t < GR.tell + 16); }
 }
 function grBlades(m, front){
   const L = PL_LEAF[0];
   for(const b of m.blades){ if(b.front !== front || b.x < camX - 20 || b.x > camX + VW + 20) continue;
-    const g = grAt(m, b.x), top = g - 1 - b.h + Math.abs(b.lean) * 0.6;
+    const g = grAt(m, b.x);
+    if(m.tall){ const l = b.lean + b.bow, up = b.h - Math.abs(b.lean) * 0.7 - Math.abs(b.bow) * 0.15, n = Math.max(6, b.h);                       // long blades: thick at the foot, bending over more the higher they go
+      for(let i = 0; i <= n; i++){ const k = i / n; ctx.fillStyle = b.hit ? COL.blue[k > 0.75 ? 1 : 0] || COL.blue[0] : L[k > 0.72 ? 2 : b.front || k > 0.4 ? 1 : 0]; ctx.fillRect(Math.round(b.x + l * k * k), Math.round(g - 1 - up * (k + 0.25 * k * (1 - k))), k < 0.45 ? 2 : 1, 2); } continue; }
+    const top = g - 1 - b.h + Math.abs(b.lean) * 0.6;
     plLine(b.x, g - 1, Math.round(b.x + b.lean), Math.round(top), b.hit ? COL.blue[0] : front ? L[1] : L[0]);
     ctx.fillStyle = b.hit ? COL.blue[0] : L[2]; ctx.fillRect(Math.round(b.x + b.lean), Math.round(top), 1, 1); }
 }

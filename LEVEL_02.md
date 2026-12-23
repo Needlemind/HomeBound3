@@ -1,6 +1,6 @@
 # Level 2: Field 2
 
-**Only its opening is built** (2026-12-23): `game/level-02.js`. On the title, press 2, or play on from level 1.
+**The rough version is playable** (2026-12-23): `game/level-02.js`, on ground carried on from level 1's (`game/level-02-land.js`). On the title, press 2, or play on from level 1. Its test: `tests/level02.js`.
 A draft for Scott (2026-12-23). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give.
 
 **What the level is for (proposed):** the grass. It hides his son, gives him back, and then hits him. The player should finish it unable to look at
@@ -11,18 +11,18 @@ Three things:
 - **Barnes** has stopped paying attention, and it costs him: a minute without his son. Then he's hurt for the first time, by something he trusted.
 - **The player** learns to listen. Then has to unlearn level 1: grass is no longer safe.
 
-**Size:** about 6,000 px, and three minutes.
+**Size:** about 5,700 px; a little over two minutes for a player who knows the way.
 
 | Part | What happens |
 |---|---|
 | 1. **The hilltop** | **Sunset, up out of level 1's darkness, in the same place. Barnes has stood there all day, and it's never explained.** Two far notes of Immortal's theme. **Moon slips off down the slope while Barnes is still staring after the ship; the player sees it before Barnes does.** Barnes lifts his head, and the player has control. The pack's empty |
-| 2. Without him | The first door, with its eye-plant in plain sight. Barnes pokes it, it folds, and there's nobody to press the button. The plant opens again and looks about for Moon |
+| 2. Without him | An eye-plant in plain sight, by the path; its door is beyond the grass. Barnes pokes it, it folds, and there's nobody to press the button. The plant opens again and looks about for Moon |
 | 3. The tall grass | **The player finds Moon by his flute.** Every few seconds a phrase of his tune, from where he is. With the sound off, the flowers all face him. Twice the grass shivers and he's gone from there, giggling, a little further on. The third time he's found |
 | 4. **Given back** | **The grass gives him back unharmed:** it parts round him by itself. Barnes's hand goes out, as it did twice for the ship. This time it gets there |
-| 5. Together | The happiest stretch: Moon opens the door behind them, there are crumbs to fetch, and his tune and Barnes's play together. The trail of the ship goes on ahead. Winged seeds spin down round them, pretty and harmless (Airborne, met here first). About half a minute, with nothing wrong at all |
+| 5. Together | The happiest stretch: Moon presses the button, the door's open, there are crumbs to fetch, and his tune and Barnes's play together. The trail of the ship goes on ahead. Winged seeds spin down round them, pretty and harmless (Airborne, met here first). About half a minute, with nothing wrong at all |
 | 6. **The strike** | **The same grass, leaning with no wind, as it did in level 1.** Moon ducks down behind Barnes's shoulder. It snaps flat, and knocks Barnes back (48 px at most, blue flash, nothing else can hit him for 1.5 seconds) |
 | 7. Reading it | It stands up again, innocent. Now it has to be read: stop short, or jump as it snaps. One patch alone; then two close together; then an eye-plant sitting in the middle of one |
-| 8. Out | The meadow ends. Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk |
+| 8. Out | One last meadow, which does nothing. Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk |
 
 **Decided (Scott, 2026-12-23), to Claude's three questions, "Yes to all three":** Barnes has stood there all day; Moon goes early, on the way down
 the slope, while Barnes is still staring; he's found by his flute, in the tall grass, which gives him back unharmed and later strikes.
@@ -30,7 +30,7 @@ the slope, while Barnes is still staring; he's found by his flute, in the tall g
 ## Details worth protecting
 
 - **The tell never lies.** The grass that strikes leans exactly as it did in level 1, where it meant nothing.
-- **The grass never touches Moon.** Not when he hides in it, and not when it strikes. (Proposed.) Nobody says so. A planet that can't let go has
+- **The grass never touches Moon.** Not when he hides in it, and not when it strikes. **(Decided.)** Nobody says so. A planet that can't let go has
   seen something it would like to keep.
 - **Found by ear, with help.** The flowers point the way here. In level 9's dark there are none, and it's the flute alone.
 - **He's glad, not cross.** Cross is saved for level 9; panic, fog and silence for level 10.
@@ -42,8 +42,17 @@ the slope, while Barnes is still staring; he's found by his flute, in the tall g
 Moon hiding, calling and being found (`game/field-kit.js`); the grass, its lean and its strike (`game/study-grass.js`); the knockback and its cap
 (`game/study-lost-ground.js`); the eye-plants and doors (`game/field-seek.js`).
 
-## For Scott to settle
+## Settled (Scott, 2026-12-23: "Yes to all three, build the rough version of level 2")
 
-1. Does the grass spare Moon, always?
-2. Can the first strike be avoided?
-3. Does Barnes's hand reach Moon, when it couldn't reach the ship?
+1. **The grass always spares Moon,** and it's never explained.
+2. **The first strike can be avoided,** by a sharp player: Moon ducks a moment before the grass leans. Most will be hit.
+3. **Barnes's hand reaches Moon,** the third time he holds it out.
+
+## What the rough version tries (Claude's, for Scott to judge)
+
+- **Moon tries first.** He hops down in front of his father, looks up at him, jumps to be noticed, and then goes; once, he looks back.
+- **The first eye-plant is by the path, and its door is beyond the grass.** So a player who runs past Moon meets the shut door, and has to go back for him.
+- **Moon's second dash is back past Barnes's feet,** the way he came.
+- **The last meadow does nothing at all.** It's there for a player who no longer trusts it. That's the one he looks back at.
+- **Music:** level 1's, lent. Quiet while Moon's gone (so the flute carries), the warm walking tune once he's back, uneasy after the strike.
+- **Not done:** its own music, an art pass, and a proper way into level 3 (it ends on a card for now).

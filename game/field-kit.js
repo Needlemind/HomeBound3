@@ -11,6 +11,8 @@
 //   (a bud's up, rise, look, blink and x, S.meek, S.hint and S.reach are set by the hide and seek: game/field-seek.js.
 //   held: not to be pressed yet; ask: Moon goes and presses it without being told)
 //   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
+//   moonDoes          (optional) {mode: M => lean}: more things for Moon to do, a level's own. While he's in one, he's away from Barnes
+// (S.cower, 0 to 1: he's down behind his father's shoulder)
 // (S.pull, S.pullAt(x): the echo washing over Moon, and over a place; set by game/field-echo.js)
 // It gives back {S (its state), reset, tick, draw, drawFront, away, watching, duck}. LEVEL_01.md says what each is for.
 
@@ -29,7 +31,7 @@ function fieldKit(L, C){
   for(const g of C.gates){ g.c = {x: g.x, y: g.y, w: 8, h: g.h, t: 'g'}; L.colliders.push(g.c); }          // (moved out of the level as it opens)
   const S = {runs: 0, duck: 0, fear: 0};
   function l1Reset(){
-    Object.assign(S, {got: 0, take: 0, thud: false, near: null, crouchT: 0, hide: C.hides[(S.runs + 1) % C.hides.length], flute: 0, found: false, fear: 0, afraid: 0, call: false,
+    Object.assign(S, {got: 0, cower: 0, take: 0, thud: false, near: null, crouchT: 0, hide: C.hides[(S.runs + 1) % C.hides.length], flute: 0, found: false, fear: 0, afraid: 0, call: false,
       moon: {mode: 'pack', lx: P.x, ly: P.y + P.h, t: 0, x: 0, y: 0, lean: 0, bud: null, placed: false}});
     S.runs++;
     for(const b of C.buds){ b.open = 0; b.pressed = false; b.shy = 0; b.lit = 0; }
@@ -64,11 +66,13 @@ function fieldKit(L, C){
     const bud = P.grnd ? C.buds.find(b => !b.pressed && (b.up ?? 1) > 0.9 && !b.held && Math.abs(mid - b.x) < 18 && Math.abs(P.y + P.h - b.g) < 3) : null;
     S.near = bud; S.crouchT = bud && P.crouch ? S.crouchT + 1 : 0;
     let lean = 0;
-    if(M.mode === 'pack'){
+    if(C.moonDoes && C.moonDoes[M.mode]) lean = C.moonDoes[M.mode](M, px0, py0);
+    else if(M.mode === 'pack'){
       let tx = px0, ty = py0;
       if(S.fear > 0.02){ tx -= P.dir * (1 + 3 * (S.peep || 0)) * S.fear; ty += (4 - 8 * (S.peep || 0)) * S.fear; lean = Math.sign(C.ship - mid) * 2 * S.fear; }   // small, behind his father's shoulder
       else if(bud && !P.crouch){ tx += (bud.x - px0) * 0.35; ty += 3 + Math.sin(frame / 3); lean = Math.sign(bud.x - px0) * 2; }  // he strains for it, and can't reach
-      const near = !bud && S.fear < 0.02 && l1Crumb(170);                                                    // he's seen something: he leans, then he's off
+      if(S.cower > 0.02){ tx -= P.dir * 2 * S.cower; ty += 7 * S.cower; }
+      const near = !bud && S.fear < 0.02 && S.cower < 0.4 && l1Crumb(170);                                                    // he's seen something: he leans, then he's off
       if(near && !lean){ lean = Math.sign(near.x - px0) * 3; ty -= 2; }
       if(!bud && S.meek > 0.02){ ty += 4 * S.meek; lean = S.hint ? Math.sign(S.hint - px0) * 4 : 0; }          // hide and seek: he keeps low, and leans to where it is
       if(!bud && S.reach && S.fear < 0.02){ ty -= S.reach > 0 ? 5 + Math.sin(frame / 5) * 2 : -5; }           // there's something up there; or down there
@@ -118,7 +122,7 @@ function fieldKit(L, C){
   }
   // the nearest crumb he hasn't fetched, if it's within r of him
   function l1Crumb(r){ let best = null; for(const c of C.crumbs || []){ const d = Math.hypot(c.x - l1Mid(), c.y - P.y - 8); if(!c.got && d < r){ best = c; r = d; } } return best; }
-  const l1Away = () => ['go', 'hid', 'seen'].includes(S.moon.mode);
+  const l1Away = () => ['go', 'hid', 'seen'].includes(S.moon.mode) || !!(C.moonDoes && C.moonDoes[S.moon.mode]);
   function l1Tick(){
     l1ShipTick();
     S.afraid = S.take > 0.12 && S.take < 1 ? 80 : Math.max(0, S.afraid - 1);                                  // while the ship goes, and a little after
@@ -187,7 +191,7 @@ function fieldKit(L, C){
     ctx.fillStyle = PL_LEAF[0][0]; ctx.fillRect(hx + Math.sign(Math.round(f.turn)), top - 1, 1, 1);
   }
   function l1MoonDraw(){
-    const M = S.moon, lit = C.moonLit ? C.moonLit(M) : null, s = litSprite(MOON_SPR[0], lit), small = Math.round(Math.max(S.fear, S.meek || 0) * 2), x = Math.round(M.x - s.width / 2), y = Math.round(M.y - s.height); if(lit) castShadow(M.x, M.y, 8, lit);
+    const M = S.moon, lit = C.moonLit ? C.moonLit(M) : null, s = litSprite(MOON_SPR[0], lit), small = Math.round(Math.max(S.fear, S.meek || 0, S.cower) * 2), x = Math.round(M.x - s.width / 2), y = Math.round(M.y - s.height); if(lit) castShadow(M.x, M.y, 8, lit);
     for(let r = small; r < s.height; r++) ctx.drawImage(s, 0, r - small * (r < small + 2 ? 1 : 0), s.width, 1, x + Math.round(M.lean * (1 - r / s.height)), y + r, s.width, 1);   // (he has no face: his lean says where he's looking)
   }
   function l1Rock(r){                                                                                       // a rock, its cleft sliding round to keep him in sight
@@ -197,9 +201,9 @@ function fieldKit(L, C){
   function l1CrumbDraw(c){ const t = frame + c.x * 7, b = Math.round(Math.sin(t / 22)), k = t % 70, x = Math.round(c.x), y = Math.round(c.y) + b;   // a glint, turning
     ctx.fillStyle = '#b02a0e'; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 3); ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, 1, 1);
     if(k < 16){ const r = k < 8 ? 2 : 3; ctx.fillStyle = '#f4efe6'; for(const [a, d] of [[r, 0], [-r, 0], [0, r], [0, -r]]) ctx.fillRect(x + a, y + d, 1, 1); } }
-  const behind = () => l1Away() || S.moon.mode === 'back' || S.fear > 0.25;                                  // (drawn behind him)
+  const behind = () => l1Away() || S.moon.mode === 'back' || S.fear > 0.25 || S.cower > 0.4;                                  // (drawn behind him)
   l1Reset();
-  return {S, reset: l1Reset, tick: l1Tick, away: l1Away, watching: l1Watching, duck: l1Duck,
+  return {S, moon: l1Moon, reset: l1Reset, tick: l1Tick, away: l1Away, watching: l1Watching, duck: l1Duck,
     draw(){ const on = o => o.x > camX - 60 && o.x < camX + VW + 60;
       if(C.ship > camX - 130 && C.ship < camX + VW + 130) l1ShipDraw();
       for(const f of C.flowers) if(on(f)) l1FlowerDraw(f);

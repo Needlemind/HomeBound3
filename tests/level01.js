@@ -41,7 +41,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { go(480, { jumps: [402] }); go(615, { jumps: [526] }); run([], 95); }); await shot('03_kestrel');
   await E(() => run([], 95)); await shot('04_sinking');
   await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.trail = [700, 1500, 2300, 3400].map((a, i, A) => { const b = A[i + 1] || 4000; let s = 0, n = 0; for (let x = a; x < b; x++) if (!FT.stone.some(([p, q]) => x >= p && x <= q)){ s += FT.torn[x]; n++; } return +(s / n).toFixed(2); }); T1.cue1 = LEVEL.music.filter(z => z[0] <= P.x).pop()[1]; }); await shot('05_trail');
-  await E(() => { T1.off(); T1.glimpsed = 0; T1.away = 0; const u0 = update; update = () => { u0(); if (F1E.R.on && l1Mid() < 3860) T1.glimpsed++; if (F1K.away()) T1.away++; }; go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
+  await E(() => { T1.off(); T1.glimpsed = 0; T1.away = 0; const u0 = update; update = () => { u0(); if (F1E.R.on && l1Mid() < 3860) T1.glimpsed++; if (CUR.num === 1 && F1K.away()) T1.away++; }; go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
   // 1, look back: he passes it, meets the door, runs back; the creeper pokes it and pushes the button, and the view shows the door open
   await E(() => { mark('meadow'); window.sees = b => b.x > camX - 8 && b.x < camX + VW + 8 && b.g - b.rise - 8 < camY + VH && b.g - b.rise > camY;
     T1.passes = false; T1.still = new Set(); const u = update; update = () => { u(); T1.still.add(F1_C.buds.map(b => b.x).join()); };
@@ -65,7 +65,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     T1.hop = F1_HEAPS.map(m => m.x - 30); go(3390, { crouch: true }); go(4500, { jumps: T1.hop }); T1.fast = +P.vx.toFixed(2); }); await shot('21_chase');
   await E(() => { go(6000, { jumps: T1.hop }); T1.bent = Math.max(...FL.lean.map(Math.abs)); T1.seeds = FL.seeds.length; }); await shot('22_nearly');
   // the end: he's stopped at the top; she's hauled off; his hand, Moon, the call; and the level's over by itself
-  await E(() => { go(7815, { jumps: T1.hop }); for (let i = 0; i < 400 && !F1_S.end; i++) run(['ArrowRight'], 1); mark('chase'); T1.off(); T1.tally = { got: F1_S.got, buds: F1_C.buds.map(b => b.pressed) }; T1.gone = F1.musicNow(); T1.arm = 0; T1.modes = new Set(); const n = T1.heard.filter(h => h === 'pingFar').length, x = l1Mid();
+  await E(() => { go(7815, { jumps: T1.hop }); for (let i = 0; i < 400 && !F1_S.end; i++) run(['ArrowRight'], 1); mark('chase'); T1.off(); T1.tally = { got: F1_S.got, buds: F1_C.buds.slice(0, 3).map(b => b.pressed) }; T1.gone = F1.musicNow(); T1.arm = 0; T1.modes = new Set(); const n = T1.heard.filter(h => h === 'pingFar').length, x = l1Mid();
     T1.bright = []; const dark = () => { draw(); const d = ctx.getImageData(0, 0, VW * SCALE, VH * SCALE).data; let m = 0; for (let i = 0; i < d.length; i += 404) m = Math.max(m, d[i], d[i + 1], d[i + 2]); return m; };
     for (let i = 0; i < 900 && CUR.num === 1; i++){ if (F1_S.et >= 645 && F1_S.et % 8 === 0) T1.bright.push(dark()); T1.lasts = F1_S.et; run(['ArrowRight', 'Space'], 1); T1.arm = Math.max(T1.arm, F1_S.arm); T1.modes.add(F1_S.moon.mode); if (i === 60) LEVEL.play.key({ code: 'Space' }); if (F1_S.et === 260) window.T1.mid = 1; }
     T1.stays0 = Math.abs(l1Mid() - x); T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; T1.moonAfter = T1.modes.has('after') && F1_S.moon.mode === 'pack'; T1.modes = 0; mark('end');

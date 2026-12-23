@@ -1,6 +1,6 @@
 // ═══ HOMEBOUND 3: the game's wiring ═══
 // The list of levels, and GAME: the game-wide hooks the engine calls (see ENGINE.md). For now the Playground
-// (game/playground.js) and the rough version of level 1 (game/level-01.js). Everything here is the game's to change; engine/ needn't.
+// (game/playground.js) and the rough versions of level 1 (game/level-01.js) and level 2 (game/level-02.js). Everything here is the game's to change; engine/ needn't.
 
 LEVELS.push(
   {L: PG, num: 0, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
@@ -8,7 +8,7 @@ LEVELS.push(
   {L: F1, num: 1, name: 'FIELD 1', password: 'FIELD', hint: '',   // (it teaches the controls itself)
    song: 'morning',      // (Scott's to name; the music a sketch, V for the old stand-in: game/score.js)
    light: 0, from: {...F1.spawn}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
-  {L: F1, num: 2, name: 'FIELD 2', password: 'SUNSET', hint: '', song: 'none',      // (its opening only, and no music yet: game/level-02.js)
+  {L: F1, num: 2, name: 'FIELD 2', password: 'SUNSET', hint: '', song: 'morning',   // (the rough version: game/level-02.js. Level 1's music, for now)
    light: 1, from: {x: L2.X - 5, y: f1y(L2.X) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 

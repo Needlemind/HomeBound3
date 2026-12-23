@@ -71,7 +71,7 @@ function fieldSeek(K, C){
     const mid = l1Mid(); let meek = 0; S.hint = 0; S.reach = 0;
     for(const q of games){ const b = q.bud; if(b.pressed){ b.up = 1; b.bare = false; if(q.show) q.show++; b.rise += (0 - b.rise) * 0.2; if(q.hid) q.hid = P.crouch; continue; }
       if(S.moon.mode === 'press' && S.moon.bud === b) continue;                                              // caught: it stays where it is
-      const lost = P.crouch && (q.hid || q.kind === 'sneak' && mid > q.grass[0] && mid < q.grass[1]);           // its eye: on him, or hunting about for him
+      const lost = q.kind === 'still' && K.away() || P.crouch && (q.hid || q.kind === 'sneak' && mid > q.grass[0] && mid < q.grass[1]);           // its eye: on him, or hunting about for him
       b.look = (b.look || 0) + ((lost ? Math.sign(Math.sin(frame / 24)) : Math.max(-1, Math.min(1, (mid - b.x) / 20))) - (b.look || 0)) * 0.25; b.blink = frame % 170 < 7;
       const level = Math.abs(P.y + P.h - b.g) < 40, hint = KIND[q.kind](q, mid, level), from = Math.abs(b.x - mid);
       if(q.sought && !level && from < 110 && Math.abs(P.y + P.h - b.g) < 160) S.reach = b.g < P.y ? 1 : -1;    // above them, or below: he reaches for it
