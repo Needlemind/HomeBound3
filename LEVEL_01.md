@@ -4,32 +4,40 @@
 A draft for Scott (2026-12-21). **Bold** is Decided; the rest is Claude's proposal. The name is Scott's to give, and so
 is the story he writes into the bible.
 
-**What the level is for (Decided):** "three things: What happens to Moon, what happens to Barnes, what happens to the Player."
-- **Moon** wanders, hides, and is found. He learnt it from the buds.
-- **Barnes** loses his ship, then for a minute his son. He gets one of them back.
-- **The player** finds out that this world looks back: hides, and is hidden from.
+**What the level is for (Decided, 2026-12-23):** the pursuit of the Kestrel. Scott: "Kestrel stolen away (as per now), then the whole level is
+about persuing the Kestrel, slowly at first then at pace... ending the level on a sad note, as we see the Kestrel dragged away and we're not
+able to catch up with it. We'll leave Moon's runaway to the next level." One question, start to finish: can he catch her? No.
+
+"Three things: What happens to Moon, what happens to Barnes, what happens to the Player" (proposed, for the new shape):
+- **Moon** helps, and is good at it: every door is his to open. At the end he goes a little way after her, and comes back. (So it means something when,
+  in level 2, he doesn't.)
+- **Barnes** loses his ship, all but gets her back, and loses her again.
+- **The player** learns to look, and then to run; and that this game will let them do everything right and still not win.
 
 Nothing in this level hurts Barnes, and nothing should make the player think it could.
 
-**Size:** about 5,750 px wide and 800 tall (18 screens; it was 20, and "perhaps a fraction too long"). A player who knows the way
-takes a little under two and a half minutes.
+**Size:** about 8,300 px wide and 800 tall. A little over two and a half minutes for a player who knows the way; the chase is thirty seconds of it.
 
 | Part | Where | What happens |
 |---|---|---|
 | 1. Landing | 0-900 | Moon pings, and something far off answers; the flowers lean to it. The way up is a few jumps close beside the ship |
 | 2. **The Kestrel is taken** | wherever he is | **The moment he's just too far away to get back** |
-| 3. The ridge | 900-1,800 | He crawls out from under a rock, and the ship heaves up ahead of him and walks off through the meadow. **The grass leans once, and nothing comes of it.** Then the ship goes under |
-| 4. **Look back** | 1,850-2,150 | He passes an eye-plant on a ledge, a brown creeper beside it. Then a door, shut. Back he runs, and **the creeper pokes the plant in the eye.** It shuts its eye and folds down, and there's a button; the creeper pushes it. The view goes to see the door open, this once |
-| 5. **Look high** | 2,150-2,550 | A second door, and no plant in sight. It's above the top of the screen, back the way he came. **Barnes pokes it (Down), Moon presses.** Back down, and the door's open |
-| 6. **The first runaway** | 2,580-3,800 | Moon fetches the crumb in the tunnel. **Then,** out the other side, he hears two far notes and goes, slowly enough to be seen going. Barnes passes a crumb with nobody to fetch it |
-| 7. **Look low** | 3,020-3,800 | A third door. The bud's down a hole under a ledge he has just jumped over. Barnes can poke it, but with no Moon nobody presses, and it gets up again. **Moon's found behind a rock, staring off to the right.** With him back, it opens |
-| 8. The chase | 3,880-4,970 | The ship comes up again and runs, downhill, throwing up heaps of turf to jump. He can keep up, till the echo calls: then it outruns him, up the far side and over. Hitting a heap costs speed, nothing else |
-| 9. The way out | 4,990-5,750 | Up out of the field. The flowers turn to watch them go, and it calls once more, further off |
+| 3. **Slowly: the trail** | 700-3,980 | She's gone, but the ground is torn all the way she was dragged, and he follows it. **She isn't seen again till the chase** ("seeing her for a moment in the middle is a bit of a misfire"); now and then the ground stirs, just ahead. Doors of root have closed across the trail behind her |
+| - Look back | 1,850-2,150 | A door, shut. The eye-plant's on a ledge he's passed. **The creeper pokes it in the eye,** it folds, and the creeper pushes the button. The view goes to see the door open, this once |
+| - Look high | 2,150-2,550 | A second door. The plant's above the top of the screen, back the way he came. **Barnes pokes it (Down), Moon presses** |
+| - Look low | 3,020-3,800 | A third. It's down a hole under a ledge he has just jumped over |
+| 4. **At pace: the chase** | 3,880-7,800 | Behind the last door, there she is. **He keeps up** (5 seconds). The echo calls and **she's away** (4). **She snags,** straining, till he's all but got her, and then she's only just out of reach, up hill and down (12). It calls again, and **she's gone.** Heaps of turf to jump throughout; hitting one costs speed, nothing else |
+| 5. **The hilltop** | 7,820 | He runs out of hill. A held scene, ten seconds (`game/field-end.js`), the other half of her taking: a long way off, small, she's hauled over the far hills, a thread of torn ground behind her. His hand goes out, as it did at the brink. It calls. Moon goes a little way, and comes back. She goes over. His hand falls. Dark |
 
-**Six crumbs,** his whole tune: over the ship, high over the meadow, over the second bud, in the little tunnel, by the rock where he
-hid, and in the air on the chase. None is needed.
+**Six crumbs,** his whole tune: over the ship, high over the meadow, over the second bud, in the little tunnel, in the bowl, and in the air on the
+chase. None is needed.
+
+**Moved to level 2:** Moon's first runaway, and everything settled about it below. The scene itself is still built (`game/field-kit.js`, and the
+Playground), ready for it.
 
 ## Details worth protecting
+
+(Those about Moon hiding are level 2's now.)
 
 - **The bud wants Moon, not Barnes.** While Moon's gone it looks for him, and shuts. It's the first, gentlest taste of the empty
   pack in level 11.

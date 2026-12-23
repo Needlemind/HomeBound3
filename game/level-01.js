@@ -5,23 +5,25 @@
 // Player." Moon learns to hide. Barnes loses his ship, then for a minute his son. The player learns to look, and to be looked at.
 //   1 landing        the dell. Moon pings, and something answers. The way up climbs beside the ship and over it
 //   2 the Kestrel    taken, the moment he's too far off to get back to it, wherever he is
-//   3 the ridge      it heaves up ahead of him on the hilltop, walks off through the meadow, and goes under
-//   4 seek           Scott: "look high, Barnes, look low. Look back at where you've been, to find out where to go". A door comes first,
+//   3 the trail      slowly: she's gone, but the ground she was dragged through is torn, and he follows it. She isn't seen again till the chase; only
+//                    the ground stirring, somewhere ahead. Doors of root have closed across the trail behind her, and each has to be opened
+//                    Scott: "look high, Barnes, look low. Look back at where you've been, to find out where to go". A door comes first,
 //                    and its eye-plant is never beside it. It never moves; its button's underneath
 //                      BACK  on a ledge he's passed. A brown creeper beside it pokes its eye and pushes the button: that's how
 //                      HIGH  up out of sight, over the way he came. Barnes pokes, Moon presses
-//   5 the runaway    Moon hears the call, and hides, in a bowl of rocks and flowers
-//                      LOW   the third bud, down a hole he has just jumped over. Barnes can poke it, but without Moon nobody presses
-//   6 the chase      the ship comes up again and runs, downhill, throwing up the ground behind it
-//   7 the way out    up out of the field, the flowers turning to watch them go; and the echo, further off
+//                      LOW   down a hole he has just jumped over
+//   4 the chase      at pace: behind the last door, there she is. He keeps up; the echo calls and she's away; she snags, and he all but has her; it calls again
+//   5 the hilltop    he runs out of hill, and sees her a long way off, dragged away (field-end.js). (Moon's first runaway was here till 2026-12-23:
+//                    now it's level 2's)
 
-const F1 = newLevel(5750, 800, {x: 5680, y: 540});
+const F1 = newLevel(8320, 800, {x: 8310, y: 660});
 // the lie of the land: [x, y] points, gently curved between. Scott: "I want the ground to be sloping, no hard square edges". Uphill,
 // about 1 in 2 is all he can walk. The one cliff is out of the dell, so he climbs beside the ship: sheer to him, craggy to look at
 const F1_LAND = [[0, 590], [130, 632], [290, 640], [560, 640], [560, 492], [640, 480], [860, 401], [930, 400], [1060, 400], [1170, 388], [1290, 398], [1430, 408], [1560, 404], [1690, 394], [1790, 402], [1870, 410],
   [1970, 418], [2080, 410], [2170, 410], [2320, 426], [2470, 410], [2548, 410], [2664, 462], [2776, 462], [2798, 410],
   [2900, 406], [2990, 442], [3064, 414], [3110, 416], [3225, 460], [3400, 460], [3500, 450], [3580, 458], [3710, 440], [3850, 440], [4100, 480], [4225, 500], [4428, 570], [4545, 582], [4764, 660], [4881, 682], [4990, 700],
-  [5070, 700], [5230, 634], [5370, 570], [5490, 546], [5640, 540], [5750, 540]];
+  [5070, 700], [5230, 652], [5400, 610], [5560, 596], [5700, 600], [5860, 640], [6020, 668], [6200, 660], [6380, 610], [6560, 590], [6720, 600], [6900, 640], [7040, 652], [7220, 628], [7370, 636], [7520, 590], [7680, 536],
+  [7790, 510], [7880, 506], [7960, 520], [8080, 570], [8200, 630], [8320, 670]];
 const F1_CLIFF = 560;
 const F1_Y = (() => { const out = new Float32Array(F1.w), R = 14;
   for(let k = 1; k < F1_LAND.length; k++){ const [ax, ay] = F1_LAND[k - 1], [bx, by] = F1_LAND[k];
@@ -54,30 +56,32 @@ F1.colliders = [...F1.solids];
 F1.spawn = {x: 400, y: 616};
 F1.dust = '#8aa860';
 F1.pace = {run: RUN_MAX};
-F1.music = [[0, 'dawn', ['walk']], [590, 'walk'], [1980, 'water'], [2910, 'walk'], [5070, 'dawn', ['walk'], true]];
+F1.music = [[0, 'dawn', ['walk']], [590, 'walk'], [1980, 'water'], [2910, 'walk']];
 
-const F1_RUN = [3880, 4974];                                               // the long run: he goes faster the further down he gets
+const F1_RUN = [3880, 8320];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
-  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1, runaway: true}, {x: 3302, g: 460, gate: 2}],
+  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}],
   gates: F1_DOORS.map(([x, g]) => ({x: x + 16, y: g - 50, h: 50})),
-  runAt: 2850, mouth: {x: 2900, g: 410},
-  crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472]].map(([x, y]) => ({x, y})),   // six: his whole tune. The one in the bowl he passes with nobody to fetch it
-  hides: [{x: 3195, g: 360}],                                              // always the same rock, up on the middle ledge
+  crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472]].map(([x, y]) => ({x, y})),   // six: his whole tune
+  hides: [{x: 3195, g: 360}],                                              // (nobody hides here now: level 2)
   rocks: [{x: 2300, g: 426}, {x: 3064, g: 415}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: f1y(3510) + 1},
-    ...[230, 850, 1255, 1840, 2950, 3950, 4090, 4194, 4319, 4412, 4514, 4646, 4740, 4849, 4943].map((x, i) => ({x, g: f1y(x) + 1, small: i % 3 !== 0}))],
-  flowers: [...[205, 262, 436, 474, 610, 880, 1130, 1225, 1805, 1830, 2215, 2360, 2470, 2935, 2965, 3002, 3120, 3150, 3270, 3410, 3450, 3550, 3580, 3700, 3920, 4040, 4147, 4365, 4584, 4693, 4818].map(x => ({x})),
-    ...[5030, 5060, 5095, 5120, 5170, 5205, 5250, 5285, 5330, 5360, 5388, 5415, 5442, 5472, 5505, 5550, 5590].map((x, i) => ({x, late: 24 + (i * 7) % 22}))]
+    ...[230, 850, 1255, 1840, 2950, 3950, 4090, 4194, 4319, 4412, 4514, 4646, 4740, 4849, 4943, 5205, 5330, 5470, 5760, 5890, 6165, 6330, 6455, 6600, 6780, 7010, 7120, 7290, 7420, 7610, 7740].map((x, i) => ({x, g: f1y(x) + 1, small: i % 3 !== 0}))],
+  flowers: [...[205, 262, 436, 474, 610, 880, 1130, 1225, 1805, 1830, 2215, 2360, 2470, 2935, 2965, 3002, 3120, 3150, 3270, 3410, 3450, 3550, 3580, 3700, 3920, 4040, 4147, 4365, 4584, 4693, 4818, 5030, 5085, 5190, 5300, 5450, 5600, 5745, 5880, 6000, 6190, 6330, 6470, 6590, 6780, 6920, 7030, 7130, 7250, 7340, 7450, 7560].map(x => ({x})),
+    ...[7650, 7682, 7715, 7738, 7766, 7790].map((x, i) => ({x, late: 24 + (i * 7) % 22}))]
     .map(f => ({g: f1y(f.x), turn: 0, ...f})),
 };
 const F1K = fieldKit(F1, F1_C), F1_S = F1K.S;
 F1_C.seek = [{kind: 'still', bud: F1_C.buds[0], poker: {x: 1891, door: 2060, mates: [1903, 1914, 1927]}}, {kind: 'still', sought: true, bud: F1_C.buds[1]}, {kind: 'still', sought: true, bud: F1_C.buds[2], low: 6}];
 F1_C.ground = f1y; F1_C.tangles = [[772, 782, 793], [3560, 3571]].map(x => ({x, k: 1}));                                    // more of them, at it elsewhere
 const F1Q = fieldSeek(F1K, F1_C);
-const F1E = fieldEcho(F1K, {from: 1090, end: 1800, ground: f1y, every: 1080, hush: () => F1K.away() || F1_S.call || F1_S.moon.mode === 'hear' || F1E.R.on && l1Mid() > 3820 && !F1E.R.broke,
-  next: {from: 4020, breaks: 4600, end: 5440, chase: true}});                                               // (she outruns him: down through the bottom, up the far side and over)
+const F1E = fieldEcho(F1K, {from: 4020, runs: [[4600, 5200], [6950, 9999]], snag: 5200, end: 8180, chase: true, ground: f1y, every: 1080, hush: () => F1E.R.on && l1Mid() > 3820 && !F1E.R.broke});
+// where she was dragged, before that: torn ground, all the way from the dell to the chase (but for the tunnel and the hole, which are stone)
+const F1_TRAIL = [[700, 942], [1062, 2640], [2812, 3280], [3398, 4020]];
+// and now and then it stirs again, just ahead of him. Nothing to see
+const F1_STIRS = [1130, 2200, 2960, 3420].map(x => ({x, t: 0}));
 // the ground the ship throws up behind it as it runs: heaps to jump. Running into one costs him his speed, nothing more
-const F1_HEAPS = [4230, 4345, 4460, 4575, 4690, 4805].map((x, i) => ({x, h: 13 + i % 3 * 3, k: 0, c: {x: x - 9, y: -999, w: 18, h: 40, t: 'g'}}));
+const F1_HEAPS = [4230, 4345, 4460, 4575, 4690, 4805, 4930, 5090, 5230, 5410, 5520, 5575, 5700, 5820, 5930, 6060, 6112, 6250, 6370, 6500, 6640, 6694, 6830, 6950, 7070, 7190, 7310, 7364, 7490].map((x, i) => ({x, h: 13 + i % 3 * 3, k: 0, c: {x: x - 9, y: -999, w: 18, h: 40, t: 'g'}}));
 for(const m of F1_HEAPS) F1.colliders.push(m.c);
 const F1_GRASS = grSow({x0: 1290, x1: 1760, gy: f1y, strikes: false, at: [370], tell: () => SND.sfx('tell'), push: x => F1E.pull(x)});
 const F1_SNAP = [{x: 1230, s: 0}, {x: 2970, s: 40}, {x: 3280, s: 20}, {x: 3850, s: 70}].map(j => ({...j, g: f1y(j.x)}));    // off the path, breathing
@@ -96,7 +100,8 @@ function f1Tick(){
   F1E.tick(); F1Q.tick(); F1K.tick(); grTick(F1_GRASS);
   for(const m of F1_HEAPS){ if(m.k < 1 && F1E.R.x > m.x + 62 && (F1E.R.on || F1E.R.gone)){ if(!m.k) burst(m.x, f1y(m.x) - 4, COL.wood[2], 6); m.k = Math.min(1, m.k + 0.08); }
     if(m.k >= 1 && m.c.y < 0 && (P.x + P.w < m.c.x - 1 || P.x > m.c.x + m.c.w + 1 || P.y + P.h < f1y(m.x) - m.h)) m.c.y = f1y(m.x) - m.h; }
-  if(!F1_S.last && l1Mid() > 5448){ F1_S.last = true; F1E.call(); }                                       // and it calls once more, further off
+  if(F1_S.take >= 1 && !F1E.R.done.length) F1E.R.done = F1_TRAIL;
+  if(F1_S.take >= 1) for(const s of F1_STIRS) if(l1Mid() > s.x && s.t < 80){ if(!s.t++) SND.sfx('drop'); const x = s.x + 60 + s.t * 3.4; if(s.t % 2) burst(x, f1y(x) - 2, COL.wood[2], 2); }
   if(F1_S.take >= 1 && F1_S.watched > 0) F1_S.watched--;
   if(Math.abs(P.x - F1.spawn.x) > 30) F1_S.walked = true; if(!P.grnd && P.vy < -1) F1_S.jumped = true; if(P.crouch && l1Mid() > 960) F1_S.crawled = true;
   const say = f1Teach(); if(say) showToast(say, 20);
@@ -109,7 +114,7 @@ function f1Tick(){
 }
 
 // the hint arrow: only for a player who has stood still for eight seconds, and never while Moon is missing (listen for him)
-const F1_WAY = [[530, 604], [445, 570], [350, 532], [490, 494], [1240, 400], [1890, 354], [2150, 410], [2440, 366], [2286, 290], [2560, 410], [3335, 460], [3815, 440], [5680, 540]];
+const F1_WAY = [[530, 604], [445, 570], [350, 532], [490, 494], [1240, 400], [1890, 354], [2150, 410], [2440, 366], [2286, 290], [2560, 410], [3335, 460], [3815, 440], [7860, 506]];
 F1.guide = () => {
   if(F1_S.idle < 480 || F1K.away() || F1Q.games[0].show && F1Q.games[0].show < 260) return null;
   const B = F1_C.buds, m = l1Mid(), y = P.y + P.h;
@@ -145,7 +150,7 @@ function f1Glance(){ const b = F1_C.buds[0]; if(!b.pressed || !b.lit || b.lit >=
   const k = Math.min(1, b.lit / b.fuse, (b.fuse + 80 - b.lit) / 28); return {g: F1_C.gates[b.gate], k: k * k * (3 - 2 * k)}; }
 
 F1.play = {
-  start(){ F1K.reset(); F1Q.reset(); F1E.reset(); for(const c of F1_C.crumbs) c.got = false; for(const m of F1_HEAPS){ m.k = 0; m.c.y = -999; } F1_S.last = false; F1_S.ahead = F1_S.run = 0; F1.pace.run = RUN_MAX; F1_S.idle = 0; F1_S.watched = 0; F1_S.walked = F1_S.jumped = F1_S.crawled = false; for(const f of F1_C.flowers){ f.seen = 0; f.turn = f.late ? -2.5 : 0; }
+  start(){ F1K.reset(); F1Q.reset(); F1E.reset(); for(const c of F1_C.crumbs) c.got = false; for(const m of F1_HEAPS){ m.k = 0; m.c.y = -999; } for(const s of F1_STIRS) s.t = 0; F1_S.ahead = F1_S.run = 0; F1.pace.run = RUN_MAX; F1_S.idle = 0; F1_S.watched = 0; F1_S.walked = F1_S.jumped = F1_S.crawled = false; for(const f of F1_C.flowers){ f.seen = 0; f.turn = f.late ? -2.5 : 0; }
     for(const p of F1_GRASS.patches){ p.spent = false; p.t = 0; } for(const v of F1_VINES) v.k = 0.8; },
   tick: f1Tick,
   camX(){ const m = l1Mid(), at = f1Glance(), x0 = m - VW / 2 + (F1.pace.run - RUN_MAX) * 90 + F1_S.ahead * 72;                          // (on the long run he sees further ahead)

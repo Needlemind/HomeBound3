@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 1 is the pursuit of the Kestrel: her trail, slowly; a chase three times as long, in which he all but has her; and a sad end, watching her dragged away. She isn't glimpsed in the middle any more | Scott; built by Claude |
+| 2026-12-23 | Moon's first runaway moves from level 1 to level 2 | Scott |
 | 2026-12-23 | The chase's music is a pulse racing: faster, in the minor, faster again as she surges, then stopped dead when she's gone | Scott; built by Claude |
 | 2026-12-22 | No drum solo. The chase has the big tune, on the tubular bells from its first beat, and falls quiet once she's gone | Scott; built by Claude |
 | 2026-12-22 | The drum solo is the whole chase: it starts as the creepers kick up dirt. The big bell tune no longer plays on the long run | Scott; built by Claude |

@@ -1,5 +1,5 @@
 // ═══ Level 1: small life (LEVEL_01.md) ═══
-// Grass that parts as he runs and bends in the wind, seeds adrift, dust and torn grass under his boots, and the beat after the Kestrel's gone.
+// Grass that parts as he runs and bends in the wind, seeds adrift, dust and torn grass under his boots.
 // The grass is the ground's own (field-art.js painted it into the tiles): the same blades, the same shapes, only drawn each frame so they can
 // move. Still, they're exactly as they were. No animals, no birdsong: what moves is the wind, the planet and him.
 const FL = {lean: new Float32Array(F1.w), seeds: [], dust: [], fall: 0, air: false};
@@ -28,11 +28,7 @@ function flTick(){ const m = l1Mid(), feet = P.y + P.h, low = feet > f1y(m) - 8,
   if(FL.seeds.length < 7 && frame % 40 === 0){ const y = camY + 30 + Math.random() * 110; FL.seeds.push({x: camX - 6 + (Math.random() < 0.4 ? Math.random() * VW : 0), y, vy: 0, s: Math.random() * 99, t: 0}); }
   for(const s of FL.seeds){ s.t++; s.x += 0.28 + flGust(s.x) * 1.1 * wind + 0.9 * F1E.pull(s.x) + s.s % 1 * 0.15; s.vy += (0.07 + Math.sin(frame / 37 + s.s) * 0.16 - flGust(s.x) * 0.22 - s.vy) * 0.05; s.y += s.vy;
     if(Math.abs(s.x - m) < 12 && Math.abs(s.y - P.y - 10) < 14 && sp > 0.5){ s.vy -= 0.12; s.x += P.vx * 0.35; } }                                 // (he stirs them)
-  FL.seeds = FL.seeds.filter(s => s.x < camX + VW + 30 && s.x > camX - 40 && s.t < 1500 && s.y < f1y(s.x) - 1 && s.y > camY - 60);
-  // she's gone over the hill. He slows, and if he's let stand he holds a hand out after her; Moon goes a little way, and comes back
-  if(R.broke && R.x > 5200 && !S.after && S.moon.mode === 'pack' && m < 5440){ S.after = 1; S.moon.mode = 'after'; S.moon.t = 0; }
-  if(S.after && S.after < 150){ S.after++; F1.pace.run += (RUN_MAX * 0.15 - F1.pace.run) * 0.07; }
-  if(S.show === 4 && R.broke){ const held = S.idle > 12 && m < 5440 && S.after && S.after < 150 || S.idle > 12 && R.on; if(held) P.dir = 1; S.arm = held ? Math.min(1, S.arm + 0.05) : Math.max(0, S.arm - 0.1); } }
+  FL.seeds = FL.seeds.filter(s => s.x < camX + VW + 30 && s.x > camX - 40 && s.t < 1500 && s.y < f1y(s.x) - 1 && s.y > camY - 60); }
 function flSeeds(x, y, n){ for(let i = 0; i < n && FL.seeds.length < 16; i++) FL.seeds.push({x: x + Math.random() * 14 - 7, y: y - 6 - Math.random() * 6, vy: -0.5 - Math.random() * 0.4, s: Math.random() * 99, t: 0}); }
 
 function flGrass(){ const T = faLight().turf, S = faLight().side, lo = Math.max(0, Math.floor(camX) - 8), hi = Math.min(F1.w - 1, camX + VW + 8), rows = [[], [], [], []];
@@ -44,12 +40,12 @@ function flAir(){ const L = faLight(), white = L.stars ? '#a4aac4' : '#ffffff';
   for(const s of FL.seeds){ const x = Math.round(s.x), y = Math.round(s.y); ctx.globalAlpha = Math.min(1, s.t / 30) * 0.9; ctx.fillStyle = white; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 1); ctx.globalAlpha *= 0.6; ctx.fillRect(x + (Math.sin(frame / 37 + s.s) > 0 ? 1 : 0), y + 1, 1, 2); }
   ctx.globalAlpha = 1; }
 
-// the music (game/score.js): `chase` the moment she comes up again and the creepers kick up dirt; `surge` when the echo calls and she breaks away; and
-// `gone`, all but silence, as she goes out of sight, till he's over the hill too
-F1.musicNow = () => { const R = F1E.R, m = l1Mid(); return R.x < 3900 || m < 3700 || m > 5448 || !R.on && !R.gone ? null : R.gone || R.x > 5330 ? 'gone' : R.broke ? 'surge' : 'chase'; };
+// the music (game/score.js): `chase` the moment she comes up and the creepers kick up dirt; `surge` each time the echo calls and she's off, and the last
+// time, all the way to the top of the hill; `gone`, all but silence, from there (field-end.js)
+F1.musicNow = () => { const R = F1E.R; return F1_S.end ? 'gone' : l1Mid() < 3700 || !R.on && !R.gone ? null : R.gone || R.broke ? 'surge' : 'chase'; };
 F1.foot = 'grass';
 { const play = F1.play, tick = play.tick, start = play.start, world = play.drawWorld, front = play.drawWorldFront;
-  play.start = function(){ start.call(this); FL.lean.fill(0); FL.seeds = []; FL.dust = []; FL.air = false; FL.fall = 0; F1_S.after = 0; };
+  play.start = function(){ start.call(this); FL.lean.fill(0); FL.seeds = []; FL.dust = []; FL.air = false; FL.fall = 0; };
   play.tick = function(){ tick.call(this); flTick(); };
   play.drawWorld = function(){ flGrass(); world.call(this); };
   play.drawWorldFront = function(){ front.call(this); flAir(); }; }

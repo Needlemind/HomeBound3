@@ -9,7 +9,8 @@
 // fieldEcho(K, C) adds both to a fieldKit K. C: from (the ridge's start), end (where it goes too deep to see), ground(x). Also,
 // if wanted: every (frames between calls), hush() (true while nothing should call), and next {from, end, chase}: where it comes
 // up again after that. On a chase it runs, and gets away from a player who's slow, though never out of reach for good.
-// `breaks`: from there she outruns him: it calls, and she's hauled off to the leg's end at a speed he can't match.
+// `runs`: [[from, to]]: there she outruns him: it calls, and she's hauled off at a speed he can't match. `snag`: where she's caught fast, and
+// strains, till he's all but got to her; then she's torn free, and only just ahead of him from there on.
 // It gives back {E (the echo), R (the ridge), reset, tick, pull(x), drawBack, draw}. pull(x): 0 to 1, how hard it's leaning at x now.
 
 const EC = {hail: 110, reply: 150, every: 540, speed: 3, reach: 560};      // frames: his ping, then its answer; then between calls. px a frame; px
@@ -18,7 +19,7 @@ function fieldEcho(K, C){
   const E = {}, R = {}, S = K.S; let leg = C;
   function reset(){ leg = C; Object.assign(E, {n: 0, t: -1, next: EC.hail + EC.reply, hail: 0, x: 0, y: 0, hx: 0, hy: 0, clock: 0});
     ridge(); R.done = []; }
-  function ridge(){ const C = leg; Object.assign(R, {on: false, broke: false, gone: 0, x: C.from, v: 0, wait: 0, up: 0, legs: RL.map(([hip, stride]) => ({ax: C.from + hip + stride, fx: C.from + hip, t: 1}))}); }
+  function ridge(){ const C = leg; Object.assign(R, {on: false, broke: false, free: false, gone: 0, x: C.from, v: 0, wait: 0, up: 0, legs: RL.map(([hip, stride]) => ({ax: C.from + hip + stride, fx: C.from + hip, t: 1}))}); }
   // the wave comes in from the right; a place starts to lean as it arrives, and lets go again after a second
   function pull(x){ if(E.t < 0) return 0; const age = E.t - (E.x - x) / EC.speed; return age > 0 && age < 64 ? Math.sin(Math.PI * age / 64) : 0; }
   function tick(){
@@ -28,8 +29,9 @@ function fieldEcho(K, C){
     S.pull = pull(mid); S.pullAt = pull;
     // the ridge: off after the ship's gone under, past him (or beneath him), then never far ahead: it waits, heaving, till he comes
     if(!R.on && !R.gone && S.take >= 1 && ++R.wait > 40 && mid > leg.from - (leg.chase ? 150 : C.next ? 230 : 9999)){ R.on = true; SND.sfx('drop'); }
-    if(R.on && leg.breaks && R.x > leg.breaks && !R.broke){ R.broke = true; call(); }                           // it's called: and she's off, whether he keeps up or not
-    if(R.on){ const lead = R.x - mid, want = R.broke ? 3.1 : leg.chase ? (lead < 52 ? 2.9 : lead < 135 ? 2.02 : lead < 185 ? 1.5 : lead < 260 ? 0.8 : 0) : (lead < 66 ? 2.8 : lead < 104 ? 1.2 : 0) + (lead < 120 ? 1.6 * pull(R.x) : 0);
+    if(R.on && leg.runs){ const run = leg.runs.some(([a, b]) => R.x > a && R.x < b); if(run && !R.broke) call(); R.broke = run; }     // it's called: and she's off, whether he keeps up or not
+    const snagged = R.on && leg.snag && R.x >= leg.snag && !R.free; if(snagged && R.x - mid < 70){ R.free = true; SND.sfx('drop'); burst(R.x, C.ground(R.x) - 8, COL.wood[2], 16); }
+    if(R.on){ const lead = R.x - mid, want = snagged ? 0.12 + 0.1 * Math.sin(frame / 7) : R.broke ? 3.1 : R.free ? (lead < 48 ? 2.9 : lead < 95 ? 2.04 : lead < 150 ? 1.7 : lead < 260 ? 0.8 : 0) : leg.chase ? (lead < 52 ? 2.9 : lead < 135 ? 2.02 : lead < 185 ? 1.5 : lead < 260 ? 0.8 : 0) : (lead < 66 ? 2.8 : lead < 104 ? 1.2 : 0) + (lead < 120 ? 1.6 * pull(R.x) : 0);
       R.v += (want - R.v) * 0.08; R.x += R.v;
       if(R.v > 0.4 && frame % 4 === 0) burst(R.x + 6 + Math.random() * 8, C.ground(R.x) - 4, COL.wood[2], 1);
       R.up += ((R.v > 0.5 ? 1 : 0.5) * Math.min(1, (leg.end - R.x) / 70) - R.up) * 0.05;                       // (up as it moves; down as it waits, and at the last)

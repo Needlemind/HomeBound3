@@ -40,12 +40,12 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { go(350, { jumps: [428] }); run([], 25); T1.over = F1_S.take; }); await shot('02_over');
   await E(() => { go(480, { jumps: [402] }); go(615, { jumps: [526] }); run([], 95); }); await shot('03_kestrel');
   await E(() => run([], 95)); await shot('04_sinking');
-  await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.up = F1E.R.on; }); await shot('05_ridge');
-  await E(() => { T1.off(); go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
+  await E(() => { run([], 190); go(945); mark('hilltop'); go(1000, { crouch: true }); go(1052, { crouch: true }); run([], 45); T1.trail = F1E.R.done.length; }); await shot('05_trail');
+  await E(() => { T1.off(); T1.glimpsed = 0; T1.away = 0; const u0 = update; update = () => { u0(); if (F1E.R.on && l1Mid() < 3860) T1.glimpsed++; if (F1K.away()) T1.away++; }; go(1500); run(['ArrowRight'], 1); }); await shot('06_grass');
   // 1, look back: he passes it, meets the door, runs back; the creeper pokes it and pushes the button, and the view shows the door open
   await E(() => { mark('meadow'); window.sees = b => b.x > camX - 8 && b.x < camX + VW + 8 && b.g - b.rise - 8 < camY + VH && b.g - b.rise > camY;
     T1.passes = false; T1.still = new Set(); const u = update; update = () => { u(); T1.still.add(F1_C.buds.map(b => b.x).join()); };
-    for (let x = 1520; x < 2090; x += 10){ go(x); T1.passes = T1.passes || sees(F1_C.buds[0]); } T1.under = !F1E.R.on; T1.early = F1Q.games[0].show; T1.shut1 = !go(2300, { max: 300, mayStop: true }); run([], 20); T1.seen1 = sees(F1_C.buds[0]); }); await shot('07_door1');
+    for (let x = 1520; x < 2090; x += 10){ go(x); T1.passes = T1.passes || sees(F1_C.buds[0]); } T1.early = F1Q.games[0].show; T1.shut1 = !go(2300, { max: 300, mayStop: true }); run([], 20); T1.seen1 = sees(F1_C.buds[0]); }); await shot('07_door1');
   await E(() => { const q = F1Q.games[0]; go(1975); for (let i = 0; i < 300 && q.show < 79; i++) run([], 1); T1.sees = sees(F1_C.buds[0]); }); await shot('08_jab');
   await E(() => { const q = F1Q.games[0]; for (let i = 0; i < 300 && q.show < 130; i++) run([], 1); T1.folds = F1_C.buds[0].rise; }); await shot('09_folded');
   await E(() => { const q = F1Q.games[0]; for (let i = 0; i < 300 && q.show < 169; i++) run([], 1); }); await shot('10_pushed');
@@ -55,35 +55,36 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   await E(() => { const b = F1_C.buds[1]; go(2440, { jumps: [2490] }); run([], 20); go(2385, { jumps: [2428] }); go(2335, { jumps: [2376] }); go(b.x + 12); run([], 60); T1.idle2 = b.pressed || F1Q.games[1].down; });
   await E(() => { run(['ArrowDown'], 8); }); await shot('13_poke');
   await E(() => { run(['ArrowDown'], 3); T1.stays = 0; T1.took = 0; for (; T1.took < 200 && !F1_C.buds[1].pressed; T1.took++) run([], 1); for (let i = 0; i < 120; i++){ run([], 1); T1.stays = Math.max(T1.stays, Math.abs(camX + VW / 2 - l1Mid())); } T1.opens2 = F1_C.gates[1].k; }); await shot('14_pressed');
-  // the tunnel: Moon's still with him for the crumb in it, and goes only after; then he can be seen going
-  await E(() => { mark('bud 2'); go(2600); go(2815, { jumps: [2646] }); run([], 40); T1.tunnel = F1_C.crumbs[3].got && F1_S.moon.mode !== 'hid' && F1_S.moon.mode !== 'go'; go(2870); });
-  await E(() => { mark('runaway'); T1.sight = 0; for (let i = 0; i < 500 && F1_S.moon.mode !== 'hid'; i++){ run([], 1); const M = F1_S.moon; if (M.mode === 'go' && M.x < camX + VW) T1.sight++; if (T1.sight === 30) window.T1.half = 1; } T1.hid = F1_S.moon.mode; }); await shot('16_gone');
-  // 3, look low: past it to the door, back along the root, down the hole; and it wants Moon
-  await E(() => { go(3020, { jumps: [3012] }); go(3390); T1.shut3 = !go(3830, { max: 500, mayStop: true }); T1.passed = !F1_C.crumbs[4].got; run([], 20); T1.seen3 = sees(F1_C.buds[2]); }); await shot('17_door3');
-  await E(() => { go(3390); go(3318, { crouch: true, max: 300, mayStop: true }); run(['ArrowDown'], 40); }); await shot('18_low');
-  await E(() => { run(['ArrowDown'], 70); T1.alone = F1_C.buds[2].pressed; T1.shuts = +F1_C.buds[2].rise.toFixed(1); go(3400, { crouch: true, max: 400 }); go(3340, { jumps: [3392] }); go(3222, { jumps: [3304] }); run([], 50); }); await shot('19_found');
-  await E(() => { mark('found'); run([], 180); T1.back = F1_S.moon.mode; go(3400); go(3318, { crouch: true, max: 300, mayStop: true }); for (let i = 0; i < 300 && !F1_C.buds[2].pressed; i++) run(['ArrowDown'], 1); run([], 65); }); await shot('20_with_him');
-  await E(() => { mark('bud 3'); T1.lead = []; T1.off2 = 0; const u = update; T1.off = () => { update = u; };
-    update = () => { u(); if (F1E.R.on){ T1.dirt = T1.dirt || F1.musicNow() || 'none'; const d = Math.round(F1E.R.x - l1Mid()), g = f1y(F1E.R.x), out = F1E.R.x - 50 > camX + VW || g - 26 > camY + VH || g - 26 < camY; if (F1E.R.broke){ T1.went = T1.went || { lead: d, seen: 0, cue: F1.musicNow() }; T1.went.end = d; if (!out) T1.went.seen++; } else { T1.lead.push(d); if (out) T1.off2++; } } };
+  // the tunnel's crumb; then 3, look low: past it to the door, back, down the hole. Moon's with him throughout
+  await E(() => { mark('bud 2'); go(2600); go(2815, { jumps: [2646] }); run([], 40); T1.tunnel = F1_C.crumbs[3].got; go(3020, { jumps: [3012] }); go(3390); T1.shut3 = !go(3830, { max: 500, mayStop: true }); run([], 20); T1.seen3 = sees(F1_C.buds[2]); }); await shot('17_door3');
+  await E(() => { go(3390); go(3318, { crouch: true, max: 300, mayStop: true }); for (let i = 0; i < 300 && !F1_C.buds[2].pressed; i++) run(['ArrowDown'], 1); run([], 65); }); await shot('18_low');
+  // the chase, to the top of the hill: where she is against him, and whether she's in the picture, stretch by stretch
+  await E(() => { mark('bud 3'); T1.runs = []; const u = update; T1.off = () => { update = u; };
+    update = () => { u(); const R = F1E.R; if (!R.on) return; T1.dirt = T1.dirt || F1.musicNow() || 'none'; const k = R.broke ? 'away' : R.free ? 'close' : R.x > 5195 ? 'snagged' : 'after', d = Math.round(R.x - l1Mid()), g = f1y(R.x);
+      let s = T1.runs[T1.runs.length - 1]; if (!s || s.k !== k){ s = { k, n: 0, out: 0, least: 999, from: d, cue: F1.musicNow() }; T1.runs.push(s); } s.n++; s.to = d; s.least = Math.min(s.least, d); if (R.x - 50 > camX + VW || g - 26 > camY + VH || g - 26 < camY) s.out++; };
     T1.hop = F1_HEAPS.map(m => m.x - 30); go(3390, { crouch: true }); go(4500, { jumps: T1.hop }); T1.fast = +P.vx.toFixed(2); }); await shot('21_chase');
-  await E(() => { go(4880, { jumps: T1.hop }); T1.end = T1.lead[T1.lead.length - 1]; }); await shot('22_nearly');
-  await E(() => { mark('chase'); go(5120); run([], 40); T1.after = [F1_S.after > 0, F1_S.moon.mode, +F1_S.arm.toFixed(1)]; T1.bent = Math.max(...FL.lean.map(Math.abs)); T1.seeds = FL.seeds.length; go(5360); T1.gone = F1.musicNow(); T1.off(); const n = T1.heard.filter(h => h === 'pingFar').length; go(5560); T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; }); await shot('23_flowers');
-  await E(() => { go(5675); run([], 5); mark('end'); });
+  await E(() => { go(6000, { jumps: T1.hop }); T1.bent = Math.max(...FL.lean.map(Math.abs)); T1.seeds = FL.seeds.length; }); await shot('22_nearly');
+  // the end: he's stopped at the top; she's hauled off; his hand, Moon, the call; and the level's over by itself
+  await E(() => { go(7815, { jumps: T1.hop }); for (let i = 0; i < 400 && !F1_S.end; i++) run(['ArrowRight'], 1); mark('chase'); T1.off(); T1.gone = F1.musicNow(); T1.arm = 0; T1.modes = new Set(); const n = T1.heard.filter(h => h === 'pingFar').length, x = l1Mid();
+    for (let i = 0; i < 900 && !gameover; i++){ run(['ArrowRight', 'Space'], 1); T1.arm = Math.max(T1.arm, F1_S.arm); T1.modes.add(F1_S.moon.mode); if (i === 60) LEVEL.play.key({ code: 'Space' }); if (F1_S.et === 260) window.T1.mid = 1; }
+    T1.stays0 = Math.abs(l1Mid() - x); T1.lasts = F1_S.et; T1.lastCall = T1.heard.filter(h => h === 'pingFar').length > n; T1.moonAfter = T1.modes.has('after') && F1_S.moon.mode === 'pack'; T1.modes = 0; mark('end'); });
   const r = await E(() => ({ ...T1, off: 0, says: [...T1.says], still: [...T1.still], won: win, got: F1_S.got, x: Math.round(P.x), buds: F1_C.buds.map(b => b.pressed) }));
   check('finished', r.won && !r.stuck, { stuck: r.stuck, x: r.x, seconds: r.at });
-  check('scenes', r.heard.indexOf('call') > 0 && r.up && r.under && r.passed && r.lastCall && r.hid === 'hid' && r.back !== 'hid' && r.buds.every(Boolean), { call: r.heard.indexOf('call') > 0, ridgeUp: r.up, andUnder: r.under, crumbNobodyFetches: r.passed, lastCall: r.lastCall, crumbs: r.got, hid: r.hid, back: r.back, buds: r.buds });
+  check('scenes', r.trail > 0 && !r.glimpsed && !r.away && r.lastCall && r.got >= 4 && r.buds.every(Boolean), { trail: r.trail, seenBeforeTheChase: r.glimpsed, moonAway: r.away, lastCall: r.lastCall, crumbs: r.got, buds: r.buds });
   check('seek', r.passes && !r.early && !r.seen1 && !r.seen2 && !r.seen3 && r.shut2 && r.shut3 && r.still.length === 1, { seenAsHePasses: r.passes, onScreenFromItsDoor: [r.seen1, r.seen2, r.seen3], everMoves: r.still.length > 1 });
   check('shown', r.sees && r.folds < 1 && Math.abs(r.glance - 2126) < 30 && r.shown > 0.4, { onScreen: r.sees, folds: r.folds < 1, viewGoesTo: r.glance, theDoorAt: 2126 });
   check('poked', !r.idle2 && r.took < 120 && r.opens2 === 1 && r.stays < 30, { justStanding: !!r.idle2, pressedAfter: r.took, doorOpens: r.opens2 === 1, viewStays: Math.round(r.stays) });
-  check('doorsHold', r.shut1 && !r.alone, { withoutBud: r.shut1, withoutMoon: !r.alone });
-  check('moon', r.tunnel && r.sight > 50, { withHimInTheTunnel: r.tunnel, framesSeenGoing: r.sight });
+  check('doorsHold', r.shut1 && r.shut2 && r.shut3, { withoutBud: [r.shut1, r.shut2, r.shut3] });
+  check('moon', r.tunnel && !r.away, { withHimInTheTunnel: r.tunnel, neverAway: !r.away });
   check('unhurt', r.flashed === 0, { flashed: r.flashed });
   check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
   check('controls', r.says.length === 3, { says: r.says });
-  // (he keeps up, she's in the picture; then it calls, and she outruns him, still in the picture till she's well away)
-  // (small life: the chase's music as she comes up, more as she surges, next to nothing once she's gone, his hand out and Moon off after her, grass that bends, seeds on the wind)
-  check('life', r.gone === 'gone' && r.dirt === 'chase' && r.went.cue === 'surge' && r.after[0] && r.after[1] === 'after' && r.after[2] > 0.5 && r.bent > 1.5 && r.seeds > 0, { cues: [r.dirt, r.gone], after: r.after, bent: r.bent, seeds: r.seeds });
-  check('chase', r.fast > 1.8 && r.lead.length > 200 && r.off2 < r.lead.length * 0.25 && r.went.seen > 200 && r.went.end > r.went.lead + 120, { outruns: r.went, speed: r.fast, aheadAtTheEnd: r.end, least: Math.min(...r.lead), most: Math.max(...r.lead), framesOffScreen: r.off2, of: r.lead.length });
+  // (small life, and the music's cues)
+  check('life', r.gone === 'gone' && r.dirt === 'chase' && r.bent > 1.5 && r.seeds > 0, { cues: [r.dirt, r.gone], bent: r.bent, seeds: r.seeds });
+  // he keeps up; she's off; she snags, and he all but has her, for a good while; she's off again, for good. She's in the picture nearly throughout, till the last of it
+  { const [a, b, c, d, e] = r.runs, order = r.runs.map(s => s.k).join() === 'after,away,snagged,close,away';
+    check('chase', order && r.fast > 1.8 && b.to > b.from + 120 && c.to < 75 && d.n > 300 && d.least > 30 && d.to < 100 && e.to > 250 && [a, b, c, d].every(s => s.out < s.n * 0.25) && b.cue === 'surge' && d.cue === 'chase', { order, speed: r.fast, stretches: r.runs.map(s => `${s.k}: ${(s.n / 60).toFixed(1)}s, ahead ${s.from} to ${s.to}, off screen ${s.out}`) }); }
+  check('ending', r.arm === 1 && r.moonAfter && r.stays0 < 14 && r.lasts > 600, { handOut: r.arm, moonGoesAndComesBack: r.moonAfter, hePullsUpIn: +r.stays0.toFixed(1), seconds: +(r.lasts / 60).toFixed(1) });
   // the scene of her taking, from several places, whatever he's holding: it plays through, he never gets to her, and he's given back to the player.
   // From the cliff: she and he are both in the picture until she's gone; he turns and reaches; the creeper stops short of him, and draws back in the picture
   const scenes = await E(() => [['along the ledge', 604, 460, 'ArrowRight'], ['a jump off it', 596, 430, 'ArrowRight'], ['turning back', 604, 460, 'ArrowRight', 'ArrowLeft'], ['the far side', 230, 616, 'ArrowLeft', 'ArrowRight']].map(([from, x, y, k, then]) => {
@@ -106,7 +107,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // the ground: no square edges (never more than a pixel or two at a time, but for the dell's cliff and the tunnel's end), and every slope can be walked up, both ways
   const land = await E(() => { const begin = () => { beginLevel(1); F1_S.take = 1; F1_S.show = 4; };   // (put down in the middle of the level: her taking's behind him)
     let worst = 0, at = 0, up = []; for (let x = 1; x < F1.w; x++){ const d = x === F1_CLIFF ? 0 : Math.abs(F1_Y[x] - F1_Y[x - 1]); if (d > worst){ worst = d; at = x; } }
-    for (const [a, b] of [[60, 450], [450, 60], [620, 930], [930, 620], [1070, 2090], [2090, 1070], [2170, 2480], [2480, 2170], [2570, 2662], [2662, 2570], [2830, 3280], [3280, 2830], [3400, 3770], [3770, 3400], [5080, 5660], [5660, 5080]]){ begin(); for (const m of F1_HEAPS) m.c.y = -999; P.x = a - 5; P.y = f1y(a) - 24; run([], 5); if (!go(b, { max: 1200, mayStop: true }) || T1.jumped) up.push([a, b, Math.round(l1Mid())]); }
+    for (const [a, b] of [[60, 450], [450, 60], [620, 930], [930, 620], [1070, 2090], [2090, 1070], [2170, 2480], [2480, 2170], [2570, 2662], [2662, 2570], [2830, 3280], [3280, 2830], [3400, 3770], [3770, 3400], [5080, 7850], [7850, 5080]]){ begin(); F1E.R.wait = -1e9; P.x = a - 5; P.y = f1y(a) - 24; run([], 5); if (!go(b, { max: 2600, mayStop: true }) || T1.jumped) up.push([a, b, Math.round(l1Mid())]); }
     begin(); P.x = 535; P.y = 610; run([], 5); const top = []; for (let i = 0; i < 900; i++){ run(['ArrowRight', ...(i % 30 < 15 ? ['ArrowUp'] : [])], 1); top.push(P.y + P.h); } const outAt = Math.round(l1Mid()); let shake = 0, lx = P.x; for (let i = 0; i < 60; i++){ run(['ArrowRight'], 1); shake += Math.abs(P.x - lx); lx = P.x; }
     begin(); P.x = 2640; P.y = f1y(2645) - 24; run([], 5); go(2750, { crouch: true, max: 400, mayStop: true }); const inside = Math.round(l1Mid()); go(2650, { crouch: true, max: 400, mayStop: true }); run([], 10); const back = Math.round(l1Mid()), stands = !P.crouch;
     return { crawlsTo: inside, andBackTo: back, stands, shake: +shake.toFixed(1), worst, at, stuck: up, bank: Math.round(Math.min(...top)) , outAt }; });

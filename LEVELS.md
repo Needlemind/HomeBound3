@@ -8,8 +8,8 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | # | Level | Planet life | What happens | What's new to play |
 |---|---|---|---|---|
 | | **Act 1: baby Moon, on the pack** | | | |
-| 1 | Field 1 | **Watching** | **Moon pings, and something answers. The planet drags the Kestrel underground once Barnes is too far to get back. The first runaway, easily found. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons: living buds and root-knots that open the way** |
-| 2 | Field 2 | **Blades strike** | A honey sunset. **The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back. | **The first knockback** |
+| 1 | Field 1 | **Watching** | **Moon pings, and something answers. The planet drags the Kestrel underground once Barnes is too far to get back. The whole level is the pursuit of her: slowly, along her trail, then at pace; and it ends sadly, with her dragged away and Barnes unable to catch her. He walks through the grass unhurt.** The grass leans with no wind, and nothing comes of it. | Walking, jumping; **Moon pushes buttons: living buds and root-knots that open the way** |
+| 2 | Field 2 | **Blades strike** | A honey sunset. **The first runaway, easily found (moved here from level 1).** **The first attack, almost unexpected: the same grass.** It leans as it did before, and this time it snaps flat and knocks him back. | **The first knockback** |
 | 3 | Field 3 | Snappers snap, but only when Moon prods them | Dusk. Moon prods a plant and it snaps at them both. In the near dark a glow comes up from the ground: Immortal's first help. It ends at the lake's edge. | **Moon's prodding; speed boots** |
 | 4 | Lake 1 | Water weed met | Morning again, at the water's edge. Something under the surface, half seen, brushes his legs. | Wading; weed that slows him |
 | 5 | Lake 2 | Water weed strikes; the grass, now reeds, stays harmless | Across the water. Reeds hide a shape. The weed that brushed him now pulls him under. | Prodding used on purpose, to solve something |
@@ -38,7 +38,7 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | Problem | Opens | Closes |
 |---|---|---|
 | **1. The ship is stolen.** The surface problem, the one Barnes thinks he has | Level 1 | **Last** |
-| **2. Moon disappears.** The problem underneath | Level 10 (hinted in 1 and 9) | **Second** |
+| **2. Moon disappears.** The problem underneath | Level 10 (hinted in 2 and 9) | **Second** |
 | **3. Immortal is trapped.** The problem under everything | Seen in 14 (heard from level 1) | **First** |
 
 "Threaded throughout that is the theme / moral around parenting and how to adapt to a child that is growing and maturing."
@@ -53,8 +53,8 @@ words. (The answers are Claude's proposals, for Scott to change; **bold** is Dec
 
 | # | Moon | Barnes | The player | How it's shown |
 |---|---|---|---|---|
-| 1 | He wanders, hides, and is found; he learnt it from the buds | He loses the ship, then for a minute his son. He gets one back | Learns the new rule: this world looks back. Hides, and is hidden from | The buds' faces; a crumb nobody fetches; the ship, dragged off just ahead |
-| 2 | He notices the grass before his father does | He's hurt for the first time, by something he trusted | Unlearns level 1: the grass they hid in strikes. Now it has to be read | The same grass, leaning with no wind |
+| 1 | He helps, and he's good at it: every door is his to open | He loses the ship, all but gets her back, and loses her again | Learns to look, then to run; and that you can do everything right and still not win | The trail of torn ground; the ship, just out of reach; his hand held out, twice |
+| 2 | He wanders, hides, and is found; and he notices the grass before his father does | He loses his son for a minute, and gets him back; he's hurt for the first time, by something he trusted | Unlearns level 1: the grass they hid in strikes. Now it has to be read | The same grass, leaning with no wind |
 | 3 | His mischief turns out to be useful, and he's delighted | He's given the boots, and doesn't ask who by | Speed; and using Moon's mischief to get past the jaws | Jaws that follow Moon, not Barnes; golden light at his feet |
 | 4 | Something in the water plays with him | Out of his depth: the water decides where he goes | Moves with a current, not against it | The ship's wake on the lake; weed brushing past |
 | 5 | He prods things because he's asked to, and starts to get it wrong on purpose | He leans on Moon's help, and stops noticing it's help | Sets one plant against another | Bubbles, rising where the ship passes |

@@ -51,10 +51,12 @@ function faTree(T, x, g, s, pal, side, seed){
   for(let i = 0; i < n; i++){ const u = (i + 0.5) / n * 2 - 1; lobes.push([x + u * 8.5 * wide * s, g - h - (1 - u * u) * 6 * s - hash2(seed, 20 + i) * 3 * s, (4.2 + (1 - u * u) * 2.4 + hash2(seed, 30 + i) * 1.4) * s, u * side * 0.1]); }
   lobes.sort((a, b) => a[1] - b[1]); lobes.push([x + side * 2 * s, g - h - 1.5 * s, 5 * s, 0.02]); faLobes(T, lobes, pal, side);
 }
+// the line of a range's top, at x along it
+const faTop = (D, x) => { let h = 0.5 * faSin(x, D.crag ? 3 : 2, D.seed) + 0.3 * faSin(x, D.crag ? 7 : 5, D.seed * 2) + 0.14 * faSin(x, 13, D.seed * 3);
+    if(D.giant) { const pk = (f, s) => 1 - Math.abs(faSin(x, f, s)); h = 0.95 * Math.pow(pk(1.5, D.seed), 1.9) + 0.6 * Math.pow(pk(3.5, 2), 1.7) + 0.24 * pk(9, 4) + 0.1 * pk(21, 1) + 0.04 * pk(47, 3) - 0.3; } else if(D.crag) h += (Math.abs(faSin(x, 11, D.seed)) + 0.5 * Math.abs(faSin(x, 23, D.seed * 1.7))) * 0.38 - 0.3; return FA.TOP - D.amp * h; };
 function faLayer(L, D){                                                    // one range of hills, as wide as it takes to come round again (and no deeper than the next one hides)
   const T = new Pix(FA.W, D.k > 0.3 ? FA.H : 142), top = new Float32Array(FA.W);
-  for(let x = 0; x < FA.W; x++){ let h = 0.5 * faSin(x, D.crag ? 3 : 2, D.seed) + 0.3 * faSin(x, D.crag ? 7 : 5, D.seed * 2) + 0.14 * faSin(x, 13, D.seed * 3);
-    if(D.giant) { const pk = (f, s) => 1 - Math.abs(faSin(x, f, s)); h = 0.95 * Math.pow(pk(1.5, D.seed), 1.9) + 0.6 * Math.pow(pk(3.5, 2), 1.7) + 0.24 * pk(9, 4) + 0.1 * pk(21, 1) + 0.04 * pk(47, 3) - 0.3; } else if(D.crag) h += (Math.abs(faSin(x, 11, D.seed)) + 0.5 * Math.abs(faSin(x, 23, D.seed * 1.7))) * 0.38 - 0.3; top[x] = FA.TOP - D.amp * h; }
+  for(let x = 0; x < FA.W; x++) top[x] = faTop(D, x);
   if(D.trees) for(let i = 0; i < D.trees; i++){ const x = Math.round((i + hash2(i, D.seed) * 0.9) / D.trees * FA.W) % FA.W, n = hash2(i, D.seed + 1) < 0.4 ? 3 : 1;
     for(let j = 0; j < n; j++){ const X = (x + j * Math.round(11 * D.small)) % FA.W; faTree(T, X, Math.round(top[X]) + 2, D.small * (0.8 + hash2(i, j) * 0.4), D.pal, L.side, i * 7 + j + D.seed * 100); } }
   for(let x = 0; x < FA.W; x++){ const slope = (top[(x + 6) % FA.W] - top[(x + FA.W - 6) % FA.W]) / 12;
