@@ -41,7 +41,7 @@ document.addEventListener('keyup',e=>{K[e.code]=false;});
 const releaseAll=()=>{ for(const k in K) K[k]=false; };
 window.addEventListener('blur',releaseAll);
 // and no finger on the screen means no pad button is held, whatever events a phone lost on the way
-const PAD_CODES=['ArrowLeft','ArrowRight','Space'];
+const PAD_CODES=['ArrowLeft','ArrowRight','Space','ArrowDown'];
 for(const ev of ['touchend','touchcancel']) document.addEventListener(ev,e=>{ if(e.touches.length===0){ PAD_CODES.forEach(k=>K[k]=false); document.querySelectorAll('.btn.down').forEach(b=>b.classList.remove('down')); } },{passive:true});
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) releaseAll(); });
 // unlock audio on every gesture type: iOS only accepts touchend/click, not pointerdown
@@ -70,10 +70,10 @@ c.addEventListener('click',()=>{ if(mode==='play'&&canReplay()) advance(); });
 // ground also ends it. The button stays lit while he's down. Keys are unchanged: hold Down.
 let touchCrouch=false;
 function setTouchCrouch(on){ touchCrouch=on; const b=document.getElementById('bD'); if(b) b.classList.toggle('held',on); }
-function hold(el,code){
+function hold(el,code,real){                                                 // real: held like a key, even Down (the Action button)
   el.addEventListener('pointerdown',()=>el.classList.add('down'));
   for(const ev of ['pointerup','pointerleave','pointercancel','touchend','touchcancel']) el.addEventListener(ev,()=>el.classList.remove('down'));
-  el.addEventListener('pointerdown',()=>{ if(mode==='pass'){ passKey({code,repeat:false,touch:true}); return; } if(mode==='select'){ selKey({code,repeat:false,touch:true}); return; } if(mode==='play'&&paused){ pauseKey({code,repeat:false,touch:true}); return; } if(mode==='title') return; if(code==='Space'&&canReplay()){ advance(); return; } if(code==='ArrowDown'&&canReplay()){ reset(); return; } if(code==='ArrowDown'){ setTouchCrouch(!touchCrouch); return; } K[code]=true; });
+  el.addEventListener('pointerdown',()=>{ if(mode==='pass'){ passKey({code,repeat:false,touch:true}); return; } if(mode==='select'){ selKey({code,repeat:false,touch:true}); return; } if(mode==='play'&&paused){ pauseKey({code,repeat:false,touch:true}); return; } if(mode==='title') return; if(code==='Space'&&canReplay()){ advance(); return; } if(code==='ArrowDown'&&canReplay()){ if(!real) reset(); return; } if(code==='ArrowDown'&&!real){ setTouchCrouch(!touchCrouch); return; } K[code]=true; });
   // a touch can end in several ways on phones (lifted, slid off, cancelled by a second finger or a gesture): all of them release
   for(const ev of ['pointerup','pointerleave','pointercancel','lostpointercapture','touchend','touchcancel']) el.addEventListener(ev,()=>K[code]=false);
 }
@@ -85,4 +85,7 @@ hold(document.getElementById('bL'),'ArrowLeft');
 hold(document.getElementById('bR'),'ArrowRight');
 hold(document.getElementById('bJ'),'Space');
 hold(document.getElementById('bD'),'ArrowDown');
+// Action, for a game whose page has the button (#bA): Down, held like a key, under the other thumb. The thumb that's on Left or Right can't press
+// Down as well, so anything done with Down on the move (a slide, a skim, a crawl) needs it there
+{ const b=document.getElementById('bA'); if(b) hold(b,'ArrowDown',true); }
 document.getElementById('bM').addEventListener('click',()=>showToast(SND.toggleMusic()?'MUSIC ON':'MUSIC OFF'));

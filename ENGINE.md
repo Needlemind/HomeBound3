@@ -43,7 +43,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `abilities.js` | `defineAbility()` and the hooks a power can answer (listed at its top) |
 | `save.js` | `SAVE` (localStorage under `GAME.id`), the furthest level reached, and `PROGRESS`: `gainPower`, `hasPower`, `areaState` |
 | `player.js` | Collisions (`step`), walking, running, jumping, crouching and hiding (`L.hides`, `isHidden()`), slopes, wading, and **floating** where it's too deep to stand (`GAME.floats`, how deep his feet hang; HB3 has no underwater levels) (`movePlayer`), `drawPlayer`, `playerFrame`. **Sliding**: Down at speed, in a level with `LEVEL.slide = {from, keep, min, max, roll, stop}`. **Skimming** over water, sliding into it at speed: `LEVEL.skim = {from, keep, hop, grav, stop, leap}` (needs `LEVEL.slide`; `play.onSkim`, `play.skimOn`) |
-| `input.js` | Keys (`K`), the touch pads, the wheel, locking a phone's page to the game, tap-to-crouch |
+| `input.js` | Keys (`K`), the touch pads, the wheel, locking a phone's page to the game, tap-to-crouch; an Action button if the page has one (`#bA`: Down, held, under the thumb that isn't running) |
 | `water.js` | A level's water (`L.water`): the dark below, the surface line, air pockets, reflections, bubbles, its colours (`L.waterLook`) |
 | `ground.js` | **Ground that does something**, for any level: `LEVEL.springs = [{x, y, up, half}]` throw him into the air; `LEVEL.footing` is how many pixels of him an edge needs to hold him (fewer, and he slips off); `LEVEL.gives = [{x, y, w, c}]` are pieces of ledge that hold for a moment, then fall, and come back once he's away. The level draws them, and can answer with `onSpring(s)`, `onGive(g)`, `onGone(g)` |
 | `lighting.js` | Darkness and the head torch |
@@ -319,6 +319,7 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
   listen to. Passing: every line `PASS`, the last `[]`.
 
+- `touch.js`: phones, upright and sideways, with two real fingers: the buttons, the slide, the skim, the eye-plant. Run it after anything new to press. Keys can hide a move that thumbs can't make
 - `jukebox.js`: the jukebox (`game/jukebox.js`), by key and by touch, listening in real time: about 40 seconds. Run it after any
   change to the jukebox, or to a section's name or length. Passing: every line `PASS`, the last `[]`.
 

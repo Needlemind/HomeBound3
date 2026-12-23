@@ -25,6 +25,8 @@
   #bD .ic,#bJ .ic{width:21px}
   #bJ{--face:#4a200a;--hi:#f0842a;--lo:#1a0802;--ink:#ffd8a8;flex-direction:column;gap:6px}
   #bJ span{text-shadow:2px 2px 0 #1a0802}
+  /* Action: under the thumb that isn't running. Slides, skims, crawls, pokes (it's Down, held). Never gold: that's Immortal's */
+  #bA{--face:#0e3a2c;--hi:#4cc08a;--lo:#04140e;--ink:#c8ffe0;flex-direction:column-reverse;gap:6px;padding:12px 8px} #bA .ic{width:21px} #bA span{text-shadow:2px 2px 0 #04140e;letter-spacing:0}
   #bM{--face:#0a1024;--hi:#2a3a66;--ink:#8a94c8;padding:6px 12px}
   #bM .ic{width:14px}
   .btn:active,.btn.down,.btn.held{--face:color-mix(in srgb,var(--face) 70%,var(--hi));
@@ -33,7 +35,7 @@
   /* phone upright: game on top, controls underneath */
   @media (pointer:coarse) and (orientation:portrait){
     #wrap{grid-template-areas:"c c" "l r";grid-template-columns:auto auto;padding:0 12px}
-    .pad{display:flex} #padL{justify-self:start} #padR{justify-self:end}
+    .pad{display:flex} #padL{justify-self:start} #padR{justify-self:end;display:grid;grid-template-areas:"j m" "s m"} #bJ{grid-area:j} #bA{grid-area:s} #bM{grid-area:m;align-self:start}
   }
   /* phone on its side: joypad either side of the game */
   @media (pointer:coarse) and (orientation:landscape){
@@ -41,9 +43,9 @@
     .pad{display:grid;gap:7px}
     #padL{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "d d";justify-self:center}
     #bL{grid-area:a} #bR{grid-area:b} #bD{grid-area:d}
-    #padR{grid-template-areas:"j" "m";justify-self:center}
-    #bJ{grid-area:j;padding:20px 10px} #bM{grid-area:m;padding:5px}
-    .btn{padding:13px 12px} .btn .ic{width:17px} #bM .ic{width:12px} #bJ span{font-size:9px}
+    #padR{grid-template-areas:"j" "s" "m";justify-self:center}
+    #bJ{grid-area:j;padding:20px 10px} #bA{grid-area:s;padding:18px 6px} #bM{grid-area:m;padding:5px}
+    .btn{padding:13px 12px} .btn .ic{width:17px} #bM .ic{width:12px} #bJ span,#bA span{font-size:9px}
   }
 </style>
 </head>
@@ -57,6 +59,7 @@
   <canvas id="c"></canvas>
   <div class="pad" id="padR">
     <button class="btn" id="bJ" aria-label="Jump"><svg class="ic" viewBox="0 0 7 4" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/></svg><span>JUMP</span></button>
+    <button class="btn" id="bA" aria-label="Action"><svg class="ic" viewBox="0 0 7 4" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/></svg><span>ACTION</span></button>
     <button class="btn" id="bM" aria-label="Music"><svg class="ic" viewBox="0 0 6 7" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg></button>
   </div>
 </div>

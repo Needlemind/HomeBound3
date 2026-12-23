@@ -95,8 +95,8 @@ const F1_VINES = [322, 346, 380, 402, 915, 2840, ...F2.vines, ...F3.vines].map(x
 const f1Hold = () => (F1_S.take < 1 || F1_S.watched > 0) && Math.abs(l1Mid() - F1_C.ship) < 320 && P.y + P.h > 380;
 // the controls, one at a time as each is needed, and each stays until he's done it
 const f1Teach = () => !F1_S.walked ? (TOUCH ? 'THE ARROWS MOVE HIM' : 'LEFT AND RIGHT TO WALK')
-  : !F1_S.jumped && l1Mid() > 455 ? (TOUCH ? 'JUMP TO CLIMB' : 'UP OR SPACE TO JUMP') : !F1_S.crawled && l1Mid() > 890 && l1Mid() < 1045 ? 'HOLD DOWN TO CRAWL'
-  : F1_S.beside > 100 ? 'DOWN TO POKE IT' : '';                                                            // (only if he's stood there wondering)
+  : !F1_S.jumped && l1Mid() > 455 ? (TOUCH ? 'JUMP TO CLIMB' : 'UP OR SPACE TO JUMP') : !F1_S.crawled && l1Mid() > 890 && l1Mid() < 1045 ? (TOUCH ? 'HOLD ACTION TO CRAWL' : 'HOLD DOWN TO CRAWL')
+  : F1_S.beside > 100 ? (TOUCH ? 'ACTION TO POKE IT' : 'DOWN TO POKE IT') : '';                                                            // (only if he's stood there wondering)
 
 function f1Tick(){
   F1_S.run += ((F1E.R.on && l1Mid() > 3900 && F1E.R.x - l1Mid() < 330 && F1E.R.x > l1Mid() - 60 ? 1 : 0) - F1_S.run) * 0.04;

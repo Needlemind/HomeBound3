@@ -47,6 +47,7 @@ the top of the next session's work.
 | 2026-12-23 | Claude | game | Level 3 | A dark seam across the crown of the new root arches (9677bf3; logged late) |
 | 2026-12-23 | Scott | game | Levels 2, 3 | No way on from the end of level 2 (or level 3): the end's clock was set again every frame, so its screen never came and no key worked |
 | 2026-12-23 | Scott | game | Level 3 | Jumping back up out of the pit, Barnes caught on the very edge of its left side, standing on thin air, and couldn't walk left onto the ground |
+| 2026-12-23 | Scott | engine | all | On a phone he couldn't slide or skim: Down was under the same thumb as Left and Right, and he stops as soon as that thumb lifts (now an Action button on the other side) |
 
 ## Recovered from history
 

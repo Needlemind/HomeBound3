@@ -62,3 +62,4 @@ MEASURING.md.
 | 2026-12-23 | Phase 3 level design | 13:41–14:17 | 41 | story | Immortal's first appearance, far off at the night by the lake; why she stops short (the bible) |
 | 2026-12-23 | Phase 3 level design | 14:59–15:48 | 49 | art | Level 3's art: the Stop Snapper's look and place, the root arches, the dusk; the pit's edge fixed; level 3 approved |
 | 2026-12-23 | Measuring | 19:03–19:15 | 17 | measuring | Phase 3's time since yesterday evening measured and logged |
+| 2026-12-23 | Phase 3 level design | 19:19, 20:08–20:12 | 14 | engine | Scott tries Lake on a phone: the Action button, and a test played with two fingers |

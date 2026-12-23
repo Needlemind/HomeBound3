@@ -542,3 +542,5 @@ I will make is that I liked the newer eyeball plant visual."
 **Level 3 approved (Scott, 2026-12-23):** "This is all good. I'm happy with all of this. Let's move on to Level 4" (said of the Stop Snapper by the pit, the clods, sunset into dusk with no cut, and the lip of the pit.)
 
 **Level 4 agreed (Scott, 2026-12-23):** "Yes to all other than the name... I want it to be Lake, and merge to main" (said of: Moon looking for her, and the player mistaking the weed for her; the current that carries him back to the bank he left; "a breath" as the mood; and the name, which Claude had proposed as Skim.)
+
+**Phones: an Action button (Scott, 2026-12-23):** "Run then down at the water is impossible on a phone." Then, of a Slide button on the right: "Can it be an action button, and we use that for poking the eyeball plants as well?"

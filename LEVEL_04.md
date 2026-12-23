@@ -43,7 +43,7 @@ Then the far bank. He looks back; the weed is pointing. And from far off, toward
 ## As built
 
 - **No cut from the night.** The morning at the end of level 3 is this level's morning: he, Moon and the view are where they were. (Scott's rule: a fade means time has passed, and here the night has just shown it passing.) Level 3 has no end screen any more.
-- Moon opens by skipping a stone across the water, which is the only hint of the skim until the player's stuck. After a ducking, or a long wait, the words come up: RUN, AND HOLD DOWN AT THE WATER.
+- Moon opens by skipping a stone across the water, which is the only hint of the skim until the player's stuck. After a ducking, or a long wait, the words come up: RUN, AND HOLD DOWN AT THE WATER (on a phone, HOLD ACTION). He can be about two thirds of a second early, or a touch late, and still skim.
 - Six crumbs, one of them only for whoever climbs the hill's first ledge, and one only for whoever takes the root.
 - The test's player, who knows the answers, takes about two minutes. Someone working them out will take longer.
 - Its music is level 1's, lent.

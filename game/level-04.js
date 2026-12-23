@@ -49,7 +49,7 @@ function l4WaterTick(){ const S = F1_S, m = l1Mid(), w = l4Water(m); S.rings = S
 function l4Over(){ const S = F1_S; if(!S.over){ if(l1Mid() < L4_END || !P.grnd) return; S.over = 1; } const t = ++S.over; l2Hold(); if(t === 40) P.dir = -1; if(t === 60) SND.sfx('tell'); if(t === 250) SND.sfx('call'); if(t === 262) F1K.moon('gaze'); if(t === 300) P.dir = 1;
   if(t > L4.END && !gameover){ gameover = win = true; overAt = frame; P.vx = 0; } }
 
-function l4Say(){ const S = F1_S; if(S.four < L4.FREE || S.skims || S.over) return; if(S.dips > 0 || S.idle > 200 || S.four > L4.FREE + 700) showToast(TOUCH ? 'RUN, THEN DOWN AT THE WATER' : 'RUN, AND HOLD DOWN AT THE WATER', 20); }
+function l4Say(){ const S = F1_S; if(S.four < L4.FREE || S.skims || S.over) return; if(S.dips > 0 || S.idle > 200 || S.four > L4.FREE + 700) showToast(TOUCH ? 'RUN, AND HOLD ACTION AT THE WATER' : 'RUN, AND HOLD DOWN AT THE WATER', 20); }
 // the arrow, for a player who's stood still eight seconds: back to where the run-up is
 function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, B = F1_C.buds.find(b => b.gate === 11); if(S.over || S.four < L4.FREE || S.idle < 480) return null; const at = (x, y = f1y(x) - 34) => ({x, y});
   if(m < LK.SHORE + 100) return at(LK.SHORE - 420); if(m > M.b && m < M.w2) return !B.pressed ? P.y + P.h < LK.Y - 100 ? at(B.x, B.g - 26) : at(M.top - 128, LK.Y - 122) : m > M.top + 160 ? at(M.top + 60) : at(M.w2 - 30); if(m > M.strip - 40 && m < M.w4) return at(M.strip + 20, LK.Y - 64); if(P.on === 'p' && m > M.d && m < M.strip) return at(M.strip - 436, LK.Y - 120); return at(m + 90, f1y(m + 90) - 30); }
