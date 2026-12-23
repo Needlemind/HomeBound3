@@ -24,7 +24,7 @@ function feSkip(){ if(F1_S.endAgain && F1_S.et > 20 && F1_S.et < FE.DARK) F1_S.e
 // together on a sheet of their own, washed with the air's colour, and put down out of focus by exactly as much as the hill is.
 const FF = {H: 96, W: 58, AIR: 0.2, X0: 108, W0: 212};
 const feShip = () => faGet('farShip', () => { const s = litSprite(KESTREL, LEVEL.shipLit()), h = Math.round(FF.W * 50 / s.width), cv = document.createElement('canvas'); cv.width = FF.W; cv.height = h; const g = cv.getContext('2d');       // (no feet: she's left one behind, and the rest are under the turf)
-  g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, s.width, 50, 0, 0, FF.W, h); return cv; });
+  g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, s.width, 50, 0, 0, FF.W, h); g.clearRect(0, h * 0.94, FF.W * 0.43, h); return cv; });
 const feSheet = i => FF['s' + i] || (FF['s' + i] = Object.assign(document.createElement('canvas'), {width: FF.W0 * SCALE, height: FF.H * SCALE}));
 function feFar(cx, cy){ const S = F1_S, t = S.et; if(!S.end || t < FE.SEEN - 20) return;
   const L = faLight(), D = L.layers[4], lift = (cy - 400) * 0.1, line = x => D.y - FA.TOP - lift * (0.6 + D.k * 3) + faTop(D, (((x + cx * D.k) % FA.W) + FA.W) % FA.W);

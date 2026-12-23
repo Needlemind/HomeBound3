@@ -40,4 +40,14 @@ function ftBits(){ const E = faLight().earth; for(const [i, b] of FT_BITS.entrie
     const w = 8 + b.sink; for(let d = -w; d <= w; d++){ const x = b.x + d, y = f1y(x), k = Math.pow(1 - d * d / (w * w + 1), 0.7), h = Math.round((1 + b.sink * 0.3) * k * (0.5 + hash2(x >> 1, 41) * 0.8)), deep = Math.round(k * 2 + hash2(x >> 1, 42));       // the earth it's stuck in, heaped a little
       for(let j = -h; j < deep; j++){ ctx.fillStyle = j === -h ? E[3] : E[hash2(x >> 1, 3) * 2 | 0]; ctx.fillRect(x, y + j, 1, 1); } } } }
 
-{ const play = F1.play, world = play.drawWorld; play.drawWorld = function(){ if(F1_S.take >= 1){ ftTrail(); ftBits(); } world.apply(this, arguments); }; }
+// The first piece: he notices (Scott: "Yes, Barnes should notice the first piece"). He slows, and his head goes down to it as he passes; once, and never
+// again, though there's worse to come. Nothing's taken from the player: he can stop there, turn back or jump, and a jump ends it. S.look: 0 not yet, then frames; -1 done
+const FT_LOOK = {near: 30, past: 12, slow: 0.36, still: 200};
+function ftLook(){ const S = F1_S, x = FT_BITS[0].x, d = x - l1Mid(), W = F1.pace.walk ?? 1; F1.pace.walk = S.look > 0 ? W + (FT_LOOK.slow - W) * 0.2 : Math.min(1, W + 0.03);       // (and away again, not all at once)
+  if(S.look < 0 || S.take < 1 || S.show && S.show < 4) return;
+  if(!S.look){ if(P.grnd && !P.crouch && P.dir > 0 && d < FT_LOOK.near && d > 4) S.look = 1; return; }
+  if(!P.grnd || P.crouch || d < -FT_LOOK.past || d > FT_LOOK.near + 6 || ++S.look > FT_LOOK.still){ S.look = -1; if(!P.grnd) F1.pace.walk = 1; } }
+
+{ const play = F1.play, world = play.drawWorld, tick = play.tick, start = play.start, pose = F1.pose; play.drawWorld = function(){ if(F1_S.take >= 1){ ftTrail(); ftBits(); } world.apply(this, arguments); };
+  play.start = function(){ start.call(this); F1_S.look = 0; F1.pace.walk = 1; }; play.tick = function(){ tick.call(this); ftLook(); };
+  F1.pose = () => pose() || (F1_S.look > 0 && P.grnd ? P.vx !== 0 ? 'b_run' + P.anim : 'b_idle' : null); }

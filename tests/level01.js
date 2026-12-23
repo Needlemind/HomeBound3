@@ -84,6 +84,12 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // he keeps up; she's off; she snags, and he all but has her, for a good while; she's off again, for good. She's in the picture nearly throughout, till the last of it
   { const [a, b, c, d, e] = r.runs, order = r.runs.map(s => s.k).join() === 'after,away,snagged,close,away';
     check('chase', order && r.fast > 1.8 && b.to > b.from + 120 && c.to < 75 && d.n > 300 && d.least > 30 && d.to < 100 && e.to > 250 && [a, b, c, d].every(s => s.out < s.n * 0.25) && b.cue === 'surge' && d.cue === 'chase', { order, speed: r.fast, stretches: r.runs.map(s => `${s.k}: ${(s.n / 60).toFixed(1)}s, ahead ${s.from} to ${s.to}, off screen ${s.out}`) }); }
+  // he notices the first piece of her: slows, head down; once; and he can jump out of it
+  const L = await E(() => { const at = (keys, n) => { beginLevel(1); Object.assign(F1_S, { walked: true, jumped: true, crawled: true, take: 1, show: 4, settled: 0.5 }); P.x = 1075; P.y = f1y(1080) - 24; let slow = 9, bowed = 0, f = 0;
+      for (; f < n && l1Mid() < 1240; f++){ run(keys(f), 1); if (F1_S.look > 0 && P.grnd){ slow = Math.min(slow, Math.abs(P.vx)); if (/^b_/.test(LEVEL.pose() || '')) bowed++; } } return { slow, bowed, f, look: F1_S.look }; };
+    const a = at(() => ['ArrowRight'], 400), b = at(() => F1_S.look > 8 ? ['ArrowRight', 'Space'] : ['ArrowRight'], 400); let again = 0; P.x = 1060; P.y = f1y(1065) - 24; for (let i = 0; i < 200 && l1Mid() < 1240; i++){ run(['ArrowRight'], 1); if (F1_S.look > 0) again++; }
+    return { a, b, again, sprites: ['b_idleR', 'b_run0R', 'b_run7L'].every(k => HERO[k]) }; });
+  check('notices', L.a.slow < 0.75 && L.a.bowed > 40 && L.a.bowed < 160 && L.a.f < 400 && L.b.bowed < 30 && !L.again && L.sprites, { slowsTo: +L.a.slow.toFixed(2), headDownFor: +(L.a.bowed / 60).toFixed(1), jumpingOut: +(L.b.bowed / 60).toFixed(1), again: L.again });
   check('ending', r.arm === 1 && r.moonAfter && r.stays0 < 14 && r.lasts > 600, { handOut: r.arm, moonGoesAndComesBack: r.moonAfter, hePullsUpIn: +r.stays0.toFixed(1), seconds: +(r.lasts / 60).toFixed(1) });
   // the scene of her taking, from several places, whatever he's holding: it plays through, he never gets to her, and he's given back to the player.
   // From the cliff: she and he are both in the picture until she's gone; he turns and reaches; the creeper stops short of him, and draws back in the picture

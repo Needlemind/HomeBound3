@@ -29,7 +29,7 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | 17 | Forest 2 | **Hunting**: Blades, Snappers, Puffers | **Firing on all cylinders.** The happiest level in the most frightening place. | **Golden wings** |
 | 18 | Forest 3, to the far edge | **Hunting**: Trees, Roots | **Moon is pulled away towards the sea.** Barnes flies after him. **The wings fail, and then he falls.** Immortal's root is too faint to do more than slow him. | Losing the wings, in play |
 | | **The final level** | | | |
-| 19 | The black forest, the Cliff, the Frozen Sea | **Hunting**: Airborne, Crystals, Creepers | **Black and alone; Jelly's vision; light. Moon finds him. The kite. The planet holds on, and Barnes lets out the line. Immortal rises. Moon chooses his father, and the player catches him. Only then does the ground open and the vines give back the Kestrel.** | **The kite; Moon as the catcher** |
+| 19 | The black forest, the Cliff, the Frozen Sea | **Hunting**: Airborne, Crystals, Creepers | **Black and alone; Jelly's vision; light. Moon finds him. The kite. The planet holds on, and Barnes lets out the line. Immortal rises. Moon chooses his father, and the player catches him. Only then does the ground open and the vines give back the Kestrel.** She's scarred: still without the foot, the small fin and the plating she lost in level 1 (Decided, 2026-12-23). | **The kite; Moon as the catcher** |
 
 ## The through-line (Scott, 2026-12-22)
 

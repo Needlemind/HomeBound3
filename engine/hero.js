@@ -91,8 +91,9 @@ function drawArm(L,sx,sy,arm,elbow,C){
 // pack: something worn over the backpack, as rows laid over BODY from row pack.r0 ('.' = see-through), so a
 // game can dress him (HOMEBOUND 2: Jelly wrapped over his pack). crawl: on all fours, his torso (BODY rows 8 on)
 // turned to lie along the ground, backpack up, with the helmet kept upright in front, looking ahead.
-function drawBody(L,ox,oy,pack,crawl,head){
-  const rows=BODY.map(r=>r.split(''));
+const FACE_DOWN=['...3x22222224...','...3221155624...','...3221566664...','...3221566e64...','....32156624....'];   // (BODY rows 3-7, his face tipped to the ground)
+function drawBody(L,ox,oy,pack,crawl,head,down){
+  const rows=BODY.map((r,y)=>(down&&FACE_DOWN[y-3]||r).split(''));
   if(pack) pack.rows.forEach((row,i)=>{ for(let x=0;x<row.length;x++) if(row[x]!=='.'){ (rows[pack.r0+i]=rows[pack.r0+i]||[])[x]=row[x]; } });
   if(!crawl&&head){ const [hx,hy]=head;                                                     // his head hung: the helmet (rows 0-7)
     rows.forEach((row,y)=>{ if(y>=8) row.forEach((ch,x)=>{ if(ch&&ch!=='.') put(L,x+ox,y+oy,ch); }); });   // moved forward and down,
@@ -137,7 +138,7 @@ function renderPose(p, fixedYOff, pack){
   const fA=mkLayer(), fL=mkLayer(), body=mkLayer(), nL=mkLayer(), nA=mkLayer();
   drawArm(fA,BODY_X+7+lean,BODY_Y+10+yOff,p.fArm[0],p.fArm[1],LIMB.farArm);
   drawLeg(fL,hipF[0],hipF[1]+yOff,p.f[0],p.f[1],LIMB.farLeg);
-  drawBody(body,BODY_X+lean,BODY_Y+yOff,pack,false,p.head);
+  drawBody(body,BODY_X+lean,BODY_Y+yOff,pack,false,p.head,p.down);
   drawLeg(nL,hipN[0],hipN[1]+yOff,p.n[0],p.n[1],LIMB.nearLeg);
   drawArm(nA,BODY_X+8+lean,BODY_Y+10+yOff,p.nArm[0],p.nArm[1],LIMB.nearArm);
   return {grid:composite([fA,fL,body,nL,nA]), yOff};
@@ -171,6 +172,9 @@ HERO_POSES.crouch1={lean:1, n:[55,135], f:[85,150], nArm:[35,50], fArm:[45,45]};
 // carrying something in both hands at his chest (c_ + the pose it's carried in): the legs as ever, the arms
 // forward and bent, hands together in front (a game draws the thing between them: CARRY_HANDS)
 for(const k of Object.keys(HERO_POSES)) if(/^(idle|jump|fall|run\d)$/.test(k)) HERO_POSES['c_'+k]={...HERO_POSES[k], nArm:[30,70], fArm:[24,76]};
+
+// head bowed, looking at something on the ground in front of him, standing or walking (b_ + the pose; a level asks for it: LEVEL.pose)
+for(const k of Object.keys(HERO_POSES)) if(/^(idle|run\d)$/.test(k)) HERO_POSES['b_'+k]={...HERO_POSES[k], lean:(HERO_POSES[k].lean||0)+1, head:[2,2], down:true};
 
 // crawling on hands and knees (i = 0..3, the step): body lying forward, arms down to the hands, knees on the
 // ground with the shins trailing behind. About CRAWL_TOP px from the ground to the top of the back.
