@@ -273,6 +273,11 @@ MUSIC.motif('immortal', [[0, 5, 1.5], [1.5, 6, 0.5], [2, 5, 1], [3, 3, 1], [4, 4
 MUSIC.instrument('sitar', {synth: 'sitar', symp: [52, 59, 64, 71], gain: 1.3, pan: -0.3, reverb: 0.45, fx: {phaser: {rate: 0.15, depth: 500, mix: 0.35}}});
 MUSIC.instrument('sitarRiff', {synth: 'sitar', symp: [52, 64], decay: 2.5, ring: 0.8, gain: 0.8, pan: 0.3, reverb: 0.4, fx: {pan: {rate: 0.3, depth: 0.85}, echo: {time: 0.341, feedback: 0.3, mix: 0.25}}});   // (circling the head)
 MUSIC.instrument('sitarFar', {synth: 'sitar', symp: [52, 64], gain: 0.6, pan: 0.5, reverb: 0.8, fx: {echo: {time: 0.75, feedback: 0.55, mix: 0.5}}});
+// and hers from under a lake, at night (level 3's end): the same sitar with its edge gone, nearly all echo and hall, off to the right. The start of her theme, slow; then
+// the end of it, which never quite gets home (Scott, 2026-12-23: "very echoy reverb heavy... make it sound as though it's coming from far away")
+MUSIC.instrument('sitarLake', {synth: 'sitar', symp: [50, 57, 62, 69], decay: 6, ring: 5, gain: 0.34, pan: 0.45, reverb: 3.2, fx: {lowpass: 1700, tape: {rate: 0.35, depth: 0.0014}, echo: {time: 0.625, feedback: 0.62, mix: 0.75}}});
+MUSIC.stinger('farCall', {inst: 'sitarLake', notes: [[0, 5, 1.5, 0.8], [1.5, 6, 0.5, 0.6], [2, 5, 1, 0.7], [3, 3, 3, 0.75]]});
+MUSIC.stinger('farGo', {inst: 'sitarLake', notes: [[0, 4, 0.5, 0.6], [0.5, 3, 0.5, 0.55], [1, 1, 1.5, 0.7], [2.5, 2, 0.5, 0.5], [3, 0, 5, 0.7]]});
 MUSIC.instrument('tanpura', {synth: 'sitar', buzz: 0.75, decay: 6, ring: 4, gain: 0.5, pan: 0.25, reverb: 0.6, fx: {pan: {rate: 0.07, depth: 0.5}}});
 MUSIC.instrument('tabla', {synth: 'tabla', gain: 0.55, pan: 0.3, reverb: 0.3});
 MUSIC.instrument('hand', {sample: 'perc', gain: 0.6, pan: -0.35, reverb: 0.3});
@@ -490,7 +495,7 @@ PG.music = [[0, 'walk', ['dawn']], [PG_RUN + 440, 'under'], [PG_RUN + 790, 'wate
 // sound effects that are musical: a stinger (or two) for the effect's name; the rest are still silent
 const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'], view: ['moon'], tell: ['tell'],
   pingMoon: ['pingMoon'], pingFar: ['pingFar'], budDuck: ['budDuck'], budPeek: ['budPeek'], crumb1: ['crumb1'], crumb2: ['crumb2'], crumb3: ['crumb3'], crumb4: ['crumb4'], crumb5: ['crumb5'], crumb6: ['crumb6'],
-  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call'], creep: ['creep'], slither: ['slither'], slide: ['slideOn']};
+  moonYes: ['moonYes'], moonNear: ['moonNear'], call: ['call'], creep: ['creep'], slither: ['slither'], slide: ['slideOn'], farCall: ['farCall'], farGo: ['farGo']};
 
 // ── MORNING: a sketch for level 1 (Scott, 2026-12-22: "I want the music to have more of a morning feel"). For him to hear; not settled ──
 // The same tune, key and 7/8 as the Playground's piece, so it's still this game; what's changed is the light. Slower (150, from 216).

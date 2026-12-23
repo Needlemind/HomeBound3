@@ -11,7 +11,8 @@ const FL_BLADE = Array.from({length: F1.w}, (_, x) => { if(x < 2 || x > F1.w - 2
 const FL_LIVE = Uint8Array.from(FL_BLADE, (b, x) => b && !(x > FI.A[0] - 4 && x < FI.END) && !F1_ROCKS.some(([bx, by, bw, bh]) => x > bx - 8 && x < bx + bw + 8 && by + bh > F1_Y[x] - 14) && !F1_BOX.some(([bx, by, bw, bh]) => x > bx - 8 && x < bx + bw + 8 && by + bh + 14 > F1_Y[x] - 14) ? 1 : 0);
 const flGust = x => { const u = Math.sin(frame / 95 - x * 0.011) * Math.sin(frame / 231 - x * 0.004 + 1); return u > 0.25 ? (u - 0.25) * 1.33 : 0; };      // the wind, in gusts, from the left
 
-function flTick(){ const m = l1Mid(), feet = P.y + P.h, low = feet > f1y(m) - 8, sp = Math.abs(P.vx), R = F1E.R, S = F1_S, lo = Math.max(0, Math.floor(camX) - 8), hi = Math.min(F1.w - 1, camX + VW + 8), wind = F1_S.show === 1 || F1_S.epic > 70 ? 0 : 1;
+function flTick(){ if(F1_S.flick > 0.02){ if(FL.shot === F1_S.shots) return; FL.shot = F1_S.shots; }                       // (in a timelapse: once a picture. level-03-night.js)
+  const m = l1Mid(), feet = P.y + P.h, low = feet > f1y(m) - 8, sp = Math.abs(P.vx), R = F1E.R, S = F1_S, lo = Math.max(0, Math.floor(camX) - 8), hi = Math.min(F1.w - 1, camX + VW + 8), wind = F1_S.show === 1 || F1_S.epic > 70 ? 0 : 1;
   for(let x = lo; x <= hi; x++){ if(!FL_LIVE[x]) continue; const d = x - m, a = Math.abs(d); let want = flGust(x) * 2.6 * wind + 3.2 * F1E.pull(x), k = 0.07;
     if(low && a < 9){ want = (d < 0 ? -1 : 1) * (2.2 + sp * 1.3) * (1 - a / 14); k = 0.45; } else if(low && sp > 1.2 && a < 24 && d * P.vx < 0){ want += Math.sign(P.vx) * (1 - a / 24) * sp * 1.5; k = 0.16; }   // apart where he is, and drawn after him where he's been
     if(R.on && Math.abs(x - R.x) < 118){ want = 4; k = 0.2; }                                                                                          // (and away from her)
@@ -37,7 +38,7 @@ function flGrass(){ const T = faLight().turf, S = faLight().side, lo = Math.max(
   rows.forEach((r, k) => { ctx.fillStyle = T[k + 1]; for(let i = 0; i < r.length; i += 2) ctx.fillRect(r[i], r[i + 1], 1, 1); }); }
 function flAir(){ const L = faLight(), white = L.stars ? '#a4aac4' : '#ffffff';
   for(const p of FL.dust){ ctx.globalAlpha = 0.75 * (1 - p.t / p.life); ctx.fillStyle = p.g ? L.turf[1] : L.earth[3]; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.w, p.w); }
-  for(const s of FL.seeds){ const x = Math.round(s.x), y = Math.round(s.y); ctx.globalAlpha = Math.min(1, s.t / 30) * 0.9; ctx.fillStyle = white; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 1); ctx.globalAlpha *= 0.6; ctx.fillRect(x + (Math.sin(frame / 37 + s.s) > 0 ? 1 : 0), y + 1, 1, 2); }
+  for(const s of FL.seeds){ const x = Math.round(s.x), y = Math.round(s.y); ctx.globalAlpha = Math.min(1, s.t / 30) * 0.9 * (1 - (F1_S.flick || 0)); ctx.fillStyle = white; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 1); ctx.globalAlpha *= 0.6; ctx.fillRect(x + (Math.sin(frame / 37 + s.s) > 0 ? 1 : 0), y + 1, 1, 2); }
   ctx.globalAlpha = 1; }
 
 // the music (game/score.js): `chase` the moment she comes up and the creepers kick up dirt; `surge` each time the echo calls and she's off, and the last

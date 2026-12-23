@@ -88,12 +88,19 @@ level 4 starts, it's morning again, by the waters edge?"
 **Decided (Scott, 2026-12-22):** something does come out of the water: "Yes something comes out." It can be skipped, "but only after first
 viewing."
 
-**Built, for Scott to judge (2026-12-23):** `game/level-03-night.js`. About 20 seconds (14 was proposed; the weed needed longer to be slow), no words, one still view. Barnes keeps the place he stopped in.
+**Built, for Scott to judge (2026-12-23):** `game/level-03-night.js`. About 20 seconds (14 was proposed; what comes out of the lake needed longer to be slow), no words, one still view. Barnes keeps the place he stopped in.
 - **Dusk:** he sits down at the edge; Moon settles down against him. The stars come out, and turn.
-- **Deep night:** both asleep. Out on the black water something rises, dark, no light of its own, and reaches in towards the shore, slowly.
-  Only the player sees it. (It's water weed: level 4's danger.) It stops short of Moon.
-- **First light:** it slides back under. Mist, then the morning's colours. A ring spreads on the flat water.
+- **Deep night:** both asleep. A gold glow under the black water, and Immortal's tendrils rise out of it; one reaches in towards the shore,
+  slowly. It stops short of Moon, and his glow brightens. Only the player sees it. **Scott, 2026-12-23:** "the tendrils in the lake need to be
+  Immortal not creepers". (It was water weed, until then.)
+- **Her sound:** the sitar from her own piece, nearly all echo: the start of her theme as she comes, and the end of it, unresolved, as she
+  goes. **Scott:** "a very echoy reverb heavy version of Immortal's sound... as though it's coming from far away."
+- **First light:** she slides back under. Mist, then the morning's colours. A ring spreads on the flat water.
 - **Morning:** Moon's awake first, already at the water, leaning over just where it was. Barnes gets up, and it's level 4, without a cut.
+
+**It looks like a timelapse** (Scott: "that distinctive choppy timelapse feel"): a new picture about nine times a second, held in between,
+each exposed very slightly differently. Sky, water, grass and sleepers all jump together. Immortal doesn't: she moves smoothly, on her own
+time. As the morning comes, the gaps close up until it's moving normally.
 
 The three things: Moon is drawn to the water. Barnes trusts the place enough to sleep. The player knows something they don't.
 
