@@ -94,7 +94,7 @@ function drawPass(t){
   drawBox(PB.enter,'ENTER',passCur===PASS_LEN,t,FRM.bronze[3]);
   drawBox(BACK_BOX,'BACK',false,t);
   if(passMsgT>0&&((passMsgT>>3)&1)) pxc(passMsg,108,'#ff5050');
-  if(TOUCH){ pxc('DOWN: A TO B TO C    JUMP: BACK, A TO Z',120,FRM.help); pxc('LEFT RIGHT  MOVE    OR TAP THE LETTERS',130,FRM.help); }
+  if(TOUCH){ pxc(document.getElementById('bD')?'DOWN: A TO B TO C    JUMP: BACK, A TO Z':'ACTION: A TO B TO C    JUMP: BACK, A TO Z',120,FRM.help); pxc('LEFT RIGHT  MOVE    OR TAP THE LETTERS',130,FRM.help); }
   else { pxc('TYPE IT, OR UP DOWN THROUGH THE ALPHABET',120,FRM.help); pxc('ENTER TO CONFIRM    ESC TO GO BACK',130,FRM.help); }
 }
 

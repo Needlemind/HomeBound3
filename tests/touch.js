@@ -10,7 +10,7 @@ const { chromium } = require('playwright'), path = require('path');
     let was = 0; const fingers = async list => { const pts = []; for (const [id, n] of list){ const q = await box(id); pts.push({ x: q.x + q.w / 2, y: q.y + q.h / 2, id: n }); } await cdp.send('Input.dispatchTouchEvent', { type: pts.length > was ? 'touchStart' : pts.length ? 'touchMove' : 'touchEnd', touchPoints: pts }); was = pts.length; };
     const run = n => E(n => { for (let i = 0; i < n; i++) update(); draw(); }, n);
     await E(() => { beginLevel(1); update(); draw(); }); const j1 = await box('bJ'), s1 = await box('bA');
-    await E(() => { beginLevel(4); F1_S.four = L4.FREE; F1K.moon('pack'); update(); draw(); }); const j4 = await box('bJ'), all = {}; for (const id of ['bL', 'bR', 'bD', 'bJ', 'bA', 'bM']) all[id] = await box(id);
+    await E(() => { beginLevel(4); F1_S.four = L4.FREE; F1K.moon('pack'); update(); draw(); }); const j4 = await box('bJ'), all = {}; for (const id of ['bL', 'bR', 'bJ', 'bA', 'bM']) all[id] = await box(id);
     const inside = Object.values(all).every(q => q.x >= 0 && q.y >= 0 && q.x + q.w <= w && q.y + q.h <= h), ids = Object.keys(all), over = ids.some((a, i) => ids.slice(i + 1).some(c => { const A = all[a], C = all[c]; return A.x < C.x + C.w - 1 && C.x < A.x + A.w - 1 && A.y < C.y + C.h - 1 && C.y < A.y + A.h - 1; }));
     check('the buttons', s1.on && all.bA.on && inside && !over && Math.abs(j1.x - j4.x) < 1 && Math.abs(j1.y - j4.y) < 1, { inside, over, action: [Math.round(all.bA.w), Math.round(all.bA.h)] });
     // the first water, with one thumb on Right and the other on Action
@@ -22,5 +22,8 @@ const { chromium } = require('playwright'), path = require('path');
     check('slides', v && under && await E(() => !P.crouch), { slid: v, under });
     // an eye-plant (level 4's, on the hill): beside it, Action pokes it and holds it down
     await E(() => { beginLevel(4); F1_S.four = L4.FREE; F1K.moon('pack'); const q = F1_C.buds.find(q => q.gate === 11); P.x = q.x - 5; P.y = q.g - 24; P.vx = 0; for (let i = 0; i < 20; i++) update(); draw(); }); const before = await E(() => F1_C.buds.find(q => q.gate === 11).pressed); await fingers([['bA', 1]]); await run(120); const after = await E(() => F1_C.buds.find(q => q.gate === 11).pressed); await fingers([]); await run(6); check('pokes', !before && after && await E(() => !P.crouch), { before, after });
+    // the menus, with no Down button: Action turns a password's letter on, and Jump back; on the end's screen Action plays the level again
+    const tap = async id => { await fingers([[id, 1]]); await fingers([]); }; await E(() => { quitToTitle(); openPass(); draw(); }); const a0 = await E(() => passSlots[passCur]); await tap('bA'); const a1 = await E(() => passSlots[passCur]); await tap('bJ'); const a2 = await E(() => passSlots[passCur]);
+    await E(() => { beginLevel(4); gameover = win = true; overAt = frame; for (let i = 0; i < 400; i++) update(); }); const ended = await E(() => canReplay()); await tap('bA'); const again = await E(() => !gameover && mode === 'play' && CUR.num === 4); check('menus', a1 !== a0 && a2 === a0 && ended && again, { a0, a1, a2, ended, again });
     if (process.argv[2]){ await E(() => { beginLevel(4); F1_S.four = L4.FREE; F1K.moon('pack'); update(); draw(); }); await p.screenshot({ path: path.join(process.argv[2], 'touch_' + name + '.png') }); } await cx.close(); }
   console.log(JSON.stringify(errs)); await b.close(); })();
