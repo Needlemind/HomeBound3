@@ -62,7 +62,7 @@ const F1_RUN = [3880, 8320];                                               // th
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
   buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}, ...F2.buds.map(b => ({g: f1y(b.x), ...b}))],
-  gates: [...F1_DOORS.map(([x, g]) => [x + 16, g - 50]), ...F2.gates].map(([x, y]) => ({x, y, h: 50})),
+  gates: [...F1_DOORS.map(([x, g]) => [x + 16, g - 50]), ...F2.gates].map(([x, y, h = 50]) => ({x, y, h})),
   crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472], ...F2.crumbs].map(([x, y]) => ({x, y})),   // six: his whole tune
   hides: [{x: 3195, g: 360}],                                              // (nobody hides here now: level 2)
   rocks: [{x: 2300, g: 426}, {x: 3064, g: 415}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: f1y(3510) + 1},

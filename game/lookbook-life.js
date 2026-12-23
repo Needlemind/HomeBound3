@@ -10,12 +10,12 @@ const PL_X = LB_PL + 20, PL_FW = 330, PL_SX = 52, PL_SW = 74, PL_G = 300;   // s
 const PL_STAGES = ['WATCHING', 'WARNING', 'STRIKING', 'HUNTING'], PL_AREA = [0, 1, 3, 6];   // each stage's area (Planet life): the
                                                                                          // field, the lake, inside the mountains, the ice forest
 const PL_LEAF = [['#1e4a18', '#2e6a22', '#4a8a32'], ['#183e1c', '#24582a', '#3a7038'],      // leaves, darkening to the planet's
-                 ['#142e2a', '#1e4440', '#2e5a58'], ['#0e1a2a', '#16283e', '#24406a']];     // blue-black as the game goes on
-const PL_HEAD = ['#e8d070', '#d8c068', '#b8a868', '#8a98a8'];
+                 ['#142a1a', '#1e3c24', '#2c5034'], ['#0c1410', '#142018', '#223428']];     // near-black as the game goes on
+const PL_HEAD = ['#e8d070', '#d8c068', '#b8a868', '#98988c'];
 const PL_TIPS = ['#f4e8b0', '#e8e0c0'], PL_ARM = ['#262c3c', '#a8b2c4', '#a0662a', '#cd8a3c'];      // a Turner's lit top, a Snapper's teeth; Barnes's arm as he pokes (lent other colours by the hour: field-plants.js)
 const plDx = x => (P.x + P.w / 2) - x;
 const plNear = (x, r) => Math.abs(plDx(x)) < r && P.y > PL_G - 70;
-function plHit(o, x){                                     // knockback, with the planet's blue (Visual Dictionary: Knockback)
+function plHit(o, x){                                     // knockback, and a pale flash (Visual Dictionary: Knockback)
   if(o.cool > 0 || GM_STATE.rescue) return;
   const away = P.vx ? -Math.sign(P.vx) : (plDx(x) >= 0 ? 1 : -1);
   P.push = 14; P.pushV = 3.2 * away; P.vy = -2.6; P.grnd = false; GM_STATE.flash = 14; o.cool = 150; SND.sfx('drop');
@@ -39,8 +39,8 @@ function turnersDraw(o, s){
     ctx.fillStyle = PL_HEAD[s]; ctx.fillRect(hx - 3, top, 7, 4); ctx.fillRect(hx - 2, top - 1, 5, 1); ctx.fillRect(hx - 2, top + 4, 5, 1);   // petals
     ctx.fillStyle = L[0]; ctx.fillRect(hx - 1 + f, top + 1, 3, 2);                                                                            // its face
     const lit = s === 3 || (s === 1 && Math.abs(p.turn) > 2) || (s === 2 && o.wave >= i * 10 && o.wave < i * 10 + 60);
-    ctx.fillStyle = lit ? '#6aa8ff' : L[0]; ctx.fillRect(hx + f * 2, top + 1, 1, 1); });
-  if(s === 2 && o.wave >= 0){ ctx.fillStyle = COL.blue[0];                       // the alarm, running on ahead of him
+    ctx.fillStyle = lit ? COL.turned[1] : L[0]; ctx.fillRect(hx + f * 2, top + 1, 1, 1); });
+  if(s === 2 && o.wave >= 0){ ctx.fillStyle = COL.turned[1];                       // the alarm, running on ahead of him
     for(let k = 0; k < 6; k++){ const ax = o.x + 20 + o.wave * 1.2 - k * 6; if(ax > o.x + 20 && ax < o.x + 36 + PL_SW) ctx.fillRect(Math.round(ax), PL_G - 2, 2, 1); } }
 }
 
@@ -62,7 +62,7 @@ function snappersDraw(o, s){
     for(const sgn of [-1, 1]){ const ang = sgn * a;                                // two jaws, hinged at the stalk's top, facing him
       for(let k = 1; k <= 11; k++){ const w = k < 3 ? 2 : k < 9 ? 3 : 2, cx = hx + 1 + f * Math.cos(ang) * k, cy = hy - Math.sin(ang) * k;
         for(let q = 0; q < w; q++){ ctx.fillStyle = q === 0 ? L[2] : L[1]; ctx.fillRect(Math.round(cx), Math.round(cy + sgn * q), 1, 1); }
-        if(k % 2 === 1 && k > 2){ ctx.fillStyle = s >= 2 ? '#6aa8ff' : '#e8e0c0'; ctx.fillRect(Math.round(cx), Math.round(cy - sgn), 1, 1); } } } }  // teeth, on the inside
+        if(k % 2 === 1 && k > 2){ ctx.fillStyle = s >= 2 ? '#fff4d4' : '#e8e0c0'; ctx.fillRect(Math.round(cx), Math.round(cy - sgn), 1, 1); } } } }  // teeth, on the inside
 }
 
 // ── CREEPERS: the Garden's vines (lookbook-garden.js), a stage each; hunting, three at once ──
@@ -87,7 +87,7 @@ function creepersFront(o, s){                             // the wrap, round his
   if(!o.held) return; const x = Math.round(P.x), y = Math.round(P.y + P.h), k = o.held.t;
   for(let i = 0; i < 3; i++){ const yy = y - 3 - i * 3 + ((k >> 3) & 1 && i === 1 ? 1 : 0);
     ctx.fillStyle = COL.wood[2]; ctx.fillRect(x - 1, yy, P.w + 2, 1); ctx.fillStyle = COL.wood[0]; ctx.fillRect(x + ((i * 4 + k) % P.w), yy - 1, 1, 1); }
-  ctx.fillStyle = COL.blue[0]; ctx.fillRect(x + P.w, y - 8, 2, 2);                // its tip: the planet's blue
+  ctx.fillStyle = COL.turned[0]; ctx.fillRect(x + P.w, y - 8, 2, 2);              // its tip
 }
 function creepersDraw(o, s){ for(const v of o.v) gmVineDraw(v); }
 
@@ -144,7 +144,7 @@ function bladesTick(o, s){
 }
 function bladesDraw(o, s){
   const L = PL_LEAF[s];
-  for(const b of o.b){ const h = b.h - Math.abs(b.lean) * 0.4; plLine(b.x, PL_G - 1, Math.round(b.x + b.lean), Math.round(PL_G - 1 - h), Math.abs(b.lean) > 5 && s >= 2 ? COL.blue[0] : s === 3 ? L[2] : L[1]);
+  for(const b of o.b){ const h = b.h - Math.abs(b.lean) * 0.4; plLine(b.x, PL_G - 1, Math.round(b.x + b.lean), Math.round(PL_G - 1 - h), Math.abs(b.lean) > 5 && s >= 2 ? COL.turned[1] : s === 3 ? L[2] : L[1]);
     ctx.fillStyle = s === 3 ? '#5a7aaa' : L[2]; ctx.fillRect(Math.round(b.x + b.lean), Math.round(PL_G - 1 - h), 1, 1); }
 }
 
@@ -182,5 +182,5 @@ function airborneDraw(o, s){
     ctx.fillStyle = '#4a3a20'; ctx.fillRect(kx, ky, 2, 2); ctx.fillStyle = '#c8b890'; ctx.fillRect(kx, ky + 2, 1, 3); }
   for(const k of o.k){ const wx = Math.cos(k.a) * 4, wy = Math.sin(k.a) * 1.5;            // a key: a seed and its wing, spinning
     plLine(Math.round(k.x + 1), Math.round(k.y + 1), Math.round(k.x + 1 + wx), Math.round(k.y + 1 - wy), '#c8b890');
-    ctx.fillStyle = s >= 2 && !k.landed ? '#6aa8ff' : '#4a3a20'; ctx.fillRect(Math.round(k.x), Math.round(k.y), 2, 2); }
+    ctx.fillStyle = s >= 2 && !k.landed ? COL.turned[0] : '#4a3a20'; ctx.fillRect(Math.round(k.x), Math.round(k.y), 2, 2); }
 }

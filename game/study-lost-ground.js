@@ -90,7 +90,7 @@ function lgVineDraw(v){
     ctx.strokeStyle = COL.wood[2]; ctx.lineWidth = i < 5 ? 2 : 1; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(x, y); ctx.stroke();
     if(i % 3 === 0){ ctx.fillStyle = COL.wood[0]; ctx.fillRect(Math.round(x) + (i & 2 ? 1 : -2), Math.round(y), 1, 1); }
     lx = x; ly = y; }
-  ctx.fillStyle = v.reach > 0.15 ? COL.blue[0] : COL.wood[1]; ctx.fillRect(Math.round(lx) - 1, Math.round(ly) - 1, 2, 2);
+  ctx.fillStyle = v.reach > 0.15 ? COL.turned[0] : COL.wood[1]; ctx.fillRect(Math.round(lx) - 1, Math.round(ly) - 1, 2, 2);
 }
 
 // ── a swarm (Airborne, Hunting): its seed-head rattles (the tell), then five keys dive at him, 18 frames apart ──

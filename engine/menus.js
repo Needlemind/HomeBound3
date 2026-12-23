@@ -2,7 +2,7 @@
 // The guide arrow (the hint arrow), the banner, the password screen, the level select, and the pause menu with its list of passwords.
 
 // The Frame's colours (Visual Dictionary: Frame, Hint arrow, Menus; Decided). The menus are the family's: Barnes's
-// silver for words, his bronze for borders and choices, with no gold and no cold blue (the planet's). The hint arrow is
+// silver for words, his bronze for borders and choices, with no gold (Immortal's). The hint arrow is
 // Immortal's guidance, so it alone is hers: gold and white, with her deep gold edge where HB2's arrow had black.
 const FRM={silver:['#ffffff','#e2e8f2','#a8b2c4','#687286','#3a4250'], bronze:['#6a3e18','#a0662a','#cd8a3c','#e8c08a'],
   text:'#e2e8f2', help:'#8a92a2', off:'#4a4440', bg:'rgba(10,8,8,', sel:'#2a2420',

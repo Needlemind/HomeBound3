@@ -157,7 +157,7 @@ function fieldKit(L, C){
       const o = -66 + v * 19, side = o < 0 ? -1 : 1, late = Math.max(0, Math.min(1, up * 1.4 - (v % 3) * 0.2)), grip = Math.max(0, Math.min(1, wrap * 1.3 - (v % 3) * 0.15));
       const tx = o * 0.72, ty = -44 + Math.abs(o) * 0.16 + sink, kx = o + side * (10 - s * 6) + Math.sin(frame / 13 + v) * 2, ky = Math.min(-4, (-62 - (v * 7 % 13)) * (1 - s * 0.55) + Math.sin(frame / 9 + v * 2) * 2);
       const [fx, fy] = creepLeg(x + o + side * 12, G, x + kx, G + ky, x + tx, G + ty, late * 0.5 + grip * 0.5, 2.8);
-      ctx.fillStyle = COL.blue[0]; ctx.fillRect(Math.round(fx) - 1, Math.round(fy) - 1, 2, 2); } };
+      ctx.fillStyle = COL.turned[0]; ctx.fillRect(Math.round(fx) - 1, Math.round(fy) - 1, 2, 2); } };
     legs(1); ctx.save(); ctx.translate(x, G + sink); ctx.rotate(s * 0.1 + (k > 0.45 ? Math.sin(frame * 0.9) * 0.008 : 0)); ctx.drawImage(litSprite(KESTREL, lit), -88, -63); ctx.restore(); legs(0);
     ctx.restore();
   }

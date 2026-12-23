@@ -1,5 +1,5 @@
 // Level 2, played from start to finish (game/level-02.js): Moon goes while Barnes stares; nobody can press a button without him; the grass gives him back;
-// then doors only he can hold open, one at a time, and no wrong move that can't be undone; and the grass strikes, once, never by more than the cap. Screenshots go to tests/out/.
+// then doors only he can hold open, one at a time, and no wrong move that can't be undone; and a field of grass that strikes, with a way under it, never by more than the cap. Screenshots go to tests/out/.
 //   node tests/level02.js        Passing: every line PASS, last line [] (no page errors).
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
@@ -62,18 +62,27 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   // stood in a doorway as it shuts: the roots wait for him, and he can walk out
   const stuck = await E(() => { const r = { bad: [] }; for (const [x, g] of [[HO.D1 + 4, 6], [HO.D2 + 4, 7]]){ put(11400); const b = F1_C.buds.find(b => b.gate === g); b.pressed = true; F1K.moon('sit'); F1_S.moon.bud = b; run([], 80); P.x = x - 5; P.y = f1y(x) - 24; l2Up(b); F1_S.moon.mode = 'join'; run([], 400); const a = l1Mid(), y = P.y; const out = go(a < HO.D1 + 20 ? 11600 : a + 20, { max: 200, flat: 1 }); if (!out || Math.abs(y - (f1y(a) - 24)) > 3) r.bad.push([x, Math.round(a), Math.round(y), out]); } return r; });
   check('doorways', stuck.bad.length <= 0, stuck);
-  // the strike, on a player who only runs: Moon's down before it stirs; blue; the cap; and never again, however often he goes back
-  const hit = await E(() => { const S = F1_S, q = F2_GRASS[1].patches[0], r = { struckBefore: S.struck }; put(12240); while (!q.t) run(['ArrowRight'], 1); r.moonFirst = +S.cower.toFixed(2); while (!S.hits && l1Mid() < 12680) run(['ArrowRight'], 1); const x = LG_S.shove.from + P.w / 2; r.after = q.t; r.flash = GM_STATE.flash > 0; r.safe = LG_S.win; let lo = x; for (let i = 0; i < 40; i++){ run([], 1); lo = Math.min(lo, l1Mid()); } r.lost = Math.round(x - lo); r.cue = F1.musicNow(); return r; });
+  // the field, on a player who only charges it, running or jumping: Moon's down before it stirs; pale; the cap; and never as far as the island
+  const hit = await E(() => { const S = F1_S, q = F2_GRASS[1].patches[0], r = { struckBefore: S.struck, worst: 0, best: 0 }; put(12150); P.x = 12264; P.y = FI.TOP - 24; run([], 5); while (!q.t) run(['ArrowRight'], 1); while (!S.hits) run(['ArrowRight'], 1); r.moonFirst = +S.cower.toFixed(2); r.flash = GM_STATE.flash > 0 && COL.hit === '#e6ead6'; r.safe = LG_S.win; r.after = q.t;
+    for (const jump of [0, 1]) for (let i = 0, from = null, lo = 0; i < 2400; i++){ run(jump && i % 34 < 9 ? ['ArrowRight', 'ArrowUp'] : ['ArrowRight'], 1); r.best = Math.max(r.best, l1Mid()); const s = LG_S.shove; if (s){ if (from !== s.from){ from = s.from; lo = P.x; } lo = Math.min(lo, P.x); r.worst = Math.max(r.worst, Math.round(from - lo)); } } r.hits = S.hits; r.cue = F1.musicNow(); r.hint = !!F1.guide(); return r; });
   await shot('struck');
-  check('strike', !hit.struckBefore && hit.moonFirst > 0.5 && hit.after < 45 && hit.flash && hit.safe >= 88 && hit.lost > 15 && hit.lost <= 48 && hit.cue === 'trail2', hit);
-  const once = await E(() => { const r = {}; const h = T.heard.filter(n => n === 'tell').length; go(12200); go(12680); go(12200); go(12680); r.more = T.heard.filter(n => n === 'tell').length - h; r.hits = F1_S.hits; put(12240); r.read = careful(12680); r.unhurt = !F1_S.hits; r.struck = F1_S.struck; put(8190); r.read2 = careful(8420) && !F1_S.hits; return r; });
-  check('once', !once.more && once.hits === 1 && once.read && once.unhurt && once.struck && once.read2, once);
-  const out = await E(() => { put(12640); const S = F1_S, r = {}; for (let i = 0; i < 400 && !S.out; i++) run(['ArrowRight'], 1); run([], 150); r.dir = P.dir; r.sees = 12690 - Math.round(camX); r.over = gameover; run([], 200); r.ends = gameover && win; return r; });
+  check('charge', !hit.struckBefore && hit.moonFirst > 0.5 && hit.flash && hit.safe >= 88 && hit.after < 45 && hit.worst > 15 && hit.worst <= 48 && hit.best < 12420 && hit.hits > 10 && hit.cue === 'trail2' && hit.hint, hit);
+  // from the far bank it's no better: nobody crosses from the island on foot
+  const far = await E(() => { const S = F1_S, r = { best: 0 }; put(12150); P.x = 12536; P.y = FI.TOP - 24; run([], 5); for (let i = 0; i < 2400; i++){ run(i % 34 < 9 ? ['ArrowRight', 'ArrowUp'] : ['ArrowRight'], 1); r.best = Math.max(r.best, l1Mid()); } r.hits = S.hits; return r; });
+  check('farBank', far.best < 12700 && far.hits > 3, far);
+  // the way: under it, unhurt; the roots shut; up the hole; Moon stays in the middle of it, untouched; down, and out; and he comes over the top
+  const under = await E(() => { const S = F1_S, b = F1_C.buds[8], r = {}; put(12140); r.covered = S.cover > 0.9; go(12340, { flat: 1 }); r.in = P.y > 636; run([], 90); r.open = S.cover < 0.05; r.shut = !go(12860, { max: 500, flat: 1 }); go(12500, { flat: 1 }); run([], 20);
+    run(['ArrowUp'], 14); run(['ArrowUp', 'ArrowLeft'], 22); run([], 20); r.up = P.y < FI.TOP; go(FI.BUD + 6, { flat: 1 }); run([], 20); poke(); run([], 330); r.left = S.moon.mode === 'sit' && b.pressed; go(12512, { flat: 1 }); run([], 50); r.out = go(12860, { max: 900, flat: 1 }); r.unhurt = !S.hits; r.after = S.moon.mode; run([], 260); r.moon = S.moon.mode; return r; });
+  await shot('under');
+  check('under', under.covered && under.in && under.open && under.shut && under.up && under.left && under.out && under.unhurt && ['pack', 'fetch'].includes(under.moon), under);
+  const early2 = await E(() => { put(8190); return { read: careful(8420) && !F1_S.hits }; });
+  check('read', early2.read, { ...early2 });
+  const out = await E(() => { put(12880); const S = F1_S, r = {}; for (let i = 0; i < 400 && !S.out; i++) run(['ArrowRight'], 1); run([], 150); r.dir = P.dir; r.sees = FI.E[1] - Math.round(camX); r.over = gameover; run([], 200); r.ends = gameover && win; return r; });
   await shot('back');
-  check('out', out.dir === -1 && out.sees > 100 && !out.over && out.ends, out);
+  check('out', out.dir === -1 && out.sees > 80 && !out.over && out.ends, out);
   const skip = await E(() => { beginLevel(2); run([], 360); LEVEL.play.key({ code: 'Space' }); run([], 70); const r = { two: F1_S.two, mode: F1_S.moon.mode }; run([], 700); r.arrowWhileLost = !!F1.guide(); return r; });
   check('skip', skip.two > 750 && skip.mode === 'grass' && !skip.arrowWhileLost, skip);
-  const land = await E(() => { let worst = 0; for (let x = 8300; x < F1.w; x++) worst = Math.max(worst, Math.abs(F1_Y[x] - F1_Y[x - 1])); const stuck = []; for (const [a, z] of [[7850, 8520], [8520, 7850], [9240, 10760], [10760, 9240], [11040, 11640], [11640, 11060], [12060, 12780], [12780, 12060]]){ put(a); if (!go(z, { max: 1500 })) stuck.push([a, z, Math.round(l1Mid())]); } return { worst, stuck }; });
+  const land = await E(() => { let worst = 0; for (let x = 8300; x < F1.w; x++) worst = Math.max(worst, Math.abs(F1_Y[x] - F1_Y[x - 1])); const stuck = []; for (const [a, z] of [[7850, 8520], [8520, 7850], [9240, 10760], [10760, 9240], [11040, 11640], [11640, 11060], [12060, 12740], [12740, 12060], [12800, 12960]]){ put(a); if (!go(z, { max: 1500 })) stuck.push([a, z, Math.round(l1Mid())]); } return { worst, stuck }; });
   check('ground', land.worst <= 3 && !land.stuck.length, land);
   const rnd = await E(() => { let s = 7, err = '', lo = 0; const R = () => (s = (s * 16807) % 2147483647) / 2147483647; let held = []; beginLevel(2);
     for (let t = 0; t < 6000 && !gameover; t++){ if (t % 16 === 0) held = [R() < 0.65 ? 'ArrowRight' : 'ArrowLeft', ...(R() < 0.4 ? ['ArrowUp'] : []), ...(R() < 0.2 ? ['ArrowDown'] : [])]; if (t === 1500) put(10800); if (t === 2500) put(11400); if (t === 5000) put(12200); run(held, 1); lo = Math.max(lo, P.y); if (t % 40 === 0) try { draw(); } catch (e) { err = e.message; break; } } return { x: Math.round(P.x), lowest: Math.round(lo), err }; });

@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | No more planet blue, anywhere, in any level: Barnes flashes pale for every knockback, and the planet's life darkens to near-black instead of blue-black. Replaces the "cold blue" of the Visual Dictionary | Scott |
+| 2026-12-23 | Level 2 ends on a field of attacking blades with no obvious way through; the puzzle is finding another way past. Replaces the single strike near the end | Scott; the way under it designed and built by Claude |
 | 2026-12-23 | The Field's rule: whatever strikes is a slightly lighter green than its harmless twin, and never by colour alone (the blades stand stiffer and taller too). A small patch early in level 2 teaches it. On trial there: Barnes flashes pale, not blue | Scott |
 | 2026-12-23 | Blades that strike are a slightly lighter green, always, and no longer flash blue. Barnes still does, when he's hit | Scott |
 | 2026-12-23 | Level 2 has a puzzle: one Moon to hold three doors, and Barnes has to leave him behind. The grass strikes once, near the end. A level card as it opens | Scott; puzzle designed and built by Claude |

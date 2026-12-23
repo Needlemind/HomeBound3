@@ -1,10 +1,10 @@
 // ═══ The Lookbook: the Garden of Moods ═══
 // The planet's living language (Visual Dictionary: Watching, Reaching, Knockback, Falls, Prodding, Moon), one station
 // each, set off by walking past. Studies of how they move and read, not the art (phase 4). The planet is dark, woody
-// and thorned; whatever of it turns on Barnes shows its blue.
+// and thorned; whatever of it turns on Barnes shows a lighter shade of itself.
 //   WATCHING  rocks twist and plants turn to keep him in sight: early (slow and small) and late (bolder)
 //   REACHING  three stages of the same vine: a twitch, a reach that stops short, then a grab
-//   KNOCKBACK the grab shoves him back, and he flashes the planet's blue for a moment
+//   KNOCKBACK the grab shoves him back, and he flashes pale for a moment
 //   FALLS     a pit: Immortal's gold root rises from below, catches him and puts him back. No fade to black
 //   PRODDING  baby Moon prods a plant and it snaps, the same snap every time
 //   MOON      child Moon, alone, hit by a twitching vine: his colour dims until he recovers
@@ -34,7 +34,7 @@ function gmRock(o){
   const x = o.x - 9, y = GM.ground - 13; ctx.drawImage(GM_ROCK, x, y);
   const cx = Math.round(o.x + o.turn * 6);                                          // the cleft: where it's facing
   ctx.fillStyle = '#0a0b0e'; ctx.fillRect(cx, y + 4, 1, 6); ctx.fillRect(cx + (o.turn > 0 ? 1 : -1), y + 6, 1, 3);
-  if(o.late && Math.abs(o.turn) > 0.5){ ctx.fillStyle = COL.blue[0]; ctx.fillRect(cx, y + 5, 1, 2); }   // watching hard: its blue shows
+  if(o.late && Math.abs(o.turn) > 0.5){ ctx.fillStyle = COL.turned[0]; ctx.fillRect(cx, y + 5, 1, 2); }   // watching hard
 }
 // ── a plant that turns its head to follow him ──
 function gmPlant(o){
@@ -45,7 +45,7 @@ function gmPlant(o){
   for(let y = 0; y < 16; y++){ const k = y / 16; ctx.fillRect(Math.round(o.x + o.turn * (1 - k) * (1 - k)), top + y + 2, 1, 1); }
   const hx = Math.round(o.x + o.turn);
   ctx.fillStyle = '#2e6a22'; ctx.fillRect(hx - 2, top, 5, 3); ctx.fillStyle = '#3a7a2a'; ctx.fillRect(hx - 1, top - 1, 3, 1);
-  ctx.fillStyle = o.late && Math.abs(o.turn) > 2 ? COL.blue[0] : '#1e4a18';         // its eye: blue once it really looks
+  ctx.fillStyle = o.late && Math.abs(o.turn) > 2 ? COL.turned[1] : '#1e4a18';         // its eye: lighter once it really looks
   ctx.fillRect(hx + (o.turn > 0 ? 1 : -1), top + 1, 1, 1);
 }
 
@@ -66,7 +66,7 @@ function gmVineDraw(v){
     if(i % 3 === 0){ ctx.fillStyle = COL.wood[0]; ctx.fillRect(Math.round(bx) + (i & 2 ? 1 : -2), Math.round(by), 1, 1); }   // thorns
   }
   const [tx, ty] = pts[pts.length - 1];
-  ctx.fillStyle = hostile ? COL.blue[0] : COL.wood[1]; ctx.fillRect(Math.round(tx) - 1, Math.round(ty) - 1, 2, 2);   // its tip: blue as it turns on him
+  ctx.fillStyle = hostile ? COL.turned[0] : COL.wood[1]; ctx.fillRect(Math.round(tx) - 1, Math.round(ty) - 1, 2, 2);   // its tip: lighter as it turns on him
 }
 function gmVineTick(v){
   const d = Math.abs(gmDx(v.x)), near = d < 46 && P.y > GM.ground - 60;
@@ -124,7 +124,7 @@ function gmProdDraw(){
   // the snapper: two leaves on a stalk, open, then shut
   const top = GM.ground - 14; ctx.fillStyle = COL.wood[2]; ctx.fillRect(plant, top + 4, 1, 10);
   const open = snapping ? 1 - k : 1;
-  ctx.fillStyle = snapping ? COL.blue[0] : '#2e6a22';
+  ctx.fillStyle = snapping ? COL.turned[1] : '#2e6a22';
   for(let i = 0; i < 4; i++){ ctx.fillRect(plant - 1 - Math.round(open * 3) + (i >> 1), top + i, 1, 1); ctx.fillRect(plant + 1 + Math.round(open * 3) - (i >> 1), top + i, 1, 1); }
   ctx.fillStyle = '#1e4a18'; ctx.fillRect(plant - 1, top + 3, 3, 1);
 }
@@ -138,7 +138,7 @@ function gmAloneDraw(){
   const reach = t >= 30 && t < 50 ? Math.sin((t - 30) / 20 * Math.PI) : 0;
   const tipx = vine - reach * 14, tipy = GM.ground - 18 + reach * 4;
   ctx.quadraticCurveTo(vine + 3, GM.ground - 12, tipx, tipy); ctx.stroke();
-  ctx.fillStyle = reach > 0.2 ? COL.blue[0] : COL.wood[1]; ctx.fillRect(Math.round(tipx) - 1, Math.round(tipy) - 1, 2, 2);
+  ctx.fillStyle = reach > 0.2 ? COL.turned[0] : COL.wood[1]; ctx.fillRect(Math.round(tipx) - 1, Math.round(tipy) - 1, 2, 2);
   const x = moon - (s.width >> 1) - (hit ? 2 : 0), y = GM.ground - s.height - 4 + Math.round(Math.sin(frame / 30));
   ctx.drawImage(s, x, y);
   if(dim > 0){ ctx.save(); ctx.globalAlpha = dim * 0.6; ctx.globalCompositeOperation = 'source-atop';   // his colour dims (darker, not see-through)
@@ -152,17 +152,17 @@ function gmDark(img){ if(GM_DARK.has(img)) return GM_DARK.get(img);
   g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#1a0402'; g.fillRect(0, 0, cv.width, cv.height);
   GM_DARK.set(img, cv); return cv; }
 
-// ── his flash of the planet's blue, after knockback ──
+// ── his pale flash, after knockback: every knockback, in every level (Scott: "for all levels, for all time") ──
 const GM_FLASH = document.createElement('canvas'), GM_FG = GM_FLASH.getContext('2d');
-function gmFlashDraw(colour = COL.blue[0], most = 0.85){                     // (level 2 is trying a pale one)
+function gmFlashDraw(){
   if(GM_STATE.flash <= 0) return;
   const F = playerFrame(); GM_FLASH.width = F.img.width; GM_FLASH.height = F.img.height;
-  GM_FG.drawImage(F.img, 0, 0); GM_FG.globalCompositeOperation = 'source-in'; GM_FG.fillStyle = colour; GM_FG.fillRect(0, 0, GM_FLASH.width, GM_FLASH.height);
+  GM_FG.drawImage(F.img, 0, 0); GM_FG.globalCompositeOperation = 'source-in'; GM_FG.fillStyle = COL.hit; GM_FG.fillRect(0, 0, GM_FLASH.width, GM_FLASH.height);
   GM_FG.globalCompositeOperation = 'source-over';
-  ctx.save(); ctx.globalAlpha = Math.min(1, GM_STATE.flash / 6) * most; ctx.drawImage(GM_FLASH, F.x, F.y); ctx.restore();
+  ctx.save(); ctx.globalAlpha = Math.min(1, GM_STATE.flash / 6) * 0.8; ctx.drawImage(GM_FLASH, F.x, F.y); ctx.restore();
 }
 
-// ── a backdrop of the verdant field: the planet's dark wood and hostile blue read against green, as they will there ──
+// ── a backdrop of the verdant field: the planet's dark wood reads against green, as they will there ──
 function gmField(){
   const x0 = GM_X - 10, x1 = GM_X + 640, top = 226;
   for(let y = top; y < GM.ground; y++){ ctx.fillStyle = ramp(['#1e4a18', '#2e6a22', '#3a7a2a', '#5a9a3a'], 1 - (y - top) / (GM.ground - top) * 0.9, x0, y);

@@ -115,7 +115,7 @@ function plBush(x, L, o = {}){                            // stems fanning from 
     const ty = Math.round(PL_G - 1 - len * (lash ? 0.7 : 1));
     plLine(x, PL_G - 1, tx, ty, '#3a2a18');
     ctx.fillStyle = L[1]; ctx.fillRect(tx - 2, ty - 1, 4, 3); ctx.fillStyle = L[2]; ctx.fillRect(tx - 1, ty - 1, 2, 1);
-    if(lash > 4){ ctx.fillStyle = '#6aa8ff'; ctx.fillRect(tx + Math.sign(lean || 1), ty, 1, 1); } }   // the strike's blue at the tips
+    if(lash > 4){ ctx.fillStyle = COL.turned[0]; ctx.fillRect(tx + Math.sign(lean || 1), ty, 1, 1); } }   // the strike shows at the tips
 }
 function plCanopy(cx, cy, rx, ry, L, seed, sh){          // a dithered mass of leaves
   for(let y = -ry; y <= ry; y++) for(let x = -rx; x <= rx; x++){ const d = (x * x) / (rx * rx) + (y * y) / (ry * ry);
@@ -274,8 +274,8 @@ function rootsDraw(o, s){
 }
 
 // ── FUNGI AND MOSS: soft life, taking away his footing ──
-const PL_MOSS = [['#3a6a2a', '#5a8a3a', '#7aa84a'], ['#3a5a3a', '#4e7248', '#6a8a5a'], ['#2e4a48', '#3e5e5a', '#58787a'], ['#2a3442', '#3a4656', '#56647a']];
-const PL_CAP = ['#c8a070', '#b0906c', '#8a8a84', '#7a8494'];
+const PL_MOSS = [['#3a6a2a', '#5a8a3a', '#7aa84a'], ['#3a5a3a', '#4e7248', '#6a8a5a'], ['#3a4a40', '#4e6052', '#6a7c6c'], ['#343834', '#484e48', '#666c64']];
+const PL_CAP = ['#c8a070', '#b0906c', '#8a8a84', '#82827a'];
 function plCap(x, h, r, turn, s, shiver){                // a cap on its stem; it turns its gills to him
   const sh = shiver ? plShake() * 0.5 : 0, cx = Math.round(x + 1 + turn * 2 + sh), ch = Math.max(2, Math.round(r * 0.8)), top = PL_G - h - ch;
   ctx.fillStyle = '#b8ac90'; ctx.fillRect(x, PL_G - h, 2, h); ctx.fillStyle = '#d8ccb0'; ctx.fillRect(x, PL_G - h, 1, h);
@@ -358,7 +358,7 @@ function crystalsDraw(o, s){
   const f = o.face, crack = s === 1 || s === 2 ? Math.min(1, o.t / 20) * (o.t < 30 ? 1 : 0) : 0;
   plCrystal(o.x - 4, 16, -0.25, 6, f, 0); plCrystal(o.x + 1, 22, 0.05, 7, f, crack); plCrystal(o.x + 6, 12, 0.4, 5, f, 0);
   if(o.spur > 0) plCrystal(o.x + 6 * Math.sign(plDx(o.x)), 14 * o.spur, 1.1 * Math.sign(plDx(o.x)), 4, f, 0);   // grows toward him, then stops
-  for(const sh of o.shards){ ctx.fillStyle = PL_CRY[1]; ctx.fillRect(Math.round(sh.x), Math.round(sh.y), 2, 1); ctx.fillStyle = '#6aa8ff'; ctx.fillRect(Math.round(sh.x + Math.sign(sh.vx)), Math.round(sh.y), 1, 1); }
+  for(const sh of o.shards){ ctx.fillStyle = PL_CRY[1]; ctx.fillRect(Math.round(sh.x), Math.round(sh.y), 2, 1); ctx.fillStyle = COL.cold[2]; ctx.fillRect(Math.round(sh.x + Math.sign(sh.vx)), Math.round(sh.y), 1, 1); }
   if(s === 2 && o.t > 40 && o.t < 60){ ctx.fillStyle = PL_CRY[0]; const n = Math.round((o.t - 40) / 3); for(let i = -n; i <= n; i++) ctx.fillRect(Math.round(o.at) + i, PL_G + (i & 1), 1, 1); }   // a crack underfoot
   if(o.spikes > 0) for(const dx of [-5, 0, 5]) plCrystal(o.at + dx, (dx ? 10 : 15) * o.spikes, dx * 0.05, 4, f, 0);
   if(s === 3 && o.seal > 0.02){ const x = o.x - 14;                                // a wall of spikes across the way he came
@@ -367,7 +367,7 @@ function crystalsDraw(o, s){
 }
 
 // ── WATER WEED: the lake's ribbons ──
-const PL_WEED = [['#2a5a3a', '#3e7a4a'], ['#22483a', '#346448'], ['#1e3a3a', '#2e5252'], ['#18283a', '#28405a']], PL_SURF = PL_G - 14;
+const PL_WEED = [['#2a5a3a', '#3e7a4a'], ['#22483a', '#346448'], ['#1e3a2c', '#2e523e'], ['#161f1a', '#2a3a30']], PL_SURF = PL_G - 14;
 function weedInit(o, s){ o.w = [-26, -16, -6, 4, 14, 24].map((dx, i) => ({x: o.x + dx, len: 10 + (i * 5) % 7, ph: i * 1.3})); o.t = 0; o.cool = 0; }
 function plLegs(){ return [plMid(), P.y + P.h - 4]; }
 function weedTick(o, s){

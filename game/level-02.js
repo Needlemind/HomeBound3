@@ -10,12 +10,13 @@
 //   5 together    nothing wrong at all. Crumbs, and winged seeds spinning down
 //   6 one Moon    these eye-plants spring up again, so to hold a door open he has to stay on the button, and Barnes has to go on without him.
 //                 A door to learn it on; then the hollow, with three doors and three buttons, and only one of him
-//   7 the strike  near the end, once: the same grass leans as it did in level 1. Moon's down behind Barnes before it moves. It snaps
-//                 flat, and knocks him back. Scott: "Save it so that it only happens once, near the end of this level."
+//   7 the field   Scott: "show Barnes a field of the stuff, with no obvious way through. The puzzle will then be how he gets passed (finding an alternative
+//                 route)." An eye-plant on a bare island in it. The way's underneath, behind the ordinary grass he hopped over; up a hole to the island;
+//                 and Moon's left there, holding the last door, alone in the middle of it. It never touches him
 //   8 out         he looks back at it, and it's perfectly still
 // Decided (Scott, 2026-12-23): the grass always spares Moon, and it's never explained; the first strike can be avoided, just; Barnes's hand gets there.
 //   S.found  he's back    S.give  frames of 4    S.struck  the grass has struck    S.out  frames of 8
-const L2 = {X: 7823, WALL: 7700, BLACK: 40, UP: 210, CARD: 150, CALL: 326, GO: 350, UPAT: 726, FREE: 786, LOOK: 170, BACK: 12795, wall: {x: 7690, y: -999, w: 10, h: 900, t: 'g'}};
+const L2 = {X: 7823, WALL: 7700, BLACK: 40, UP: 210, CARD: 150, CALL: 326, GO: 350, UPAT: 726, FREE: 786, LOOK: 170, BACK: 12985, wall: {x: 7690, y: -999, w: 10, h: 900, t: 'g'}};
 F1.colliders.push(L2.wall);                                                 // (he can't walk back into the morning)
 const l2On = () => CUR && CUR.L === F1 && CUR.num === 2;
 const l2Near = (x, r = 0) => x > camX - 20 - r && x < camX + VW + 20 + r;
@@ -23,16 +24,18 @@ const l2Noise = i => 0.12 + 1.1 * i * i;
 
 // ── the tall grass ──
 // what else moves it: Moon in it (a shiver where he plays, a wake where he runs), and at the last, itself, opening to let him go
-function l2Push(x){ const S = F1_S, M = S.moon; if(S.found && !S.give) return 0; const d = x - M.x, a = Math.abs(d);
+function l2Push(x){ const S = F1_S, M = S.moon, d = x - M.x, a = Math.abs(d); if(M.mode === 'join' && M.y < FI.TOP + 4 && M.x > FI.A[0]) return a < 20 ? Math.sign(d) * 0.9 * (1 - a / 20) : 0;     // (it parts for him)
+  if(x > 12232 && x < 12296) return Math.max(0, Math.sin(frame / 26 - (12296 - x) / 14)) * -0.55;                       // (a draught, out of the way in)
+  if(S.found && !S.give) return 0;
   if(M.mode === 'given') return a < 34 ? (Math.sign(d) || 1) * 1.15 * TK.ease(M.t / 34) * (1 - TK.ease((S.give - 170) / 40)) * (1 - a / 60) : 0;
   if(M.mode === 'dart') return a < 26 ? Math.sin(frame * 0.9 + x) * 0.5 * (1 - a / 26) - S.way * 0.5 * (1 - a / 26) : 0;
   if(M.mode === 'grass') return a < 15 ? Math.sin(frame * 0.7 + x * 0.8) * (S.note > 0 ? 0.42 : 0.05) * (1 - a / 15) : 0;
   return 0; }
-const F2_GRASS = F2.meadows.map(m => grSow({...m, gy: f1y, tall: 8, tell: () => SND.sfx('tell'), push: l2Push}));
+const F2_GRASS = F2.meadows.map(m => grSow({...m, gy: m.top ? () => m.top : f1y, tall: 8, tell: () => SND.sfx('tell'), push: l2Push}));
 function l2Grass(){ const S = F1_S; let duck = 0;
   for(const m of F2_GRASS){ if(!l2Near(m.x0, 0) && !l2Near(m.x1, 0) && !(m.x0 < camX && m.x1 > camX)) continue; grTick(m);
     if(m.strikes) for(const p of m.patches){ const d = p.x - l1Mid();
-      if(p.t && p.t < GR.tell + 20 || !p.t && !p.spent && !p.cool && (p.wild ? Math.abs(d) < p.half + 34 : d > 0 && d < 34)) duck = 1;            // Moon knows, a moment before it stirs
+      if(p.t && p.t < GR.tell + 20 || !p.t && !p.spent && !p.cool && (p.roam ? Math.abs(d) < 24 && Math.abs(P.y + P.h - FI.TOP) < 30 : p.wild ? Math.abs(d) < p.half + 34 : d > 0 && d < 34)) duck = 1;            // Moon knows, a moment before it stirs
       if(p.t === GR.tell + 2){ S.struck = S.found; SND.sfx('slither'); if(LG_S.win === CAP.window) S.hits++; } } }
   S.cower += (duck - S.cower) * (duck ? 0.22 : 0.05); if(S.cower < 0.01) S.cower = 0; }
 // a knock: the cap from the Playground's Lost Ground (no more than 48 pixels, and nothing for a second and a half after). On slopes there's no ledge to keep him on
@@ -65,17 +68,39 @@ F1_C.moonDoes = {
   sit(M){ const b = M.bud, d = l1Mid() - b.x, next = F1_C.buds.find(o => o !== b && o.hold && o.ask && !o.pressed); M.x = b.x; M.y = b.g - 5 - Math.max(0, Math.sin(M.t / 9)) * (M.t % 170 < 57 ? 3 : 0);
     if(M.t % 170 === 90) SND.sfx('moonNear', {gain: Math.max(0.08, 0.4 - Math.abs(d) / 900)});
     if(next || b.done && P.grnd && l1Mid() > b.done){ l2Up(b); SND.sfx('moonYes'); M.to = next || null; F1K.moon(next ? 'hop' : 'join'); } return Math.sign(d) * 3; },
-  hop(M){ const b = M.to, d = b.x - M.x, v = Math.min(3.2, 0.6 + M.t * 0.12), k = Math.max(0, 1 - Math.abs(d) / 60), way = f1y(M.x) - 2, high = b.g < f1y(b.x) - 20;               // along the ground, and up to it
+  hop(M){ const b = M.to, d = b.x - M.x, v = Math.min(3.2, 0.6 + M.t * 0.12), k = Math.max(0, 1 - Math.abs(d) / 60), way = l2Way(M) - 2, high = b.g < f1y(b.x) - 20;               // along the ground, and up to it
     const q = F1Q.games.find(q => q.bud === b); q.down = Math.min(q.down, 200);                                                                                // (it stays down till he's there: or both ends of the passage could be shut)
     M.x += Math.sign(d) * Math.min(v, Math.abs(d)); const y = high ? way + (b.g - 7 - way) * TK.ease(k) : way - Math.abs(Math.sin(M.t / 4)) * 3; M.y += Math.max(-7, Math.min(7, y - M.y));
     if(Math.abs(d) < 2 && Math.abs(M.y - b.g) < 12){ M.bud = b; F1K.moon('press'); } return Math.sign(d) * 4; },
-  join(M, px0, py0){ const d = px0 - M.x, v = Math.min(3.8, 0.6 + M.t * 0.12), way = f1y(M.x) - 2 - Math.abs(Math.sin(M.t / 4)) * 3; M.x += Math.sign(d) * Math.min(v, Math.abs(d)); M.y += Math.max(-6, Math.min(6, (Math.abs(d) < 24 ? py0 : way) - M.y));
+  join(M, px0, py0){ const d = px0 - M.x, v = Math.min(3.8, 0.6 + M.t * 0.12), way = l2Way(M) - 2 - Math.abs(Math.sin(M.t / 4)) * 3; M.x += Math.sign(d) * Math.min(v, Math.abs(d)); M.y += Math.max(-6, Math.min(6, (Math.abs(d) < 24 ? py0 : way) - M.y));
     if(Math.abs(d) < 14){ M.bud = {}; F1K.moon('joy'); } return Math.sign(d) * 4; },
 };
 // a button he's got off: the plant gets up again (its door follows: field-kit.js)
 function l2Up(b){ const q = F1Q.games.find(q => q.bud === b); b.pressed = b.ask = b.bare = false; b.held = true; b.lit = 0; q.down = 0; SND.sfx('budPeek'); }
 // the last door's a long way from its button: the first time, the view goes to see it open, and comes back
-function l2Glance(){ const S = F1_S, c = F1_C.buds[7]; if(!S.glance && c.pressed) S.glance = 1; if(S.glance && S.glance < L2.LOOK){ S.glance++; l2Hold(); } }
+const L2_FAR = [[7, HO.D3, HO.G], [8, FI.GATE - 30, FI.FLOOR]];
+function l2Glance(){ const S = F1_S; if(l1Mid() > FI.A[0] + 14 && l1Mid() < FI.END && P.y > 636) S.open = true; S.cover += ((S.open ? 0 : 1) - S.cover) * 0.07;
+  if(!S.glance) for(const f of L2_FAR) if(F1_C.buds[f[0]].pressed && !S.seen.includes(f)){ S.seen.push(f); S.glance = 1; S.look2 = f; }
+  if(S.glance){ S.glance++; l2Hold(); if(S.glance >= L2.LOOK) S.glance = 0; } }
+// the ground under Moon as he runs: the top of the field, if that's where he is
+const l2Way = M => M.y < FI.TOP + 4 && M.x > FI.A[0] && M.x < FI.END ? FI.TOP : f1y(M.x);
+// wading: in that grass he can barely move, or jump. It's thick; and it sends him back faster than he can get on. Never more than the cap, never without the window
+const l2In = () => P.y + P.h > FI.TOP - 24 && P.y + P.h <= FI.TOP + 2 && [FI.W, FI.E].some(([a, b]) => l1Mid() > a && l1Mid() < b);
+// (and the shove never takes him off the bank he's on: down there is the way in, and he should find it, not be thrown into it)
+function l2Wade(){ if(P.grnd){ const s = Math.abs(P.y + P.h - FI.TOP) < 2 && [FI.A, FI.B].find(s => P.x + P.w > s[0] && P.x < s[0] + s[2]); LG_S.support = s ? {a: s[0], b: s[0] + s[2], top: FI.TOP} : null; }
+  if(!l2In() || P.push > 0 || LG_S.shove) return; P.vx = Math.max(-0.36, Math.min(0.36, P.vx)); if(P.vy < -3.4) P.vy = -3.4; }
+// from outside there's nothing to say it's hollow: it's earth, like the rest, till he's in there. (The ground's own painter, told the ground's higher than it is)
+let l2Earth = null;
+function l2Cover(){ const S = F1_S, x0 = FI.A[0] + 16, x1 = FI.END - 2, y0 = 640, h = 74; if(S.cover < 0.01 || camX + VW < x0) return;
+  if(!l2Earth){ const T = new Pix(x1 - x0, h), keep = F1_Y.slice(x0 - 20, x1 + 20); F1_Y.fill(590, x0 - 20, x1 + 20); const put = T.set.bind(T); faPaint({set: (x, y, c) => { x = Math.round(x) - x0; y = Math.round(y) - y0; if(x >= 0 && y >= 0 && x < x1 - x0 && y < h) put(x, y, c); }}, x0, y0, x1, y0 + h); F1_Y.set(keep, x0 - 20);
+    T.done(); const g = T.cv.getContext('2d'); g.globalCompositeOperation = 'destination-in'; let f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#000'); f.addColorStop(0.7, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, 0, x1 - x0, h);
+    f = g.createLinearGradient(0, 0, 18, 0); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000'); g.fillStyle = f; g.fillRect(0, 0, x1 - x0, h); l2Earth = T.cv; }
+  ctx.save(); ctx.globalAlpha = S.cover; ctx.drawImage(l2Earth, x0, y0); ctx.restore(); }
+// under the field: dark earth, a few roots hanging in it, and the light coming down the hole
+function l2Under(){ const x0 = Math.max(FI.A[0] + 2, Math.floor(camX)), x1 = Math.min(FI.END - 3, Math.ceil(camX + VW)); for(let x = x0; x < x1; x++){ const g = f1y(x), h = Math.abs(x - FI.HOLE), top = h < 20 ? FI.TOP + 3 : 638;
+    ctx.fillStyle = '#1c120f'; ctx.fillRect(x, top, 1, g - top + 1); ctx.fillStyle = '#2c1c15'; ctx.fillRect(x, g - 9 - Math.round(hash2(x >> 3, 21) * 5), 1, 14); const mouth = Math.min(x - FI.A[0], FI.END - x); if(mouth < 34){ ctx.globalAlpha = 0.35 * (1 - mouth / 34); ctx.fillStyle = faLight().pale[0]; ctx.fillRect(x, top, 1, g - top); ctx.globalAlpha = 1; }
+    if(h < 26){ ctx.globalAlpha = 0.34 * (1 - h / 26); ctx.fillStyle = faLight().pale[1]; ctx.fillRect(x, top, 1, g - top); ctx.globalAlpha = 1; }
+    if(hash2(x, 33) < 0.07 && h > 24){ const l = 4 + hash2(x, 5) * 11; ctx.fillStyle = COL.wood[2]; for(let i = 0; i < l; i++) ctx.fillRect(x + Math.round(Math.sin(i / 3 + x) * 1.2), 640 + i, 1, 1); } } }
 const l2Eye = t => t && t < L2.LOOK ? TK.ease(t / 40) * (1 - TK.ease((t - L2.LOOK + 40) / 40)) : 0;
 // the level card: its name over the opening view, held still (Visual Dictionary: Level card; tried first in the Frame Room)
 function l2Card(t){ FR_CARD.num = 'LEVEL ' + CUR.num; FR_CARD.name = CUR.name; frCard(t); }
@@ -97,10 +122,13 @@ function l2Out(){ const S = F1_S; if(!S.out){ if(l1Mid() < L2.BACK || !P.grnd) r
   if(t > 280){ gameover = win = true; overAt = frame; P.vx = 0; } }
 
 // the arrow, for a player who's stood still eight seconds: never while Moon's missing
-function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid(); if(S.idle < 480 || !S.free2 || S.out) return null; const b = !B[3].pressed ? B[3] : m < 10986 && m > 10700 && !B[4].pressed ? B[4] : null; if(!b && m > 11300 && m < HO.D3) return null; return b ? {x: b.x, y: b.g - 30} : {x: m + 90, y: f1y(m + 90) - 30}; }
+function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
+  if(m > 12100 && m < FI.GATE && !B[8].pressed) return S.hits > 6 && m < FI.W[1] && P.y + P.h < FI.TOP + 20 ? {x: 12236, y: 640} : null;       // (sent back again and again: look down there. He needn't stand still for it; nobody charging does)
+  if(S.idle < 480 || !S.free2 || S.out) return null; const b = !B[3].pressed ? B[3] : m < 10986 && m > 10700 && !B[4].pressed ? B[4] : null;
+  if(!b && m > 11300 && m < HO.D3) return null; return b ? {x: b.x, y: b.g - 30} : {x: m + 90, y: f1y(m + 90) - 30}; }
 
 { const play = F1.play, start = play.start, tick = play.tick, key = play.key, cam = play.camera, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, fg = play.drawFG, guide = F1.guide, pose = F1.pose, now = F1.musicNow;
-  play.start = function(){ start.call(this); const S = F1_S, two = l2On(); S.two = two ? 1 : 0; L2.wall.y = two ? 0 : -999; Object.assign(S, {found: false, free2: false, give: 0, spot: 0, way: 1, struck: false, hits: 0, out: 0, glance: 0, keys: [], seenGo: false});
+  play.start = function(){ start.call(this); const S = F1_S, two = l2On(); S.two = two ? 1 : 0; L2.wall.y = two ? 0 : -999; Object.assign(S, {found: false, free2: false, give: 0, spot: 0, way: 1, struck: false, hits: 0, out: 0, glance: 0, seen: [], look2: L2_FAR[0], lead: 0, open: false, cover: 1, keys: [], seenGo: false});
     for(const m of F2_GRASS) for(const p of m.patches) Object.assign(p, {t: 0, spent: false, cool: 0}); if(!two) return;
     Object.assign(LG_S, {win: 0, shove: null, support: null, earned: 0, rescue: 0, pend: null}); GM_STATE.flash = 0; S.seenGo = !!SAVE.get('sawMoonGo', 0);
     Object.assign(S, {take: 1, show: 4, settled: 0.5, look: -1, walked: true, jumped: true, crawled: true});                                     // all that's behind him
@@ -109,15 +137,16 @@ function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid(); if(S.idle < 480 
     if(S.two < L2.FREE){ if(TOUCH && K.Space) l2Skip(); l2Hold(); if(S.two === L2.CALL) SND.sfx('call'); if(S.two === L2.GO) F1K.moon('slip'); if(S.two === L2.UPAT + 14) P.dir = -1; if(S.two === L2.UPAT + 40) P.dir = 1; }   // his head comes up; the pack's light; he looks round
     if(S.two === L2.FREE){ SAVE.set('sawMoonGo', 1); if(S.moon.mode !== 'grass') l2Hide(0); }
     l2Knock(); l2Give(); l2Glance(); l2Keys(); l2Out(); };
-  play.beforeStep = () => { if(F1_S.two) lgBeforeStep(); };
+  play.beforeStep = () => { if(F1_S.two){ l2Wade(); lgBeforeStep(); } };
   play.key = function(e){ const S = F1_S; if(!S.two) return key.call(this, e); if(e.code === 'KeyL') key.call(this, e);
     if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) l2Skip(); };
   play.camera = function(){ const S = F1_S; if(!S.two) return cam.call(this); const k = TK.ease((S.two - L2.FREE) / 120);                       // from exactly where level 1 left it, to his shoulder
-    if(S.out){ S.evx += (L2.BACK - 282 - S.evx) * 0.03; camX = S.evx; return; }
+    if(S.out){ S.evx += (L2.BACK - 290 - S.evx) * 0.03; camX = S.evx; return; }
     camX = FE.CAM + (Math.min(WW - VW, Math.max(L2.WALL - 60, l1Mid() - VW / 2)) - FE.CAM) * k; camY += (f1y(L2.X) - 160 - camY) * (1 - k);
-    const e = l2Eye(S.glance); if(e > 0){ camX += (HO.D3 - VW * 0.6 - camX) * e; camY += (HO.G - 150 - camY) * e; } };
-  play.drawWorld = function(){ world.call(this); if(F1_S.two) faInLight(() => { for(const m of F2_GRASS) grBlades(m, false); }); };
-  play.drawWorldFront = function(){ front.call(this); if(!F1_S.two) return; faInLight(() => { for(const m of F2_GRASS) grBlades(m, true); }); l2KeysDraw(); gmFlashDraw('#e6ead6', 0.8); };
+    const e = l2Eye(S.glance); if(e > 0){ camX += (S.look2[1] - VW * 0.6 - camX) * e; camY += (S.look2[2] - 150 - camY) * e; }
+    S.lead += ((l1Mid() > 12200 && l1Mid() < FI.W[1] && P.y + P.h < FI.TOP + 8 ? 64 : 0) - S.lead) * 0.04; camX += S.lead; };                                       // (at the field's edge, far enough on to see the island)
+  play.drawWorld = function(){ if(F1_S.two && camX + VW > FI.A[0]) l2Under(); world.call(this); if(F1_S.two) l2Cover(); if(F1_S.two) faInLight(() => { for(const m of F2_GRASS) grBlades(m, false); }); };
+  play.drawWorldFront = function(){ front.call(this); if(!F1_S.two) return; faInLight(() => { for(const m of F2_GRASS) grBlades(m, true); }); l2KeysDraw(); gmFlashDraw(); };
   play.drawFG = function(cx, cy){ fg.call(this, cx, cy); const k = F1_S.two ? TK.ease((l1Mid() - 12040) / 800) : 0; if(k > 0){ ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.5 * k; ctx.fillStyle = '#6a62a8'; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } };   // the light's going
   F1.guide = () => F1_S.two ? l2Guide() : guide();
   F1.musicNow = () => { const S = F1_S; return !S.two ? now() : S.two < L2.FREE ? 'gone' : !S.found ? 'under' : !S.struck ? 'walk' : S.out ? 'trail' : 'trail2'; };        // (level 1's, lent: its own comes later)

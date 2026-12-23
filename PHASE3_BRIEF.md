@@ -58,8 +58,8 @@ has the act-by-act road.
   at a later one, the gap varied. Blades strike first, in level 2. Hunting waits for areas 6–7.
   - One Hunting move per family.
   - Only Crystals and Snappers ever block a path.
-  - Every family has a tell, so a player always gets a warning. Plants darken from green to the planet's
-    blue-black.
+  - Every family has a tell, so a player always gets a warning. Plants darken from green to
+    near-black. No planet blue anywhere (Scott, 2026-12-23): Barnes flashes pale when he's hit, in every level.
 - **Areas:** several levels per area, on a believable route. Mundane at first, twisting more as the game goes.
 - **No in-world writing.** Level cards, the hint arrow and menus stay.
 - **Moon's growth:** baby in act 1, riding the pack, with three runaways. Child in act 2, with his own levels:

@@ -93,7 +93,8 @@ const COL = {
   white: ['#fff8ec'],                                   // her white: warm, a touch of cream, always light
   cold: ['#a8c8e8', '#cfe4ff', '#eef6ff'],              // the world's white: cool, a touch of blue, a surface (snow, ice, frost)
   wood: ['#1a1210', '#2a1c14', '#3e2a1c'],              // the planet: dark, woody, thorned
-  blue: ['#2e5c9a', '#1a3a6a', '#0a1428', '#04060e'],   // its hostile blue, deepening through the game to inky blue-black
+  turned: ['#a88a5c', '#9ccc5c'],                       // whatever of it turns on him: a lighter shade of what it is already (wood, leaf). Never blue
+  hit: '#e6ead6',                                       // and Barnes, the moment he's hit: pale. Every knockback, every level
 };
 const JELLY_PAL = ['#0a3a36', '#1a8a80', '#2ab8a4', '#4ae0c4', '#a8fff0'];
 const JELLY_SPR = moonSprite(20, 14, 10, JELLY_PAL);
@@ -102,7 +103,7 @@ const SWORD = (() => { const T = new Pix(3, 9);          // Barnes's sword of fl
   T.set(1, 7, COL.silver[1]); T.set(1, 8, COL.silver[0]); return T.done(); })();
 
 // ── the Glow Bench (Visual Dictionary: Glow) ──
-// One column per glow, each glow shown twice: over the field's green (top) and over the planet's blue (bottom). Every
+// One column per glow, each glow shown twice: over the field's green (top) and over the planet's dark wood (bottom). Every
 // glow is engine/glow.js's glow(), with only its four settings changed.
 const LB_GLOW = {x: LB_GB + 80, top: 196, mid: 246, ground: 300, col: 70};
 const GLOWS = [
@@ -116,7 +117,7 @@ const GLOWS = [
 function lbGlowBench(){
   const {x, top, mid, ground, col} = LB_GLOW, w = col * GLOWS.length;
   for(let y = top; y < mid; y++){ ctx.fillStyle = ramp(['#1e4a18', '#2e6a22', '#3a7a2a'], 1 - (y - top) / (mid - top), x, y); ctx.fillRect(x, y, w, 1); }   // the field
-  for(let y = mid; y < ground; y++){ ctx.fillStyle = ramp(COL.blue.slice(0, 3).reverse(), 1 - (y - mid) / (ground - mid), x, y); ctx.fillRect(x, y, w, 1); }   // the planet
+  for(let y = mid; y < ground; y++){ ctx.fillStyle = ramp(COL.wood, 1 - (y - mid) / (ground - mid), x, y); ctx.fillRect(x, y, w, 1); }   // the planet
   px('OVER THE FIELD', x + 2, top + 2, '#cfe4ff'); px('OVER THE PLANET', x + 2, mid + 2, '#cfe4ff');
   const loop = (frame % 360) / 360, jellyK = loop < 0.5 ? loop * 2 : 1;   // Jelly's vision: light fills in as she fades, then again
   GLOWS.forEach((g, i) => { const cx = x + col * i + (col >> 1);
@@ -161,7 +162,7 @@ const BOARDS = [
     lbTendril(x + w * 0.28, g, 44, false); lbTendril(x + w * 0.72, g, 44, true);
     px('LIGHT', x + w * 0.28 - (textW('LIGHT') >> 1), y + 2, '#4a6e9a'); px('EDGE', x + w * 0.72 - (textW('EDGE') >> 1), y + 2, '#4a6e9a'); },
    rows: [['SNOW', COL.cold]]},
-  {name: 'PLANET', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.blue, (r - y) / (g - y) * 0.999, x, r); ctx.fillRect(x, r, w, 1); } }, rows: [['WOOD', COL.wood], ['BLUE', COL.blue]]},
+  {name: 'PLANET', under(x, y, w, g){ for(let r = y; r < g; r++){ ctx.fillStyle = ramp(COL.wood, (1 - (r - y) / (g - y)) * 0.999, x, r); ctx.fillRect(x, r, w, 1); } }, rows: [['WOOD', COL.wood], ['TURNED', COL.turned]]},
 ];
 function lbColourWall(){
   const {x, top, ground, board, gap} = LB_WALL, rowH = 12;

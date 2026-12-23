@@ -34,7 +34,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     put(PG_O + 722, 270); run(['ArrowDown'], 10); out.hide = { hidden: isHidden() }; run([], 10);
     put(PG_O + 842, 300); run(['ArrowRight'], 60); out.pool = { wet: !!P.wet, y: Math.round(P.y) };
     put(PG_O + 1335, 270); run([], 220); out.view = { taken: VIS.k > 0.5 }; run(['ArrowRight'], 60); out.view.back = VIS.k < 0.5;
-    // the Garden of Moods (game/lookbook-garden.js): the grab shoves him back and flashes him blue, but never stops him;
+    // the Garden of Moods (game/lookbook-garden.js): the grab shoves him back and flashes him pale, but never stops him;
     // a fall into its pit is caught by Immortal's root and he's put back on the edge (no traps: Bible Rule #3)
     put(GM_X + 250, 270); let flashAt = null, minAfter = 1e9;
     for (let t = 0; t < 80; t++){ run(['ArrowRight'], 1); if (GM_STATE.flash > 0 && flashAt === null) flashAt = P.x; if (flashAt !== null) minAfter = Math.min(minAfter, P.x); }

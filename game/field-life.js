@@ -8,7 +8,7 @@ const flThick = x => PG_NOISE(x * 0.7 * 0.05, 9 * 0.05);
 const FL_BLADE = Array.from({length: F1.w}, (_, x) => { if(x < 2 || x > F1.w - 2 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - F1_Y[x]) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) return 0;
   const k = flThick(x); if(hash2(x, 61) >= 0.2 + k * 0.45) return 0; const h = 2 + hash2(x, 62) * (3 + k * 8); return [h, (hash2(x, 63) - 0.5) * h * 0.8]; });
 // those behind a rock stay in the tiles, with the rock over them
-const FL_LIVE = Uint8Array.from(FL_BLADE, (b, x) => b && !F1_ROCKS.some(([bx, by, bw, bh]) => x > bx - 8 && x < bx + bw + 8 && by + bh > F1_Y[x] - 14) && !F1_BOX.some(([bx, by, bw, bh]) => x > bx - 8 && x < bx + bw + 8 && by + bh + 14 > F1_Y[x] - 14) ? 1 : 0);
+const FL_LIVE = Uint8Array.from(FL_BLADE, (b, x) => b && !(x > FI.A[0] - 4 && x < FI.END) && !F1_ROCKS.some(([bx, by, bw, bh]) => x > bx - 8 && x < bx + bw + 8 && by + bh > F1_Y[x] - 14) && !F1_BOX.some(([bx, by, bw, bh]) => x > bx - 8 && x < bx + bw + 8 && by + bh + 14 > F1_Y[x] - 14) ? 1 : 0);
 const flGust = x => { const u = Math.sin(frame / 95 - x * 0.011) * Math.sin(frame / 231 - x * 0.004 + 1); return u > 0.25 ? (u - 0.25) * 1.33 : 0; };      // the wind, in gusts, from the left
 
 function flTick(){ const m = l1Mid(), feet = P.y + P.h, low = feet > f1y(m) - 8, sp = Math.abs(P.vx), R = F1E.R, S = F1_S, lo = Math.max(0, Math.floor(camX) - 8), hi = Math.min(F1.w - 1, camX + VW + 8), wind = F1_S.show === 1 ? 0 : 1;

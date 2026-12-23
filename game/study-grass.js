@@ -9,11 +9,11 @@
 // A patch is spent once it has moved; walk back out of the meadow's near end and it's ready again. A study, not art.
 
 // A meadow can also have:  tall (blades that much longer)   wild [x, half as wide]: a patch that isn't spent; it wakes whenever he's near, and rests a while after
-//   once: spent, it stays spent   gap [x, r]: no blades there   push(x): how hard something else is leaning on them, and which way
+//   once: spent, it stays spent   roam: all of it strikes, wherever he is in it, as often as the Lost Ground window lets it   gap [x, r]: no blades there   push(x): how hard something else is leaning on them, and which way
 const GR = {tell: 40, reach: [16, 100], ground: 300,                       // frames of lean; the patch, from him, in px
   meadows: [{x0: LB_GR + 40, x1: LB_GR + 320, label: 'LEVEL 1', strikes: false, at: [130]},
             {x0: LB_GR + 380, x1: LB_GR + 730, label: 'LEVEL 2', strikes: true, at: [110, 240]}]};
-// The blades that strike are a slightly lighter green, always: before they move, as they snap, and after. They used to flash the planet's blue.
+// The blades that strike are a slightly lighter green, always: before they move, as they snap, and after.
 // Scott, 2026-12-23: "a slightly lighter shade of green anyway (to make it visually different to the placid grass), so it doesn't need to flash but it
 // does read as 'danger' after you've learned that the different colour matters"
 // (mixed from the grass's own colours, whatever the hour has made of them)
@@ -22,9 +22,10 @@ const grPale = (() => { let from = '', out; return () => { const L = PL_LEAF[0];
 function grSow(m){
   m.patches = m.at.map(at => ({x: m.x0 + at, t: 0, spent: false, a: 0, b: 0, dir: 1}));
   if(m.wild) m.patches.push({x: m.wild[0], half: m.wild[1], wild: true, cool: 0, t: 0, spent: false, a: 0, b: 0, dir: 1});
+  if(m.roam) m.patches.push({x: m.x0, half: 44, wild: true, roam: true, cool: 0, t: 0, spent: false, a: 0, b: 0, dir: 1});
   m.blades = [];
   for(let x = m.x0; x < m.x1; x += 2) if(!m.gap || Math.abs(x - m.gap[0]) > m.gap[1]) m.blades.push({x: x + (hash2(x, 3) * 2 | 0), h: 9 + (m.tall || 0) + (hash2(3, x) * 8 | 0), lean: 0, front: hash2(x, 7) < 0.4, bow: m.tall ? (hash2(x, 9) - 0.42) * 11 : 0});
-  for(const b of m.blades){ const x = b.x + hash2(b.x, 11) * 10 - 5; b.pale = m.strikes && m.patches.some(p => p.wild ? Math.abs(x - p.x) < p.half : x > p.x + GR.reach[0] && x < p.x + GR.reach[1]); }   // (ragged at its edges)
+  for(const b of m.blades){ const x = b.x + hash2(b.x, 11) * 10 - 5; b.pale = m.strikes && m.patches.some(p => p.roam || (p.wild ? Math.abs(x - p.x) < p.half : x > p.x + GR.reach[0] && x < p.x + GR.reach[1])); }   // (ragged at its edges)
   // and they stand stiff: straighter than the rest, and a little taller, so their shape gives them away to someone who can't tell the two greens apart
   for(const b of m.blades) if(b.pale){ b.h += 4; b.bow *= 0.15; }
   return m;
@@ -36,12 +37,13 @@ const grAt = (m, x) => m.gy ? m.gy(x) : m.g ?? GR.ground;                      /
 function grTick(m){
   if(P.x < m.x0 - 12 && !m.once) for(const p of m.patches){ p.spent = false; p.t = 0; }
   for(const p of m.patches){
-    if(p.wild){ if(p.cool > 0) p.cool--; if(!p.t && !p.cool && P.grnd && Math.abs(grMid() - p.x) < p.half + 8){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; p.dir = Math.sign(p.x - grMid()) || 1; (m.tell || plTell)(); } }
+    if(p.roam){ if(!p.t){ p.x = Math.max(m.x0, Math.min(m.x1, grMid())); if(P.y + P.h > grAt(m, p.x) - 26 && P.y + P.h < grAt(m, p.x) + 3 && grMid() > m.x0 && grMid() < m.x1 && LG_S.win < GR.tell - 3){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; p.dir = Math.sign(P.vx) || P.dir; (m.tell || plTell)(); } } }
+    else if(p.wild){ if(p.cool > 0) p.cool--; if(!p.t && !p.cool && P.grnd && Math.abs(grMid() - p.x) < p.half + 8){ p.t = 1; p.a = p.x - p.half; p.b = p.x + p.half; p.dir = Math.sign(p.x - grMid()) || 1; (m.tell || plTell)(); } }
     else if(!p.spent && !p.t && P.grnd && grMid() > p.x && grMid() < m.x1){
       p.t = 1; p.spent = true; p.dir = 1; p.a = grMid() + GR.reach[0]; p.b = Math.min(m.x1, grMid() + GR.reach[1]); (m.tell || plTell)(); }
     if(p.t){ p.t++;
-      if(m.strikes && p.t === GR.tell + 2 && grMid() > p.a && grMid() < p.b && grLow(m)) lgHit(grMid() + (p.wild ? p.dir : P.vx || P.dir), true);
-      if(p.t > GR.tell + 50){ p.t = 0; if(p.wild) p.cool = 150; } } }
+      if(m.strikes && p.t === GR.tell + 2 && grMid() > p.a && grMid() < p.b && (grLow(m) || p.roam && Math.abs(P.y + P.h - grAt(m, p.x) + 13) < 16)) lgHit(grMid() + (p.wild ? p.dir : P.vx || P.dir), true);
+      if(p.t > GR.tell + (p.roam ? 18 : 50)){ p.t = 0; if(p.wild && !p.roam) p.cool = 150; } } }
   for(const b of m.blades){
     const p = m.patches.find(p => p.t && b.x > p.a && b.x < p.b), d = grMid() - b.x;
     let want = Math.sin(frame / 40 + b.x * 0.06) * (b.pale ? 0.15 : 0.8), k = 0.12;
