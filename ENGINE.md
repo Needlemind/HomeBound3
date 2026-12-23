@@ -47,6 +47,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `water.js` | A level's water (`L.water`): the dark below, the surface line, air pockets, reflections, bubbles, its colours (`L.waterLook`) |
 | `lighting.js` | Darkness and the head torch |
 | `depth.js` | Depth: `depthLayer(z, fn)` softens, hazes and paces a layer for its distance; focus pulls; baked blurs. Costs nothing in a level without `LEVEL.depth` |
+| `view.js` | **The view drawing back**: `viewTo(z, {frames, wait, x, y, at, sky})` draws the view back until his plane is `z` of its size (0.2 at most), `viewHome(frames)` brings it home, and the game goes on being played meanwhile. It's the real level, not a picture of it, and any level can ask for it. What's far off keeps its size. While the world is drawn, `VW`, `VH`, `camX` and `camY` are the wider view's, so a level that draws with them needs nothing new. `viewPoint(x, y)`: where a place is on the screen. In the field's levels, Z tries it |
 | `vistas.js` | Views: stand still on a spot and the camera drifts out, bars close in, the music ducks. Each spot can carry `lines`; HB3 shows no story text, so its spots carry none (`lines: []`) |
 | `menus.js` | Password screen and list, pause menu, the level select (with test starts), menu headings, the hint arrow. `FRM` holds the Frame's colours (Visual Dictionary: Frame): Barnes's silver and bronze for every menu and the toast; Immortal's gold and white, with her deep gold edge, for the hint arrow |
 | `bridges.js` | Scenes between levels |
@@ -297,11 +298,17 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   bigger than the Lost City walked and climbed through, its tiles under the limit and every frame under 16.7ms.
   Run it after any change to `engine/terrain.js`. Passing: every line `PASS`.
 
-- `music.js`: the music. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
+- `view.js`: the view drawing back (`engine/view.js`), in every level: out, walked about in, to somewhere else, and
+  home, with nothing left behind. Run it after any change to `engine/view.js` or to `draw()`. Passing: every line
+  `PASS`, the last `[]`.
+
+- `music.js`: the music. **Only when it's needed** (Scott, 2026-12-23: "Why would you need to test that every time on
+  music that hasn't changed?"): new or changed music, check that piece; a shared instrument, the pieces that use it; the
+  music engine, everything, once; anything else, not at all. Offline: every recorded instrument loads; leitmotifs come out right in any key; section
   changes land on bar lines; stingers start on a beat, in key; no clipping or clicks; wide in stereo; the drums play where they're written
   (none underground), every hit on the beat; the piece builds. In the game:
   the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
-  listen to. Run it after any change to the music or the score. Passing: every line `PASS`, the last `[]`.
+  listen to. Passing: every line `PASS`, the last `[]`.
 
 - `log.js`: the play log (`game/telemetry.js`, MEASURING.md): off in tests, with `?nolog` and with no address; its
   rows, posted to a stand-in (nothing reaches a sheet), checked one by one, and nothing personal in them. Run it after

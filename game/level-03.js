@@ -94,51 +94,34 @@ function l3BootsDraw(){ const S = F1_S; if(S.lit < 0.02) return; const F = playe
 const EP = {HUSH: 70, BACK: 150, OUT: 330, POINT: 350, COME: 440, REACH: 670, LIGHT: 725, STARS: 740, IN: 960, HOME: 1110, STAND: 1080, SINK: 1060, END: 1190, Z: 0.2};
 function l3Epic(){ const S = F1_S, r = l3Row('long');
   if(!S.epic){ if(S.boots || !P.grnd || S.moon.mode !== 'pack') return; const spent = S.fails >= L3.TRIES && r.s === 'shut' && r.lost && r.t > 70, given = S.fails > 0 && S.idle > 1200;     // (or he's given up)
-    if(!spent && !given) return; S.epic = 1; S.bx = l1Mid(); S.seenBoots = !!SAVE.get('sawBoots', 0); S.roots = l3Roots(S.bx); F1K.moon('quiet'); }
+    if(!spent && !given) return; S.epic = 1; S.bx = l1Mid(); viewTo(EP.Z, {wait: EP.BACK, frames: EP.OUT - EP.BACK, x: S.bx, y: P.y + P.h, at: [0.5, 0.8], sky: 120}); S.seenBoots = !!SAVE.get('sawBoots', 0); S.roots = l3Roots(S.bx); F1K.moon('quiet'); }
   const t = ++S.epic; l2Hold(); P.dir = 1; P.runT = 0; S.sulk = S.stop = 0; if(TOUCH && K.Space) l3Skip();
   if(t > EP.HUSH && t < EP.SINK) for(const f of F1_C.flowers) if(Math.abs(f.x - S.bx) < 260) f.turn += ((f.x < S.bx + 14 ? 6 : -6) - f.turn) * 0.16;
-  if(t === EP.POINT) SND.sfx('pingFar');
+  if(t === EP.POINT) SND.sfx('pingFar'); if(t === EP.IN) viewHome(EP.HOME - EP.IN);
   if(t === EP.LIGHT){ S.boots = true; S.lit = 1; SAVE.set('sawBoots', 1); }
   S.stars = Math.max(S.stars, TK.ease((t - EP.STARS) / 230)); if(t === EP.SINK) F1K.moon('gaze');
   if(t >= EP.END){ S.epic = 0; r.s = 'shut'; r.lost = true; r.t = 0; for(const j of r.jaws) j.done = false; M3back(); } }
 const M3back = () => { F1_S.moon.bud = {}; F1K.moon('joy'); };
-function l3Skip(){ const S = F1_S; if(S.epic > 20 && S.seenBoots && S.epic < EP.IN){ S.epic = EP.IN; S.boots = true; S.lit = 1; S.stars = 1; } }
-const l3Zoom = t => 1 - (1 - Math.pow(EP.Z, TK.ease((t - EP.BACK) / (EP.OUT - EP.BACK)))) * (t < EP.IN ? 1 : 0) - (t < EP.IN ? 0 : 1 - Math.pow(EP.Z, 1 - TK.ease((t - EP.IN) / (EP.HOME - EP.IN))));
+function l3Skip(){ const S = F1_S; if(S.epic > 20 && S.seenBoots && S.epic < EP.IN){ S.epic = EP.IN; viewHome(EP.HOME - EP.IN); S.boots = true; S.lit = 1; S.stars = 1; } }
 // her roots: one long one, from the far right to his feet, forking all the way; and away from him to the left, once it has reached him
 function l3Roots(bx){ const R = [], y0 = x => f1y(Math.max(0, Math.min(F1.w - 1, x))), deep = x => { const d = Math.abs(x - bx), k = TK.ease(d / 130); return y0(x) + 3 + k * (62 + 24 * Math.sin(x / 83) + 12 * Math.sin(x / 31)); };
   for(const s of [1, -1]){ const main = []; for(let d = 0; d <= 1040; d += 8) main.push([bx + s * d, deep(bx + s * d)]); R.push({s, d0: 0, main: true, pts: main});
     for(let i = 0; i < 38; i++){ const d = 20 + i * 27 + hash2(i, 71 + s) * 20, n = 8 + hash2(i, 72 + s) * 20 | 0, up = hash2(i, 73 + s) < 0.4 ? -1 : 1, pts = []; let x = bx + s * d, y = deep(x), a = up * (0.35 + hash2(i, 74 + s) * 0.7);
       for(let q = 0; q <= n; q++){ if(y < y0(x) + 7) break; pts.push([x, y]); a += (hash2(i * 31 + q, 75 + s) - 0.5) * 0.55 - (up > 0 ? 0.01 : -0.02); x += -Math.cos(a) * 9 * (hash2(i, 76) < 0.8 ? 1 : -1); y += Math.sin(a) * 9; } R.push({s, d0: d, pts}); } }
   return R; }
-// the whole of it, seen from a long way back (drawn over the ordinary view, which it grows out of and settles back into)
-function l3Wide(cx, cy){ const S = F1_S, t = S.epic, z = l3Zoom(t); if(!S.epic || t < EP.BACK || t > EP.HOME + 24) return; const a = Math.min(l3Clamp((t - EP.BACK) / 30), 1 - l3Clamp((t - EP.HOME + 14) / 34)); if(a <= 0) return;
-  const k = (1 - z) / (1 - EP.Z), L = faLight(), bx = S.bx, by = P.y + P.h, sx0 = bx - cx, sy0 = by - cy, X0 = sx0 + (VW * 0.5 - sx0) * k, Y0 = sy0 + (VH * 0.8 - sy0) * k, sky = cy + (120 - cy) * k, X = x => X0 + (x - bx) * z, Y = y => Y0 + (y - by) * z;
-  ctx.save(); ctx.globalAlpha = 1; if(a < 1){ ctx.globalAlpha = a; }
-  const C = a < 1 ? l3Sheet() : ctx, main = ctx; if(a < 1){ C.setTransform(SCALE, 0, 0, SCALE, 0, 0); C.globalAlpha = 1; C.globalCompositeOperation = 'source-over'; ctx = C; }
-  try {
-    faBackground(cx, sky);
-    const front = t < EP.STARS || t > EP.STARS + 230 ? 0 : (t - EP.STARS) / 230; if(front){ const y = 128 - front * 150, g = ctx.createLinearGradient(0, y - 34, 0, y + 46); g.addColorStop(0, 'rgba(255,248,236,0)'); g.addColorStop(0.4, `rgba(255,240,206,${0.26 * (1 - front)})`); g.addColorStop(1, 'rgba(255,248,236,0)'); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); ctx.restore(); }     // (the sky's answer, going up)
-    // the point of gold, on the farthest hills
-    const hx = 268, hy = l3Line(hx, cx, sky), p = TK.ease((t - EP.POINT) / 70) * (1 - TK.ease((t - EP.LIGHT) / 120)); if(p > 0){ glow(hx, hy, {size: 4 + 10 * p, colour: COL.gold[0], intensity: 0.8 * p, pulse: 0.12}); glow(hx, hy, {size: 2.4, colour: COL.white[0], intensity: p, pulse: 0}); }
-    // the land
-    const land = new Path2D(), top = new Path2D(); land.moveTo(-1, VH + 2); for(let sx = -1; sx <= VW + 1; sx += 0.5){ const y = Y(f1y(bx + (sx - X0) / z)); land.lineTo(sx, y); sx < 0 ? top.moveTo(sx, y) : top.lineTo(sx, y); } land.lineTo(VW + 2, VH + 2);
-    const g = ctx.createLinearGradient(0, Y0 - 6, 0, Y0 + 44); g.addColorStop(0, L.turf[3]); g.addColorStop(0.16, L.earth[1]); g.addColorStop(1, L.earth[0]); ctx.fillStyle = g; ctx.fill(land); ctx.strokeStyle = L.turf[1]; ctx.lineWidth = 0.5 + 1.6 * z; ctx.stroke(top);
-    // the light, coming
-    const run = l3Clamp((t - EP.COME) / (EP.REACH - EP.COME)), at = 1040 * (1 - run * run * (1.6 - 0.6 * run)), left = t > EP.LIGHT ? (t - EP.LIGHT) * 7 : 0, fade = 1 - TK.ease((t - EP.SINK + 60) / 90);
-    if(run > 0 && fade > 0){ const path = new Path2D(); for(const R of S.roots){ const n = R.s > 0 ? (R.main ? 0 : (R.d0 - at) / 9) : (R.main ? left / 8 : (left - R.d0) / 9);
-        if(R.main && R.s > 0) R.pts.forEach(([x, y], i) => { if(i * 8 < at) return; i * 8 < at + 8 ? path.moveTo(X(x), Y(y)) : path.lineTo(X(x), Y(y)); });
-        else R.pts.forEach(([x, y], i) => { if(i > n) return; i ? path.lineTo(X(x), Y(y)) : path.moveTo(X(x), Y(y)); }); }
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = ctx.lineJoin = 'round'; for(const [w, al, c] of [[4, 0.13, COL.gold[0]], [1.5, 0.3, COL.gold[0]], [0.55, 0.85, COL.gold[1]]]){ ctx.globalAlpha = al * fade; ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(path); } ctx.restore();
-      if(run < 1){ const q = S.roots[0].pts[Math.min(130, Math.round(at / 8))]; glow(X(q[0]), Y(q[1]), {size: 16, colour: COL.gold[1], intensity: 0.8, pulse: 0}); glow(X(q[0]), Y(q[1]), {size: 5, colour: COL.white[0], intensity: 1, pulse: 0}); } }
-    // what's standing on it
-    ctx.save(); ctx.translate(X0, Y0); ctx.scale(z, z); ctx.translate(-bx, -by); ctx.imageSmoothingEnabled = z < 0.95; const w = VW / z / 2 + 60; for(const r of L3_ROWS) for(const j of r.jaws) if(Math.abs(j.x - bx) < w) l3Jaw(j);
-    ctx.imageSmoothingEnabled = false; drawPlayer(); const M = S.moon, s = litSprite(MOON_SPR[0], F1_C.moonLit(M)); ctx.drawImage(s, M.x - s.width / 2, M.y - s.height); ctx.restore();
-    // he's lit
-    if(t >= EP.LIGHT){ const u = t - EP.LIGHT, flash = Math.exp(-u / 60); ctx.save(); ctx.translate(X0, Y0); glow(0, -1, {size: 12 + 90 * flash + 14 * z, colour: COL.gold[1], intensity: 0.45 + 0.4 * flash, pulse: 0}); glow(0, -1, {size: 5 + 22 * flash, colour: COL.white[0], intensity: 0.35 + 0.65 * flash, pulse: 0}); ctx.restore();
-      if(u < 200) for(const s of [-1, 1]){ const x = X0 + s * u * 1.5; if(x > -30 && x < VW + 30) glow(x, Y(f1y(bx + s * u * 1.5 / z)), {size: 26, colour: COL.gold[1], intensity: 0.5 * (1 - u / 200), pulse: 0}); } }        // (and it goes out across the land, both ways)
-  } finally { ctx = main; }
-  if(a < 1){ ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(C.canvas, 0, 0); } ctx.restore(); }
-let l3SheetC = null; const l3Sheet = () => (l3SheetC = l3SheetC || Object.assign(document.createElement('canvas'), {width: VW * SCALE, height: VH * SCALE}).getContext('2d'));
+// what the view draws back to (engine/view.js: it's the level itself): the sky's answer and the point of gold behind the land, and the light coming through it
+function l3Far(cx, cy){ const S = F1_S, t = S.epic; if(!t) return;
+  const front = t < EP.STARS || t > EP.STARS + 230 ? 0 : (t - EP.STARS) / 230; if(front){ const y = 128 - front * 150, g = ctx.createLinearGradient(0, y - 34, 0, y + 46); g.addColorStop(0, 'rgba(255,248,236,0)'); g.addColorStop(0.4, `rgba(255,240,206,${0.26 * (1 - front)})`); g.addColorStop(1, 'rgba(255,248,236,0)'); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); ctx.restore(); }
+  const hx = 268, hy = l3Line(hx, cx, cy), p = TK.ease((t - EP.POINT) / 70) * (1 - TK.ease((t - EP.LIGHT) / 120)); if(p > 0){ glow(hx, hy, {size: 4 + 10 * p, colour: COL.gold[0], intensity: 0.8 * p, pulse: 0.12}); glow(hx, hy, {size: 2.4, colour: COL.white[0], intensity: p, pulse: 0}); } }     // (on the farthest hills)
+function l3Coming(){ const S = F1_S, t = S.epic; if(!t) return; const z = viewZ(), bx = S.bx, by = P.y + P.h;      // (sizes are the screen's, so they're over z)
+  const run = l3Clamp((t - EP.COME) / (EP.REACH - EP.COME)), at = 1040 * (1 - run * run * (1.6 - 0.6 * run)), left = t > EP.LIGHT ? (t - EP.LIGHT) * 7 : 0, fade = 1 - TK.ease((t - EP.SINK + 60) / 90);
+  if(run > 0 && fade > 0){ const path = new Path2D(); for(const R of S.roots){ const n = R.s > 0 ? (R.main ? 0 : (R.d0 - at) / 9) : (R.main ? left / 8 : (left - R.d0) / 9);
+      if(R.main && R.s > 0) R.pts.forEach(([x, y], i) => { if(i * 8 < at) return; i * 8 < at + 8 ? path.moveTo(x, y) : path.lineTo(x, y); });
+      else R.pts.forEach(([x, y], i) => { if(i > n) return; i ? path.lineTo(x, y) : path.moveTo(x, y); }); }
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = ctx.lineJoin = 'round'; for(const [w, al, c] of [[4, 0.13, COL.gold[0]], [1.5, 0.3, COL.gold[0]], [0.55, 0.85, COL.gold[1]]]){ ctx.globalAlpha = al * fade; ctx.lineWidth = w / z; ctx.strokeStyle = c; ctx.stroke(path); } ctx.restore();
+    if(run < 1){ const q = S.roots[0].pts[Math.min(130, Math.round(at / 8))]; glow(q[0], q[1], {size: 16 / z, colour: COL.gold[1], intensity: 0.8, pulse: 0}); glow(q[0], q[1], {size: 5 / z, colour: COL.white[0], intensity: 1, pulse: 0}); } }
+  if(t >= EP.LIGHT){ const u = t - EP.LIGHT, flash = Math.exp(-u / 60), home = 1 - TK.ease((t - EP.HOME) / 40); glow(bx, by - 1, {size: (12 + 90 * flash) / z + 14, colour: COL.gold[1], intensity: (0.45 + 0.4 * flash) * home, pulse: 0}); glow(bx, by - 1, {size: (5 + 22 * flash) / z, colour: COL.white[0], intensity: (0.35 + 0.65 * flash) * home, pulse: 0});
+    if(u < 200) for(const s of [-1, 1]){ const x = bx + s * u * 1.5 / z; if(x > camX - 130 && x < camX + VW + 130) glow(x, f1y(x), {size: 26 / z, colour: COL.gold[1], intensity: 0.5 * (1 - u / 200), pulse: 0}); } } }        // (he's lit; and it goes out across the land, both ways)
 
 // ── the stars ── all of them, from the horizon up; and they stay (behind the clouds and the hills: field-art.js draws them)
 const l3Line = (x, cx, cy) => { const L = faLight(), lift = (cy - 400) * 0.1; return Math.min(...L.layers.slice(0, 3).map(D => D.y - FA.TOP - lift * (0.6 + D.k * 3) + faTop(D, (((x + cx * D.k) % FA.W) + FA.W) % FA.W))); };
@@ -162,7 +145,7 @@ function l3Water(){ if(camX + VW < LK.SHORE) return; const S = F1_S, x0 = Math.m
 // the arrow, for a player who's stood still: back the way he came, if he's been shut out
 function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three < L3.FREE) return null; const lost = L3_ROWS.find(r => r.s === 'shut' && r.lost); if(S.idle < (lost ? 200 : 480)) return null; const x = m + (lost ? -80 : 90); return {x, y: f1y(x) - 30}; }
 
-{ const play = F1.play, start = play.start, tick = play.tick, key = play.key, camx = play.camX, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, fg = play.drawFG, guide = F1.guide, pose = F1.pose, now = F1.musicNow, noPause = play.hidePauseBtn;
+{ const play = F1.play, start = play.start, tick = play.tick, key = play.key, camx = play.camX, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, fg = play.drawFG, back = play.drawBackground, guide = F1.guide, pose = F1.pose, now = F1.musicNow, noPause = play.hidePauseBtn;
   play.start = function(){ start.call(this); const S = F1_S, on = l3On(); S.three = on ? 1 : 0; L3.wall.y = on ? 0 : -999;
     Object.assign(S, {boots: false, epic: 0, fails: 0, won: 0, flew: false, lake: 0, hold: 0, leant: false, sulk: 0, stop: 0, tilt: 0, lit: 0, stars: 0, lead: 0, heel: [], motes: [], snaps: 0, row: null, roots: []});
     for(const r of L3_ROWS){ Object.assign(r, {s: 'calm', t: 0, won: false, lost: false, armed: true}); for(const j of r.jaws) Object.assign(j, {o: 0.6, shut: false, hot: false, q: 0, done: false}), j.c.y = -999; } if(!on) return;
@@ -175,13 +158,14 @@ function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three 
   play.key = function(e){ if(F1_S.epic && !e.repeat && (e.code === 'Space' || e.code === 'Enter')) return l3Skip(); key.call(this, e); };
   play.camX = function(){ const S = F1_S; if(!S.three) return camx.call(this); return l1Mid() - VW / 2 + S.lead + (S.lake ? 96 * TK.ease((S.lake - 40) / 160) : 0); };
   play.drawWorld = function(){ world.call(this); if(F1_S.three) l3Water(); for(const r of L3_ROWS) for(const j of r.jaws) if(j.x > camX - 50 && j.x < camX + VW + 40) l3Jaw(j); };
-  play.drawWorldFront = function(){ if(F1_S.three){ l3BootsDraw(); for(const r of L3_ROWS) for(const j of r.jaws) if(j.x > camX - 50 && j.x < camX + VW + 40) l3Jaw(j, true); } front.call(this); };
+  play.drawWorldFront = function(){ if(F1_S.three){ l3BootsDraw(); for(const r of L3_ROWS) for(const j of r.jaws) if(j.x > camX - 50 && j.x < camX + VW + 40) l3Jaw(j, true); } front.call(this); l3Coming(); };
+  play.drawBackground = function(cx, cy){ back.call(this, cx, cy); l3Far(cx, cy); };
   play.drawFG = function(cx, cy){ fg.call(this, cx, cy); const k = F1_S.three ? 0.55 * TK.ease((l1Mid() - 17600) / 2900) : 0; if(k > 0){ ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = k; ctx.fillStyle = '#5a5e9c'; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } };   // night, coming
   F1.guide = () => F1_S.three ? l3Guide() : guide();
   F1.musicNow = () => { const S = F1_S; return !S.three ? now() : S.lake ? 'under' : S.epic && S.epic < EP.LIGHT ? S.epic > EP.HUSH - 30 ? 'still' : 'walk' : S.boots ? S.flew ? 'view' : 'given' : S.won || S.row ? 'walk' : 'water'; };
   F1.pose = () => { const S = F1_S; if(!S.three) return pose(); if(S.epic) return S.epic < EP.STAND ? S.epic > 14 ? 'sit' : 'b_idle' : 'b_idle'; if(S.lake) return P.vx > 0.3 ? 'reach0' : 'idle'; const p = pose(); if(p) return p; return P.vx === 0 && P.grnd && !P.crouch && (S.sulk > 0 || S.leant && S.hold > 0) ? 'b_idle' : null; };
   play.drawHUD = function(){ const S = F1_S, t = S.three; if(!t) return hud.apply(this, arguments);
-    if(S.epic){ l3Wide(camX, camY); const h = Math.round(9 * Math.min(TK.ease(S.epic / 60), 1 - TK.ease((S.epic - EP.END + 50) / 50))); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h); if(S.seenBoots && S.epic < EP.IN && h > 7) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 7, FRM.help); }
+    if(S.epic){ const h = Math.round(9 * Math.min(TK.ease(S.epic / 60), 1 - TK.ease((S.epic - EP.END + 50) / 50))); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h); if(S.seenBoots && S.epic < EP.IN && h > 7) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 7, FRM.help); }
     const a = 1 - TK.ease((t - L3.BLACK) / (L3.UP - L3.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; }
     if(t > L3.CARD && t < L3.CARD + 200) l2Card(t - L3.CARD); };
   play.hidePauseBtn = () => F1_S.three ? F1_S.epic > 0 || F1_S.three < L3.UP : noPause(); }

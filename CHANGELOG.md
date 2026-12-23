@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | The view drawing back is the engine's (`engine/view.js`), for any level and for future games: it's the real level, and he can be played while it's out. Level 3 uses it for the boots | Scott asked for it; built by Claude |
+| 2026-12-23 | The music test runs only when the music, an instrument or the music engine has changed | Scott |
 | 2026-12-23 | Level 3: too slow is shut out, never hit; the boots have no button (the longer he runs, the faster he goes, and stopping loses it); the moment he gets them is huge and silent. Rough version built (`game/level-03.js`) | Scott agreed all three; built by Claude |
 | 2026-12-23 | Level 3: Moon's prodding sets off a gauntlet of jaws; Barnes tries and fails until the boots answer it, in an epic moment; he's a little fed up with Moon. First draft (`LEVEL_03.md`) | Scott; the rest of the draft proposed by Claude |
 | 2026-12-23 | Level 2's rough version approved, with the hollow left in. Names: level 1 is Kestrel Captured, level 2 is Grass, level 3 is Boots | Scott |

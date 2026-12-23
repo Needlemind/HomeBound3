@@ -39,6 +39,10 @@ function terrainSpan(TT, x, y, w, h){
 }
 // draw the terrain as core.js drew the whole-level canvas: (cx, cy) the camera, vh the rows of the level on screen
 function drawTerrainTiles(TT, cx, cy, vh){
+  if(viewNow){                                            // (a drawn-back view, engine/view.js: whole dots, so straight onto its sheet)
+    const [i0, j0, i1, j1] = terrainSpan(TT, cx, cy, VW, vh);
+    for(let j = j0; j <= j1; j++) for(let i = i0; i <= i1; i++){ const t = terrainTile(TT, i, j); ctx.drawImage(t.cv, t.x0 - cx, t.y0 - cy); }
+    terrainAhead(TT, cx, cy); return; }
   if(!TT.view){ TT.view = document.createElement('canvas'); TT.view.width = VW; TT.view.height = VH; }
   const key = cx + ',' + cy + ',' + vh;
   const [i0, j0, i1, j1] = terrainSpan(TT, cx, cy, VW, vh);
@@ -53,14 +57,17 @@ function drawTerrainTiles(TT, cx, cy, vh){
   terrainAhead(TT, cx, cy);
 }
 // one tile a frame from the ring around the view, nearest the camera first; then let far tiles go
-function terrainAhead(TT, cx, cy){
+function terrainAhead(TT, cx, cy, keep = viewKeep(TT.size)){
   const s = TT.size, [i0, j0, i1, j1] = terrainSpan(TT, cx - s, cy - s, VW + 2 * s, VH + 2 * s);
   let best = null, bd = Infinity;
   for(let j = j0; j <= j1; j++) for(let i = i0; i <= i1; i++){ if(TT.tiles.has(i + ',' + j)) continue;
     const d = Math.abs((i + 0.5) * s - (cx + VW / 2)) + Math.abs((j + 0.5) * s - (cy + VH / 2)); if(d < bd){ bd = d; best = [i, j]; } }
   if(best) terrainTile(TT, best[0], best[1]);
-  if(TT.tiles.size > TILE_KEEP){
+  if(TT.tiles.size > keep){
     const old = [...TT.tiles.entries()].filter(([, t]) => !(t.x0 + s > cx - s && t.x0 < cx + VW + s && t.y0 + s > cy - s && t.y0 < cy + VH + s))
       .sort((a, b) => a[1].used - b[1].used);
-    for(const [k] of old){ if(TT.tiles.size <= TILE_KEEP) break; TT.tiles.delete(k); } }
+    for(const [k] of old){ if(TT.tiles.size <= keep) break; TT.tiles.delete(k); } }
 }
+// paint what a place will need, for up to so many milliseconds (the view's about to draw back over it)
+function terrainWarm(TT, x, y, w, h, ms){ const [i0, j0, i1, j1] = terrainSpan(TT, x, y, w, h), end = performance.now() + ms;
+  for(let j = j0; j <= j1; j++) for(let i = i0; i <= i1; i++){ if(TT.tiles.has(i + ',' + j)) continue; terrainTile(TT, i, j); if(performance.now() > end) return; } }

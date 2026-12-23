@@ -1,3 +1,5 @@
+// ONLY WHEN IT'S NEEDED: it's slow, and music that hasn't changed doesn't need it. New or changed music: that piece. A shared instrument: the pieces
+// that use it. The music engine: everything, once. Anything else: don't run it.
 // The music test: loads the game in headless Chromium and checks the music engine (engine/music.js) and the score
 // (game/score.js). Offline, it plays the Playground piece through every section with stingers, and checks: every
 // recorded instrument loads; changes of section land on bar lines; stingers start on a beat, in the key of what's

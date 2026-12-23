@@ -76,7 +76,7 @@ function depthLayer(z, fn, o = {}){
   const b = o.blur ?? depthBlur(z), hz = o.haze !== undefined ? o.haze : depthHaze(z), px = b * SCALE;
   if(px < 1 && !hz){ fn(); return; }                       // in focus: drawn as ever
   DEPTH.passes++;                                           // (counted: tests and profiling)
-  const W = c.width, H = c.height, f = px >= 1 ? Math.max(1.5, px) : 1;   // softened: drawn small (1/f), then scaled up smooth
+  const page = viewNow ? viewSheet : c, W = page.width, H = page.height, f = px >= 1 ? Math.max(1.5, px) : 1;   // softened: drawn small (1/f), then scaled up smooth
   const sw = Math.max(1, Math.round(W / f)), sh = Math.max(1, Math.round(H / f)), key = sw + 'x' + sh;
   const lay = DEPTH.small[key] || (DEPTH.small[key] = depthCanvas(sw, sh)), g = lay.getContext('2d'), main = ctx;
   const m = main.getTransform(), kx = sw / W, ky = sh / H;

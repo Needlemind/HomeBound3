@@ -171,9 +171,10 @@ const faBuild = () => F1_TERRAIN = tiledTerrain(F1, faPaint, 64);          // (s
 { F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length),
     tune = () => `${TOUCH ? 'TAP' : 'V'}  ${SND.want === 'morning' ? 'NEW' : 'OLD'} MUSIC`, swap = () => { const to = SND.want === 'morning' ? 'playground' : 'morning'; LEVELS[lv].song = to; SND.want = to; if(MUSIC.context) MUSIC.play(to, {at: 'bar', section: to === 'playground' && {trail: 'walk', trail2: 'water'}[MUSIC.state.sec] || MUSIC.state.sec, fade: 1}); };   // (while Scott's choosing)
   play.drawFG = (cx, cy) => faFront(cx, cy);
+  const far = 'VIEW (Z)', back = () => { if(F1_S.epic) return; VIEW && !VIEW.to.home ? viewHome(120) : viewTo(0.35, {frames: 150}); };               // (to try the drawn-back view while playing: engine/view.js)
   play.drawHUD = () => { const s = label(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 4, textW(s) + 6, 10); px(s, 7, 7, FRM.text);
-    const m = tune(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 16, textW(m) + 6, 10); px(m, 7, 19, FRM.text); };
-  play.key = e => { if(e.code === 'KeyL' && !e.repeat) next(); if(e.code === 'KeyV' && !e.repeat) swap(); };
-  c.addEventListener('pointerdown', e => { if(mode !== 'play' || LEVEL !== F1 || paused) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH; if(x < textW(label()) + 14 && y < 15) next(); else if(x < textW(tune()) + 14 && y < 28) swap(); });
+    const m = tune(); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 16, textW(m) + 6, 10); px(m, 7, 19, FRM.text); ctx.fillStyle = FRM.bg + '0.6)'; ctx.fillRect(4, 28, textW(far) + 6, 10); px(far, 7, 31, FRM.text); };
+  play.key = e => { if(e.code === 'KeyL' && !e.repeat) next(); if(e.code === 'KeyV' && !e.repeat) swap(); if(e.code === 'KeyZ' && !e.repeat) back(); };
+  c.addEventListener('pointerdown', e => { if(mode !== 'play' || LEVEL !== F1 || paused) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * VW, y = (e.clientY - r.top) / r.height * VH; if(x < textW(label()) + 14 && y < 15) next(); else if(x < textW(tune()) + 14 && y < 28) swap(); else if(x < textW(far) + 14 && y < 40) back(); });
   faSet(0);
 }

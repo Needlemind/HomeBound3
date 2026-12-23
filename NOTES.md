@@ -518,3 +518,7 @@ I will make is that I liked the newer eyeball plant visual."
 **Level 3, the first three answers (Scott, 2026-12-23):** "1. That's right, it's a gauntlet that Moon's prodding kicks off. 2. Yep, you got it. It's a try fail cycle until the boots provide the answer. The moment he gets them should feel epic, as though something universally important has happened. 3. Agreed, he is getting a little fed up with Moon's antics by this stage." (And: "Merge to main and push it, captain!")
 
 **Level 3, the last three answers (Scott, 2026-12-23):** "Agree on all three, build the rough version of level 3" (too slow is shut out, not hit; the boots have no button, and build with running; the moment is huge and silent, and the noise is the run that follows.)
+
+**The view drawing back (Scott, 2026-12-23):** "I like the zooming out, makes it feel epic (and I'm glad the engine is now capable of doing that... we'll call upon it again with the mountain giants)." And: "Move it please, I would like the engine to be capable of this so that I can make use of it in the future (and for future games)".
+
+**Level 3's Snappers (Scott, 2026-12-23), to review next:** "I want to review the snapper logic, as I believe it breaks the rules over no traps."
