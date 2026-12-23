@@ -4,6 +4,10 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 2 runs into level 3 with no cut: sunset goes into dusk behind him as he walks. "That fade to black is a code for an unspecified amount of time passing, and there's no time passing between 2 & 3" | Scott |
+| 2026-12-23 | The Stop Point moved to a few strides short of the pit: "He should be placed at the most inconvenient place to stop". With the boots on it opens like any other | Scott; the spot is Claude's, for him to judge |
+| 2026-12-23 | The ground that gives is loose clods with gaps between, not a cracked shelf ("more obviously breakaway"). The high road stays floating | Scott; the look is Claude's, for him to judge |
+| 2026-12-23 | Visual Dictionary: subtle variation in every plant type, "important to making the world feel truly alive" | Scott |
 | 2026-12-23 | The Stop Point Snapper is the same plant as the rest, its mouth clamped shut with no teeth showing ("Too tied up, too big compared to the rest"). Barnes slides behind the right leg of the root arches, "so it looks as though he's going through it, not in front of it" | Scott; the clamped mouth is Claude's, for him to judge |
 | 2026-12-23 | Level 2 goes dark at its end and runs straight on into level 3 | Scott: "there's no way to get from level 2 to level 3?" A bug; and level 1 already hands over to level 2 this way |
 | 2026-12-23 | Level 3's art, first pass: roots that look like roots, a pit with a back to it, three kinds of Snapper, boulders seated in the turf, reeds and the far-off lake on the way down | Asked for by Scott; the choices are Claude's, for him to judge |

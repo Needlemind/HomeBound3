@@ -32,10 +32,10 @@ So nothing here can trap him: standing still is always enough. They sound like p
 
 | Part | What happens |
 |---|---|
-| 1. Dusk | Barnes walks on from the field. **Grass again**, one patch of it bright and striking |
+| 1. Dusk | Barnes walks on from the field, with no cut: the last of the sunset goes as he crosses the first hill. **Grass again**, one patch of it bright and striking |
 | 2. **The eye-plant and the door** | One vine-door, shut. Its plant is behind him and above, along three ledges, with a strip of striking grass across the way to it. The view shows the door opening |
 | 3. The first Snapper | More grass, then a new thing: shut jaws. He stops; Moon taps it; it opens |
-| 4. The rows | Moon's tap runs on ahead for the first time. One Stop Point. Then a clear run |
+| 4. The rows | Moon's tap runs on ahead for the first time, and Barnes gets up to full speed. **Then the one Stop Point, a few strides short of the pit, just where he'd want to be flat out** (Scott: "the most inconvenient place to stop") |
 | 5. **The pit** | Too wide to jump, even at a run. **He falls, once.** No Snapper is to blame |
 | 6. **The boots** | He stays down there. Below |
 | 7. The jump | The same pit, the same run-up, and he sails over it |
@@ -50,7 +50,7 @@ So nothing here can trap him: standing still is always enough. They sound like p
 - **The slide.** Down, at speed: under a knot of roots too tall to jump. So everything asks *over, or under?* A tap is enough. Downhill it's faster than running. Only in the boots; on foot he crawls, as ever.
 - **The springing leaves.** Broad ones that bend under him and fling him up. Harmless, and never brighter than the turf: bright means it strikes.
 - **The high road and the low road.** The leaves throw him up to the high one: quicker, with crumbs on it, and easy to fall off. The low one always gets there.
-- **The ground that gives.** Stretches of the high road that drop out behind him. Keep running and it's as good as any other.
+- **The ground that gives.** Stretches of the high road that drop out behind him: loose clods with gaps between them, dead grass on top, crumbs falling. Keep running and it's as good as any other.
 
 **Moon sees them coming:** he ducks before something low, and stretches up before a leaf. Nobody says so.
 
@@ -102,7 +102,8 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 
 ## As built
 
-- **78 Snappers, one Stop Point,** and that's before the boots.
+- **78 Snappers, one Stop Point,** and that's before the boots. It stands 110 pixels from the pit, and once he has the boots it opens like any other, so it never costs him his run-up for the real jump.
+- **Sunset to dusk** (`game/level-03-dusk.js`): both lights are drawn and one laid over the other, from the far side of the field to about four screens beyond. A fade to black means "an unspecified amount of time passing" (Scott), so level 1 to 2 keeps its fade and this has none. Started from the title, level 3 still comes up out of black.
 - **Someone who doesn't dawdle takes about three and a half minutes,** nearly two of it in the boots.
 - **From the pit to the water he drops more than 1,100 pixels,** over five screens, and more than a third of that is the last hill.
 - **The high road saves about four seconds** for someone who stays on it. Missing a third of what's coming costs thirty to forty.

@@ -34,10 +34,16 @@ const rnLeafArt = n => faGet('spring' + n, () => { const W = 66, H = 42, T = new
     if(u > 0.85) T.set(cx + x, y0 - 1, rim); }
   return T.done(); });
 function rnLeaf(l){ const n = Math.max(-4, Math.min(4, Math.round(l.t < 60 ? l.k * 4 : Math.sin(frame / 30 + l.x) * 0.9))); ctx.drawImage(rnLeafArt(n), Math.round(l.x - 33), l.y - 39); }
-// the ground that gives: a thin shelf, cracked right through, bits of it already gone from underneath
-const rnGiveArt = k => faGet('give' + k, () => { const W = RN.SEG, T = new Pix(W, 26), L = faLight(); for(let x = 0; x < W; x++){ const e = Math.min(x, W - 1 - x), low = 5 + hash2(x >> 2, k + 50) * 5 - Math.max(0, 3 - e), gap = e < 1 + hash2(k, 9); for(let y = 0; y < low; y++){ if(gap && y > 1) continue; const t = 2 + hash2(x >> 1, k) * 2;
-      T.set(x, y + 4, y < 1 ? L.turf[0] : y < t ? L.turf[2] : ramp(L.stone, 0.62 - y * 0.05 + (hash2(x >> 2, y >> 1) - 0.5) * 0.3, x, y)); }
-    if(hash2(x, k + 70) < 0.12) for(let y = 0; y < 6; y++) T.set(x, y + 4 + low, L.earth[2]); if(hash2(x, k + 80) < 0.2) T.set(x, 3, L.turf[1]); }
-  for(let y = 1, x = 9 + hash2(k, 3) * 12; y < 9; y++){ T.set(x, y + 4, '#0a0b12'); x += hash2(k, y + 20) < 0.5 ? 1 : -1; } return T.done(); });
-function rnGive(s){ const f = Math.max(0, s.t - GIVE.HOLD); if(f > 70) return; const a = rnGiveArt((s.i * 3 + s.r) % 5), j = s.t && !f ? (s.t >> 1) % 2 : 0; ctx.save(); if(f > 40) ctx.globalAlpha = 1 - (f - 40) / 30; ctx.translate(s.x + RN.SEG / 2 + j, s.y - 4 + Math.round(f * f * 0.09)); ctx.rotate(f * 0.012 * (s.i & 1 ? 1 : -1)); ctx.drawImage(a, -RN.SEG / 2, 0); ctx.restore(); }
+// the ground that gives. Scott: "I would make the breakaway parts more obviously breakaway". So it's clods, not a shelf: each on its own, with daylight between
+// them, hung a little crooked, narrowing to nothing underneath; what grows on it has dried out and died; and it's always dropping crumbs
+const RN_DRY = ['#c8b48c', '#94805e', '#5c4c40'];
+const rnGiveArt = k => faGet('give' + k, () => { const W = RN.SEG, T = new Pix(W, 34), L = faLight(), dim = L.stars ? 0.62 : 0.95, dry = RN_DRY.map(c => ramp(['#1c1838', c], dim)), mid = W / 2 + (hash2(k, 1) - 0.5) * 6;
+  for(let x = 2; x < W - 2; x++){ const u = Math.abs(x + 0.5 - mid) / (W / 2 - 1), low = Math.max(3, (15 + hash2(k, 2) * 4) * (1 - Math.pow(Math.min(1, u), 1.7)) + (hash2(x >> 1, k + 50) - 0.5) * 4), t = 2 + hash2(x >> 1, k) * 2;
+    for(let y = 0; y < low; y++) T.set(x, y + 8, y < 1 ? dry[0] : y < t ? dry[1] : y < t + 1 ? dry[2] : ramp(L.earth, 0.95 - y * 0.035 + (hash2(x >> 2, y >> 1) - 0.5) * 0.35 + (mid - x) * L.side * -0.012, x, y));
+    if(hash2(x, k + 80) < 0.34){ const h = 2 + hash2(x, k + 81) * 4, a = (hash2(x, k + 82) - 0.5) * 1.4; for(let q = 1; q <= h; q++) T.set(x + a * q, 8 - q, dry[q > h * 0.6 ? 0 : 1]); }                                                                      // dead stalks
+    if(hash2(x, k + 70) < 0.1) for(let y = 0; y < 5; y++) T.set(x, y + 8 + low, L.earth[3]); }
+  for(let y = 0, x = mid + (hash2(k, 3) - 0.5) * 10; y < 12; y++){ if(T.get(Math.round(x), y + 8)) { T.set(x, y + 8, '#0a0b12'); if(y > 3) T.set(x + 1, y + 8, '#0a0b12'); } x += hash2(k, y + 20) < 0.5 ? 1 : -1; } return T.done(); });
+function rnGive(s){ const f = Math.max(0, s.t - GIVE.HOLD); if(f > 70) return; const n = s.i * 3 + s.r, a = rnGiveArt(n % 5), j = s.t && !f ? (s.t >> 1) % 2 : 0, hang = (hash2(n, 31) - 0.5) * 0.09, dip = hash2(n, 32) < 0.5 ? 1 : 0; ctx.save(); if(f > 40) ctx.globalAlpha = 1 - (f - 40) / 30;
+  ctx.translate(s.x + RN.SEG / 2 + j, s.y - 8 + dip + Math.round(f * f * 0.09)); ctx.rotate(hang * (f ? 0 : 1) + f * 0.012 * (s.i & 1 ? 1 : -1)); ctx.drawImage(a, -RN.SEG / 2, 0); ctx.restore();
+  if(!s.t) for(let q = 0; q < 2; q++){ const T = 70 + hash2(n, q + 33) * 60, u = (frame + hash2(n, q + 35) * 200) % T; if(u > 34) continue; ctx.globalAlpha = 1 - u / 34; ctx.fillStyle = faLight().earth[3]; ctx.fillRect(Math.round(s.x + 7 + hash2(n + Math.floor((frame + hash2(n, q + 35) * 200) / T), q + 37) * 16), Math.round(s.y + 14 + u * u * 0.045), 1 + (q & 1), 1); ctx.globalAlpha = 1; } }
 let runDraw = function(){ for(const a of RN_ARCH) if(rnSee(a.x)) rnArch(a); for(const s of RN_GIVE) if(rnSee(s.x)) rnGive(s); for(const l of RN_LEAF) if(rnSee(l.x)) rnLeaf(l); };

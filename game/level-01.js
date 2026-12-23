@@ -43,7 +43,10 @@ const F1_ROCKS = [[482, 604, 78, 38, 13, 0],                              // the
   ...[...F1_DOORS, ...F3.doors].map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]]), ...F2.slabs,
   ...F3.slabs, ...F3.stones.map(([x, w, h]) => [x - w / 2, f1y(x) - h, w, h + 12, 12, 14])];
 const f1Top = ([x, y, w, , a, b], X) => { const l = X - x, r = x + w - 1 - X, c = (R, e) => e < R ? R - Math.sqrt(R * R - (R - e) * (R - e)) : 0; return Math.round(y + c(a, l) + c(b, r)); };
-for(const k of F1_ROCKS) for(let x = k[0], a = x; x <= k[0] + k[2]; x++) if(x === k[0] + k[2] || f1Top(k, x) !== f1Top(k, a)){ const y = f1Top(k, a); F1.solids.push({x: a, y, w: x - a, h: k[1] + k[3] - y, t: 'g', slope: true}); a = x; }
+// (what he stands on is that, but at the lip of a wall no step's more than a pixel, so he can always walk back up onto it. Steeper, the last of the curve caught
+// his heel at the edge of level 3's pit, and held him there)
+const f1Stand = (k, X) => { let y = f1Top(k, X); if(k[0] > 13380 && k[3] > 60) for(let d = 1; d < 9; d++) for(const q of [X - d, X + d]) if(q >= k[0] && q < k[0] + k[2]) y = Math.min(y, f1Top(k, q) + d); return y; };
+for(const k of F1_ROCKS) for(let x = k[0], a = x; x <= k[0] + k[2]; x++) if(x === k[0] + k[2] || f1Stand(k, x) !== f1Stand(k, a)){ const y = f1Stand(k, a); F1.solids.push({x: a, y, w: x - a, h: k[1] + k[3] - y, t: 'g', slope: true}); a = x; }
 // and the ledges, which are ledges
 const F1_BOX = [
   [418, 570, 66, 12], [290, 532, 118, 12], [434, 494, 100, 12],   // back over the top of it, and out of the dell
@@ -57,6 +60,7 @@ F1.colliders = [...F1.solids];
 F1.spawn = {x: 400, y: 616};
 F1.dust = '#8aa860';
 F1.pace = {run: RUN_MAX};
+F1.footing = 3;                                                             // with less than this of him on an edge, he slips off it (engine/ground.js)
 F1.music = [[0, 'dawn', ['trail']], [590, 'trail'], [1980, 'trail2']];
 
 const F1_RUN = [3880, 8320];                                               // the long run: he goes faster the further down he gets

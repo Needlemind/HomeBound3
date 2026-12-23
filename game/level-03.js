@@ -7,12 +7,13 @@
 //   3 Moon's tap travels: it runs on ahead down the row, opening each just before Barnes gets there, as far as a Stop Point. That opens only to a tap of its own
 //   4 each snaps shut behind him, once he's clear; never on him
 // "The snappers force him down the path, the path itself tries to catch him out": boulders, ditches, and
+//   (once he has the boots, a Stop Point's like any other. It would take away his run at the pit every time he turned back for one)
 // THE PIT  he can't clear it on foot. He falls short, once, and at the bottom of it he's given the boots: "epic, as
 //   though something universally important has happened": huge, and the sky answers, to the start of Immortal's own piece. l3Epic
 // THE BOOTS  have no button: the longer he runs, the faster he goes, gold at his heels; stopping loses it. Then a long run, downhill, all the way to the lake
 // THE FIRST HALF, before any of that, is grass and an eye-plant and one door, as the last two levels were; and THE NIGHT, after it, is level-03-night.js
 //   S.boots  he has them    S.epic  frames of it    S.fails  times the pit has had him    S.flew  he's been at full tilt in them    S.lake  frames of the end
-const L3 = {X: 13090, WALL: 12990, BLACK: 40, UP: 200, CARD: 130, FREE: 230, TRIES: 1, HILL: 0.3, BEAT: 20, wall: {x: 12980, y: -999, w: 10, h: 900, t: 'g'}};
+const L3 = {X: 13090, BLACK: 40, UP: 200, CARD: 130, FREE: 230, TRIES: 1, HILL: 0.3, BEAT: 20, wall: {x: 12930, y: -999, w: 10, h: 900, t: 'g'}};
 F1.colliders.push(L3.wall);
 const l3On = () => CUR && CUR.L === F1 && CUR.num === 3;
 const l3Clamp = v => Math.max(0, Math.min(1, v));
@@ -29,9 +30,9 @@ function l3Tap(j){ const S = F1_S; j.open = true; S.awake.add(j.stop ? 'g' + j.i
 function l3Rows(){ const S = F1_S, m = l1Mid(), v = P.vx, moving = Math.abs(v) > 0.3, dir = Math.sign(v), still = P.grnd && Math.abs(v) < 0.05 && !P.crouch;
   S.still = still ? S.still + 1 : 0;
   if(S.still > L3.BEAT && !S.epic && !S.lake && S.three > L3.FREE && S.moon.mode !== 'prod' && S.moon.mode !== 'fetch'){ const j = l3Next(); if(j){ S.tapped = j; F1K.moon('prod'); } }          // 1
-  for(const j of L3_JAWS){ const d = j.x - m, far = Math.abs(d), over = far < 18; if(far > 900 && !j.open && j.o < 0.01){ j.c.y = l3On() ? j.g - j.c.h + 2 : -999; continue; }
-    if(!j.stop && S.awake.has(j.sec) && moving && d * dir > 0 && far < 56 + Math.abs(v) * 24 && !S.epic) j.open = true;                                                                    // 3
-    if(j.open && !over && (d * dir < 0 && far > 26 && moving || far > 300 || !j.stop && S.still > 30 && far > 60)) { j.open = false; if(far < 90 && moving) l3Snap(j); }                    // 4
+  for(const j of L3_JAWS){ const stops = j.stop && !S.boots, d = j.x - m, far = Math.abs(d), over = far < 18; if(far > 900 && !j.open && j.o < 0.01){ j.c.y = l3On() ? j.g - j.c.h + 2 : -999; continue; }
+    if(!stops && S.awake.has(j.sec) && moving && d * dir > 0 && far < 56 + Math.abs(v) * 24 && !S.epic) j.open = true;                                                                    // 3
+    if(j.open && !over && (d * dir < 0 && far > 26 && moving || far > 300 || !stops && S.still > 30 && far > 60)) { j.open = false; if(far < 90 && moving) l3Snap(j); }                    // 4
     const want = j.open || over && !j.shut ? 1.15 : 0.03 + 0.03 * Math.sin((frame + j.i * 23) / 38), k = S.epic > EP.HUSH + 30 && S.epic < EP.SINK ? 0 : want > 1 ? 0.2 : 0.34;
     j.o += (want - j.o) * k; j.hot = j.open; if(j.q > 0) j.q--;
     if(want < 1 && j.o < 0.45 && !over) j.shut = true; if(want > 1 && j.o > 0.3) j.shut = false; j.c.y = j.shut ? j.g - j.c.h + 2 : -999; } }
@@ -128,7 +129,8 @@ function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three 
 
 { const play = F1.play, start = play.start, tick = play.tick, key = play.key, camx = play.camX, camy = play.camY, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, fg = play.drawFG, back = play.drawBackground, guide = F1.guide, pose = F1.pose, now = F1.musicNow, noPause = play.hidePauseBtn, before = play.beforeStep, weather = play.drawWeather;
   // the world's far below where the first two levels' were by the end, and what's behind it shouldn't rise up the screen by as much: from here the hills go by at a quarter
-  const high = cy => F1_S.three ? cy < 320 ? cy : 320 + (cy - 320) * 0.24 : cy;
+  // (eased into over the first hill, so nothing moves where level 2 hands over)
+  const high = cy => F1_S.three && cy > 320 ? cy - (cy - 320) * 0.76 * TK.ease((l1Mid() - 13100) / 900) : cy;
   play.start = function(){ start.call(this); const S = F1_S, on = l3On(); F1.grace = 0; S.three = on ? 1 : 0; nightStart(); runStart(); L3.wall.y = on ? 0 : -999;
     bootsStart(S); Object.assign(S, {boots: false, epic: 0, fails: 0, down: 0, flew: false, lake: 0, sulk: 0, taps: 0, first: false, armT: 0, scale: 0, still: 0, tapped: null, awake: new Set(), stars: 0, roots: []});
     for(const j of L3_JAWS){ Object.assign(j, {o: 0, shut: on, hot: false, open: false, q: 0}); j.c.y = on ? j.g - j.c.h + 2 : -999; } if(!on) return;
@@ -154,7 +156,7 @@ function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three 
   F1.pose = () => { const S = F1_S; if(!S.three) return pose(); if(S.epic) return S.epic < EP.STAND ? S.epic > 14 ? 'sit' : 'b_idle' : 'b_idle'; if(S.lake) return nightPose(); const p = pose(); if(p) return p; return P.vx === 0 && P.grnd && !P.crouch && (S.sulk > 0 || S.moon.mode === 'prod' && !S.first) ? 'b_idle' : null; };
   play.drawHUD = function(){ const S = F1_S, t = S.three; if(!t) return hud.apply(this, arguments);
     if(S.epic){ const h = Math.round(9 * Math.min(TK.ease(S.epic / 60), 1 - TK.ease((S.epic - EP.END + 50) / 50))); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h); if(S.seenBoots && S.epic < EP.IN && h > 7) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 7, FRM.help); }
-    const a = 1 - TK.ease((t - L3.BLACK) / (L3.UP - L3.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; }
+    const a = S.fresh ? 0 : 1 - TK.ease((t - L3.BLACK) / (L3.UP - L3.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; }
     nightHUD(); nightTagDraw();
     if(t > L3.CARD && t < L3.CARD + 200) l2Card(t - L3.CARD); };
-  play.hidePauseBtn = () => F1_S.three ? F1_S.epic > 0 || F1_S.lake > NT.SIT || F1_S.three < L3.UP : noPause(); }
+  play.hidePauseBtn = () => F1_S.three ? F1_S.epic > 0 || F1_S.lake > NT.SIT || F1_S.three < L3.UP && !F1_S.fresh : noPause(); }

@@ -22,7 +22,7 @@ Three things:
 | 5. Together | The happiest stretch: Moon presses the button, the door's open, there are crumbs to fetch, and his tune and Barnes's play together. The trail of the ship goes on ahead. Winged seeds spin down round them, pretty and harmless (Airborne, met here first). About half a minute, with nothing wrong at all |
 | 6. One Moon | The puzzle, below. A door to learn it on, then the hollow |
 | 7. **The field** | **A field of the attacking blades, with no obvious way through. The puzzle is finding another way past.** See below. They lean with no wind; Moon ducks behind Barnes's shoulder; they snap flat, and knock Barnes back (48 px at most, **pale flash**, nothing else can hit him for 1.5 seconds) |
-| 8. Out | Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk. It goes dark, and straight on into level 3, in the same place |
+| 8. Out | Barnes looks back at it, and it's perfectly still. The light's going: level 3 is dusk. No cut and no black: it runs straight on into level 3, in the same place, with the sunset going into dusk behind him as he walks (Scott: "there's no time passing between 2 & 3") |
 
 ## The puzzle: one Moon (Claude's, for Scott to judge)
 
@@ -100,4 +100,4 @@ Moon hiding, calling and being found (`game/field-kit.js`); the grass, its lean 
 - **Moon's second dash is back past Barnes's feet,** the way he came.
 - **Music:** level 1's, lent. Quiet while Moon's gone (so the flute carries), the warm walking tune once he's back, uneasy after the field first strikes.
 - **Taken out after play (Scott: "there's too much of it"):** the other two striking meadows, the eye-plant in the grass, and the last meadow that did nothing.
-- **Not done:** its own music, an art pass, and a proper way into level 3 (it ends on a card for now).
+- **Not done:** its own music, an art pass.

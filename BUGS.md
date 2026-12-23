@@ -46,6 +46,7 @@ the top of the next session's work.
 | 2026-12-23 | Scott | game | Level 3 | A hard upright line at the lake's edge, where the water was laid over the land (fb0882b; logged late) |
 | 2026-12-23 | Claude | game | Level 3 | A dark seam across the crown of the new root arches (9677bf3; logged late) |
 | 2026-12-23 | Scott | game | Levels 2, 3 | No way on from the end of level 2 (or level 3): the end's clock was set again every frame, so its screen never came and no key worked |
+| 2026-12-23 | Scott | game | Level 3 | Jumping back up out of the pit, Barnes caught on the very edge of its left side, standing on thin air, and couldn't walk left onto the ground |
 
 ## Recovered from history
 

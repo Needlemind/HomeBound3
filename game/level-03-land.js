@@ -30,8 +30,8 @@ const F3 = (() => {
   go(90, -8); grass(0, 420, [80, 270]); crumb(215, 88); go(420, -62); go(130, -24); stone(90, 30, 18); go(200, 0); ditch(46, 26); go(150, -30);      // and more of it, two patches, one after the other
   // ── the snappers, on foot ──
   mark('snap'); go(100, 0); row(1, 0, 60); go(240, 0);                       // one, right across the way: he has to stop, and let Moon have a go
-  row(5, 66, 20); go(400, -14); stone(80, 34, 22); go(200, 0); stop(30); go(170, 0);         // five: his tap runs on ahead of them. Then one that won't open till he stops
-  go(120, -22); row(6, 66, 10); go(440, 0); go(340, 0);                     // six, and a clear run at it
+  row(5, 66, 20); go(400, -14); stone(80, 34, 22); go(370, 0);         // five: his tap runs on ahead of them
+  go(120, -22); row(6, 66, 10); go(440, 0); stop(230); go(340, 0);          // six more, and he's flat out, with the pit coming; and the one that won't open till he stops is right there, where he'd be taking his run at it (Scott: "the most inconvenient place to stop")
   // ── the pit ── its far lip is 80 away. At his fastest on foot he covers 56 and his own width; in the boots, 97 and more. Once is all it takes: he's given the
   // boots at the bottom of it. (The step's to climb back out by, on this side only, should he ever be down there again)
   const pit = {x, y, w: 80, d: 108, step: [x, y + 56, 22, 12]}; mark('pit');

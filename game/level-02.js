@@ -16,7 +16,7 @@
 //   8 out         he looks back at it, and it's perfectly still
 // Decided (Scott, 2026-12-23): the grass always spares Moon, and it's never explained; the first strike can be avoided, just; Barnes's hand gets there.
 //   S.found  he's back    S.give  frames of 4    S.struck  the grass has struck    S.out  frames of 8
-const L2 = {SHUT: 80, X: 7823, WALL: 7700, BLACK: 40, UP: 210, CARD: 150, CALL: 326, GO: 350, UPAT: 726, FREE: 786, LOOK: 170, BACK: 12985, wall: {x: 7690, y: -999, w: 10, h: 900, t: 'g'}};
+const L2 = {X: 7823, WALL: 7700, BLACK: 40, UP: 210, CARD: 150, CALL: 326, GO: 350, UPAT: 726, FREE: 786, LOOK: 170, BACK: 12985, wall: {x: 7690, y: -999, w: 10, h: 900, t: 'g'}};
 F1.colliders.push(L2.wall);                                                 // (he can't walk back into the morning)
 const l2On = () => CUR && CUR.L === F1 && CUR.num === 2;
 const l2Near = (x, r = 0) => x > camX - 20 - r && x < camX + VW + 20 + r;
@@ -89,12 +89,12 @@ const l2In = () => P.y + P.h > FI.TOP - 24 && P.y + P.h <= FI.TOP + 2 && [FI.W, 
 function l2Wade(){ if(P.grnd){ const s = Math.abs(P.y + P.h - FI.TOP) < 2 && [FI.A, FI.B].find(s => P.x + P.w > s[0] && P.x < s[0] + s[2]); LG_S.support = s ? {a: s[0], b: s[0] + s[2], top: FI.TOP} : null; }
   if(!l2In() || P.push > 0 || LG_S.shove) return; P.vx = Math.max(-0.36, Math.min(0.36, P.vx)); if(P.vy < -3.4) P.vy = -3.4; }
 // from outside there's nothing to say how far it goes: behind the roots it's earth, like the rest, till they open. (The ground's own painter, told the ground's higher than it is)
-let l2Earth = null;
+const l2Earths = [];                                                       // (one for each light it's seen in)
 function l2Cover(){ const S = F1_S, x0 = FI.IN + 12, x1 = FI.END - 2, y0 = 640, h = 74; if(S.cover < 0.01 || camX + VW < x0) return;
-  if(!l2Earth){ const T = new Pix(x1 - x0, h), keep = F1_Y.slice(x0 - 20, x1 + 20); F1_Y.fill(590, x0 - 20, x1 + 20); const put = T.set.bind(T); faPaint({set: (x, y, c) => { x = Math.round(x) - x0; y = Math.round(y) - y0; if(x >= 0 && y >= 0 && x < x1 - x0 && y < h) put(x, y, c); }}, x0, y0, x1, y0 + h); F1_Y.set(keep, x0 - 20);
+  if(!l2Earths[FA.i]){ const T = new Pix(x1 - x0, h), keep = F1_Y.slice(x0 - 20, x1 + 20); F1_Y.fill(590, x0 - 20, x1 + 20); const put = T.set.bind(T); faPaint({set: (x, y, c) => { x = Math.round(x) - x0; y = Math.round(y) - y0; if(x >= 0 && y >= 0 && x < x1 - x0 && y < h) put(x, y, c); }}, x0, y0, x1, y0 + h); F1_Y.set(keep, x0 - 20);
     T.done(); const g = T.cv.getContext('2d'); g.globalCompositeOperation = 'destination-in'; let f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#000'); f.addColorStop(0.7, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, 0, x1 - x0, h);
-    f = g.createLinearGradient(0, 0, 18, 0); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000'); g.fillStyle = f; g.fillRect(0, 0, x1 - x0, h); l2Earth = T.cv; }
-  ctx.save(); ctx.globalAlpha = S.cover; ctx.drawImage(l2Earth, x0, y0); ctx.restore(); }
+    f = g.createLinearGradient(0, 0, 18, 0); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000'); g.fillStyle = f; g.fillRect(0, 0, x1 - x0, h); l2Earths[FA.i] = T.cv; }
+  ctx.save(); ctx.globalAlpha = S.cover; ctx.drawImage(l2Earths[FA.i], x0, y0); ctx.restore(); }
 // under the field: dark earth, a few roots hanging in it, and the light coming down the hole
 function l2Under(){ const x0 = Math.max(FI.A[0] + 2, Math.floor(camX)), x1 = Math.min(FI.END - 3, Math.ceil(camX + VW)); for(let x = x0; x < x1; x++){ const g = f1y(x), h = Math.abs(x - FI.HOLE), top = h < 20 ? FI.TOP + 3 : 638;
     ctx.fillStyle = '#1c120f'; ctx.fillRect(x, top, 1, g - top + 1); ctx.fillStyle = '#2c1c15'; ctx.fillRect(x, g - 9 - Math.round(hash2(x >> 3, 21) * 5), 1, 14); const mouth = Math.min(x - FI.A[0], FI.END - x); if(mouth < 34){ ctx.globalAlpha = 0.35 * (1 - mouth / 34); ctx.fillStyle = faLight().pale[0]; ctx.fillRect(x, top, 1, g - top); ctx.globalAlpha = 1; }
@@ -118,7 +118,7 @@ function l2KeysDraw(){ const L = faLight(); for(const k of F1_S.keys){ const a =
 
 // ── the end ── over the last crest he stops, and looks back at a meadow that did nothing
 function l2Out(){ const S = F1_S; if(!S.out){ if(l1Mid() < L2.BACK || !P.grnd) return; S.out = 1; S.evx = camX; } const t = ++S.out; l2Hold(); if(t === 34) P.dir = -1; if(t === 236) P.dir = 1;
-  if(t >= 280 + L2.SHUT) advance(); }                                // dark, and straight on into level 3, which comes up out of it in the same place (as level 1 does into this one)
+  if(t >= 280) duskGo(); }                                                    // and straight on into level 3, with no cut: the light's been going since the field (level-03-dusk.js)
 
 // the arrow, for a player who's stood still eight seconds: never while Moon's missing
 function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
@@ -146,15 +146,14 @@ function l2Guide(){ const S = F1_S, B = F1_C.buds, m = l1Mid();
     camX = FE.CAM + (Math.min(WW - VW, Math.max(L2.WALL - 60, l1Mid() - VW / 2)) - FE.CAM) * k; camY += (f1y(L2.X) - 160 - camY) * (1 - k);
     const e = l2Eye(S.glance); if(e > 0){ camX += (S.look2[1] - VW * 0.6 - camX) * e; camY += (S.look2[2] - 150 - camY) * e; }
     S.lead += ((l1Mid() > 12200 && l1Mid() < FI.W[1] && P.y + P.h < FI.TOP + 8 ? 64 : 0) - S.lead) * 0.04; camX += S.lead; };                                       // (at the field's edge, far enough on to see the island)
-  play.drawWorld = function(){ if(F1_S.two && camX + VW > FI.A[0]) l2Under(); world.call(this); if(F1_S.two) l2Cover(); if(F1_S.two || F1_S.three) faInLight(() => { for(const m of F2_GRASS) grBlades(m, false); }); };
+  play.drawWorld = function(){ const here = F1_S.two || F1_S.fresh; if(here && camX + VW > FI.A[0]) l2Under(); world.call(this); if(here) l2Cover(); if(F1_S.two || F1_S.three) faInLight(() => { for(const m of F2_GRASS) grBlades(m, false); }); };
   play.drawWorldFront = function(){ front.call(this); if(!F1_S.two && !F1_S.three) return; faInLight(() => { for(const m of F2_GRASS) grBlades(m, true); }); if(F1_S.two) l2KeysDraw(); gmFlashDraw(); };
-  play.drawFG = function(cx, cy){ fg.call(this, cx, cy); const k = F1_S.two ? TK.ease((l1Mid() - 12040) / 800) : 0; if(k > 0){ ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.5 * k; ctx.fillStyle = '#6a62a8'; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } };   // the light's going
+  play.drawFG = function(cx, cy){ fg.call(this, cx, cy); const k = (F1_S.two || F1_S.fresh) && !(F1_S.dusk > 0 && FA.i === 2) ? TK.ease((l1Mid() - 12040) / 800) : 0; if(k > 0){ ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.5 * k; ctx.fillStyle = '#6a62a8'; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } };   // the light's going
   F1.guide = () => F1_S.two ? l2Guide() : guide();
   F1.musicNow = () => { const S = F1_S; return !S.two ? now() : S.two < L2.FREE ? 'gone' : !S.found ? 'under' : !S.struck ? 'walk' : S.out ? 'trail' : 'trail2'; };        // (level 1's, lent: its own comes later)
   F1.pose = () => F1_S.two && F1_S.two < L2.UPAT ? 'b_idle' : pose();
   play.drawHUD = function(){ const S = F1_S, t = S.two; if(!t) return hud.apply(this, arguments);
     const a = 1 - TK.ease((t - L2.BLACK) / (L2.UP - L2.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; }
-    { const b = TK.ease((S.out - 280) / (L2.SHUT - 10)); if(b > 0){ ctx.globalAlpha = b; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } }
     if(t > L2.CARD && t < L2.CARD + 200) l2Card(t - L2.CARD);
     else if(S.seenGo && t > L2.UP && t < L2.UPAT) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 11, FRM.help); };
-  play.hidePauseBtn = () => F1_S.end === 3 || F1_S.two > 0 && (F1_S.two < L2.UP || F1_S.out > 280); }
+  play.hidePauseBtn = () => F1_S.end === 3 || F1_S.two > 0 && F1_S.two < L2.UP; }

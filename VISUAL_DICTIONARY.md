@@ -166,7 +166,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Ground that gives** *(noun)*. Ledges that drop away once he’s stood on them.
 
-**Decided.** Thinner than ordinary ground, cracked right through, with bits already gone from underneath, so it can be told apart by its shape before he reaches it. It shivers and crumbles as he crosses, then falls behind him. It isn’t an attack: it never turns brighter, and there’s always another way below. It’s back once he has gone.
+**Decided.** Separate clods with daylight between them, each hanging a little crooked and narrowing to nothing underneath, cracked right through. What grew on them has dried out and died, and they drop crumbs before he ever gets there. So it can be told apart by its shape, not just its colour, before he reaches it. It shivers and crumbles as he crosses, then falls behind him. It isn’t an attack: it never turns brighter, and there’s always another way below. It’s back once he has gone.
 
 *See also:* Falls, Roots.
 
@@ -293,6 +293,8 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 **Planet life** *(noun)*. Everything that lives on the planet: plants, rocks, trees and the rest. No animals.
 
 **Decided.** The planet learns, so every family climbs the same four stages across the game. **Watching**: it notices him; it turns, twists and stirs, and does no harm. **Warning**: it shows what it could do; it twitches, reaches and stops short. **Striking**: it acts; it grabs, snaps and shoves, and Barnes flashes pale on the hit. **Hunting** (areas 6 and 7): it acts together and comes after him; it follows, gathers and takes the way from him, each family in its own way: only Crystals and Snappers block a path. Each area’s materials change what a family is made of, not what it does. Every family has a tell, so a player always gets a warning. Decided: the planet learns family by family, not area by area. Each family is harmless when he first meets it, and strikes at a later meeting; the gap between the two varies, so it never becomes predictable. Its tell shows at the first meeting too, when nothing comes of it. The Blades are the first to strike, in the field’s second level, in grass he walked through unhurt in the first. The Creepers are the one exception, an immediate danger: they take the Kestrel in the first level, then act scared of Barnes until they strike him. Hunting waits for areas 6 and 7. Decided: one Hunting move for each family. Plants darken across the game, from green in the field to blue-black in the ice forest: they go over to the planet as the game goes on (Decided).
+
+**Decided.** No two plants of a kind are quite the same. “Subtle variation is important to making the world feel truly alive.” Height, width, lean, which way it faces and how many leaves it has all vary a little from one plant to the next. What never varies is the family’s outline, its tell and its size next to Barnes, so he always knows what he’s looking at. It’s subtle: a difference big enough to notice first is a different plant, and has to mean something, as a Stop Point’s clamped mouth does. This goes for every plant type.
 
 **Decided.** The families: Airborne, Blades, Creepers, Puffers, Snappers and Turners (plants); Rocks; Trees; Roots; Fungi and moss; Crystals; Water weed. Here is how each looks and warns. What each can do is level design’s to settle (phase 3).
 
