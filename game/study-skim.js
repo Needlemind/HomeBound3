@@ -31,7 +31,7 @@ SK.play = {
   drawBackground: (cx, cy) => faBackground(cx, 330 + cy * 0.2),
   drawWorld(){ const L = faLight(); for(const [x, t] of SK_SIGNS) if(Math.abs(x - camX - VW / 2) < VW){ const y = skY(x) - 74, w = textW(t); ctx.fillStyle = FRM.bg + '0.55)'; ctx.fillRect(x - w / 2 - 4, y - 3, w + 8, 11); px(t, Math.round(x - w / 2), y, FRM.text); }
     const g = SK_LOG; for(let x = 0; x < g.w; x++) for(let y = 0; y < g.h; y++){ const r = Math.hypot(x - g.w / 2 + 0.5, (y - 12) * 1.05); if(r > 13) continue; ctx.fillStyle = r > 11.5 ? '#2a1c1a' : (r | 0) % 4 === 0 ? '#5a3e2e' : '#8a6446'; ctx.fillRect(g.x + x, g.y + y, 1, 1); } ctx.fillStyle = L.turf[1]; ctx.fillRect(g.x + 5, g.y - 1, 16, 2);
-    ctx.drawImage(rnArchArt(SK_ROOT.w), SK_ROOT.x - 24, SK_WATER + 14 - RN.GAP - RN.TALL - 50, SK_ROOT.w + 48, RN.TALL + RN.GAP + 20 + 36);
+    ctx.drawImage(rnArchArt(SK_ROOT.w), SK_ROOT.x - 34, SK_WATER + 14 - RN.GAP - RN.TALL - 50, SK_ROOT.w + 68, RN.TALL + RN.GAP + 23 + 36);
     for(const p of SK_PADS){ const d = Math.round(p.k * 3); ctx.fillStyle = L.turf[3]; ctx.fillRect(p.x + 3, p.y + d + 2, p.w - 6, 2); ctx.fillStyle = L.turf[2]; ctx.fillRect(p.x, p.y + d, p.w, 2); ctx.fillStyle = L.turf[0]; ctx.fillRect(p.x + 2, p.y + d, p.w - 4, 1); ctx.fillRect(p.x, p.y + d - 2, 2, 2); ctx.fillRect(p.x + p.w - 2, p.y + d - 2, 2, 2); } },
   drawWorldFront(){ const S = SK_S; bootsDraw(S);
     for(const r of S.rings){ const w = 4 + r.t * 0.7 * r.k, a = 1 - r.t / 60; ctx.globalAlpha = 0.85 * a; ctx.fillStyle = '#f4fbf6'; for(const s of [-1, 1]) ctx.fillRect(Math.round(r.x + s * w - 3), SK_WATER, 6, 1); ctx.globalAlpha = 0.5 * a; ctx.fillRect(Math.round(r.x - w * 0.5), SK_WATER + 2, Math.round(w), 1); } ctx.globalAlpha = 1; },

@@ -23,7 +23,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 - `engine/`: the engine, from HOMEBOUND 2 v1.0.1
 - `game/`: this game: `hb3.js` (the wiring), `playground.js` (the test level), `lookbook.js`, `lookbook-garden.js`, `lookbook-frame.js`, `lookbook-areas.js`, `lookbook-panic.js`, `lookbook-life.js`, `lookbook-land.js`, `lookbook-sights.js` and `lookbook-ice.js` (the Visual Dictionary's spots, newest first), `study-seek.js`, `study-echo.js`, `study-grass.js`, `study-level1.js` and `study-lost-ground.js` (phase 3's level-design studies, at the Playground's very start), `score.js` (the music), `sound.js`, `telemetry.js` (the play log, off until HB3's sheet exists)
 - `game/level-02.js`, `game/level-02-land.js`: level 2, on ground carried on from level 1's
-- `game/level-03.js`, `game/level-03-land.js`, `game/level-03-run.js`, `game/level-03-night.js`: level 3, on ground carried on from level 2's, what its run is made of, and the night by the lake
+- `game/level-03.js`, `game/level-03-land.js`, `game/level-03-run.js`, `game/level-03-night.js`, `game/level-03-art.js`: level 3, on ground carried on from level 2's, what its run is made of, the night by the lake, and its art
 - `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (4 on the title)
 - `game/jukebox.js`: the jukebox (J on the title)
 - `game/level-01.js`: level 1; `game/field-art.js`: the Field's art, morning to dusk (L); `game/field-plants.js`: its plants' colours, eye-plant and boulders; `game/field-taken.js`: the Kestrel taken; `game/field-ridge.js`: the ridge; `game/field-kit.js`, `game/field-echo.js`, `game/field-seek.js` and `game/kestrel.js` (HB2's ship): its scenes, shared with the Playground

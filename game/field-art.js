@@ -86,7 +86,7 @@ function faBackground(cx, cy){ const L = faLight(), lift = (cy - 400) * 0.1, sky
   if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5; faGlow(x, Y, r * (L.low ? 10 : 7), L.sunCol, L.low ? [[0, 0.9], [0.12, 0.5], [0.4, 0.2], [1, 0]] : [[0, 0.8], [0.15, 0.42], [1, 0]]); ctx.fillStyle = L.low ? '#fff0d8' : '#fffaf0'; ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fill(); }
   depthLayer(1, () => {
   faWrap(faGet('clouds', () => faClouds(L)), cx * 0.012 + frame * 0.02, -lift * 0.4, 1.1, 0.12);
-  L.layers.forEach((D, i) => { faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, D.y - FA.TOP - lift * (0.6 + D.k * 3), D.blur, D.haze);
+  L.layers.forEach((D, i) => { faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, D.y - FA.TOP - lift * (0.6 + D.k * 3), D.blur, D.haze); if(F1.hills) F1.hills(i, cx, D.y - lift * (0.6 + D.k * 3));
     if(i > 0 && i < 4){ ctx.globalAlpha = L.bank; faWrap(faGet('bank', () => faBank(L)), cx * (D.k + 0.03) + frame * (0.03 + i * 0.02) + i * 300, D.y - 26 + i * 5 - lift * (0.6 + D.k * 3)); ctx.globalAlpha = 1; }
     if(L.sun && (i === 1 || i === 3)){ const [sx, sy, r] = L.sun; ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(sx, sy + 8, r * 6, L.sunCol, [[0, i === 1 ? 0.5 : L.low ? 0.36 : 0.28], [1, 0]]); ctx.restore(); } }); }, {baked: true});                 // the sun, bleeding over the hills' edges
 }
@@ -108,6 +108,7 @@ function faPaint(T, x0, y0, x1, y1){
   for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
     const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
     T.set(x, y, ramp([L.earth[0], L.earth[1]], 0.1 + N(x, y) * 0.4 + Math.max(0, 1 - (m > 0 ? x - ax : bx - x) / 40) * 0.5, x, y)); }
+  if(F1.backs) F1.backs(T, x0, y0, x1, y1);                                  // (and the backs of holes: level 3's pit)
   // undergrowth behind him (the grass out in the open is drawn live: field-life.js): grass in tufts, ferns, daisies (white: the only yellow heads are the Turners')
   for(let x = x0 - 14; x < x1 + 14; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(g < y0 - 4 || g - 28 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
     const thick = N(x * 0.7, 9);

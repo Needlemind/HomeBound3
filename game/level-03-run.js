@@ -26,17 +26,7 @@ F1.play.onGive = s => { if(s.i % 2 === 0) MUSIC.tap('crumble', 0.55); };
 F1.play.onGone = s => burst(s.x + RN.SEG / 2, s.y + 6, COL.wood[2], 3);
 
 // ── drawing ──
-// the roots: a great knot of them, heaved up out of the turf on one side and down into it on the other, each strand rounded, moss along the top; and pale root-tips
-// hanging where his head would be
-const rnArchArt = w => faGet('arch' + w, () => { const M = 24, W = w + 2 * M, B = 14, H = B + RN.TALL + RN.GAP + 6, T = new Pix(W, H), L = faLight(), cx = W / 2, floor = H - 5, under = B + RN.TALL, WD = ['#120c12', '#2c2028', '#4a3638', '#6e5248', '#97765e'];
-  // each strand is an arch: foot, over, foot. t: 0 the innermost (its underside is the gap's roof) to 1 the outermost
-  const n = 7, strand = (t, dark) => { const half = w / 2 - 1 + t * (M - 5), top = under - 5 - t * (RN.TALL - 7), th = 5.6 - t * 0.8, sq = 3.4 - t * 1.1; for(let i = 0; i <= 420; i++){ const a = i / 420 * Math.PI, c = Math.cos(a), s = Math.sin(a), x = cx - Math.sign(c) * half * Math.pow(Math.abs(c), 2 / sq) + Math.sin(a * 5 + t * 9) * 1.6 * s, y = floor - (floor - top) * Math.pow(s, 2 / sq) + Math.sin(a * 7 + t * 13) * 1.8 * s;
-      for(let dy = -th; dy <= th; dy++) for(let dx = -1; dx <= 1; dx++){ const q = dy / th, v = 0.62 - q * 0.42 * (s > 0.5 ? 1 : 0.5) - dx * c * 0.3 - (dark || 0) - (Math.sin(i * 0.31 + t * 20 + dy) > 0.8 ? 0.16 : 0), X = x + (s > 0.6 ? dx : dy * 0.62), Y = y + (s > 0.6 ? dy : dx); if(Y > floor + 3) continue; if(Math.abs(X - cx) < w / 2 - 2 && Y > under) continue; T.set(X, Y, Math.abs(q) > 0.86 ? WD[0] : ramp(WD.slice(1), v, Math.round(X), Math.round(Y))); } } };
-  for(let y = B + 10; y < under; y++) for(let x = -w / 2 + 1; x < w / 2; x++) T.set(cx + x, y, WD[0]); for(let k = n; k >= 0; k--) strand(k / n, k % 2 ? 0.14 : 0);
-  for(let x = 3; x < W - 3; x++){ let y = 0; while(y < H && !T.get(x, y)) y++; const u = Math.abs(x - cx) / (w / 2 + 6); if(u > 1 || y > B + 26) continue; const deep = (3 + hash2(x >> 1, w) * 6) * (1 - u * u * 0.7); for(let d = 0; d < deep; d++) T.set(x, y + d, L.turf[d < 1 ? 0 : d < deep * 0.45 ? 1 : d < deep - 1.5 ? 2 : 3]); if(hash2(x, w + 1) < 0.4) for(let d = 1; d < 2 + hash2(x, 6) * 4; d++) T.set(x, y - d, L.turf[2]); }
-  for(let x = -w / 2 + 4; x < w / 2 - 2; x += 5){ const k0 = 3 + hash2(x + 99, w + 3) * 5; for(let k = 0; k < k0; k++) T.set(cx + x + (k > 3 ? 1 : 0), under + k, k > k0 - 4 ? '#e6dccb' : WD[4]); }
-  return T.done(); });
-function rnArch(a){ ctx.drawImage(rnArchArt(a.w), a.x - 24, a.g - RN.GAP - RN.TALL - 14); }
+let rnArchArt, rnArch;                                                      // the roots: level-03-art.js
 // a leaf: two broad halves off a thick rib, cupped, on a short coiled stalk. n: how far it's bent, -4 (flung up) to 4 (pressed flat)
 const rnLeafArt = n => faGet('spring' + n, () => { const W = 66, H = 42, T = new Pix(W, H), C = (faLight().life || {leaf: PL_LEAF[0]}).leaf, D = ['#0c1626', ...C], rim = ramp([C[2], '#e8f0dc'], 0.45), cx = W / 2, gy = H - 3, lift = 15 - n * 2.6;
   for(let i = 0; i <= 60; i++){ const t = i / 60, x = cx + Math.sin(t * 13) * 5 * (1 - t * 0.3), y = gy - t * (lift + 1); for(let q = -2; q <= 2; q++) T.set(x + q, y, D[q < -1 ? 0 : q < 1 ? 1 : 2]); }                                                    // its stalk, coiled
@@ -50,4 +40,4 @@ const rnGiveArt = k => faGet('give' + k, () => { const W = RN.SEG, T = new Pix(W
     if(hash2(x, k + 70) < 0.12) for(let y = 0; y < 6; y++) T.set(x, y + 4 + low, L.earth[2]); if(hash2(x, k + 80) < 0.2) T.set(x, 3, L.turf[1]); }
   for(let y = 1, x = 9 + hash2(k, 3) * 12; y < 9; y++){ T.set(x, y + 4, '#0a0b12'); x += hash2(k, y + 20) < 0.5 ? 1 : -1; } return T.done(); });
 function rnGive(s){ const f = Math.max(0, s.t - GIVE.HOLD); if(f > 70) return; const a = rnGiveArt((s.i * 3 + s.r) % 5), j = s.t && !f ? (s.t >> 1) % 2 : 0; ctx.save(); if(f > 40) ctx.globalAlpha = 1 - (f - 40) / 30; ctx.translate(s.x + RN.SEG / 2 + j, s.y - 4 + Math.round(f * f * 0.09)); ctx.rotate(f * 0.012 * (s.i & 1 ? 1 : -1)); ctx.drawImage(a, -RN.SEG / 2, 0); ctx.restore(); }
-function runDraw(){ for(const a of RN_ARCH) if(rnSee(a.x)) rnArch(a); for(const s of RN_GIVE) if(rnSee(s.x)) rnGive(s); for(const l of RN_LEAF) if(rnSee(l.x)) rnLeaf(l); }
+let runDraw = function(){ for(const a of RN_ARCH) if(rnSee(a.x)) rnArch(a); for(const s of RN_GIVE) if(rnSee(s.x)) rnGive(s); for(const l of RN_LEAF) if(rnSee(l.x)) rnLeaf(l); };

@@ -114,7 +114,18 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 - **Six crumbs.**
 - **Music:** level 1's sketch, lent, with three parts of its own: `still` (near silence), `lure` (the start of Immortal's piece, in tune throughout, going round) and `night`.
 
+## Its art (first pass, 2026-12-23, for Scott to judge)
+
+`game/level-03-art.js`. The dusk itself is as it was.
+- **The roots** are a knot of thick, twisting roots, each its own, mossy on top. Before, they looked like a brick kiln, and their pale hanging tips like teeth.
+- **The pit is a hole,** with an earth wall behind it and roots hanging down. Before, the sky and trees showed through it, and the biggest moment in the game
+  happens at the bottom.
+- **The Snappers** come in three kinds (narrow, plump, tall), and lean either way. No two the same side by side. What they do hasn't changed.
+- **The boulders** sit down in the turf, with grass grown up round their feet.
+- **He can see he's coming to water:** from the three drops on, reeds, more and taller the nearer he gets; and between the hills, a pale line that turns out to be
+  the lake, holding the last of the pink. It's gone before the night scene starts.
+
 ## Not built yet
 
 - Level 4, which the morning leads into. For now the level ends there.
-- Its own music, and an art pass.
+- Its own music.
