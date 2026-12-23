@@ -85,6 +85,7 @@ MUSIC.instrument('podLeaf', {synth: 'scrape', gain: 1.1, pan: 0.05, len: 0.11, g
 MUSIC.instrument('podOpen', {synth: 'scrape', gain: 3, pan: 0.05, len: 0.34, grains: 70, tick: 0.006, from: 260, to: 720, q: 5, reverb: 0.15});
 // the run (game/level-03-run.js): his hip along the turf; a big leaf letting go; stone breaking up behind him. None of them a note
 MUSIC.instrument('slideOn', {synth: 'scrape', gain: 0.8, pan: 0, len: 0.42, grains: 240, tick: 0.004, from: 1500, to: 520, q: 0.8, reverb: 0.08});
+MUSIC.instrument('skimHop', {synth: 'fm', ratio: 1.41, index: 1.1, mdecay: 0.04, decay: 0.22, ring: true, gain: 0.5, pan: 0, reverb: 0.25});   // (a stone off water: a note each bounce, going up as they quicken)
 MUSIC.instrument('leafUp', {synth: 'scrape', gain: 2.2, pan: 0, len: 0.2, grains: 260, tick: 0.006, from: 220, to: 900, q: 3, reverb: 0.16});
 MUSIC.instrument('crumble', {synth: 'scrape', gain: 1.5, pan: 0, len: 0.26, grains: 60, tick: 0.007, from: 620, to: 180, q: 1.6, reverb: 0.12});
 MUSIC.stinger('slideOn', {inst: 'slideOn', notes: [[0, 1, 2, 0.8]]});

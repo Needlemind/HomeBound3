@@ -116,6 +116,10 @@ Proposed, for him to choose from. Each level changes what the slide is *for*:
 | 5, Lake 2 | **Escape** | The weed takes hold of whatever's slow. Skimming, it can't | Lily pads that tip under him, so each slide is aimed at the next. Reeds that hide where the water ends |
 | 6, Lake 3 | **Nerve** | Through the jaws while they're closing, underneath them | The jaws open by themselves now, just before they strike: go too early and they're shut, too late and they've shut |
 
+**The skim, tried out (2026-12-23):** Scott: "I like the skim idea, if we can make the physics of it work well enough." It has a test of its own on the
+title, THE SKIM (`game/study-skim.js`): a short crossing, one that needs a hill, a log to leap and roots to stay under, and lily pads. At the middle
+settings, running speed carries him about 430 pixels and a long hill more than 730. How far it carries and how high it hops are Scott's to choose.
+
 The slide goes with the boots in level 10. So by then it should be something the player does without thinking, and misses.
 
 ## Moon's crumbs
