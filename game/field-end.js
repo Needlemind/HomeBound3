@@ -9,7 +9,7 @@ const FE = {X: 7820, SEEN: 70, GONE: 430, HAND: 480, DARK: 560, OUT: 640, ON: 70
 const feK = (a, b) => TK.ease((F1_S.et - a) / (b - a));
 
 function feTick(){ const S = F1_S, m = l1Mid();
-  if(S.two) return; if(!S.end){ if(m < FE.X || !P.grnd || !F1E.R.gone) return; S.end = 1; S.et = 0; S.evx = camX; S.evy = camY; S.endAgain = !!SAVE.get('sawKestrelGone', 0); }
+  if(S.two || S.three) return; if(!S.end){ if(m < FE.X || !P.grnd || !F1E.R.gone) return; S.end = 1; S.et = 0; S.evx = camX; S.evy = camY; S.endAgain = !!SAVE.get('sawKestrelGone', 0); }
   const t = ++S.et; toastT = 0; for(const q in K) K[q] = false; if(typeof setTouchCrouch === 'function') setTouchCrouch(false); if(t > 20) P.dir = 1;
   if(t < 24 && P.grnd && Math.abs(P.vx) > 0.6 && t % 4 === 0) FL.dust.push({x: m + 4, y: P.y + P.h - 1, vx: 0.6, vy: -0.3, t: 0, life: 20, w: 2, g: false});       // (skidding to a stop)
   S.arm = t > 105 && t < FE.HAND ? Math.min(1, S.arm + 0.04) : Math.max(0, S.arm - 0.025);
@@ -46,7 +46,7 @@ function feFar(cx, cy){ const S = F1_S, t = S.two ? FE.OUT : S.et; if(!S.two && 
   ctx.drawImage(feSheet(2), FF.X0 + slide, Y0, FF.W0, FF.H); }
 
 { const play = F1.play, tick = play.tick, start = play.start, key = play.key, cam = play.camera, back = play.drawBackground, hud = play.drawHUD, ease = k => k * k * (3 - 2 * k), guide = F1.guide;
-  play.start = function(){ start.call(this); Object.assign(F1_S, {end: 0, et: 0, shut: 0, two: 0}); };
+  play.start = function(){ start.call(this); Object.assign(F1_S, {end: 0, et: 0, shut: 0, two: 0, three: 0}); };
   play.tick = function(){ tick.call(this); feTick(); };
   play.key = function(e){ if(F1_S.end){ if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) feSkip(); return; } key.call(this, e); };
   play.camera = function(){ const S = F1_S; if(!S.end) return cam.call(this); const k = 0.02 + 0.03 * Math.min(1, S.et / 60);

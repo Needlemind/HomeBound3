@@ -1,6 +1,6 @@
 // ═══ HOMEBOUND 3: the game's wiring ═══
 // The list of levels, and GAME: the game-wide hooks the engine calls (see ENGINE.md). For now the Playground
-// (game/playground.js) and the rough versions of level 1 (game/level-01.js) and level 2 (game/level-02.js). Everything here is the game's to change; engine/ needn't.
+// (game/playground.js) and the rough versions of levels 1, 2 and 3 (game/level-01.js, level-02.js, level-03.js). Everything here is the game's to change; engine/ needn't.
 
 LEVELS.push(
   {L: PG, num: 0, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
@@ -10,6 +10,8 @@ LEVELS.push(
    light: 0, from: {...F1.spawn}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
   {L: F1, num: 2, name: 'GRASS', password: 'SUNSET', hint: '', song: 'morning',   // (the rough version: game/level-02.js. Level 1's music, for now)
    light: 1, from: {x: L2.X - 5, y: f1y(L2.X) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
+  {L: F1, num: 3, name: 'BOOTS', password: 'DUSK', hint: '', song: 'morning',   // (the rough version: game/level-03.js)
+   light: 2, from: {x: L3.X - 5, y: f1y(L3.X) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
 const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, KESTREL CAPTURED', 1], ['THE PLAYGROUND', 0]]};
@@ -22,7 +24,7 @@ Object.assign(GAME, {
   // the title's menu, while the game's being made: up and down choose, Space or Enter starts, or click one; 1 is still level 1. A click
   // anywhere else only gives the game the keyboard (Scott: a click used to start the Playground, so 1 could never be pressed)
   titleKey(e){ const go = n => { testRun = true; beginLevel(n); return true; };
-    if(e.code === 'Digit1') return go(1); if(e.code === 'Digit2') return go(2);
+    if(e.code === 'Digit1') return go(1); if(e.code === 'Digit2') return go(2); if(e.code === 'Digit3') return go(3);
     if(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowDown' || e.code === 'KeyS'){ TITLE.at = 1 - TITLE.at; return true; }
     return e.code === 'Space' || e.code === 'Enter' ? go(TITLE.rows[TITLE.at][1]) : false; },
   titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * 13 - 3) < 7);

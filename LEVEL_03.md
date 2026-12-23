@@ -1,6 +1,6 @@
 # Level 3: Boots
 
-A draft for Scott (2026-12-23). Nothing is built. **Bold** is Decided; the rest is Claude's proposal.
+**The rough version is built (2026-12-23), for Scott to judge:** `game/level-03.js`, on ground carried on from level 2's (`game/level-03-land.js`). On the title, press 3, or play on from level 2. Its test: `tests/level03.js`. **Bold** is Decided; the rest is Claude's proposal.
 
 **What the level is for:** wanting something badly, and being given it by someone you can't see.
 
@@ -15,8 +15,9 @@ Three things:
 
 - A row of Snappers across the way. Left alone, they open and close slowly, like breathing, and he could walk between them.
 - **Moon prods the first one.** The tell: every jaw in the row opens wide and holds still. Then they snap shut, one after another, running away ahead of him.
-- A shut jaw is a gate. Get past the last one before it closes, or be shut out.
-- After a few seconds they breathe open again. Barnes walks back. Moon leans out of the pack.
+- A shut jaw is a gate. **Too slow, and he's shut out, not hit: the last jaws close in his face.** One never shuts on him: if he's in it, it waits until he's through.
+- The jaws behind him open again; the ones ahead stay shut until he has gone back past the first. Then **they slowly open, and Moon leans out for another go.**
+- Each jaw shuts a note higher than the last, so a row is a run up the scale.
 
 ## The level, part by part
 
@@ -57,8 +58,28 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 - "Yep, you got it. It's a try fail cycle until the boots provide the answer. The moment he gets them should feel epic, as though something universally important has happened."
 - "Agreed, he is getting a little fed up with Moon's antics by this stage."
 
-## Open
+- "Agree on all three, build the rough version of level 3": too slow is shut out, never hit; the boots have no button, he builds up speed the longer he runs, and stopping loses it; the moment is huge and silent, the sky answers, and the noise is the run that follows.
 
-1. What being too slow costs him: shut out, or snapped at and thrown back.
-2. How the boots are used: he just runs faster, or a burst the player calls for.
-3. Whether the moment is staged as above.
+## As built
+
+| Row | Jaws | On foot | In the boots |
+|---|---|---|---|
+| One | 1 | Barnes holds a hand up: stop. It opens, and they go on | |
+| Short | 4 | Won, with about half a second in hand | |
+| **Long** | 10 | **Can't be won.** He gets to the 8th or 9th, at a run | Won, from a standing start |
+| Lean | 10 | | Barnes bends so that Moon can reach. Downhill, then up |
+| Leap | 7 | | A ditch in it, too wide for an ordinary jump |
+| Leaps | 9 | | Two ditches |
+| Last | 15 | | Downhill, all the way to the lake |
+
+- **The boots:** a walk is 1.1 pixels a frame, a run 1.65, and the boots build to 2.86 over three seconds. Gold at his heels, more of it the faster he goes. The view looks further ahead.
+- **After the moment, the jaws ahead are still shut,** so the only way is back to the start of the row, and running back is where the player finds out what the boots do.
+- **They come after the third failure.** Or after one, for a player who stands still for twenty seconds.
+- **The moment is about 19 seconds,** and can be skipped only once it's been seen.
+- **Music:** level 1's sketch, lent. `still` (near silence) and `given` (Immortal's tune, slow, on horn and bells with voices under it) are new. Her tune still ends a step short of home: that's kept for later in the story.
+- **Someone who doesn't dawdle takes about two minutes.**
+
+## Not built yet
+
+- The night by the lake. For now the level ends at the water, with something moving a long way out.
+- Its own music, and an art pass.

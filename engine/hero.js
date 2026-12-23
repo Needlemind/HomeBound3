@@ -169,6 +169,8 @@ for(let i=0;i<8;i++) HERO_POSES['run'+i]=runPose(i);
 // crouching, and the two steps of crawling along crouched (the body drops as the knees fold)
 HERO_POSES.crouch0={lean:1, n:[85,150], f:[55,135], nArm:[55,45], fArm:[25,50]};
 HERO_POSES.crouch1={lean:1, n:[55,135], f:[85,150], nArm:[35,50], fArm:[45,45]};
+// sat on the ground, knees up, arms round them (a level asks for it: LEVEL.pose)
+HERO_POSES.sit={lean:-1, n:[112,112], f:[104,108], nArm:[58,38], fArm:[50,42], head:[2,2], down:true};
 // carrying something in both hands at his chest (c_ + the pose it's carried in): the legs as ever, the arms
 // forward and bent, hands together in front (a game draws the thing between them: CARRY_HANDS)
 for(const k of Object.keys(HERO_POSES)) if(/^(idle|jump|fall|run\d)$/.test(k)) HERO_POSES['c_'+k]={...HERO_POSES[k], nArm:[30,70], fArm:[24,76]};

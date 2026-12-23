@@ -516,3 +516,5 @@ I will make is that I liked the newer eyeball plant visual."
 **Level 2 approved, and the first three names (Scott, 2026-12-23):** "1. Yes, leave it in. 2. Yes approved.3. Level naming: Level 1 = Kestrel Captured, Level 2 = Grass, Level 3 = Boots" (1 is the hollow.)
 
 **Level 3, the first three answers (Scott, 2026-12-23):** "1. That's right, it's a gauntlet that Moon's prodding kicks off. 2. Yep, you got it. It's a try fail cycle until the boots provide the answer. The moment he gets them should feel epic, as though something universally important has happened. 3. Agreed, he is getting a little fed up with Moon's antics by this stage." (And: "Merge to main and push it, captain!")
+
+**Level 3, the last three answers (Scott, 2026-12-23):** "Agree on all three, build the rough version of level 3" (too slow is shut out, not hit; the boots have no button, and build with running; the moment is huge and silent, and the noise is the run that follows.)

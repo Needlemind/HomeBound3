@@ -82,7 +82,7 @@ function faBank(L){ const cv = depthCanvas(FA.W, 60), g = cv.getContext('2d'), C
 function faGlow(x, y, r, col, stops){ const g = ctx.createRadialGradient(x, y, 0, x, y, r), C = hex(col); for(const [at, a] of stops) g.addColorStop(at, `rgba(${C},${a})`); ctx.fillStyle = g; const X = Math.max(0, x - r), Y = Math.max(0, y - r); ctx.fillRect(X, Y, Math.min(VW, x + r) - X, Math.min(VH, y + r) - Y); }
 
 function faBackground(cx, cy){ const L = faLight(), lift = (cy - 400) * 0.1, sky = ctx.createLinearGradient(0, 0, 0, 140); L.sky.forEach((c, i) => sky.addColorStop(i / (L.sky.length - 1), c)); ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
-  if(L.stars) for(let i = 0; i < 46; i++){ ctx.globalAlpha = (0.35 + 0.5 * hash2(i, 3)) * (0.75 + 0.25 * Math.sin(frame / 40 + i)); ctx.fillStyle = '#e4e8ff'; ctx.fillRect(hash2(i, 1) * VW | 0, hash2(i, 2) * 74 | 0, 1, 1); } ctx.globalAlpha = 1;
+  if(L.stars) for(let i = 0; i < 46; i++){ ctx.globalAlpha = (0.35 + 0.5 * hash2(i, 3)) * (0.75 + 0.25 * Math.sin(frame / 40 + i)); ctx.fillStyle = '#e4e8ff'; ctx.fillRect(hash2(i, 1) * VW | 0, hash2(i, 2) * 74 | 0, 1, 1); } ctx.globalAlpha = 1; if(F1.sky) F1.sky(cx, cy);                 // (and whatever else a level has up there: level 3's stars)
   if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5; faGlow(x, Y, r * (L.low ? 10 : 7), L.sunCol, L.low ? [[0, 0.9], [0.12, 0.5], [0.4, 0.2], [1, 0]] : [[0, 0.8], [0.15, 0.42], [1, 0]]); ctx.fillStyle = L.low ? '#fff0d8' : '#fffaf0'; ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fill(); }
   depthLayer(1, () => {
   faWrap(faGet('clouds', () => faClouds(L)), cx * 0.012 + frame * 0.02, -lift * 0.4, 1.1, 0.12);

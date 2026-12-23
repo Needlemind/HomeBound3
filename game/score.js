@@ -491,7 +491,7 @@ const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'
 //          out: no bass, no strum. Barnes's theme goes the way it always did, but its last note comes to rest a semitone low
 //   trail2 further in: the ground's gone from under it, there's a second wrong note, and a slow heart, which is the chase's to come. Moon's tune is
 //          as it ever was: he hasn't understood yet. No bells in either: they come back as she does (`chase`, `surge`, `gone`)
-//   walk, water  (not played now) what those were, when it was only a morning's walk         view   (not played yet) the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
+//   walk, water  (level 3's, for now) what those were, when it was only a morning's walk         view   (level 3's, once he has the boots) the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
 Object.assign(SC, {mD: [50, 57, 62, 64, 69], mG: [50, 59, 62, 67, 69], mB: [47, 54, 62, 64, 66], mA: [45, 52, 57, 62, 64], mE: [40, 47, 55, 57, 62]});
 Object.assign(SC.V, {mD: [69, 74, 76], mG: [67, 71, 74], mB: [66, 69, 74], mA: [64, 69, 74], mE: [67, 71, 74]});
 Object.assign(SC.root, {mD: 38, mG: 43, mB: 47, mA: 45, mE: 40});
@@ -608,6 +608,19 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'piano', pan: 0, notes: moHeart([[1, 0.42, 1], [2.6, 0.45, 0.85], [4.5, 0.5, 0.7], [6.8, 0.56, 0.55], [9.6, 0.62, 0.42], [13, 0.7, 0.3]], 0.55)},  // (the same, where a phone can play it)
     {inst: 'sun', notes: [[3, 78, 36, 0.26]]},
     {inst: 'cello', notes: moVel(MUSIC.theme('barnes', {key: 47, mode: 'minor', at: 14}).slice(0, 4), 0.62)},
+  ]},
+  // level 3 (LEVEL_03.md): everything stops; and then what's given. Her tune whole, slow, and with everything behind it; and still not come to rest: it ends a
+  // step short of home, as it always has. That's for later in the story
+  still: {bars: 8, bpm: 120, beats: 4, sting: 0.8, tracks: [{inst: 'sun', notes: [[2, 93, 30, 0.07]]}]},
+  given: {bars: 8, bpm: 66, beats: 4, tracks: [
+    {inst: 'timpani', notes: [[0, 38, 6, 0.9], [8, 43, 5, 0.6], [16, 38, 6, 0.8], [24, 45, 5, 0.6]]},
+    {inst: 'voices', notes: [[0, [50, 62, 69, 74]], [4, [47, 62, 66, 74]], [8, [43, 59, 67, 74]], [12, [45, 61, 64, 73]], [16, [50, 62, 69, 78]], [20, [47, 62, 66, 78]], [24, [43, 59, 67, 79]], [28, [45, 61, 64, 76]]].flatMap(([b, c]) => c.map(m => [b, m, 4.1, 0.62]))},
+    {inst: 'strings', notes: [[0, [62, 66, 74]], [4, [59, 66, 74]], [8, [59, 67, 74]], [12, [57, 64, 73]], [16, [62, 69, 78]], [20, [59, 66, 78]], [24, [59, 67, 79]], [28, [57, 64, 76]]].flatMap(([b, c]) => c.map(m => [b, m, 4.1, 0.6]))},
+    {inst: 'horn', notes: [0, 8, 16].flatMap(at => moVel(MUSIC.theme('immortal', {key: 62, at}), 1))},
+    {inst: 'bells', notes: [...moVel(MUSIC.theme('immortal', {key: 74}), 0.7), ...moVel(MUSIC.theme('immortal', {key: 74, at: 16}), 0.7)]},
+    {inst: 'cello', notes: [[0, 38, 8, 0.8], [8, 43, 4, 0.7], [12, 45, 4, 0.7], [16, 38, 8, 0.8], [24, 43, 4, 0.7], [28, 45, 4, 0.7]]},
+    {inst: 'harpWet', notes: Array.from({length: 32}, (_, k) => [k, [62, 69, 74, 78, 81, 78, 74, 69][k % 8], 4, 0.36])},
+    {inst: 'perc', notes: [[0, DR.crash, 4, 0.5], [16, DR.crash, 4, 0.4]]},
   ]},
   view: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},
