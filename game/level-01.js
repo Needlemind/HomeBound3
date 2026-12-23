@@ -40,7 +40,8 @@ const F1_ROCKS = [[482, 604, 78, 38, 13, 0],                              // the
   [950, 262, 100, 118, 34, 44],                             // a boulder to crawl under (Down, learnt here)
   [2680, 410, 114, 30, 16, 0],                                             // the roof of a little tunnel, with a crumb in it, level with the bank behind
   [3300, 410, 12, 50, 8, 0], [3308, 410, 74, 30, 0, 16],                   // the bowl's last ledge, a hole under it, open only on its far side
-  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]]), ...F2.slabs];
+  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]]), ...F2.slabs,
+  ...F3.slabs, ...F3.stones.map(([x, w, h]) => [x - w / 2, f1y(x) - h, w, h + 12, 12, 14])];
 const f1Top = ([x, y, w, , a, b], X) => { const l = X - x, r = x + w - 1 - X, c = (R, e) => e < R ? R - Math.sqrt(R * R - (R - e) * (R - e)) : 0; return Math.round(y + c(a, l) + c(b, r)); };
 for(const k of F1_ROCKS) for(let x = k[0], a = x; x <= k[0] + k[2]; x++) if(x === k[0] + k[2] || f1Top(k, x) !== f1Top(k, a)){ const y = f1Top(k, a); F1.solids.push({x: a, y, w: x - a, h: k[1] + k[3] - y, t: 'g', slope: true}); a = x; }
 // and the ledges, which are ledges

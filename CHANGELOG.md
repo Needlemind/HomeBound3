@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 3 rebuilt as a long sprint: the Snappers force him down the path, and the path tries to catch him out. The boots come from a pit he can't jump on foot. Replaces the gauntlet | Scott; course designed and built by Claude |
+| 2026-12-23 | Snappers: they open at Moon's tap, when Barnes stands still, and never respond to Barnes; the tap travels ahead of him as he runs, until a Stop Point; each shuts behind him. In the bible and the Visual Dictionary. Without Moon they're a much harder threat | Scott |
 | 2026-12-23 | The view drawing back is the engine's (`engine/view.js`), for any level and for future games: it's the real level, and he can be played while it's out. Level 3 uses it for the boots | Scott asked for it; built by Claude |
 | 2026-12-23 | The music test runs only when the music, an instrument or the music engine has changed | Scott |
 | 2026-12-23 | Level 3: too slow is shut out, never hit; the boots have no button (the longer he runs, the faster he goes, and stopping loses it); the moment he gets them is huge and silent. Rough version built (`game/level-03.js`) | Scott agreed all three; built by Claude |

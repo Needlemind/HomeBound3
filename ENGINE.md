@@ -79,7 +79,8 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 3. Particles and toasts, then the level's **`tick()`** (runs after the level ends too: endings play out here), then **`GAME.tick()`**.
 4. Level over: stop. **`hold()`** true also stops the frame (scenes, respawns).
 5. He moves: the level's **`move()`**, or the engine's `movePlayer()`, which asks the level for **`speed`**,
-   **`onIce`**, **`wind`**, **`downTaken`**, **`beforeStep`**, and every ability in turn.
+   **`onIce`**, **`wind`**, **`downTaken`**, **`beforeStep`**, and every ability in turn. **`grace`** (default 0) is
+   how many frames after running off an edge a jump still counts: for levels played at speed.
 6. The camera follows (**`camX()`**, **`camY()`**; views pull it out), then **`camera()`** has the last word.
 7. The level's own world: **`update()`**; true stops the frame.
 8. **`GAME.goal()`**: reaching the way on.

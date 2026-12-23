@@ -89,6 +89,8 @@ function movePlayer(B){
   else{P.vx*=ice?0.985:FRIC;if(Math.abs(P.vx)<0.08)P.vx=0;}
 
   if(P.drop>0) P.drop--;
+  // LEVEL.grace: frames after running off an edge (never after a jump or a drop) in which a jump still counts. Unset, none
+  P.off=P.grnd?0:(P.off||0)+1; const offEdge=!P.grnd&&P.off<=(LEVEL.grace||0)&&P.vy>=0&&!P.jumped&&P.drop<=0; if(P.grnd) P.jumped=false;
   if(touchCrouch&&(K['Space']||K['ArrowUp']||K['KeyW'])){ setTouchCrouch(false); K['Space']=K['ArrowUp']=K['KeyW']=false; }   // Jump stands him up (and doesn't also jump)
   const down=(K['ArrowDown']||K['KeyS']||touchCrouch)&&!(B.downTaken&&B.downTaken());
   if(down&&P.grnd&&P.on==='g'&&!LEVEL.noCrouch) setCrouch(true);
@@ -97,8 +99,8 @@ function movePlayer(B){
   if(P.crouch) ;
   else if(down&&P.grnd&&P.on==='p'){
     P.drop=10; P.grnd=false; P.y+=1; SND.sfx('drop');
-  } else if((K['Space']||K['ArrowUp']||K['KeyW'])&&P.grnd){
-    P.vy=inWater?-6.5:JUMP; P.grnd=false; SND.sfx('jump');
+  } else if((K['Space']||K['ArrowUp']||K['KeyW'])&&(P.grnd||offEdge)){
+    P.vy=inWater?-6.5:JUMP; P.grnd=false; P.jumped=true; SND.sfx('jump');
   }
   abilities('onInput',down);
   if(abilityFirst('onGravity',inWater)) ;

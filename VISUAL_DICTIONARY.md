@@ -1,7 +1,7 @@
 # HOMEBOUND 3: the Visual Dictionary
 
 > A copy. The master is Scott's Claude Doc "HOMEBOUND 3: the Visual Dictionary"
-> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 871).
+> (https://claude.ai/artifact/YJDgnUZmhNi5ra6tNea7mE). Last copied: 2026-12-23 (doc rev 874).
 > Don't edit this file; edit the doc, then copy it here. Copied word for word.
 
 ## How this works
@@ -290,7 +290,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Prodding** *(noun)*. Baby Moon poking the planet’s plants.
 
-**Decided in the bible.** Baby Moon prods a plant and it snaps.
+**Decided in the bible.** Baby Moon prods a plant and it snaps. Snappers are the exception: they open at his tap.
 
 **Decided.** The same snap, kept for every prod, so the player learns it once.
 
@@ -356,7 +356,11 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Snappers** *(noun)*. Trap plants with jaws.
 
-**Decided.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly towards him, like breathing. Warning: they snap shut in the air beside him; this is the snap Moon’s prodding sets off (Decided). Striking: they snap at him. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
+**Decided.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly, like breathing. Warning: they snap shut behind him once he’s clear, never on him. Striking: they snap at him. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
+
+**Decided.** Until they strike, Snappers answer Moon and never Barnes. When Barnes stands still, Moon taps the nearest shut one, from either side, and it opens. If Barnes then runs, the tap travels ahead of him down the row, opening each one just before he gets there. The first time they strike, they open by themselves.
+
+**Decided.** A **Stop Point** is a Snapper chosen by level design to end a run. The travelling tap doesn’t open it; only a tap of its own does, once Barnes has stopped. It looks different by shape, not just colour: bigger and older, its hood clamped shut.
 
 *See also:* Planet life, Prodding, Tell.
 
