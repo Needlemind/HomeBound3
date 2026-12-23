@@ -13,7 +13,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 
 - `BIBLE.md`: the story's rules (a copy of Scott's doc; edit the doc, not this)
 - `LEVELS.md`: the road, level by level: a working draft (phase 3)
-- `LEVEL_01.md`, `LEVEL_02.md`, `LEVEL_03.md`: each level's design (one file per level, as each is designed)
+- `LEVEL_01.md` to `LEVEL_04.md`: each level's design (one file per level, as each is designed)
 - `reports/road.html`: LEVELS.md as a picture, drawn by `python3 tools/road.py` (page: `tools/road-template.html`)
 - `NOTES.md`, `CHANGELOG.md`: options weighed, and every decision with its date
 - `MEASURING.md`: how the game is measured and reported: time, decisions, bugs, the play log, the report
@@ -24,7 +24,8 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 - `game/`: this game: `hb3.js` (the wiring), `playground.js` (the test level), `lookbook.js`, `lookbook-garden.js`, `lookbook-frame.js`, `lookbook-areas.js`, `lookbook-panic.js`, `lookbook-life.js`, `lookbook-land.js`, `lookbook-sights.js` and `lookbook-ice.js` (the Visual Dictionary's spots, newest first), `study-seek.js`, `study-echo.js`, `study-grass.js`, `study-level1.js` and `study-lost-ground.js` (phase 3's level-design studies, at the Playground's very start), `score.js` (the music), `sound.js`, `telemetry.js` (the play log, off until HB3's sheet exists)
 - `game/level-02.js`, `game/level-02-land.js`: level 2, on ground carried on from level 1's
 - `game/level-03.js`, `game/level-03-land.js`, `game/level-03-run.js`, `game/level-03-night.js`, `game/level-03-art.js`, `game/level-03-dusk.js`: level 3, on ground carried on from level 2's, what its run is made of, the night by the lake, its art, and the sunset going into dusk as level 2 runs into it
-- `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (4 on the title)
+- `game/level-04.js`, `game/level-04-land.js`: level 4, Lake, on the same lake as level 3's end
+- `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (on the title's menu)
 - `game/jukebox.js`: the jukebox (J on the title)
 - `game/level-01.js`: level 1; `game/field-art.js`: the Field's art, morning to dusk (L); `game/field-plants.js`: its plants' colours, eye-plant and boulders; `game/field-taken.js`: the Kestrel taken; `game/field-ridge.js`: the ridge; `game/field-kit.js`, `game/field-echo.js`, `game/field-seek.js` and `game/kestrel.js` (HB2's ship): its scenes, shared with the Playground
 - `samples/`: the orchestra's recorded notes and percussion; `tools/samples.py` and `tools/drums.py` made them

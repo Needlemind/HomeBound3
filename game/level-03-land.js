@@ -66,11 +66,10 @@ const F3 = (() => {
   under(170); gap(180); over(180, 30); under(170); gap(190); row(2, 100, 0); go(150, -14); go(100, 0); go(100, 60); go(260, 6);
   const shoreY = 1560, left = shoreY - 4 - y;                               // 7 the last of it: nothing in the way, nowhere to stop, and one long hill, all the way down
   mark('last'); row(27, 104, 0); go(300, Math.round(left * 0.05)); go(900, Math.round(left * 0.34)); go(260, Math.round(left * 0.03)); go(900, Math.round(left * 0.38)); go(420, Math.round(left * 0.12)); go(380, shoreY - 4 - y); go(140, 4); mark('shore');
-  land.push([x + 80, shoreY + 16], [x + 220, shoreY + 60], [x + 460, shoreY + 90]);
+  land.push([x + 80, shoreY + 16]);                                         // (and on out under the lake: level-04-land.js)
   // what grows along it
   const clear = (X, r) => !jaws.some(j => Math.abs(j.x - X) < r) && !stones.some(s => Math.abs(s[0] - X) < r + 16) && !ditches.some(([a, b]) => X > a - 12 && X < b + 12) && !(X > pit.x - 34 && X < pit.x + pit.w + 34) && !arches.some(a => !a.g && X > a.x - 18 && X < a.x + a.w + 18) && !leaves.some(l => Math.abs(l.x - X) < 34) && !doors.some(([d]) => X > d - 16 && X < d + 60) && !meadows.some(m => X > m.x0 - 8 && X < m.x1 + 8);
   const along = (from, every, r, seed) => { const out = []; for(let X = from, i = 0; X < x - 30; X += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(X), r)) out.push(Math.round(X)); return out; };
   return {land, jaws, stones, ditches, boxes, slabs, crumbs, marks, pit, meadows, doors, buds, perch, arches, leaves, roads, gives, shore: x, flowers: [13120, 13190, 13250, 13330, ...along(13410, 66, 12, 401)], rocks: along(13290, 330, 26, 402), snappers: [[13210, 0]], vines: along(13360, 640, 24, 403)};
 })();
 const LK = {SHORE: F3.shore, Y: 1564};                                       // the lake: its edge, and its surface
-const F3_W = LK.SHORE + 460;                                                // where the world ends

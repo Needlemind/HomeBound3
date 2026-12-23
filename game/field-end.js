@@ -9,7 +9,7 @@ const FE = {X: 7820, SEEN: 70, GONE: 430, HAND: 480, DARK: 560, OUT: 640, ON: 70
 const feK = (a, b) => TK.ease((F1_S.et - a) / (b - a));
 
 function feTick(){ const S = F1_S, m = l1Mid();
-  if(S.two || S.three) return; if(!S.end){ if(m < FE.X || !P.grnd || !F1E.R.gone) return; S.end = 1; S.et = 0; S.evx = camX; S.evy = camY; S.endAgain = !!SAVE.get('sawKestrelGone', 0); }
+  if(S.two || S.three || S.four) return; if(!S.end){ if(m < FE.X || !P.grnd || !F1E.R.gone) return; S.end = 1; S.et = 0; S.evx = camX; S.evy = camY; S.endAgain = !!SAVE.get('sawKestrelGone', 0); }
   const t = ++S.et; toastT = 0; for(const q in K) K[q] = false; if(typeof setTouchCrouch === 'function') setTouchCrouch(false); if(t > 20) P.dir = 1;
   if(t < 24 && P.grnd && Math.abs(P.vx) > 0.6 && t % 4 === 0) FL.dust.push({x: m + 4, y: P.y + P.h - 1, vx: 0.6, vy: -0.3, t: 0, life: 20, w: 2, g: false});       // (skidding to a stop)
   S.arm = t > 105 && t < FE.HAND ? Math.min(1, S.arm + 0.04) : Math.max(0, S.arm - 0.025);

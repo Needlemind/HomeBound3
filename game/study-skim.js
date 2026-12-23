@@ -6,7 +6,7 @@
 //   3 OVER, UNDER a log to leap off the water over, and roots to stay low beneath
 //   4 LILY PADS   longer than anything: each pad he lands on throws him on, faster
 // The last is deep: there, where he stops, he floats (GAME.floats). Everywhere else he's up to his waist. He can always get out, either way.
-// The figures are the boots' own (game/boots.js): Scott chose them here. The title's 4, or its menu.
+// The figures are the boots' own (game/boots.js): Scott chose them here. On the title's menu.
 const SK_W = 5300, SK_WATER = 300;
 const SK_LAND = [[0, 276], [560, 276], [650, 297], [690, 314], [880, 314], [935, 297], [990, 284], [1050, 276], [1240, 210], [1330, 210], [1640, 297], [1676, 314], [2330, 314], [2390, 297], [2450, 282], [2860, 282], [2920, 297], [2956, 314], [3325, 314], [3385, 297], [3520, 280], [3880, 280], [3940, 297], [3976, 314], [4030, 350], [4930, 350], [4990, 314], [5050, 297], [5110, 284], [SK_W, 284]];
 const skY = x => { for(let i = 1; i < SK_LAND.length; i++) if(x <= SK_LAND[i][0]){ const [a, p] = SK_LAND[i - 1], [b, q] = SK_LAND[i]; return Math.round(p + (q - p) * (x - a) / (b - a)); } return SK_LAND.at(-1)[1]; };

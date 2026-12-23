@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 4's rough version built. In it, by Claude, for Scott to judge: the five waters and their answers; past two thirds over, the current helps instead; what follows is a plain dark shape; the ending | Claude |
+| 2026-12-23 | Level 4 is called Lake. Moon is looking for her, and the player mistakes what follows for her: it's the weed. The current carries him back to the bank he left. The mood is a breath. Level 3's night runs straight into it, with no end screen. Levels 1 to 3 merged into main | Scott: "Yes to all other than the name... I want it to be Lake". Pitched by Claude |
 | 2026-12-23 | Level 3 approved, first art pass included; on to level 4's design. "I'm happy with all of this. Let's move on to Level 4" | Scott |
 | 2026-12-23 | Level 2 runs into level 3 with no cut: sunset goes into dusk behind him as he walks. "That fade to black is a code for an unspecified amount of time passing, and there's no time passing between 2 & 3" | Scott |
 | 2026-12-23 | The Stop Point moved to a few strides short of the pit: "He should be placed at the most inconvenient place to stop". With the boots on it opens like any other | Scott; the spot is Claude's, for him to judge |

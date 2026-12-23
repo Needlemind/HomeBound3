@@ -24,7 +24,7 @@ function l3Lake(){ const S = F1_S, m = l1Mid(); if(!S.lake){ if(m < LK.SHORE - 1
   if(t === 130) F1K.moon('gaze'); if(t === NT.LAP) F1K.moon('nestle'); if(t === NT.RISE - 60) SND.sfx('farCall'); if(t === NT.HOLD - 20) SND.sfx('farGo');
   if(t === NT.MOON){ F1K.moon('early'); SND.sfx('moonNear', {gain: 0.5}); }
   if(t === NT.DAY){ NT.day = true; faSet(0); CUR.terrain = NT.terrain; }                  // the morning's the only light now
-  if(t > NT.END && !gameover){ SAVE.set('sawNight', 1); gameover = win = true; overAt = frame; P.vx = 0; } }
+  if(t > NT.END){ SAVE.set('sawNight', 1); P.vx = 0; l4Go(); } }                                            // and it's level 4, without a cut (level-04.js)
 function nightSkip(){ const S = F1_S; if(S.seenNight && S.lake > NT.SIT + 30 && S.lake < NT.LIGHT){ S.lake = NT.DAY - 60; S.dip = 30; S.turn = 0.8; F1K.moon('early'); S.moon.x = NT_EDGE - 7; } }
 // straight to it, while Scott's looking at it: N, or a tap on its label, anywhere in level 3 (to come out again with L, V and Z)
 const nightCan = () => F1_S.three > L3.FREE && !F1_S.lake && !gameover && !paused;
@@ -49,12 +49,12 @@ function nightSun(fn){ const L = F1_LIGHTS[0], y = L.sun[1]; if(NT.day || NT.dra
 
 // ── the lake ── it lies over the shore, so its edge is the slope's own: it starts at nothing where the ground goes under, and deepens with it
 const NT_WATER = {night: {deep: '4,5,14', a: 0.97, top: '70,78,140', ta: 0.4, line: '#6a72a2', glint: '#c4cced', ring: '#aab4dc'}, day: {deep: '34,84,100', a: 0.86, top: '214,232,226', ta: 0.62, line: '#f6f4e2', glint: '#ffffff', ring: '#ffffff'}};
-function l3Water(){ if(camX + VW < NT_EDGE - 2) return; const S = F1_S, W = NT_WATER[NT.day || NT.drawing ? 'day' : 'night'], x0 = Math.max(NT_EDGE, Math.floor(camX)), x1 = Math.ceil(camX + VW) + 1, still = 1 - 0.6 * nightDark();
+function l3Water(){ if(camX + VW < NT_EDGE - 2) return; const S = F1_S, W = NT_WATER[NT.day || NT.drawing || S.four ? 'day' : 'night'], x0 = Math.max(NT_EDGE, Math.floor(camX)), x1 = Math.ceil(camX + VW) + 1, still = 1 - 0.6 * nightDark();
   const g = ctx.createLinearGradient(0, LK.Y, 0, LK.Y + 16); g.addColorStop(0, `rgba(${W.top},${W.ta})`); g.addColorStop(1, `rgba(${W.top},0)`);
   const body = ctx.createLinearGradient(0, LK.Y, 0, LK.Y + 46); body.addColorStop(0, `rgba(${W.deep},${W.a * 0.72})`); body.addColorStop(1, `rgba(${W.deep},${W.a})`); const bed = ctx.createLinearGradient(0, 0, 0, 26); bed.addColorStop(0, `rgba(${W.deep},0.8)`); bed.addColorStop(1, `rgba(${W.deep},0)`);          // (the water stops at the ground; the turf under it is wet, a little way in)
   for(let x = x0; x < x1; x++){ const d = f1y(x) - LK.Y; if(d <= 0) continue; ctx.globalAlpha = 1; ctx.fillStyle = body; ctx.fillRect(x, LK.Y, 1, d); ctx.globalAlpha = W.a * l3Clamp(d / 34); ctx.save(); ctx.translate(0, f1y(x)); ctx.fillStyle = bed; ctx.fillRect(x, 0, 1, 26); ctx.restore();
     ctx.globalAlpha = l3Clamp(d / 20) * still; ctx.fillStyle = g; ctx.fillRect(x, LK.Y, 1, Math.min(16, d)); ctx.globalAlpha = l3Clamp(d / 9) * (0.4 + 0.6 * still); ctx.fillStyle = W.line; ctx.fillRect(x, LK.Y, 1, 1); }
-  for(let i = 0; i < 70; i++){ const x = LK.SHORE + 40 + hash2(i, 91) * (F3_W - LK.SHORE), y = LK.Y + 3 + hash2(i, 92) * 54, w = 1 + hash2(i, 93) * 5 * (0.6 + 0.4 * Math.sin(frame / 30 + i)); if(x < NT_EDGE + 6 || x > x1 || y > f1y(x) - 1 && f1y(x) < LK.Y + 40) continue; ctx.globalAlpha = (0.15 + 0.4 * hash2(i, 94)) * (0.7 + 0.3 * Math.sin(frame / 24 + i * 2)) * (0.3 + 0.7 * still); ctx.fillStyle = W.glint; ctx.fillRect(Math.round(x - w / 2), Math.round(y), Math.round(w), 1); }
+  for(let i = 0; i < 70; i++){ const x = LK.SHORE + 40 + hash2(i, 91) * 460, y = LK.Y + 3 + hash2(i, 92) * 54, w = 1 + hash2(i, 93) * 5 * (0.6 + 0.4 * Math.sin(frame / 30 + i)); if(x < NT_EDGE + 6 || x > x1 || y > f1y(x) - 1 && f1y(x) < LK.Y + 40) continue; ctx.globalAlpha = (0.15 + 0.4 * hash2(i, 94)) * (0.7 + 0.3 * Math.sin(frame / 24 + i * 2)) * (0.3 + 0.7 * still); ctx.fillStyle = W.glint; ctx.fillRect(Math.round(x - w / 2), Math.round(y), Math.round(w), 1); }
   const ring = (t0, k, col) => { const u = S.lake - t0; if(u > 0) for(let i = 0; i < 4; i++){ const q = u - i * 26; if(q < 0 || q > 150) continue; const r = q * 0.62; ctx.globalAlpha = k * (1 - q / 150); ctx.fillStyle = col || W.ring; for(const s of [-1, 1]){ const x = Math.round(NT.X + s * r) - 3; if(x > NT_EDGE) ctx.fillRect(x, LK.Y - (q < 60 ? 1 : 0), 7, 1); } } };
   ring(NT.RISE - 30, 0.6, '#e0b45c'); ring(NT.UNDER - 30, 0.8, '#e0b45c'); ring(NT.MOON + 40, 0.8); ctx.globalAlpha = 1; }
 
