@@ -78,6 +78,11 @@ MUSIC.instrument('swish', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.1, grains:
 MUSIC.instrument('swishLong', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.2, grains: 420, tick: 0.0018, from: 2400, to: 900, q: 0.5, reverb: 0.05});
 MUSIC.instrument('tread', {synth: 'scrape', gain: 1, pan: 0, len: 0.07, grains: 300, tick: 0.006, from: 170, to: 90, q: 0.9, reverb: 0.02});
 const SCORE_FEET = {grass: {step: [['swish', 0.42], ['tread', 0.5]], jump: [['swish', 0.55]], land: [['swishLong', 0.5], ['tread', 0.8]]}};
+// a Snapper shutting, and one opening at Moon's tap (level 3). Scott: "the snapper 'ding' is a bit off putting, not plant-like enough". So no note in it: big wet leaves clapped
+// together, and a hollow pod behind them, three sizes of it in turn; and a stalk creaking as it's eased open
+MUSIC.instrument('podLeaf', {synth: 'scrape', gain: 1.1, pan: 0.05, len: 0.11, grains: 300, tick: 0.003, from: 1700, to: 420, q: 0.7, reverb: 0.1});
+['podA', 'podB', 'podC'].forEach((n, i) => MUSIC.instrument(n, {synth: 'scrape', gain: 4.6, pan: 0.05, len: 0.075, grains: 220, tick: 0.007, from: [330, 285, 370][i], to: [190, 165, 215][i], q: 4.5, reverb: 0.14}));
+MUSIC.instrument('podOpen', {synth: 'scrape', gain: 3, pan: 0.05, len: 0.34, grains: 70, tick: 0.006, from: 260, to: 720, q: 5, reverb: 0.15});
 // Moon's crumbs: each one he brings back is the next note of his theme
 MUSIC.instrument('glint', {sample: 'glock', gain: 1.6, pan: 0.2, reverb: 0.5});
 [3, 5, 10, 9, 8, 9].forEach((d, i) => MUSIC.stinger('crumb' + (i + 1), {inst: 'glint', notes: [[0, d, 2, 0.8]], octave: 1}));
@@ -609,18 +614,18 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'sun', notes: [[3, 78, 36, 0.26]]},
     {inst: 'cello', notes: moVel(MUSIC.theme('barnes', {key: 47, mode: 'minor', at: 14}).slice(0, 4), 0.62)},
   ]},
-  // level 3 (LEVEL_03.md): everything stops; and then what's given. Her tune whole, slow, and with everything behind it; and still not come to rest: it ends a
-  // step short of home, as it always has. That's for later in the story
+  // level 3 (LEVEL_03.md): everything stops; and then, as he's given the boots, the start of Immortal's own piece (Scott: "the first part of Immortals psychedelic music play
+  // here, no drift, just beauty and oddness"): its own notes and players, borrowed, but always in tune, and without the crash at the end that leads into her rush. Its
+  // scale has just the notes this piece has, so the two sit side by side
   still: {bars: 8, bpm: 120, beats: 4, sting: 0.8, tracks: [{inst: 'sun', notes: [[2, 93, 30, 0.07]]}]},
-  given: {bars: 8, bpm: 66, beats: 4, tracks: [
-    {inst: 'timpani', notes: [[0, 38, 6, 0.9], [8, 43, 5, 0.6], [16, 38, 6, 0.8], [24, 45, 5, 0.6]]},
-    {inst: 'voices', notes: [[0, [50, 62, 69, 74]], [4, [47, 62, 66, 74]], [8, [43, 59, 67, 74]], [12, [45, 61, 64, 73]], [16, [50, 62, 69, 78]], [20, [47, 62, 66, 78]], [24, [43, 59, 67, 79]], [28, [45, 61, 64, 76]]].flatMap(([b, c]) => c.map(m => [b, m, 4.1, 0.62]))},
-    {inst: 'strings', notes: [[0, [62, 66, 74]], [4, [59, 66, 74]], [8, [59, 67, 74]], [12, [57, 64, 73]], [16, [62, 69, 78]], [20, [59, 66, 78]], [24, [59, 67, 79]], [28, [57, 64, 76]]].flatMap(([b, c]) => c.map(m => [b, m, 4.1, 0.6]))},
-    {inst: 'horn', notes: [0, 8, 16].flatMap(at => moVel(MUSIC.theme('immortal', {key: 62, at}), 1))},
-    {inst: 'bells', notes: [...moVel(MUSIC.theme('immortal', {key: 74}), 0.7), ...moVel(MUSIC.theme('immortal', {key: 74, at: 16}), 0.7)]},
-    {inst: 'cello', notes: [[0, 38, 8, 0.8], [8, 43, 4, 0.7], [12, 45, 4, 0.7], [16, 38, 8, 0.8], [24, 43, 4, 0.7], [28, 45, 4, 0.7]]},
-    {inst: 'harpWet', notes: Array.from({length: 32}, (_, k) => [k, [62, 69, 74, 78, 81, 78, 74, 69][k % 8], 4, 0.36])},
-    {inst: 'perc', notes: [[0, DR.crash, 4, 0.5], [16, DR.crash, 4, 0.4]]},
+  lure: {bars: 8, bpm: 72, beats: 4, key: 52, mode: 'dorian', drift: 0, driftOver: 0.5, tracks: MUSIC.pieces.immortal.sections.lure.tracks.filter(t => t.inst !== 'revcrash')},
+  // the night by the lake: Moon's tune, slow, going to sleep; a harp under it; and very low, something that isn't either of them
+  night: {bars: 5, bpm: 72, beats: 4, tracks: [
+    {inst: 'sun', notes: [[0, 74, 10, 0.2], [10, 73, 10, 0.18], [4, 81, 14, 0.1]]},
+    {inst: 'harpWet', notes: [[0, 50], [1, 57], [2, 62], [3, 66], [5, 47], [6, 57], [7, 62], [10, 43], [11, 55], [12, 62], [15, 45], [16, 57], [17, 61]].map(([b, m]) => [b, m, 5, 0.34])},
+    {inst: 'flute', pan: 0.3, notes: moVel(MUSIC.theme('moon', {key: 62, octave: 1, at: 1, speed: 0.9}), 0.5)},
+    {inst: 'dew', notes: [[8, 86, 3, 0.2], [13.5, 90, 3, 0.16], [18, 88, 3, 0.14]]},
+    {inst: 'cello', notes: [[10, 38, 9, 0.3]]},
   ]},
   view: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},

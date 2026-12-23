@@ -4,6 +4,11 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Level 3: the first half has grass, an eye-plant and one vine-door, like levels 1 and 2; then a single fall; then the boots, to the first part of Immortal's piece with no drift; then flat out and downhill to the water | Scott; course by Claude, who took the later Stop Points out |
+| 2026-12-23 | The night by the lake is built (`game/level-03-night.js`): about 20 seconds, the stars turning, water weed reaching for Moon, and morning | Scott asked for it; the beats by Claude |
+| 2026-12-23 | The jukebox, on the title: every level's music, from the start (`game/jukebox.js`, its working from HOMEBOUND 2's) | Scott |
+| 2026-12-23 | Level titles are single words. Level 1 is Kestrel | Scott |
+| 2026-12-23 | The Snappers' "ding" is gone: leaves and a hollow pod instead. The lake's water follows the slope, with no hard edge | Scott; sounds by Claude |
 | 2026-12-23 | Level 3 rebuilt as a long sprint: the Snappers force him down the path, and the path tries to catch him out. The boots come from a pit he can't jump on foot. Replaces the gauntlet | Scott; course designed and built by Claude |
 | 2026-12-23 | Snappers: they open at Moon's tap, when Barnes stands still, and never respond to Barnes; the tap travels ahead of him as he runs, until a Stop Point; each shuts behind him. In the bible and the Visual Dictionary. Without Moon they're a much harder threat | Scott |
 | 2026-12-23 | The view drawing back is the engine's (`engine/view.js`), for any level and for future games: it's the real level, and he can be played while it's out. Level 3 uses it for the boots | Scott asked for it; built by Claude |

@@ -1,4 +1,4 @@
-// ═══ Level 1: Kestrel Captured, the rough version (LEVEL_01.md) ═══
+// ═══ Level 1: Kestrel, the rough version (LEVEL_01.md) ═══
 // The whole level, start to finish, to be walked and argued with: the ground, the scenes and the pace are what's being
 // tried. The art is a stand-in (phase 4), and so is the music, which is the Playground's piece. Nothing here hurts him.
 // Scott: "The whole level should be about three things: What happens to Moon, what happens to Barnes, what happens to the
@@ -16,7 +16,7 @@
 //   5 the hilltop    he runs out of hill, and sees her a long way off, dragged away (field-end.js). (Moon's first runaway was here till 2026-12-23:
 //                    now it's level 2's)
 
-const F1 = newLevel(F3_W, 800, {x: F3_W - 10, y: -999});                // (no way out to walk to: it ends by itself, field-end.js. The ground past 8,320 is level 2's, and past 13,240 level 3's: level-02-land.js, level-03-land.js)
+const F1 = newLevel(F3_W, 1450, {x: F3_W - 10, y: -999});                // (no way out to walk to: it ends by itself, field-end.js. The ground past 8,320 is level 2's, and past 13,240 level 3's: level-02-land.js, level-03-land.js)
 // the lie of the land: [x, y] points, gently curved between. Scott: "I want the ground to be sloping, no hard square edges". Uphill,
 // about 1 in 2 is all he can walk. The one cliff is out of the dell, so he climbs beside the ship: sheer to him, craggy to look at
 const F1_LAND = [[0, 590], [130, 632], [290, 640], [560, 640], [560, 492], [640, 480], [860, 401], [930, 400], [1060, 400], [1170, 388], [1290, 398], [1430, 408], [1560, 404], [1690, 394], [1790, 402], [1870, 410],
@@ -40,7 +40,7 @@ const F1_ROCKS = [[482, 604, 78, 38, 13, 0],                              // the
   [950, 262, 100, 118, 34, 44],                             // a boulder to crawl under (Down, learnt here)
   [2680, 410, 114, 30, 16, 0],                                             // the roof of a little tunnel, with a crumb in it, level with the bank behind
   [3300, 410, 12, 50, 8, 0], [3308, 410, 74, 30, 0, 16],                   // the bowl's last ledge, a hole under it, open only on its far side
-  ...F1_DOORS.map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]]), ...F2.slabs,
+  ...[...F1_DOORS, ...F3.doors].map(([x, g], i) => [x - 2, g - 190 + i % 3 * 6, 44, 140 - i % 3 * 6, [20, 14, 24][i % 3], [13, 24, 16][i % 3]]), ...F2.slabs,
   ...F3.slabs, ...F3.stones.map(([x, w, h]) => [x - w / 2, f1y(x) - h, w, h + 12, 12, 14])];
 const f1Top = ([x, y, w, , a, b], X) => { const l = X - x, r = x + w - 1 - X, c = (R, e) => e < R ? R - Math.sqrt(R * R - (R - e) * (R - e)) : 0; return Math.round(y + c(a, l) + c(b, r)); };
 for(const k of F1_ROCKS) for(let x = k[0], a = x; x <= k[0] + k[2]; x++) if(x === k[0] + k[2] || f1Top(k, x) !== f1Top(k, a)){ const y = f1Top(k, a); F1.solids.push({x: a, y, w: x - a, h: k[1] + k[3] - y, t: 'g', slope: true}); a = x; }
@@ -62,8 +62,8 @@ F1.music = [[0, 'dawn', ['trail']], [590, 'trail'], [1980, 'trail2']];
 const F1_RUN = [3880, 8320];                                               // the long run: he goes faster the further down he gets
 const F1_C = {
   ship: 360, shipG: 640, take: 300, far: true,
-  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}, ...F2.buds.map(b => ({g: f1y(b.x), ...b}))],
-  gates: [...F1_DOORS.map(([x, g]) => [x + 16, g - 50]), ...F2.gates].map(([x, y, h = 50]) => ({x, y, h})),
+  buds: [{x: 1867, g: 354, gate: 0, fuse: 46}, {x: 2286, g: 290, gate: 1}, {x: 3302, g: 460, gate: 2}, ...[...F2.buds, ...F3.buds].map(b => ({g: f1y(b.x), ...b}))],
+  gates: [...F1_DOORS.map(([x, g]) => [x + 16, g - 50]), ...F2.gates, ...F3.doors.map(([x, g]) => [x + 16, g - 50])].map(([x, y, h = 50]) => ({x, y, h})),
   crumbs: [[318, 516], [1643, 226], [2236, 212], [2760, 450], [3480, 446], [4506, 472], ...F2.crumbs, ...F3.crumbs].map(([x, y]) => ({x, y})),   // six: his whole tune
   hides: [{x: 3195, g: 360}],                                              // (nobody hides here now: level 2)
   rocks: [{x: 2300, g: 426}, {x: 3064, g: 415}, {x: 3195, g: 360}, {x: 3342, g: 410}, {x: 3510, g: f1y(3510) + 1},
@@ -144,8 +144,8 @@ const F1_TURF = ['#8cc84e', '#5a9a3a', '#3a7a2a', '#2e6a22', '#1e4a18'], F1_EART
 // the dark behind the tunnel, and under the bowl's last ledge; the mouth of each a curve [left, top, right, bottom, how far its mouth curves in: + on the left, - on the right]
 const F1_CAVES = [[2684, 414, 2794, 464, 14], [3306, 424, 3380, 460, -12]];
 
-// the first door's a good way from its button, so the view goes to see what's been opened, and comes back. Only that once
-function f1Glance(){ const b = F1_C.buds[0]; if(!b.pressed || !b.lit || b.lit >= b.fuse + 80) return null;
+// the first door's a good way from its button, so the view goes to see what's been opened, and comes back. Only that once (and once in level 3)
+function f1Glance(){ const b = F1_C.buds.find((b, i) => (!i || b.look) && b.pressed && b.lit && b.lit < b.fuse + 80); if(!b) return null;
   const k = Math.min(1, b.lit / b.fuse, (b.fuse + 80 - b.lit) / 28); return {g: F1_C.gates[b.gate], k: k * k * (3 - 2 * k)}; }
 
 F1.play = {

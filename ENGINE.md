@@ -145,7 +145,7 @@ stingers near-silent.
 
 **Time** is the audio clock's, not the frames': notes are queued 0.2s ahead, so a slow frame never makes the music
 stumble, and the frame never waits for the music (scheduling takes about 0.05ms every 25ms on average, under 5ms
-at its worst). `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
+at its worst). `MUSIC.spectrum(bins)` says how loud it is just now, low to high, and `MUSIC.seconds(piece, section)` how long a section lasts. `MUSIC.render(seconds, script)` plays the same music into a buffer, for tests and demos.
 
 **The Playground test piece** (`game/score.js`): D major, 7/8, two acoustic guitars throughout, played as a person would
 (`scPicked`, `scStrummed`: a hand's looseness in time and touch): one fingerpicked, left, one strummed, right. *dawn* (the fingerpicked guitar alone, a pad under it) grows into *walk* (bass, harp, the strummed guitar, a shaker,
@@ -310,6 +310,9 @@ The order of work after this (from the engine breakdown, 2026-12-20):
   (none underground), every hit on the beat; the piece builds. In the game:
   the sections follow him through the Playground and hiding brings its stinger. Writes `tests/out/music.wav` to
   listen to. Passing: every line `PASS`, the last `[]`.
+
+- `jukebox.js`: the jukebox (`game/jukebox.js`), by key and by touch, listening in real time: about 40 seconds. Run it after any
+  change to the jukebox, or to a section's name or length. Passing: every line `PASS`, the last `[]`.
 
 - `log.js`: the play log (`game/telemetry.js`, MEASURING.md): off in tests, with `?nolog` and with no address; its
   rows, posted to a stand-in (nothing reaches a sheet), checked one by one, and nothing personal in them. Run it after
