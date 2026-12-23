@@ -548,3 +548,5 @@ I will make is that I liked the newer eyeball plant visual."
 **Phones: the buttons and the wide view (Scott, 2026-12-23):** "I agree with your points 1 & 2" (said of: the old Down button off phones, with Action working the menus too; Jump and Action staying stacked). "And this goes into the engine, right? Not stuck in any particular levels code." "Could we move the buttons down a bit on landscape, and make the play window stretch right the way across?" Then: "What are the best button dimensions now? It looks as though the directional (left and right) are skinny and the jump action are squat. Given that we're evolving away from that complete Amiga look, can we use some best practice design on these buttons to make them pretty and useable?"
 
 **Computers have the wide view too (Scott, 2026-12-23):** "Yes, give computers the wide view too" (asked so that everyone plays the same game, knowing it changes how approved levels are framed).
+
+**The title stays its old shape for now (Scott, 2026-12-23):** "Yes, leave the title until it gets its own art" (it should fill the screen too, done once, with that art).
