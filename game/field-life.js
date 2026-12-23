@@ -44,10 +44,9 @@ function flAir(){ const L = faLight(), white = L.stars ? '#a4aac4' : '#ffffff';
   for(const s of FL.seeds){ const x = Math.round(s.x), y = Math.round(s.y); ctx.globalAlpha = Math.min(1, s.t / 30) * 0.9; ctx.fillStyle = white; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 1); ctx.globalAlpha *= 0.6; ctx.fillRect(x + (Math.sin(frame / 37 + s.s) > 0 ? 1 : 0), y + 1, 1, 2); }
   ctx.globalAlpha = 1; }
 
-// the music: the big tune, on the bells, the moment she comes up again and the creepers kick up dirt (game/score.js, 'view'); and once she's gone it
-// falls away to the first quiet morning, on the bar line
-F1.musicNow = () => F1E.R.x < 3900 || l1Mid() < 3700 || l1Mid() > 5448 ? null : F1E.R.on ? 'view' : F1E.R.gone ? 'dawn' : null;
-F1.musicSoft = 'dawn';
+// the music (game/score.js): `chase` the moment she comes up again and the creepers kick up dirt; `surge` when the echo calls and she breaks away; and
+// `gone`, all but silence, as she goes out of sight, till he's over the hill too
+F1.musicNow = () => { const R = F1E.R, m = l1Mid(); return R.x < 3900 || m < 3700 || m > 5448 || !R.on && !R.gone ? null : R.gone || R.x > 5330 ? 'gone' : R.broke ? 'surge' : 'chase'; };
 F1.foot = 'grass';
 { const play = F1.play, tick = play.tick, start = play.start, world = play.drawWorld, front = play.drawWorldFront;
   play.start = function(){ start.call(this); FL.lean.fill(0); FL.seeds = []; FL.dust = []; FL.air = false; FL.fall = 0; F1_S.after = 0; };

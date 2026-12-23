@@ -81,8 +81,8 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   check('shipInView', r.unseen === 0 && r.least >= 20 && r.over === 0, { framesOut: r.unseen, leastOfIts44Showing: r.least, takenAt: r.takenAt });
   check('controls', r.says.length === 3, { says: r.says });
   // (he keeps up, she's in the picture; then it calls, and she outruns him, still in the picture till she's well away)
-  // (small life: the bells as she comes up, quiet once she's gone, his hand out and Moon off after her, grass that bends, seeds on the wind)
-  check('life', r.gone === 'dawn' && r.dirt === 'view' && r.went.cue === 'view' && r.after[0] && r.after[1] === 'after' && r.after[2] > 0.5 && r.bent > 1.5 && r.seeds > 0, { cues: [r.dirt, r.gone], after: r.after, bent: r.bent, seeds: r.seeds });
+  // (small life: the chase's music as she comes up, more as she surges, next to nothing once she's gone, his hand out and Moon off after her, grass that bends, seeds on the wind)
+  check('life', r.gone === 'gone' && r.dirt === 'chase' && r.went.cue === 'surge' && r.after[0] && r.after[1] === 'after' && r.after[2] > 0.5 && r.bent > 1.5 && r.seeds > 0, { cues: [r.dirt, r.gone], after: r.after, bent: r.bent, seeds: r.seeds });
   check('chase', r.fast > 1.8 && r.lead.length > 200 && r.off2 < r.lead.length * 0.25 && r.went.seen > 200 && r.went.end > r.went.lead + 120, { outruns: r.went, speed: r.fast, aheadAtTheEnd: r.end, least: Math.min(...r.lead), most: Math.max(...r.lead), framesOffScreen: r.off2, of: r.lead.length });
   // the scene of her taking, from several places, whatever he's holding: it plays through, he never gets to her, and he's given back to the player.
   // From the cliff: she and he are both in the picture until she's gone; he turns and reaches; the creeper stops short of him, and draws back in the picture

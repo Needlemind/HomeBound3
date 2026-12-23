@@ -486,3 +486,5 @@ I will make is that I liked the newer eyeball plant visual."
 **When the drums start (Scott):** "Drums were a bit later than I'd expect. I thought they kick in as soon as the creepers kick up dirt in that area of the level."
 
 **No drum solo (Scott):** "Ok, drum solo doesn't work, it feels more like the start of something (a race perhaps, or a meaningful event at least) when in fact it's no such thing. So please, let's drop the drum solo. I'm happy for the underlying music to get a bit more exciting (tubular bells anyone?) at that point though"
+
+**The chase's music, third go (Scott):** "Your worry is right, it's too bright, the music basically says "nothing wrong here", when it should be leading the player to know that losing the ship isn't right at all. 1. not enough excitement, that's the problem. it's not about drums or about sour notes, it's about upping the thrill... perhaps upping the tempo, like a pulse racing at that point? 2. I didn't really notice the hush. 3. Definitely not right yet. But very close."

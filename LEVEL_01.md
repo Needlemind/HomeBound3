@@ -196,8 +196,10 @@ Proposed order, one yes at a time:
    *The chase:* she outruns him (Scott, on a near miss with his hand on her fin: "No not yet"). He keeps up down the hill; then the echo
    calls, and she's hauled off through the bottom, up the far side and over, faster than he can go, her furrow left for him to follow.
    The view keeps to the ground and to her, not his jumps. The heaps are slabs of turf tipped together.
-   *The music:* the moment she comes up and the creepers kick up dirt, the big tune, his theme on the tubular bells from the first beat; once she's
-   gone it falls away to the quiet of the opening. (A drum solo was tried and dropped: "it feels more like the start of something.") *After it:* He slows for a moment;
+   *The music:* a pulse racing (Scott). The moment she comes up and the creepers kick up dirt it's a third faster and in B minor, his theme on the
+   tubular bells with the floor gone; when the echo calls and she surges, faster again and climbing. As she goes out of sight it stops dead: one far
+   bell, a thin high note, his heart slowing. The morning comes back at the top of the hill. (Tried and dropped: a drum solo; the big bright tune.)
+   *After it:* He slows for a moment;
    if he's let stand he holds a hand out after her. Moon drifts a little way after her, calls once, and comes back. No held camera.
 5. **Small life** (`game/field-life.js`), built, for Scott to see. The level's own grass, the same blades, now parts round him, trails after him
    and bends in gusts, towards the echo and away from the ship. Seeds on the wind, more shaken loose as he runs or lands. Dust when he lands,

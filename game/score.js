@@ -488,8 +488,8 @@ const SCORE_STINGS = {win: ['win', 'winHorn'], splash: ['ripple'], hide: ['hush'
 // electric guitars. The chords leave out what would settle them (ninths, a fourth, D held under them).
 //   dawn   the dell: dew (harp and glockenspiel, a few drops), a held D high up; Barnes starts his theme and stops; Moon has his whole. A horn
 //   walk   she's taken, and he's after her: guitar strummed, a light bass, Barnes's theme through, Moon's over the top of it. No bells: they
-//          stop when she's taken. They come back as she does, for the chase
-//   water  hide and seek: Moon's, over the harp         view   the long run: the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
+//          stop when she's taken. They come back as she does, for the chase (`chase`, `surge`, `gone`)
+//   water  hide and seek: Moon's, over the harp         view   (not played yet) the sun's right up. Horn and piano, strings, two guitars, his theme on the bells
 Object.assign(SC, {mD: [50, 57, 62, 64, 69], mG: [50, 59, 62, 67, 69], mB: [47, 54, 62, 64, 66], mA: [45, 52, 57, 62, 64], mE: [40, 47, 55, 57, 62]});
 Object.assign(SC.V, {mD: [69, 74, 76], mG: [67, 71, 74], mB: [66, 69, 74], mA: [64, 69, 74], mE: [67, 71, 74]});
 Object.assign(SC.root, {mD: 38, mG: 43, mB: 47, mA: 45, mE: 40});
@@ -514,6 +514,14 @@ const MO_ROLL = [[[0, 'd', 0, 5, 0.8, 0.13]], [[0, 'd', 0, 5, 0.7, 0.1], [4, 'u'
 const moGuitar = (chords, vel, hand = MO_HAND, seed = 0) => MUSIC.strum(chords, MO_SHAPE, hand, {vel, seed});
 MUSIC.instrument('harpWet', {sample: 'harp', gain: 0.44, pan: 0.35, release: 2.5, reverb: 1.15, fx: {echo: {time: 1.2, feedback: 0.3, mix: 0.22}}});   // (Scott: "more reverb on the harp")
 MUSIC.instrument('bellsFar', {sample: 'bells', gain: 0.34, pan: 0.15, reverb: 0.95, damp: false});                                                      // (Scott: "some tubular bells")
+// The chase (Scott: "upping the tempo, like a pulse racing"; and not bright: "it should be leading the player to know that losing the ship isn't right at
+// all"). B minor, the same notes as the morning's D major with the floor gone: no sour ones. A pulse of short low notes that never lets up
+MUSIC.instrument('racing', {sample: 'cello', gain: 0.62, pan: -0.2, attack: 0.012, release: 0.07, reverb: 0.15});
+MUSIC.instrument('racingHi', {sample: 'strings', gain: 0.4, pan: 0.3, attack: 0.012, release: 0.07, reverb: 0.25});
+Object.assign(MO_SHAPE, {cFs: [42, 49, 54, 57, 61, 66], cA: [0, 49, 52, 57, 61, 64], cD: [0, 50, 54, 59, 62, 66]});
+const MO_RUN = [[[0, 'd', 0, 5, 1, 0.03], [1, 'u', 3, 5, 0.42, 0.02], [2, 'd', 1, 5, 0.8, 0.025], [3, 'u', 3, 5, 0.45, 0.02], [4, 'd', 0, 5, 0.95, 0.03], [5, 'd', 2, 5, 0.5, 0.02], [5.5, 'u', 3, 5, 0.4, 0.02], [6, 'd', 2, 5, 0.65, 0.02], [6.5, 'u', 2, 5, 0.5, 0.02]]];
+const moPulse = (roots, vel, per = 1) => roots.flatMap((r, b) => Array.from({length: 7 * per}, (_, k) => [b * 7 + k / per, r, 0.55 / per, vel * ([0, 2, 4].includes(k / per) ? 1 : k % per ? 0.5 : 0.66)]));
+const moHeart = (at, vel) => at.flatMap(([a, gap, k]) => [[a, 47, 1, vel * k], [a + gap, 42, 1, vel * k * 0.7]]);                                       // (lub, dub)
 MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn', sections: {
   dawn: {bars: 8, tracks: [
     {inst: 'sun', notes: [[0, 81, 28, 0.3], [14, 86, 14, 0.18], [28, 81, 28, 0.36], [28, 76, 28, 0.26], [42, 74, 14, 0.3]]},
@@ -548,8 +556,40 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
     {inst: 'flute', pan: 0.55, notes: moVel(moMoon.map(n => [n[0] + 7, ...n.slice(1)]), 1.15)},
     {inst: 'dew', notes: [[2, 90, 2, 0.3], [23, 93, 2, 0.3]]},
   ]},
-  // the chase, from the moment she comes up again: his theme on the tubular bells and the horn from the first beat (it's over in ten seconds), the
-  // timpani walking under it. (A drum solo was tried here, and dropped. Scott: "it feels more like the start of something ... when in fact it's no such thing")
+  // the chase, from the moment she comes up again. (Tried here and dropped: a drum solo, "it feels more like the start of something"; and `view`, the big
+  // bright tune, below: "the music basically says 'nothing wrong here'")
+  chase: {bars: 4, bpm: 205, key: 59, mode: 'minor', tracks: [
+    {inst: 'racing', notes: moPulse([47, 47, 40, 42], 1)},
+    {inst: 'racingHi', notes: moPulse([66, 67, 67, 66], 0.62)},
+    {inst: 'piano', pan: -0.4, notes: [...moPulse([47, 47, 52, 54], 0.6), ...moPulse([59, 59, 64, 66], 0.42)]},
+    {inst: 'bass', notes: [47, 43, 40, 42].flatMap((r, b) => [[b * 7, r, 3, 0.75], [b * 7 + 4, r, 2.5, 0.65]])},
+    {inst: 'steelL', notes: moGuitar(['mB', 'mG', 'mE', 'cFs'], 0.8, MO_RUN)},
+    {inst: 'steelR', late: 0.01, notes: moGuitar(['mB', 'mG', 'mE', 'cFs'], 0.66, MO_RUN, 5)},
+    {inst: 'bells', notes: moVel(MUSIC.theme('barnes', {key: 59, mode: 'minor'}), 1)},                                              // his theme, with the floor gone
+    {inst: 'horn', notes: moVel(MUSIC.theme('barnes', {key: 47, mode: 'minor'}), 0.9)},
+    {inst: 'timpani', notes: [0, 1, 2, 3].flatMap(b => [[b * 7, 47, 1, 0.7], [b * 7 + 1, 47, 1, 0.42], [b * 7 + 4, 42, 1, 0.6], [b * 7 + 5, 42, 1, 0.38]])},   // a heart: lub-dub, lub-dub
+  ]},
+  // the echo calls and she surges: faster again, the bass climbing a step every bar, a bell on each, the pulse doubled
+  surge: {bars: 4, bpm: 240, key: 59, mode: 'minor', tracks: [
+    {inst: 'racing', notes: moPulse([47, 49, 50, 52], 1)},
+    {inst: 'racingHi', notes: moPulse([71, 73, 74, 76], 0.66, 2)},
+    {inst: 'piano', pan: -0.4, notes: [...moPulse([47, 49, 50, 52], 0.7), ...moPulse([59, 61, 62, 64], 0.5)]},
+    {inst: 'bass', notes: [47, 49, 50, 52].flatMap((r, b) => [[b * 7, r, 2, 0.8], [b * 7 + 2, r, 2, 0.6], [b * 7 + 4, r, 2.5, 0.75]])},
+    {inst: 'steelL', notes: moGuitar(['mB', 'cA', 'cD', 'mE'], 0.9, MO_RUN)},
+    {inst: 'steelR', late: 0.01, notes: moGuitar(['mB', 'cA', 'cD', 'mE'], 0.76, MO_RUN, 5)},
+    {inst: 'bells', notes: [71, 73, 74, 76].flatMap((m, b) => [[b * 7, m, 4, 0.95], [b * 7 + 4, m - 5, 3, 0.7]])},
+    {inst: 'horn', notes: [59, 61, 62, 64].map((m, b) => [b * 7, m, 6.6, 0.9])},
+    {inst: 'voices', notes: [[59, 66], [61, 64], [62, 66], [64, 67]].flatMap((c, b) => c.map(m => [b * 7, m, 7, 0.5]))},
+    {inst: 'timpani', notes: [0, 1, 2, 3].flatMap(b => [[b * 7, 47, 1, 0.85], [b * 7 + 1, 47, 1, 0.5], [b * 7 + 2, 47, 1, 0.65], [b * 7 + 4, 47, 1, 0.8], [b * 7 + 5, 47, 1, 0.5], [b * 7 + 6, 47, 1, 0.65]])},
+  ]},
+  // she's out of sight, and it stops dead: one far bell, one thin high note, and his heart slowing down. Then his theme, begun low, and not finished
+  gone: {bars: 6, bpm: 90, key: 59, mode: 'minor', tracks: [
+    {inst: 'bellsFar', notes: [[0, 66, 8, 0.75], [21, 59, 8, 0.45]]},
+    {inst: 'timpani', notes: moHeart([[1, 0.42, 1], [2.6, 0.45, 0.85], [4.5, 0.5, 0.7], [6.8, 0.56, 0.55], [9.6, 0.62, 0.42], [13, 0.7, 0.3]], 0.7)},
+    {inst: 'piano', pan: 0, notes: moHeart([[1, 0.42, 1], [2.6, 0.45, 0.85], [4.5, 0.5, 0.7], [6.8, 0.56, 0.55], [9.6, 0.62, 0.42], [13, 0.7, 0.3]], 0.55)},  // (the same, where a phone can play it)
+    {inst: 'sun', notes: [[3, 78, 36, 0.26]]},
+    {inst: 'cello', notes: moVel(MUSIC.theme('barnes', {key: 47, mode: 'minor', at: 14}).slice(0, 4), 0.62)},
+  ]},
   view: {bars: 8, tracks: [
     {inst: 'steelL', notes: moGuitar([...MO_CH, ...MO_CH], 0.8)},
     {inst: 'steelR', late: 0.012, notes: moGuitar([...MO_CH, ...MO_CH], 0.68, [1, 0, 3, 2].map(i => MO_HAND[i]), 5)},             // (a second player, on the other side, with his own hand)

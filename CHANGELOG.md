@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | The chase's music is a pulse racing: faster, in the minor, faster again as she surges, then stopped dead when she's gone | Scott; built by Claude |
 | 2026-12-22 | No drum solo. The chase has the big tune, on the tubular bells from its first beat, and falls quiet once she's gone | Scott; built by Claude |
 | 2026-12-22 | The drum solo is the whole chase: it starts as the creepers kick up dirt. The big bell tune no longer plays on the long run | Scott; built by Claude |
 | 2026-12-22 | The drum solo starts in the chase, as she breaks away, not after it. Music for something that happens comes on the next beat, not the next bar; recordings load before they're needed | Scott; built by Claude |
