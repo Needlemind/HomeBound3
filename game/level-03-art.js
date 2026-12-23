@@ -7,8 +7,8 @@
 const l3Down = x => l3Clamp((x - F3.marks.drops) / (F3.marks.last + 1600 - F3.marks.drops));           // how near the water is: 0 at the three drops, 1 on the last hill
 
 // a round, tapering thing drawn along a path: at(t) its middle, r(t) half its thickness; lit from above, its bark running the way it runs
-function l3Limb(T, at, r, pal, seed, keep, n = 260){ let [ax, ay] = at(0); for(let i = 1; i <= n; i++){ const t = i / n, [x, y] = at(t), dx = x - ax, dy = y - ay, d = Math.hypot(dx, dy); if(d < 0.12) continue; const nx = -dy / d, ny = dx / d, R = r(t); ax = x; ay = y;
-    for(let q = -R; q <= R; q += 0.5){ const X = Math.round(x + nx * q), Y = Math.round(y + ny * q); if(keep && !keep(X, Y)) continue; const u = q / R, up = -ny * u, bark = Math.sin(u * 5.2 + Math.sin(t * 7 + seed) * 1.6 + seed) > 0.72;
+function l3Limb(T, at, r, pal, seed, keep, n = 260){ let [ax, ay] = at(0); for(let i = 1; i <= n; i++){ const t = i / n, [x, y] = at(t), dx = x - ax, dy = y - ay, d = Math.hypot(dx, dy); if(d < 0.12) continue; const nx = -dy / d, ny = dx / d, R = r(t), x1 = ax, y1 = ay; ax = x; ay = y;
+    for(let j = Math.ceil(d); j > 0; j--) for(let q = -R; q <= R; q += 0.5){ const u0 = j / Math.ceil(d), X = Math.round(x1 + (x - x1) * u0 + nx * q), Y = Math.round(y1 + (y - y1) * u0 + ny * q); if(keep && !keep(X, Y)) continue; const u = q / R, up = -ny * u, bark = Math.sin(u * 5.2 + Math.sin(t * 7 + seed) * 1.6 + seed) > 0.72;
       T.set(X, Y, Math.abs(u) > 0.88 ? pal[0] : ramp(pal.slice(1), 0.46 + up * 0.42 + nx * u * 0.1 - (bark ? 0.24 : 0), X, Y)); } } }
 
 // ── the roots ──
