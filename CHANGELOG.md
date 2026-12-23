@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-23 | Lake: the weed nearly gets Barnes, and Immortal holds it back, once, in the last water, to her own theme (bright, no sitar). He doesn't see; Moon sees the glow; the weed drags her under for it, so she's gone until level 8. The bible's four steps are five. The trick of taking the weed for her is dropped | Scott: "the planet is fighting with itself". The cost, Moon's glimpse and only once are Claude's, agreed by Scott |
+| 2026-12-23 | He swims with his boots: leaning forward, legs behind, a gold and white wake. Half as quick again as wading, and the current still wins | Scott: "he just walks in the water? Doesn't feel right, not for someone with shiny golden boots!" |
+| 2026-12-23 | The far-off answer to Moon at the end of Lake taken out: it came moments after she was dragged under | Claude, for Scott to judge |
 | 2026-12-23 | Computers have the wide view too: a level fills the window, seeing as much of the world as its shape allows | Scott: "Yes, give computers the wide view too" |
 | 2026-12-23 | The phone's buttons redesigned: round glass, bigger, Jump biggest, Action below it on the thumb's curve, music up by pause; the thumb slides between Left and Right | Scott: "directional (left and right) are skinny and the jump action are squat... can we use some best practice design on these buttons to make them pretty and useable?" |
 | 2026-12-23 | A phone on its side: the game fills the screen (it sees more of the world, nothing is stretched), the buttons sit lower, over its bottom corners, and fade during scenes. At a shut door the widest screens lean toward the door, so its eye-plant stays out of sight (`game/level-04.js`, `f1Lean`) | Scott: "Could we move the buttons down a bit on landscape, and make the play window stretch right the way across?" |

@@ -96,7 +96,7 @@ function movePlayer(B){
     abilities('onEnterWater'); }
   else if(!inWater&&P.y+P.h<LEVEL.water) P.wet=false;
   let spd=WALK; for(const a of ABILITIES) if(a.walk) spd=a.walk(spd);
-  spd=spd*(inWater?0.5:1)*(P.crouch?0.45:1)*(B.speed?B.speed():1);
+  spd=spd*(inWater?P.afloat&&GAME.swim||0.5:1)*(P.crouch?0.45:1)*(B.speed?B.speed():1);
   // running (core.js): build up while he keeps on one way; on the ground stopping resets it, in the air he keeps it
   { const dir=(K['ArrowLeft']||K['KeyA'])?-1:(K['ArrowRight']||K['KeyD'])?1:0;
     if((P.slide||P.skim)&&!inWater&&P.push<=0) ;                                      // (a slide keeps the run he had)
@@ -116,6 +116,9 @@ function movePlayer(B){
 
   if(P.drop>0) P.drop--;
   // LEVEL.grace: frames after running off an edge (never after a jump or a drop) in which a jump still counts. Unset, none
+  // Swimming: afloat and going somewhere, he leans into it and kicks; let go, and he comes upright again and treads water. P.swim: how far into it he is (0 to 1).
+  // GAME.swim is how fast, as a share of his walk (0.5 unless it says: as slow as wading)
+  P.swim=Math.max(0,Math.min(1,(P.swim||0)+(P.afloat&&moving?0.09:-0.07)));
   P.afloat=inWater&&!P.grnd&&!!GAME.floats&&P.y+P.h>LEVEL.water+GAME.floats-4;
   P.off=P.grnd?0:(P.off||0)+1; const offEdge=!P.grnd&&P.off<=(LEVEL.grace||0)&&P.vy>=0&&!P.jumped&&P.drop<=0; if(P.grnd) P.jumped=false;
   if(touchCrouch&&!P.slide&&(K['Space']||K['ArrowUp']||K['KeyW'])){ setTouchCrouch(false); K['Space']=K['ArrowUp']=K['KeyW']=false; }   // Jump stands him up (and doesn't also jump)
@@ -170,7 +173,7 @@ function movePlayer(B){
     if(++P.at>=(inWater?6:Math.max(1,Math.round(3/paceNow())))){P.at=0;   // legs keep time with his speed
      P.anim=(P.anim+1)%8; if(P.anim===0||P.anim===4) SND.sfx('step',0,0,LEVEL.stepVol===undefined?1:LEVEL.stepVol,LEVEL.stepWet||0);}   // (a level can soften them, or give them its room's reverb)
     if(runAmount()>0.9&&pace().run>=0.3&&!inWater&&(frame&7)===0) burst(P.x+5-P.dir*4,P.y+P.h-1,LEVEL.dust||'#a8a098',1);   // kicking up dust
-  } else if(P.afloat){ if(++P.at>=9){ P.at=0; P.anim=(P.anim+1)%8; } }     // treading water
+  } else if(P.afloat){ if(++P.at>=(P.swim>0.3?4:13)){ P.at=0; P.anim=(P.anim+1)%8; } }     // kicking, or treading water
   else if(P.grnd){P.anim=0;P.at=0;}
   if(P.inv>0)P.inv--;
 }
@@ -187,7 +190,7 @@ function playerFrame(){
   else if(P.slide||P.skim) f='slide';
   else if(P.crouch) f=P.vx!==0?'crawl'+((P.anim>>1)&3):canStand()?'crouch0':'crawl'+P.crawlF;   // hands and knees to move,
                                                                                       // and to stop where he can't rise
-  else if(P.afloat&&P.vy>-3) f='run'+P.anim;
+  else if(P.afloat&&P.vy>-3) f=P.swim>0.7?'swim'+(P.anim&3):P.swim>0.25?'swimUp':'tread'+(P.anim&3);
   else if(!P.grnd) f=P.vy<0?'jump':'fall';
   else if(P.vx!==0) f='run'+P.anim;
   else f='idle';

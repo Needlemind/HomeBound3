@@ -7,15 +7,17 @@
 Three things:
 - **Moon** **is looking for her.** He calls to the water where she was, and nothing answers.
 - **Barnes** thinks they're playing. He has his own reason to cross: bubbles, coming up where the Kestrel was dragged under. Father and son cross the same lake for different reasons, and neither notices.
-- **The player** saw the night. They think they know what Moon's looking for, and what's following. They're wrong.
+- **The player** sees a planet fighting itself, and doesn't know who the gold one is.
 
-## The trick
+## The fight
 
-**All level long something follows them under the water, and brushes his legs. The player takes it for Immortal, and relaxes. It's the weed.** It never harms him here; in level 5 it takes hold. It's the grass's betrayal again (level 2), except that this time the player talks themselves into it.
+**The weed's after him, bolder at every water. In the last one it closes in, and Immortal holds it off him. Barnes never knows.** (Scott: "vindictive weeds that almost get Barnes, but get restrained by Immortal's golden tentacle... the planet is fighting with itself".) This replaces the first version's trick, where the player was meant to take the weed for her. Nobody did.
 
-- Immortal herself isn't in this level. The bible's four steps go from the night (level 3) to level 8.
-- So the game mustn't lie. What follows is never gold, never glows, and has no music of hers. It's a dark shape that keeps up. The player does the rest.
-- The truth is on screen at the end: he looks back from dry land, and all of it has stopped swaying and is pointing at him. That's the weed's own warning (Visual Dictionary), and level 5 opens on it.
+- **It builds:** in the shallows it follows, and brushes his legs. From the second water on it also snatches at him: it stops and points (its tell), it lunges, and it closes on nothing. It can't reach him, whatever he does.
+- **The open lake:** all of it comes up behind him at once, higher than he is, and closes. One gold tendril comes up out of the deep, goes round it and holds it there. It's played, not watched: he goes on, skimming or swimming, facing the far bank.
+- **Her theme plays, bright, on flute and bells. No sitar.** It's the first time it's been heard in a major key.
+- **It costs her.** On the bank he gets his breath, looking ahead. Behind him the weed turns on her, winds round her and drags her under. Moon has gone to the water's edge, and sees the light go out. He calls. Barnes looks round, and there's only water.
+- That's why she isn't in level 5, and why the weed can take hold of him there. She's next seen in level 8, which has to be bigger.
 
 ## The water
 
@@ -23,6 +25,7 @@ Three things:
 - Past two thirds of the way over, it takes him on to the far bank instead: nearly there counts.
 - It holds on to him through a jump as well, or he could hop across and skip every puzzle.
 - Petals on the surface drift the way the water's going, so it can be read before he gets in.
+- **He swims with his boots:** leaning forward, legs straight out behind, the boots kicking up white foam with their gold light under it. Still, he bobs upright. It's half as quick again as wading, and the current still beats him: swimming flat out he gets about a sixth of the way.
 - The weed slows his wading a little when it touches him. Nothing in this level hurts him.
 
 ## The five waters
@@ -38,7 +41,7 @@ Three things:
 | 4. The long root | Nowhere dry to run; shallows all the way | Over his head: a long root he's just waded under. Climb it, go back along it, and run |
 | 5. The open lake | More than twice as wide as the rest | The whole of the last hill, then lily pads that give him a little speed back. This water's kind: if he stops, it takes him on |
 
-Then the far bank. He looks back; the weed is pointing. And from far off, towards the mountains, **something answers Moon at last.**
+Then the far bank, and the end of the fight. **Nothing answers Moon.** (The first version had a far-off answer here. Claude took it out: she's just been dragged under.)
 
 ## As built
 
@@ -46,10 +49,10 @@ Then the far bank. He looks back; the weed is pointing. And from far off, toward
 - Moon opens by skipping a stone across the water, which is the only hint of the skim until the player's stuck. After a ducking, or a long wait, the words come up: RUN, AND HOLD DOWN AT THE WATER (on a phone, HOLD ACTION). He can be about two thirds of a second early, or a touch late, and still skim.
 - Six crumbs, one of them only for whoever climbs the hill's first ledge, and one only for whoever takes the root.
 - The test's player, who knows the answers, takes about two minutes. Someone working them out will take longer.
-- Its music is level 1's, lent.
+- Its music is level 1's, lent, except her theme in the fight.
 
 ## Not built yet
 
-- Its art: the weed, the lily pads and the water are placeholders. The weed's variation (Visual Dictionary: subtle variation in every type).
-- Its own music.
+- Its art: the lily pads and the water are placeholders, and the weed and the fight are a first pass. The weed's variation (Visual Dictionary: subtle variation in every type).
+- The rest of its own music.
 - A better picture of the Kestrel's wake: for now, only bubbles at the far side of each water.

@@ -33,6 +33,8 @@ the top of the next session's work.
 
 | Date | Found by | Part | Level | What was wrong |
 |---|---|---|---|---|
+| 2026-12-23 | Scott | graphics | Lake | A hard-edged box of darker water around his legs as he swam: the water in front of him was tinted as a rectangle. It's now only over him, in his own shape |
+| 2026-12-23 | Scott | graphics | Lake | Loose strands of weed drawn over his boots, following him about, whenever the weed had brushed him |
 | 2026-12-22 | Scott | game | Field 1 | The crawl space hiding Moon's crumb looked open but Barnes couldn't get in (its mouth a pixel too low) |
 | 2026-12-22 | Scott | game | Field 1 | Barnes jittered skidding down the steep bank, as if he could climb it (now a cliff he can't) |
 | 2026-12-22 | Scott | engine | all | Crawling, Barnes's head stuck too far forward in his helmet |

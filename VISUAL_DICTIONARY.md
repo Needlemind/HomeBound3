@@ -64,7 +64,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Boots** *(noun)*. Immortal’s first gift to Barnes, from the pit in level 3.
 
-**Decided.** Dark until they’re given, then gold. The faster he runs, the brighter they are: a line of gold trails from his heels, with sparks coming off it, and both fade as he slows. Sliding, he goes down on one hip with his boots out in front. Skimming across water, each bounce throws up white spray and leaves a ring that spreads. The gold is hers, the water is only water: spray and rings are never gold.
+**Decided.** Dark until they’re given, then gold. The faster he runs, the brighter they are: a line of gold trails from his heels, with sparks coming off it, and both fade as he slows. Sliding, he goes down on one hip with his boots out in front. Skimming across water, each bounce throws up white spray and leaves a ring that spreads. Out of his depth, he swims: leaning forward, legs out behind him, the boots kicking up white foam with their gold light trailing under it. Still, he bobs upright. The gold is hers, the water is only water: spray and rings are never gold.
 
 *See also:* Gold, Water.
 
@@ -440,7 +440,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Water weed** *(noun)*. The lake’s: long ribbons under the surface.
 
-**Decided.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank.
+**Decided.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank. In the lake (level 4) they snatch at him and just miss, bolder at every water, until Immortal holds them back. Then they wind round her and drag her under instead.
 
 *See also:* Planet life, Tell.
 
