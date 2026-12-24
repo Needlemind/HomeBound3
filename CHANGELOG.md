@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-24 | Lake simplified: one new thing in each pond (a skim; a moving log; both; the weed). No weed before the last pond, and no calling with ACTION. Ledges are solid underneath (`game/level-04-logs.js`, `LEVEL_04.md`) | Scott: "It's all too complicated... build it up gradually" |
 | 2026-12-24 | Lake rebuilt around Moon's call: the water's choked with weed, the weed goes to where he calls from, and that's the puzzle, and the cause of the ending. Four waters, not five. The shallows, the drift, the root and the eye-plant's hill are gone (`game/level-04-call.js`, `LEVEL_04.md`) | Scott: "Level 4 feels more like a playground though. A tech demo for skimming... What's the point of this level?" |
 | 2026-12-24 | The lake arrives behind level 3's run: each range of the Field's hills ends in a headland and the slate stacks stand past it, so it's all there before he reaches the shore. The night changes only the light. The weeping trees sway; the slate's beds are uneven | Scott: "so that when Barnes arrives at the lake the background is already in place" |
 | 2026-12-24 | The Lakes have their own look: a drowned valley of slate stacks and their reflections, weeping trees, reeds and mist, in pearl, lilac, slate and jade. (`game/lake-art.js`) | Scott: "it feels like more field locations. Can we please give Lakes a more unique look?" What it looks like is Claude's, for him to judge |

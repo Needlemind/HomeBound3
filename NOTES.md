@@ -568,3 +568,7 @@ I will make is that I liked the newer eyeball plant visual."
 **The second water (Scott, 2026-12-24):** "How do you get past the weeds in the second pond?" Then: "The log didn't come. I didn't know what to do" (It was a bug: BUGS.md.)
 
 **Snagging (Scott, 2026-12-24):** "Skimming isn't as smooth anymore. It's difficult to even get going in pond 1. Barnes seems to snag on something as soon as he starts skimming." (A bug: BUGS.md. Once called, the weed now stays away till he's over.)
+
+**Build it up gradually (Scott, 2026-12-24):** "It's all too complicated. We need to remove the weed until the last pond, to give the player time to learn the rules without the threat. So a simple skim in pond 1, learn how the moving platforms work in pond 2, etc... build it up gradually.  
+
+Also being able to jump up from one platform directly to the one above it breaks the rules fe earlier levels where Barnes bangs his head on the underside of platforms."

@@ -440,7 +440,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Water weed** *(noun)*. The lake’s: long ribbons under the surface.
 
-**Decided.** Dark ribbons, swaying. Where they grow thick they choke the water from bank to bank, their tips lying on the top and standing clear of it like spiky grass, and a skim that comes down in them is over. They hear: when Moon calls, they all go to where the call came from, heap up there, and drag along whatever they have hold of. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank. In the lake (level 4) they snatch at him and just miss, bolder at every water, until in the last they have him, and Immortal makes them let go. Then they wind round her and drag her under instead. However many there are, and whatever they’re doing, it’s the same ribbon.
+**Decided.** Dark ribbons, swaying. They hear: when Moon calls his loudest, every one of them turns to where the call came from. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank. In the lake (level 4) they’re only in the last water, where they snatch at him and just miss, until they have him, and Immortal makes them let go. Then they wind round her and drag her under instead. However many there are, and whatever they’re doing, it’s the same ribbon.
 
 *See also:* Planet life, Tell.
 
