@@ -14,11 +14,11 @@
 // THE FIGHT  in the last water: l4Fight, below. It's played, not watched. Whatever the player does, he's held, and whatever they do, he's freed
 //   S.four  frames    S.dips  times he's ended up in deep water    S.skims  times he's skimmed    S.fol  what's following    S.over  frames of the end
 const L4 = {CARD: 40, STONE: 190, CALL: 290, BACK: 395, FREE: 440, BLACK: 30, UP: 130, WALL: LK.SHORE - 540, TURN: 0.68, FLOW: 1.35, END: 540, wall: {x: LK.SHORE - 550, y: -999, w: 10, h: 900, t: 'g'}};
-F1.colliders.push(L4.wall); for(const p of F4.pads) F1.colliders.push(p);
-const l4On = () => CUR && CUR.L === F1 && CUR.num === 4;
+F1.colliders.push(L4.wall); for(const p of LKS.pads) F1.colliders.push(p);
+const l4On = () => CUR && CUR.L === F1 && (CUR.num === 4 || CUR.num === 5);                   // (level 5's the same lake, and all of this is on in it: S.five says which)
 const L4_END = F4.marks.far + 74, L4_NOTES = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86, 88, 90];
 const L4_WET = (() => { const out = []; let a = -1; for(let x = LK.SHORE; x <= F1.w; x++){ const wet = x < F1.w && F1_Y[x] > LK.Y; if(wet && a < 0) a = x; if(!wet && a >= 0){ out.push([a, x]); a = -1; } } return out; })();       // every stretch of it, shallow or deep
-const L4_LAST = F4.waters.at(-1), l4Water = x => F4.waters.find(w => x > w.a && x < w.b);
+const L4_LAST = F4.waters.at(-1), l4Water = x => LKS.waters.find(w => x > w.a && x < w.b);
 const l4Flow = x => { const w = l4Water(x); if(!w) return 0; const u = (x - w.a) / (w.b - w.a), turn = w.turn || L4.TURN, edge = l3Clamp(Math.min(x - w.a, w.b - x) / 40 + 0.25); return edge * (w.flow > 0 || u > turn ? L4.FLOW : -L4.FLOW); };
 const l4See = (x, r = 30) => x > camX - r && x < camX + VW + r;
 
@@ -41,13 +41,13 @@ function l4Moon(){ const S = F1_S, m = l1Mid(); S.brace = P.skim ? 1 : 0;       
 
 // ── the water ──
 function l4Ring(x, k){ F1_S.rings.push({x, t: 0, k}); }
-function l4WaterTick(){ const S = F1_S, m = l1Mid(), w = l4Water(m); S.rings = S.rings.filter(r => ++r.t < 60); for(const p of F4.pads) p.k *= 0.9;
+function l4WaterTick(){ const S = F1_S, m = l1Mid(), w = l4Water(m); S.rings = S.rings.filter(r => ++r.t < 60); for(const p of LKS.pads) p.k *= 0.9;
   if(P.skim && !S.skimming) S.skims++; S.skimming = P.skim > 0;
   if(P.afloat && w){ if(!S.deep) S.dips++; S.deep = 40; } else if(S.deep > 0) S.deep--;
   // what's under it: it keeps after him, wherever there's water, and never quite shows itself
-  const F = S.fol, span = m > L4_LAST.a - 100 && L4_WET.find(([a, b]) => m > a - 60 && m < b + 20) ; if(span && S.four > L4.FREE){ const to = Math.max(span[0] + 16, Math.min(span[1] - 16, m - P.dir * 34)), v = Math.max(-2.6, Math.min(2.6, (to - F.x) * 0.03)); if(Math.abs(to - F.x) > 700) F.x = to; F.v += (v - F.v) * 0.06; F.x += F.v; }
+  const F = S.fol, span = !S.five && m > L4_LAST.a - 100 && L4_WET.find(([a, b]) => m > a - 60 && m < b + 20) ; if(span && S.four > L4.FREE){ const to = Math.max(span[0] + 16, Math.min(span[1] - 16, m - P.dir * 34)), v = Math.max(-2.6, Math.min(2.6, (to - F.x) * 0.03)); if(Math.abs(to - F.x) > 700) F.x = to; F.v += (v - F.v) * 0.06; F.x += F.v; }
   // it brushes his legs
-  const wet = P.wet && !P.skim && P.y + P.h > LK.Y + 5 && m > L4_LAST.a - 40; if(S.touch > 0) S.touch--; S.hold += ((S.touch > 0 && wet ? 1 : 0) - S.hold) * 0.08; if(wet && S.touch <= 0 && --S.next <= 0){ S.touch = 62; S.next = 250 + 120 * hash2(S.four, 5); l4Ring(m - P.dir * 6, 0.5); l4Ring(m + 9, 0.35); SND.sfx('weed'); } }
+  const wet = !S.five && P.wet && !P.skim && P.y + P.h > LK.Y + 5 && m > L4_LAST.a - 40; if(S.touch > 0) S.touch--; S.hold += ((S.touch > 0 && wet ? 1 : 0) - S.hold) * 0.08; if(wet && S.touch <= 0 && --S.next <= 0){ S.touch = 62; S.next = 250 + 120 * hash2(S.four, 5); l4Ring(m - P.dir * 6, 0.5); l4Ring(m + 9, 0.35); SND.sfx('weed'); } }
 
 // ── it snatches at him ── from the second water on: it stops, all of it pointing (its tell); it lunges; it closes on where he was. Never on him: it stops short of him, wherever he goes
 const L4_SN = {TELL: 34, UP: 46, SHUT: 58, END: 92};
@@ -62,7 +62,7 @@ function l4Claw(){ const F = F1_S.fol, t = F.sn; if(t < L4_SN.TELL) return null;
 //   S.fight, S.grab, S.her, S.free   frames since it rose, since it had him, since she came, since he was loose    S.gx  where it's got him
 //   S.wx, S.wh   where it is, how far up (0 to 1)    S.turn, S.sink   how far round her it's wound; how far down they've gone
 const L4H = {CRY: 640, GO: 430, CATCH: 215, BACK: 34, HELD: 104, FREE: 58, TURN: [110, 190], SINK: [205, 320], HOME: 330, CLOSE: 170, CALL: 350, LOOK: 384, ON: 470};
-const l4Held = () => F1_S.grab > 0 && !F1_S.free;
+const l4Held = () => F1_S.grab > 0 && !F1_S.free || !!F1_S.snag;                                       // (snag: level 5's)
 function l4Fight(){ const S = F1_S, w = L4_LAST, m = l1Mid(); if(!S.fight){ if(m < w.b - L4H.GO || m > w.b - 110) return; S.fight = 1; S.wx = m - 130; viewTo(0.66, {frames: 80}); SND.sfx('tell'); return; }
   S.fight++; S.wh = Math.min(1, S.wh + 1 / 60);
   if(!S.grab){ S.wx += Math.max(-1, Math.min(4.6, (m - 44 - S.wx) * 0.08)); if(S.fight % 22 === 0){ l4Ring(S.wx + 8, 1); SND.sfx('weed'); }
@@ -88,23 +88,23 @@ function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, [A, B] = L4_LOGS;
   return m < M.last ? at(M.last) : at(m + 90, f1y(m + 90) - 30); }
 
 { const play = F1.play, start = play.start, tick = play.tick, key = play.key, camx = play.camX, camy = play.camY, cam = play.camera, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, fg = play.drawFG, back = play.drawBackground, guide = F1.guide, pose = F1.pose, now = F1.musicNow, noPause = play.hidePauseBtn;
-  play.start = function(){ start.call(this); const S = F1_S, on = l4On(); Object.assign(S, {four: on ? 1 : 0, fresh4: 0, dips: 0, skims: 0, skimming: false, deep: 0, rings: [], stone: null, asked: new Set(), cry: 0, peer: 0, fol: {x: L4_LAST.a + 170, v: 0, sn: 0, rest: 90}, fight: 0, grab: 0, free: 0, gx: 0, her: 0, wx: 0, hx: 0, wh: 0, turn: 0, sink: 0, touch: 0, next: 90, hold: 0, over: 0, look4: 0, up4: 0}); l4LogsStart(on); for(const p of F4.pads) p.k = 0;
+  play.start = function(){ start.call(this); const S = F1_S, on = l4On(); S.five = 0; Object.assign(S, {four: on ? 1 : 0, fresh4: 0, dips: 0, skims: 0, skimming: false, deep: 0, rings: [], stone: null, asked: new Set(), cry: 0, peer: 0, fol: {x: L4_LAST.a + 170, v: 0, sn: 0, rest: 90}, fight: 0, grab: 0, free: 0, gx: 0, her: 0, wx: 0, hx: 0, wh: 0, turn: 0, sink: 0, touch: 0, next: 90, hold: 0, over: 0, look4: 0, up4: 0}); l4LogsStart(on); for(const p of LKS.pads) p.k = 0;
     F1.water = on ? LK.Y : 0; F1.waterX = on ? [LK.SHORE - 30, F1.w] : null; F1.surfX = L4_WET; F1.skim = on ? BOOTS.SKIM : null; L4.wall.y = on ? LK.Y - 800 : -999; if(!on) return;
     bootsStart(S); S.boots = true; F1.slide = BOOTS.SLIDE; F1.grace = BOOTS.GRACE; S.lit = 0; LEVEL.pace.run = RUN_MAX; if(P.x < LK.SHORE + 60){ P.y = f1y(l1Mid()) - P.h; P.grnd = true; }
     Object.assign(S, {take: 1, show: 4, settled: 0.5, look: -1, walked: true, jumped: true, crawled: true, found: true, free2: true}); Object.assign(LG_S, {win: 0, shove: null, support: null, earned: 0, rescue: 0, pend: null}); GM_STATE.flash = 0;
     Object.assign(F1E.R, {on: false, gone: 1, free: true, x: 8180}); F1E.E.clock = 1e6; for(const s of F1_STIRS) s.t = 99; for(const m of F1_HEAPS) m.k = 1; for(const c of F1_C.crumbs) c.got = c.x < LK.SHORE; F1K.moon('shore'); S.moon.x = NT_EDGE - 7; S.moon.y = f1y(NT_EDGE - 7) - 1; S.moon.placed = true; };
-  play.tick = function(){ const S = F1_S; tick.call(this); if(!S.four) return; S.four++; if(S.fresh4) S.fresh4++; if(S.four < L4.FREE || S.over) l2Hold();
-    bootsTick(S, true, true, 0.02); l4Moon(); l4Calls(); l4LogsTick(); S.peer += ((l4Riding() ? 1 : 0) - S.peer) * 0.025; l4WaterTick(); l4Snatch(); l4Over(); l4Fight(); l4Say(); };          // (out on a log, the view leans ahead, to what it's going to)
+  play.tick = function(){ const S = F1_S; tick.call(this); if(!S.four) return; S.four++; if(S.fresh4) S.fresh4++; if(!S.five && (S.four < L4.FREE || S.over)) l2Hold();
+    bootsTick(S, true, true, 0.02); l4Moon(); if(!S.five) l4Calls(); l4LogsTick(); S.peer += ((l4Riding() ? 1 : 0) - S.peer) * 0.025; l4WaterTick(); if(S.five) return; l4Snatch(); l4Over(); l4Fight(); l4Say(); };          // (out on a log, the view leans ahead, to what it's going to)
   // (it's got him through a hop as well, or he could hop all the way across)
-  play.wind = () => F1_S.four && !l4Held() && !P.skim && !P.grnd && (P.wet && P.y + P.h > LK.Y + 8 || F1_S.deep > 0) ? l4Flow(l1Mid()) : 0;
-  play.downTaken = () => F1_S.four > 0 && Math.abs(P.vx) < 1.3 && !!l4Riding();                       // (he'd only drop through the log, for a ducking)
-  { const before = play.beforeStep; play.beforeStep = function(){ if(before) before.call(this); for(const p of F4.pads) p.y = F1_S.four && P.skim ? LK.Y - 1 : -999; }; }       // (a lily pad will bounce him, going over it. It won't hold him)
+  play.wind = () => F1_S.four && !l4Held() && !(F1_S.sling > 0) && !P.skim && !P.grnd && (P.wet && P.y + P.h > LK.Y + 8 || F1_S.deep > 0) ? l4Flow(l1Mid()) : 0;
+  play.downTaken = () => F1_S.four > 0 && (Math.abs(P.vx) < 1.3 && !!l4Riding() || F1_S.five > 0 && !!l5Reach());                       // (he'd only drop through the log, for a ducking)
+  { const before = play.beforeStep; play.beforeStep = function(){ if(before) before.call(this); for(const p of LKS.pads) p.y = F1_S.four && P.skim ? LK.Y - 1 : -999; }; }       // (a lily pad will bounce him, going over it. It won't hold him)
   play.speed = () => l4Held() ? 0 : F1_S.four && P.wet ? 1 - 0.3 * F1_S.hold : 1;
   play.onSkim = (x, v, n) => { if(!F1_S.four) return; l4Ring(x, v / 3.2); burst(x - P.dir * 3, LK.Y - 1, '#eaf6f0', 2 + Math.round(v)); burst(x, LK.Y - 1, '#9ccfd0', 2); MUSIC.tap('skimHop', 0.35 + 0.15 * v, L4_NOTES[Math.min(L4_NOTES.length - 1, n - 2)] || 62); };
-  play.skimOn = on => { if(on !== 'p' || !F1_S.four) return false; const p = F4.pads.find(p => P.x + P.w > p.x && P.x < p.x + p.w && Math.abs(P.y + P.h - p.y) < 3); if(!p) return false; p.k = 1; P.skimV = Math.sign(P.skimV) * Math.min(4, Math.abs(P.skimV) + 0.75); return true; };
+  play.skimOn = on => { if(on !== 'p' || !F1_S.four) return false; const p = LKS.pads.find(p => P.x + P.w > p.x && P.x < p.x + p.w && Math.abs(P.y + P.h - p.y) < 3); if(!p) return false; p.k = 1; P.skimV = Math.sign(P.skimV) * Math.min(4, Math.abs(P.skimV) + 0.75); return true; };
   play.key = function(e){ const S = F1_S; if(S.four && S.four < L4.FREE && !e.repeat && (e.code === 'Space' || e.code === 'Enter') && SAVE.get('sawLake', 0) && S.four > L4.UP){ S.four = L4.FREE; S.stone = null; S.moon.bud = {}; F1K.moon('joy'); return; } key.call(this, e); };
   play.camX = function(){ const S = F1_S; if(!S.four) return camx.call(this); const x = l1Mid() - VW / 2 + S.lead * (1 - S.look4) - ((l1Mid() - S.wx) / 2 + 12) * S.look4 + 60 * S.peer, at = f1Glance(); return x + (at ? (at.g.x - VW / 2 - x) * at.k : 0); };
-  play.camY = function(){ const S = F1_S, y = camy.call(this); return S.four ? y + 44 * (S.up4 += ((P.grnd ? P.y + P.h < LK.Y - 80 && l1Mid() > F4.marks.w3 && l1Mid() < F4.marks.e ? 1 : 0 : S.up4) - S.up4) * 0.05) : y; };      // (up on the long ledge, he can see the water he's making for)
+  play.camY = function(){ const S = F1_S, y = camy.call(this); return S.four ? y + 44 * (S.up4 += ((P.grnd ? P.y + P.h < LK.Y - 80 && (l1Mid() > F4.marks.w3 && l1Mid() < F4.marks.e || l1Mid() > F5.marks.w5) ? 1 : 0 : S.up4) - S.up4) * 0.05) : y; };      // (up on the long ledge, he can see the water he's making for)
   play.camera = function(){ if(cam) cam.call(this); const S = F1_S; if(!S.four) return; if(S.fresh4){ const k = 0.02 + 0.98 * TK.ease((S.four - L4.FREE) / 160); camX = S.cx += (camX - S.cx) * k; camY = S.cy += (camY - S.cy) * k; }                     // (from where the night left it)
     if(S.over >= L4H.HOME) S.look4 = 1 - TK.ease((S.over - L4H.HOME) / L4H.CLOSE); else if(S.grab > 30) S.look4 += (1 - S.look4) * 0.035; };          // (closing in on him is one move, not two: it comes across to him just as it comes in, and they finish together)
   play.drawBackground = function(cx, cy){ const S = F1_S; if(!S.four) return back.call(this, cx, cy); const f = frame, y = cy - Math.max(0, cy - 320) * 0.76; frame = f + (S.sky || 0); try { back.call(this, cx, y); } finally { frame = f; } };
@@ -120,17 +120,17 @@ function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, [A, B] = L4_LOGS;
 
 // ── drawing ── how the water, the weed and she are drawn: level-04-art.js
 // the weed: long ribbons from the bottom, all of it swaying; near him it leans his way. At the last it stops, and points
-const L4_WEED = L4_WET.filter(([a]) => a > F4.marks.e).flatMap(([a, b], s) => { const out = []; for(let x = a + 14; x < b - 10; x += 13 + 16 * hash2(x, 61)){ const d = f1y(x) - LK.Y; if(d > 7 && hash2(x, 62) < 0.8) out.push({x: Math.round(x), d, len: Math.min(d - 2, 8 + d * (0.45 + 0.5 * hash2(x, 63))), ph: hash2(x, 64) * 6}); } return out; });
+const L4_WEED = L4_WET.filter(([a]) => a > F4.marks.e && a < F4.end).flatMap(([a, b], s) => { const out = []; for(let x = a + 14; x < b - 10; x += 13 + 16 * hash2(x, 61)){ const d = f1y(x) - LK.Y; if(d > 7 && hash2(x, 62) < 0.8) out.push({x: Math.round(x), d, len: Math.min(d - 2, 8 + d * (0.45 + 0.5 * hash2(x, 63))), ph: hash2(x, 64) * 6}); } return out; });
 function l4Weed(){ const S = F1_S, m = l1Mid(), wet = P.y + P.h > LK.Y - 20, end = S.turn * (1 - S.sink), at = end ? S.wx : m, all = S.cry && !S.her ? TK.ease((S.cry - 20) / 50) : 0;                   // (all: he's called, from here, and every ribbon there is has heard him)
   for(const w of L4_WEED){ if(!l4See(w.x)) continue; const d = at - w.x, near = wet ? l3Clamp(1 - Math.abs(d) / 70) : 0; if(all){ const x = w.x + Math.sign(d) * Math.min(Math.abs(d) * 0.5, 50 * all); l4Ribbon(x, f1y(x), w.len * (1 + 0.35 * all), w.ph, 0.95 * all * Math.sign(d), all, hash2(w.x, 66) < 0.3); continue; } l4Ribbon(w.x, LK.Y + w.d, w.len, w.ph, end ? 0.95 * end * Math.sign(d) : Math.sign(d) * 0.75 * near + 0.16 * Math.sign(l4Flow(w.x)), end, hash2(w.x, 66) < 0.3); }
-  const F = S.fol; if(S.four > L4.FREE && !S.fight && l4See(F.x, 60)) for(let i = 0; i < 13; i++){ const x = F.x + (i - 6) * 4 + Math.sin(frame / 30 + i) * 3, g = f1y(x), d = g - LK.Y; if(d > 6) l4Ribbon(x, g, Math.min(d - 3, d * (0.96 - 0.05 * Math.abs(i - 6))), i * 1.7, l3Clamp(Math.abs(F.v) / 2) * Math.sign(F.v) * 0.9 + (F.sn ? 0.8 : 0.3) * Math.sign(m - F.x), F.sn && F.sn < L4_SN.UP ? 1 : 0, 0, L4_STRIKE); }         // the one that follows: a knot of it, moving along the bottom
+  const F = S.fol; if(S.four > L4.FREE && !S.five && !S.fight && l4See(F.x, 60)) for(let i = 0; i < 13; i++){ const x = F.x + (i - 6) * 4 + Math.sin(frame / 30 + i) * 3, g = f1y(x), d = g - LK.Y; if(d > 6) l4Ribbon(x, g, Math.min(d - 3, d * (0.96 - 0.05 * Math.abs(i - 6))), i * 1.7, l3Clamp(Math.abs(F.v) / 2) * Math.sign(F.v) * 0.9 + (F.sn ? 0.8 : 0.3) * Math.sign(m - F.x), F.sn && F.sn < L4_SN.UP ? 1 : 0, 0, L4_STRIKE); }         // the one that follows: a knot of it, moving along the bottom
   const q = l4Claw(); if(q && q[2] > 0.02) { const d = Math.sign(q[0] - F.x) || 1, shut = TK.ease((F.sn - L4_SN.UP) / 10);                          // (a hand of it: the points spread as it comes over, and close on nothing)
     for(let i = 0; i < 5; i++) l4Blade(u => { const h = hash2(i, 21), x0 = F.x + (i - 2) * 5, g = f1y(x0), v = 1 - u, o = i - 2, tx = q[0] - d * (Math.abs(o) * 5 + 4 * h), ty = q[1] + o * (9 - 6 * shut) + 7 * shut, lift = (30 - 9 * i + 8 * h) * q[2]; return [v * v * x0 + 2 * u * v * (x0 + (tx - x0) * (0.05 + 0.12 * i)) + u * u * tx + Math.sin(u * 7 + h * 6 + frame / 9) * 2.5 * u * v * 2, v * v * g + 2 * u * v * (ty - lift) + u * u * ty + 9 * shut * Math.pow(u, 6)]; }, 0.5 + 0.5 * q[2]); } }
 // on the top: petals, going the water's way; rings; what's following, a dint in the light; bubbles, up ahead; the stone
 function l4Top(){ const S = F1_S, day = '#ffffff'; l4Petals();
   for(const r of S.rings){ const w = 4 + r.t * 0.7 * r.k, a = 1 - r.t / 60; ctx.globalAlpha = 0.85 * a; ctx.fillStyle = day; for(const s of [-1, 1]) ctx.fillRect(Math.round(r.x + s * w - 3), LK.Y, 6, 1); ctx.globalAlpha = 0.5 * a; ctx.fillRect(Math.round(r.x - w * 0.5), LK.Y + 2, Math.round(w), 1); }
-  const F = S.fol, v = Math.min(1, Math.abs(F.v)); if(S.four > L4.FREE && f1y(F.x) > LK.Y + 5 && v > 0.15){ ctx.globalAlpha = 0.6 * v; ctx.fillStyle = day; for(let i = 0; i < 4; i++) ctx.fillRect(Math.round(F.x - Math.sign(F.v) * (i * 7 - 4)), LK.Y + (i & 1), 6 - i, 1); }
-  for(const w of F4.waters){ const x0 = w.b - 80; if(!l4See(x0, 60)) continue; for(let i = 0; i < 7; i++){ const T = 110 + 50 * hash2(i, 81), t = (frame + hash2(i, 82) * T) % T, d = f1y(x0) - LK.Y, y = LK.Y + d * (1 - t / T); ctx.globalAlpha = 0.75 * l3Clamp(t / 16); ctx.fillStyle = '#d6f0ec'; ctx.fillRect(Math.round(x0 + (hash2(i, 83) - 0.5) * 26 + Math.sin(t / 9 + i) * 2), Math.round(y), 1 + (i & 1), 1 + (i & 1)); } }
+  const F = S.fol, v = Math.min(1, Math.abs(F.v)); if(S.four > L4.FREE && !S.five && f1y(F.x) > LK.Y + 5 && v > 0.15){ ctx.globalAlpha = 0.6 * v; ctx.fillStyle = day; for(let i = 0; i < 4; i++) ctx.fillRect(Math.round(F.x - Math.sign(F.v) * (i * 7 - 4)), LK.Y + (i & 1), 6 - i, 1); }
+  for(const w of LKS.waters){ const x0 = w.b - 80; if(!l4See(x0, 60)) continue; for(let i = 0; i < 7; i++){ const T = 110 + 50 * hash2(i, 81), t = (frame + hash2(i, 82) * T) % T, d = f1y(x0) - LK.Y, y = LK.Y + d * (1 - t / T); ctx.globalAlpha = 0.75 * l3Clamp(t / 16); ctx.fillStyle = '#d6f0ec'; ctx.fillRect(Math.round(x0 + (hash2(i, 83) - 0.5) * 26 + Math.sin(t / 9 + i) * 2), Math.round(y), 1 + (i & 1), 1 + (i & 1)); } }
   ctx.globalAlpha = 1; const s = S.stone; if(s){ ctx.fillStyle = '#5c6470'; ctx.fillRect(Math.round(s.x) - 1, Math.round(s.y) - 1, 3, 1); ctx.fillStyle = '#a8b0ba'; ctx.fillRect(Math.round(s.x) - 1, Math.round(s.y) - 2, 2, 1); } }
 // the water in front of him: only over him, whatever shape he's in (his own picture, below the line, in the water's colour); and the line itself, broken where he breaks it
 const L4_WETS = document.createElement('canvas');

@@ -27,4 +27,3 @@ const F4 = (() => {
   const along = (every, seed) => { const o = []; for(let X = marks.a, i = 0; X < x - 30; X += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(X))) o.push(Math.round(X)); return o; };
   return {land, doors, buds, boxes, roads, crumbs, waters, pads, marks, end: x, flowers: along(70, 501), rocks: along(300, 502)};
 })();
-const F4_W = F4.end;                                                          // where the world ends

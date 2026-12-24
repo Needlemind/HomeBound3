@@ -71,3 +71,6 @@ MEASURING.md.
 | 2026-12-24 | Phase 3 level design | 09:33–10:23 | 55 | story | Lake rebuilt twice: first around the weed hearing Moon, then simplified to one new thing a pond, with the weed only in the last |
 | 2026-12-24 | Phase 3 level design | 10:24–11:42 | 78 | art | Lake: one-move camera at the end; level 3's high road solid; art pass on the water, the weed and Immortal by day |
 | 2026-12-24 | Phase 3 level design | 16:59–17:05 | 5 | art | Lake's two logs |
+| 2026-12-24 | Phase 3 level design | 17:05–17:23 | 23 | levels | Lake finished and merged; the jukebox caught up; Reeds designed |
+| 2026-12-24 | Phase 3 level design | 18:25–18:30 | 9 | levels | Lake finished and merged; the jukebox caught up; Reeds designed |
+| 2026-12-24 | Phase 3 level design | 21:00–21:12 | 17 | levels | Level 5, Reeds: the rough version, start to finish |

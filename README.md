@@ -13,7 +13,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 
 - `BIBLE.md`: the story's rules (a copy of Scott's doc; edit the doc, not this)
 - `LEVELS.md`: the road, level by level: a working draft (phase 3)
-- `LEVEL_01.md` to `LEVEL_04.md`: each level's design (one file per level, as each is designed)
+- `LEVEL_01.md` to `LEVEL_05.md`: each level's design (one file per level, as each is designed)
 - `reports/road.html`: LEVELS.md as a picture, drawn by `python3 tools/road.py` (page: `tools/road-template.html`)
 - `NOTES.md`, `CHANGELOG.md`: options weighed, and every decision with its date
 - `MEASURING.md`: how the game is measured and reported: time, decisions, bugs, the play log, the report
@@ -25,6 +25,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 - `game/level-02.js`, `game/level-02-land.js`: level 2, on ground carried on from level 1's
 - `game/level-03.js`, `game/level-03-land.js`, `game/level-03-run.js`, `game/level-03-night.js`, `game/level-03-art.js`, `game/level-03-dusk.js`: level 3, on ground carried on from level 2's, what its run is made of, the night by the lake, its art, and the sunset going into dusk as level 2 runs into it
 - `game/level-04.js`, `game/level-04-land.js`, `game/level-04-logs.js` (its moving platforms, and Moon's calls), `game/level-04-art.js` (its water, its weed, and Immortal by day): level 4, Lake, on the same lake as level 3's end; `game/lake-art.js`: the Lakes' look, and the way the Field runs out into it behind level 3
+- `game/level-05.js`, `game/level-05-land.js`, `game/level-05-art.js` (the reeds, the weed's hold, the sleeping giant): level 5, on level 4's lake; test `tests/level05.js`
 - `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (on the title's menu)
 - `game/jukebox.js`: the jukebox (J on the title)
 - `game/level-01.js`: level 1; `game/field-art.js`: the Field's art, morning to dusk (L); `game/field-plants.js`: its plants' colours, eye-plant and boulders; `game/field-taken.js`: the Kestrel taken; `game/field-ridge.js`: the ridge; `game/field-kit.js`, `game/field-echo.js`, `game/field-seek.js` and `game/kestrel.js` (HB2's ship): its scenes, shared with the Playground
