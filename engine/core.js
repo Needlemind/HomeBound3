@@ -5,16 +5,28 @@
 // loop() → update() → draw(). The engine knows nothing about any particular game: the game fills in
 // LEVELS and GAME (see game/hb2.js), and gives every level a behaviour, L.play, whose hooks the
 // frame calls at fixed points. The hooks, in the order a frame calls them, are listed in ARCHITECTURE.md.
-const SCALE = 3, VIEW_W = 320, VIEW_H = 200;
+const SCALE = 3, BASE_W = 320, WIDE_MAX = 520, VIEW_H = 200;
+let VIEW_W = BASE_W;                             // the screen's width in game pixels: 320, and more on any screen wider than that, while a level's being played (fitView)
 let VW = VIEW_W, VH = VIEW_H;                    // (let: wider while a drawn-back view's world is drawn, engine/view.js; the screen's own otherwise)
 const c = document.getElementById('c');
 c.width = VW*SCALE; c.height = VH*SCALE;
+// On a computer, or a phone on its side, the game fills the screen while it's played: more of the world is seen, left and right, up to WIDE_MAX; nothing's stretched.
+// (A phone's buttons lie over its bottom corners.) The title and the menus are laid out for 320, so they stay that, between the buttons.
+// So nothing may keep VW from when it loaded. A scene that fixes camX by hand takes viewSpare() off it, to keep what it frames in the middle.
+let viewEdge = 0;                                // how far in from the right the buttons sit (a notch, a round corner): the pause button keeps in line
+const viewSpare = () => (VIEW_W-BASE_W)/2;
+const wideNow = playing => playing&&innerWidth>innerHeight;
+function fitView(playing){ const w=wideNow(playing)?Math.max(BASE_W,Math.min(WIDE_MAX,Math.round(VIEW_H*innerWidth/innerHeight/2)*2)):BASE_W; if(w===VIEW_W) return;
+  camX+=(VIEW_W-w)/2; VIEW_W=VW=w; c.width=w*SCALE; ctx.setTransform(SCALE,0,0,SCALE,0,0); ctx.imageSmoothingEnabled=false; LIGHT_SCRATCH.width=w; fitScreen(); }
 function fitScreen(){
+  viewEdge=0;
+  if(VIEW_W>BASE_W){ const sc=Math.min(innerWidth/VIEW_W,innerHeight/VIEW_H), r=document.getElementById('padR').getBoundingClientRect(); viewEdge=r.width?Math.ceil(Math.max(0,innerWidth-r.right-(innerWidth-VIEW_W*sc)/2)/sc):0; 
+    const fits=VIEW_W<WIDE_MAX;                      // (within half a game pixel of the screen's shape: so to its very edges)
+    c.style.width=(fits?innerWidth:Math.floor(VIEW_W*sc))+'px'; c.style.height=(fits?innerHeight:Math.floor(VIEW_H*sc))+'px'; return; }
   const coarse=matchMedia('(pointer:coarse)').matches, land=innerWidth>innerHeight;
   let aw=innerWidth, ah=innerHeight;
-  if(coarse&&land){ const pw=Math.max(document.getElementById('padL').offsetWidth,document.getElementById('padR').offsetWidth);   // room for the side pads, measured
-    aw-=2*Math.max(90,pw)+2*8+2*10+4; }
-  else if(coarse) ah-=80;                                              // room for the pad underneath
+  if(coarse&&land) aw-=2*(document.getElementById('padR').offsetWidth+16);       // the title and menus: clear of the right-hand buttons (the left ones may lie over a corner)
+  else if(coarse) ah-=190;                                             // room for the pad underneath
   const sc=Math.max(1,Math.min(aw/VW, ah/VH));
   c.style.width=Math.floor(VW*sc)+'px'; c.style.height=Math.floor(VH*sc)+'px';
 }
@@ -158,7 +170,7 @@ function reset(){
 // (HOMEBOUND 2: the Wreck). The level reads it in its play.start and clears it
 let arriveNext=-1, arrivedFresh=false;
 function beginLevel(n){ for(const k in K) K[k]=false;   // nothing held over from the last level (a scripted walk, a lost lift)
-  arrivedFresh=arriveNext===n; arriveNext=-1;
+  arrivedFresh=arriveNext===n; arriveNext=-1; fitView(true);
   saveBest(n); paused=false; if(GAME.onBeginLevel) GAME.onBeginLevel(n); SND.setSong(LEVELS[n].song||'city'); loadLevel(n); vistaReset(); scoreAtStart=score; reset(); mode='play'; showToast(CUR.hint,240); }
 function startAt(n){ if(GAME.newRun) GAME.newRun(n); score=0; saveBest(n); if(n===0&&GAME.opening){ GAME.opening(); return; } beginLevel(n); }   // a new game can open with a scene
 function startGame(){ testRun=false; if(bestLevel()>0) openSelect(); else startAt(0); }
@@ -229,7 +241,9 @@ function camPixels(){
   return [Math.max(0,Math.min(Math.max(0,WW-VW),sx)), Math.max(0,Math.min(CAM_MAXY,sy))];
 }
 function draw(){
+  fitView(mode==='play');                            // (turned on its side, or upright again; or back to the title)
   syncJumpLabel(mode==='play'&&levelPlay().jumpLabel?levelPlay().jumpLabel():null);   // the touch Jump button's word: a level may rename it (the Deep Run's FAST)
+  syncWatch(mode==='play'&&!paused&&!gameover&&!!levelPlay().watching&&!!levelPlay().watching());                    // (the touch buttons all but clear while there's only a scene to watch: play.watching)
   { const M=MODES[mode]; if(M){ M.draw(); return; } }
   if(mode==='title'){ GAME.drawTitle(titleT); return; }
   if(mode==='pass'){ drawPass(titleT); return; }

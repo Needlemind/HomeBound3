@@ -540,3 +540,47 @@ I will make is that I liked the newer eyeball plant visual."
 **The skim chosen; no underwater levels; tidying before level 3's art (Scott, 2026-12-23):** "1. It does feel like stone skimming, and I like the initial settings the best. 2. it's perfect, we must make sure the lake doesn't get too deep, or if it does he doesn't sink down but floats - no underwater levels in this game (we've done that to death in HB1 and 2). 3. let's make sure the documentation is updated correctly, that the engine is updated for the bits that are engine relevant (not level specific), make sure the music engine is up to date (have we changed anything in there), and make sure the visual dictionary is up to date. After that, we're on to an art pass for Level 3 before we start Level 4"
 
 **Level 3 approved (Scott, 2026-12-23):** "This is all good. I'm happy with all of this. Let's move on to Level 4" (said of the Stop Snapper by the pit, the clods, sunset into dusk with no cut, and the lip of the pit.)
+
+**Level 4 agreed (Scott, 2026-12-23):** "Yes to all other than the name... I want it to be Lake, and merge to main" (said of: Moon looking for her, and the player mistaking the weed for her; the current that carries him back to the bank he left; "a breath" as the mood; and the name, which Claude had proposed as Skim.)
+
+**Phones: an Action button (Scott, 2026-12-23):** "Run then down at the water is impossible on a phone." Then, of a Slide button on the right: "Can it be an action button, and we use that for poking the eyeball plants as well?"
+
+**Phones: the buttons and the wide view (Scott, 2026-12-23):** "I agree with your points 1 & 2" (said of: the old Down button off phones, with Action working the menus too; Jump and Action staying stacked). "And this goes into the engine, right? Not stuck in any particular levels code." "Could we move the buttons down a bit on landscape, and make the play window stretch right the way across?" Then: "What are the best button dimensions now? It looks as though the directional (left and right) are skinny and the jump action are squat. Given that we're evolving away from that complete Amiga look, can we use some best practice design on these buttons to make them pretty and useable?"
+
+**Computers have the wide view too (Scott, 2026-12-23):** "Yes, give computers the wide view too" (asked so that everyone plays the same game, knowing it changes how approved levels are framed).
+
+**The title stays its old shape for now (Scott, 2026-12-23):** "Yes, leave the title until it gets its own art" (it should fill the screen too, done once, with that art).
+
+**The weed, not her (Scott, 2026-12-23):** "Definitely weed, some form of spiky mobile grass - seemed quite vindictive, too. Did not put me in mind of the golden tentacle I've just seen" (asked what he'd taken the thing following them for.)
+
+**Lake: the planet fights itself; swimming (Scott, 2026-12-23):** "I have a different suggestion - why not have it be vindictive weeds that almost get Barnes, but get restrained by Immortal's golden tentacle. Her music could play too, or a variation of it (bright, no sitar). That would show that something is going on, the player doesn't know who Immortal is, but it sees that the planet is fighting with itself. I don't think that's too much of a giveaway at this stage." And: "I also want to question the swimming mechanic. He seems to float which is fine, but then he just walks in the water? Doesn't feel right, not for someone with shiny golden boots!" Then: "Yes to all three, update the bible and build it" (said of: the weed bolder at each water, and Immortal once, in the last; Barnes missing it, Moon seeing only the glow, and it costing her; and the swim, driven by the boots.) And: "also check for graphical glitches around Barnes's legs when he's swimming. I thought i saw a few stray weeds in his swimming cycle, and perhaps even some hard edges to the artwork?"
+
+**Lake: the weed gets him, and she frees him (Scott, 2026-12-24):** "It works reasonably well, although the creeper vines (what are we calling them?) look different at the end when Immortal captures them. Not sure why that would be? I also think that it would work better if the creeper vines actually get Barnes, and he has to be freed by Immortal. It's a small change to the principle that she doesn't help until level 8 but worth it" (They're called water weed.)
+
+**The Lakes need their own look (Scott, 2026-12-24):** "The background doesn't read as "new area", rather it feels like more field locations. Can we please give Lakes a more unique look?"
+
+**He has to travel to the lake (Scott, 2026-12-24),** of the night dawning on the new background: "That doesn't work, it's as though Barnes changes location even though he hasn't moved. It's unrealistic. However, I do like the lake background, it feels as though we're going to have to transition to it throughout the background in Level 3, so that when Barnes arrives at the lake the background is already in place." And: "can we possibly slightly animate the weeping willows (just a gentle bit of movement?). Also, the horizontal lines in the background stacks, they're a little too regular and not natural."
+
+**What's level 4 for? (Scott, 2026-12-24):** "That transition is great now. Thank you." (of the lake arriving behind level 3's run.) "Level 4 feels more like a playground though. A tech demo for skimming. We need to up the puzzle aspect, and the story. What's the point of this level?"
+
+**The weed hears him (Scott, 2026-12-24):** "1. Let's try it and see. 2. Yes. 3 agreed. Let's see how this looks. Also the shallow pond that he has to walk slowly through, that needs to go. It brings nothing to the level." (Said of: 1, the level's point, Moon wanting something for himself for the first time, and the search being what gets them across and into trouble; 2, Moon being the innocent cause of the weed taking Barnes, and of what it costs her; 3, Barnes bringing him to the right spot and pressing ACTION.)
+
+**The second water (Scott, 2026-12-24):** "How do you get past the weeds in the second pond?" Then: "The log didn't come. I didn't know what to do" (It was a bug: BUGS.md.)
+
+**Snagging (Scott, 2026-12-24):** "Skimming isn't as smooth anymore. It's difficult to even get going in pond 1. Barnes seems to snag on something as soon as he starts skimming." (A bug: BUGS.md. Once called, the weed now stays away till he's over.)
+
+**Build it up gradually (Scott, 2026-12-24):** "It's all too complicated. We need to remove the weed until the last pond, to give the player time to learn the rules without the threat. So a simple skim in pond 1, learn how the moving platforms work in pond 2, etc... build it up gradually.  
+
+Also being able to jump up from one platform directly to the one above it breaks the rules fe earlier levels where Barnes bangs his head on the underside of platforms."
+
+**The closing-in at Lake's end (Scott, 2026-12-24):** "Can we smooth the movement of the camera on the zoom in at the end. It seems to zoom in just left of Barnes, then realise he's not the centre of attention and move over to him. Feels clunky."
+
+**Lake and the high road (Scott, 2026-12-24):** asked whether Barnes's look back still lands at Lake's end, whether level 3's high road should be solid underneath too, and whether he can climb onto a log from the water: "Yes on all of these".
+
+**Lake's art pass (Scott, 2026-12-24):** level 3 with its high road solid: "It plays fine to me." Then: "Let's complete the art pass for level 4 before merging. I want to focus on the water, the water creeper, and making sure Immortals tentacle visually matches the one seen at the end of level 3"
+
+**The logs in Lake (Scott, 2026-12-24):** "Give the log more character"
+
+**Worries, only real ones (Scott, 2026-12-24):** "Why do you keep telling me a worry every time? Please Only give me genuine worries (bugs or inconsistencies in logic or story or contradictions to the official documentation)." So a reply has no standing worry section: if there's nothing of that kind, there's nothing said.
+
+**Lake, approved (Scott, 2026-12-24):** asked to fix the weed's brightness and the seam, then merge into `main` and push: "Yes please. That's superb"

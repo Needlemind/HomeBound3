@@ -5,21 +5,21 @@
 //   THE HIGH ROAD  where they fling him to: quicker, with the crumbs on it, and easy to fall off. All that a mistake up there costs is the low road, which always gets there
 //   THE GROUND THAT GIVES  stretches of the high road that drop out behind him. Keep running and it's as good as any other
 // Each comes on its own first, where it can't go wrong; then harder; then all of them. And MOON sees them coming: he ducks before something low, and stretches up before a leaf.
-const RN = {GAP: 20, TALL: 55, SEG: 30, UP: 11, HIGH: 0.45};
+const RN = {GAP: 20, TALL: 55, SEG: 30, UP: 12.4, HIGH: 0.45};
 const RN_ARCH = F3.arches.map(({x, w, g}) => { const G = g ?? f1y(x + w / 2); return {x, w, g: G, c: {x, y: G - RN.GAP - RN.TALL, w, h: RN.TALL, t: 'g'}}; });
 const RN_LEAF = F3.leaves.map(({x, g, up}) => ({x, y: g ?? f1y(x), up: up || RN.UP, k: 0, t: 99}));
-const RN_GIVE = F3.gives.flatMap(({x, y, n}, r) => Array.from({length: n}, (_, i) => ({x: x + i * RN.SEG, y, w: RN.SEG, r, i, n, t: 0, c: {x: x + i * RN.SEG, y, w: RN.SEG, h: 10, t: 'p'}})));
+const RN_GIVE = F3.gives.flatMap(({x, y, n}, r) => Array.from({length: n}, (_, i) => ({x: x + i * RN.SEG, y, w: RN.SEG, r, i, n, t: 0, c: {x: x + i * RN.SEG, y, w: RN.SEG, h: 10, t: 'g'}})));
 for(const a of RN_ARCH) F1.colliders.push(a.c); for(const s of RN_GIVE) F1.colliders.push(s.c);
 const rnSee = x => x > camX - 170 && x < camX + VW + 60;
 
 function runStart(){ Object.assign(F1_S, {brace: 0, high: 0, slid: 0}); F1.slide = null; F1.springs = F1_S.three ? RN_LEAF : null; F1.gives = F1_S.three ? RN_GIVE : null; }   // (how they work: engine/ground.js)
 function runTick(){ const S = F1_S, m = l1Mid(), y = P.y + P.h; F1.slide = S.boots && !S.lake && !S.epic ? BOOTS.SLIDE : null;
   if(P.slide){ S.slid++; if(frame % 2) S.motes.push({x: m + P.dir * 4, y: y - 1, vx: -P.dir * (0.4 + Math.random()), vy: -Math.random() * 1.1, t: 0, n: 14 + Math.random() * 16}); }
-  if(P.grnd) S.high += ((P.on === 'p' ? 1 : 0) - S.high) * 0.06;
+  if(P.grnd) S.high += ((S.boots && y < f1y(m) - 40 ? 1 : 0) - S.high) * 0.06;
   // Moon, looking ahead: what's next on the way he's on, if it's nearly here
   let next = null, d = 26 + Math.abs(P.vx) * 40; const seen = (x, g, w) => { const e = (x - m) * P.dir; if(e > -8 && e < d && Math.abs(g - y) < 46){ d = e; next = w; } };
   if(S.boots && !S.epic && !S.lake && Math.abs(P.vx) > 1.5){ for(const a of RN_ARCH) seen(P.dir > 0 ? a.x : a.x + a.w, a.g, -1); for(const l of RN_LEAF) seen(l.x, l.y, 1); } S.brace = P.slide ? -1 : next || 0;
-  if(S.boots && !S.slid && !S.lake && m > F3.marks.under + 20 && m < F3.marks.both) showToast(TOUCH ? 'DOWN TO SLIDE' : 'HOLD DOWN TO SLIDE', 20); }
+  if(S.boots && !S.slid && !S.lake && m > F3.marks.under + 20 && m < F3.marks.both) showToast(TOUCH ? 'HOLD ACTION TO SLIDE' : 'HOLD DOWN TO SLIDE', 20); }
 
 F1.play.onSpring = l => { if(F1_S.boots && Math.abs(P.vx) > 0.4) P.runT = Math.max(P.runT, 160); MUSIC.tap('leafUp', 0.9); burst(l.x, l.y - 6, PL_TIPS[1], 7); };
 F1.play.onGive = s => { if(s.i % 2 === 0) MUSIC.tap('crumble', 0.55); };

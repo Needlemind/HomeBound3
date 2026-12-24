@@ -630,6 +630,16 @@ MUSIC.piece('morning', {bpm: 150, beats: 7, key: 62, mode: 'major', start: 'dawn
   // scale has just the notes this piece has, so the two sit side by side
   still: {bars: 8, bpm: 120, beats: 4, sting: 0.8, tracks: [{inst: 'sun', notes: [[2, 93, 30, 0.07]]}]},
   lure: {bars: 8, bpm: 72, beats: 4, key: 52, mode: 'dorian', drift: 0, driftOver: 0.5, tracks: MUSIC.pieces.immortal.sections.lure.tracks.filter(t => t.inst !== 'revcrash')},
+  // the lake (level 4): she holds the weed off him. Her own theme, and for once in the light: major, whole, and home at the end of it. Flute and bells, no sitar
+  // (Scott: "a variation of it (bright, no sitar)")
+  her: {bars: 4, bpm: 104, beats: 4, key: 62, mode: 'major', tracks: [
+    {inst: 'flute', pan: 0.2, notes: [...moVel(MUSIC.theme('immortal', {key: 74, mode: 'major'}), 1.25), ...moVel(MUSIC.theme('immortal', {key: 74, mode: 'major', at: 8}), 1.25)]},
+    {inst: 'glock', notes: [...moVel(MUSIC.theme('immortal', {key: 86, mode: 'major'}), 0.5), ...moVel(MUSIC.theme('immortal', {key: 86, mode: 'major', at: 8}), 0.7)]},
+    {inst: 'bells', notes: [[0, 62, 4, 0.7], [4, 67, 4, 0.5], [8, 71, 4, 0.6], [12, 69, 4, 0.55]]},
+    {inst: 'harpWet', notes: [[50, 57, 62, 66], [43, 55, 59, 62], [47, 54, 59, 62], [45, 57, 61, 64]].flatMap((c, b) => [0, 1, 2, 3, 2, 3, 2, 1].map((k, i) => [b * 4 + i / 2, c[k] + 12, 2, i ? 0.4 : 0.55]))},
+    {inst: 'strings', notes: [[62, 66, 69], [62, 67, 71], [62, 66, 71], [61, 64, 69]].flatMap((c, b) => c.map(m => [b * 4, m, 4, 0.42]))},
+    {inst: 'cello', notes: [[0, 38, 4, 0.55], [4, 43, 4, 0.5], [8, 47, 4, 0.5], [12, 45, 4, 0.55]]},
+  ]},
   // the night by the lake: Moon's tune, slow, going to sleep; a harp under it; and very low, something that isn't either of them
   night: {bars: 5, bpm: 72, beats: 4, tracks: [
     {inst: 'sun', notes: [[0, 74, 10, 0.2], [10, 73, 10, 0.18], [4, 81, 14, 0.1]]},

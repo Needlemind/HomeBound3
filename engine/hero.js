@@ -174,6 +174,9 @@ HERO_POSES.sit={lean:-1, n:[112,112], f:[104,108], nArm:[58,38], fArm:[50,42], h
 HERO_POSES.doze={...HERO_POSES.sit, lean:0, head:[3,4]};      // and asleep like that, his head on his knees
 // sliding on his hip: one leg out in front, the other tucked, an arm trailing (engine/player.js: Sliding)
 HERO_POSES.slide={lean:-2, n:[84,2], f:[104,96], nArm:[-58,-12], fArm:[62,20]};
+// out of his depth, upright: legs scissoring slowly, arms sculling; and the lean into a swim (engine/player.js: Swimming)
+[[16,-10],[6,-2],[-8,14],[4,4]].forEach(([a,b],i)=>{ HERO_POSES['tread'+i]={n:[a,24], f:[b,28], nArm:[[72,60,50,60][i],24], fArm:[[-50,-60,-70,-60][i],-14]}; });
+HERO_POSES.swimUp={lean:2, n:[-22,34], f:[-38,26], nArm:[84,10], fArm:[60,24]};
 // carrying something in both hands at his chest (c_ + the pose it's carried in): the legs as ever, the arms
 // forward and bent, hands together in front (a game draws the thing between them: CARRY_HANDS)
 for(const k of Object.keys(HERO_POSES)) if(/^(idle|jump|fall|run\d)$/.test(k)) HERO_POSES['c_'+k]={...HERO_POSES[k], nArm:[30,70], fArm:[24,76]};
@@ -196,6 +199,19 @@ function renderCrawl(i, pack){
   return composite([fA,fL,body,nL,nA]);
 }
 
+// swimming: lying along the water, helmet up, arms out in front, legs straight out behind and kicking (i = 0..3)
+const SWIM_BOOTS=[0,12,6,17];                              // where his boots are in it (x, y, w, h), facing right: for a game that lights them
+function renderSwim(i, pack){
+  const ox=10, oy=6, k=[13,3,-13,-3][i], sh=[ox+6, oy+9], hip=[ox+1, oy+10];
+  const fA=mkLayer(), fL=mkLayer(), body=mkLayer(), nL=mkLayer(), nA=mkLayer();
+  drawArm(fA, sh[0]+1, sh[1], 78-k*0.4, 14, LIMB.farArm);
+  drawLeg(fL, hip[0], hip[1], -78-k, 8+Math.max(0,k), LIMB.farLeg);
+  drawBody(body, ox, oy, pack, true);
+  drawLeg(nL, hip[0], hip[1]+1, -78+k, 8+Math.max(0,-k), LIMB.nearLeg);
+  drawArm(nA, sh[0], sh[1]+1, 66+k*0.4, 18, LIMB.nearArm);
+  return composite([fA,fL,body,nL,nA]);
+}
+
 function gridToCanvas(grid,flip){
   const cv=document.createElement('canvas'); cv.width=HW; cv.height=HH;
   const g=cv.getContext('2d');
@@ -213,5 +229,6 @@ function buildHeroSprites(pack){
     out[name+'L']=gridToCanvas(grid,true);
   }
   for(let i=0;i<4;i++){ const g=renderCrawl(i,pack); out['crawl'+i+'R']=gridToCanvas(g,false); out['crawl'+i+'L']=gridToCanvas(g,true); }
+  for(let i=0;i<4;i++){ const g=renderSwim(i,pack), [x,y,w,h]=SWIM_BOOTS; Object.assign(out['swim'+i+'R']=gridToCanvas(g,false),{boots:[x,y,w,h]}); Object.assign(out['swim'+i+'L']=gridToCanvas(g,true),{boots:[HW-x-w,y,w,h]}); }
   return out;
 }

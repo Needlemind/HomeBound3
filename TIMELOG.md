@@ -62,3 +62,12 @@ MEASURING.md.
 | 2026-12-23 | Phase 3 level design | 13:41–14:17 | 41 | story | Immortal's first appearance, far off at the night by the lake; why she stops short (the bible) |
 | 2026-12-23 | Phase 3 level design | 14:59–15:48 | 49 | art | Level 3's art: the Stop Snapper's look and place, the root arches, the dusk; the pit's edge fixed; level 3 approved |
 | 2026-12-23 | Measuring | 19:03–19:15 | 17 | measuring | Phase 3's time since yesterday evening measured and logged |
+| 2026-12-23 | Phase 3 level design | 19:19, 20:08–20:12 | 14 | engine | Scott tries Lake on a phone: the Action button, and a test played with two fingers |
+| 2026-12-23 | Phase 3 level design | 21:22–21:42 | 25 | engine | Phones: the buttons moved into the engine and redesigned; a level fills the screen, on sideways phones and computers |
+| 2026-12-23 | Phase 3 level design | 21:56–22:25 | 34 | story | Lake: the weed, Immortal holding it back and what it costs her; he swims with his boots; two glitches round his legs fixed |
+| 2026-12-24 | Phase 3 level design | 05:42–05:48 | 11 | story | Lake: the weed takes hold of Barnes and Immortal frees him; the water weed drawn as one plant |
+| 2026-12-24 | Phase 3 level design | 05:49–05:59 | 15 | art | The Lakes' own look: a drowned valley of slate stacks, opened onto by the night |
+| 2026-12-24 | Phase 3 level design | 06:05–06:25 | 25 | art | The lake arrives behind level 3's run; swaying willows, uneven slate; Lake four times quicker to draw |
+| 2026-12-24 | Phase 3 level design | 09:33–10:23 | 55 | story | Lake rebuilt twice: first around the weed hearing Moon, then simplified to one new thing a pond, with the weed only in the last |
+| 2026-12-24 | Phase 3 level design | 10:24–11:42 | 78 | art | Lake: one-move camera at the end; level 3's high road solid; art pass on the water, the weed and Immortal by day |
+| 2026-12-24 | Phase 3 level design | 16:59–17:05 | 5 | art | Lake's two logs |

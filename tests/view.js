@@ -1,9 +1,10 @@
+// WIDE=1068 (or 1560) before the command plays it on a widescreen (or the widest) view, 356 (or 520) across
 // The view drawing back (engine/view.js): in every level, out, played in, and home again. That it's the real level, that nothing outside the drawing
 // ever sees the wider numbers, and that he's where the game says he is on screen.
 //   node tests/view.js        Passing: every line PASS, last line [] (no page errors).
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright'), OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 960, height: 600 } }), errs = []; p.on('pageerror', e => errs.push(String(e.message)));
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +process.env.WIDE || 960, height: 600 } }), errs = []; p.on('pageerror', e => errs.push(String(e.message)));
   await p.addInitScript(() => { window.requestAnimationFrame = () => 0; });
   await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); await p.waitForTimeout(300);
   const check = (name, ok, info) => console.log(JSON.stringify({ [name]: ok ? 'PASS' : 'FAIL', ...info }));
@@ -15,12 +16,12 @@ const path = require('path'), fs = require('fs'), { chromium } = require('playwr
   for (const [n, x, z] of [[0, 300, 0.5], [1, 2700, 0.35], [2, 11300, 0.2], [3, 15200, 0.2]]){
     const r = await p.evaluate(([n, x, z]) => { const r = {}; put(n, x); show(); const h0 = hash(); r.same = (show(), hash() === h0);
       let leak = 0, off = 0, zs = [], him = null; const dp = drawPlayer; drawPlayer = () => { const m = ctx.getTransform(); him = [m.a * (P.x + 5) + m.e, m.d * (P.y + 12) + m.f, viewNow]; dp(); };
-      const step = keys => { run(keys, 1); const c0 = [camX, camY]; show(); if (VW !== 320 || VH !== 200 || camX !== c0[0] || camY !== c0[1] || ctx.canvas !== c) leak++; const v = him[2]; if (v){ const k = 320 / (v.W * v.S), q = viewPoint(P.x + 5, P.y + 12); if (Math.abs((him[0] - v.ox) * k - q[0]) > 1 || Math.abs((him[1] - v.oy) * k - q[1]) > 1) off++; } zs.push(viewZ()); };
+      const step = keys => { run(keys, 1); const c0 = [camX, camY]; show(); if (VW !== VIEW_W || VH !== 200 || camX !== c0[0] || camY !== c0[1] || ctx.canvas !== c) leak++; const v = him[2]; if (v){ const k = VIEW_W / (v.W * v.S), q = viewPoint(P.x + 5, P.y + 12); if (Math.abs((him[0] - v.ox) * k - q[0]) > 1 || Math.abs((him[1] - v.oy) * k - q[1]) > 1) off++; } zs.push(viewZ()); };
       viewTo(z, { wait: 20, frames: 60 }); for (let i = 0; i < 85; i++) step([]); r.out = Math.abs(viewZ() - z) < 1e-6; r.even = zs.every((q, i) => !i || q <= zs[i - 1] + 1e-9);
-      const x0 = P.x; for (let i = 0; i < 90; i++) step(i % 45 < 10 ? ['ArrowRight', 'ArrowUp'] : ['ArrowRight']); r.walked = Math.round(P.x - x0); const q = viewPoint(P.x, P.y); r.seen = q[0] > 0 && q[0] < 320 && q[1] > 0 && q[1] < 200;
+      const x0 = P.x; for (let i = 0; i < 90; i++) step(i % 45 < 10 ? ['ArrowRight', 'ArrowUp'] : ['ArrowRight']); r.walked = Math.round(P.x - x0); const q = viewPoint(P.x, P.y); r.seen = q[0] > 0 && q[0] < VIEW_W && q[1] > 0 && q[1] < 200;
       viewTo(0.6, { frames: 30, at: [0.3, 0.6] }); for (let i = 0; i < 35; i++) step([]); r.again = Math.abs(viewZ() - 0.6) < 1e-6;
-      viewHome(40); for (let i = 0; i < 42; i++) step([]); r.home = !viewWide(); drawPlayer = dp; r.leak = leak; r.off = off; r.tiles = CUR.terrain.tiles ? CUR.terrain.tiles.size : 0; r.keep = TILE_KEEP; return r; }, [n, x, z]);
-    check('level' + n, r.same && r.out && r.even && r.walked > 40 && r.seen && r.again && r.home && !r.leak && !r.off && r.tiles <= r.keep + 20, r); }
+      viewHome(40); for (let i = 0; i < 42; i++) step([]); r.home = !viewWide(); drawPlayer = dp; r.leak = leak; r.off = off; r.tiles = CUR.terrain.tiles ? CUR.terrain.tiles.size : 0; r.keep = TILE_KEEP; r.view = VIEW_W; return r; }, [n, x, z]);
+    check('level' + n, r.same && r.out && r.even && r.walked > 40 && r.seen && r.again && r.home && !r.leak && !r.off && r.tiles <= r.keep + 20 + (r.view - 320) / 8, r); }
   // it's drawn from the level: something put down a long way off is seen from back there, and not from here; and a new level starts at the ordinary view
   const real = await p.evaluate(() => { put(3, 15200); const f = F1.play.drawWorld; let n = 0; F1.play.drawWorld = function(){ f.call(this); const x = 15800; if (x > camX && x < camX + VW) n++; }; show(); const near = n; viewTo(0.2, { frames: 1 }); run([], 3); show(); F1.play.drawWorld = f; const far = n; beginLevel(1); return { near, far, reset: !viewWide(), bad }; });
   check('realLevel', real.near === 0 && real.far === 1 && real.reset && real.bad === 0, real);

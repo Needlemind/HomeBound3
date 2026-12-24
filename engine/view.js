@@ -27,7 +27,7 @@ const viewDone = () => VIEW && VIEW.to.home && frame >= VIEW.t0 + VIEW.dur;
 function viewZ(){ if(!VIEW || viewDone()) return 1; const {from, to, t0, dur} = VIEW; return from.z * Math.pow(to.z / from.z, viewEase((frame - t0) / dur)); }
 const viewWide = () => viewZ() < 0.9995;
 // the ordinary camera's hold on things: what it follows, about the middle and a little below
-const viewHold = () => VIEW && VIEW.x !== null ? [VIEW.x, VIEW.y] : [camX + 160, camY + 134];
+const viewHold = () => VIEW && VIEW.x !== null ? [VIEW.x, VIEW.y] : [camX + VIEW_W / 2, camY + 134];
 // the corner of the view that has a place (x, y) at (sx, sy) on the screen: never past the level's sides, nor under it
 function viewCorner(x, y, sx, sy, z){ const W = VIEW_W / z, H = VIEW_H / z, cx = x - sx / z, cy = y - sy / z;
   return [WW > W ? Math.max(0, Math.min(WW - W, cx)) : (WW - W) / 2, Math.min(cy, Math.max(WH - H, camY > CAM_MAXY ? camY : -1e9))]; }
@@ -40,7 +40,7 @@ function viewWhere(){                                       // {z, cx, cy: the w
 function viewPoint(x, y){ const w = viewWhere(); return w ? [(x - w.cx) * w.z, (y - w.cy) * w.z] : [x - camX, y - camY]; }
 function viewTo(z, o = {}){
   viewPaper(1640, 1030); const now = viewWhere(), x = o.x ?? null, y = o.y ?? null, at = o.at || [0.5, 0.7];
-  const from = now ? {z: now.z, sky: now.sky, s: viewPoint(...(x === null ? [camX + 160, camY + 134] : [x, y]))} : {z: 1};
+  const from = now ? {z: now.z, sky: now.sky, s: viewPoint(...(x === null ? [camX + VIEW_W / 2, camY + 134] : [x, y]))} : {z: 1};
   VIEW = {x, y, from, to: {z: Math.max(VIEW_MIN, Math.min(1, z)), s: [at[0] * VIEW_W, at[1] * VIEW_H], sky: o.sky}, t0: frame + (o.wait || 0), dur: Math.max(1, o.frames ?? 180)}; }
 function viewHome(frames = 150){ const now = viewWhere(); if(!now){ VIEW = null; return; }
   VIEW = {...VIEW, from: {z: now.z, sky: now.sky, s: viewPoint(...viewHold())}, to: {z: 1, home: true}, t0: frame, dur: Math.max(1, frames)}; }

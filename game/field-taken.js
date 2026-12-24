@@ -84,7 +84,7 @@ F1.pose = () => F1_S.arm > 0 ? F1_S.arm < 0.5 ? 'reach0' : 'reach1' : null;
   play.key = function(e){ if(F1_S.show === 1 || F1_S.show === 2){ if(!e.repeat && (e.code === 'Space' || e.code === 'Enter')) tkSkip(); if(e.code !== 'KeyL') return; } if(key) key.call(this, e); };
   play.camera = function(){ const S = F1_S; if(!S.show || S.show > 3) return; const m = l1Mid();                // the last word on the view
     const [x, y, k] = S.show === 1 ? [S.top ? TK_EDGE - 298 : F1_C.ship - 226, 450, 0.06] : S.show === 2 ? [446, 410, 0.045] : [play.camX(), play.camY(), 0.05 + S.sc * 0.001];
-    S.vx += (x - S.vx) * k; S.vy += (y - S.vy) * k; camX = Math.max(0, Math.min(WW - VW, S.vx)); camY = Math.max(0, Math.min(CAM_MAXY, S.vy)); };
+    S.vx += (x - (S.show < 3 ? viewSpare() : 0) - S.vx) * k; S.vy += (y - S.vy) * k; camX = Math.max(0, Math.min(WW - VW, S.vx)); camY = Math.max(0, Math.min(CAM_MAXY, S.vy)); };
   const guide = F1.guide; F1.guide = () => F1_S.show && F1_S.show < 4 ? null : guide();                          // (no arrow over the scene)
   play.drawWorldFront = function(){ faInLight(tkFinger); front.call(this); };
   play.drawHUD = function(){ const S = F1_S, h = Math.round((7 + 9 * (S.wide || 0)) * ease(S.bars || 0)); if(!h){ if(hud) hud.apply(this, arguments); return; }

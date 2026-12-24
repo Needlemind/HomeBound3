@@ -49,7 +49,7 @@ So nothing here can trap him: standing still is always enough. They sound like p
 
 - **The slide.** Down, at speed: under a knot of roots too tall to jump. So everything asks *over, or under?* A tap is enough. Downhill it's faster than running. Only in the boots; on foot he crawls, as ever.
 - **The springing leaves.** Broad ones that bend under him and fling him up. Harmless, and never brighter than the turf: bright means it strikes.
-- **The high road and the low road.** The leaves throw him up to the high one: quicker, with crumbs on it, and easy to fall off. The low one always gets there.
+- **The high road and the low road.** The leaves throw him up to the high one: quicker, with crumbs on it, and easy to fall off. The low one always gets there. **It's solid underneath (Scott, 2026-12-24),** so the leaves are the only way up, and it hangs high enough that no jump on the low road ever meets it.
 - **The ground that gives.** Stretches of the high road that drop out behind him: loose clods with gaps between them, dead grass on top, crumbs falling. Keep running and it's as good as any other.
 
 **Moon sees them coming:** he ducks before something low, and stretches up before a leaf. Nobody says so.
@@ -118,6 +118,7 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 ## Its art (first pass, 2026-12-23, for Scott to judge)
 
 `game/level-03-art.js`. The dusk itself is as it was.
+- **The Field ends, and the lake begins, behind him as he runs** (`game/lake-art.js`). Scott: "we're going to have to transition to it throughout the background in Level 3, so that when Barnes arrives at the lake the background is already in place." Each range of hills runs down into the water in a headland, with the slate stacks beyond it. Nothing fades: the farthest range ends first, about two thirds of the way through, and the nearest just before the shore. The pale line that stood for the lake before is gone.
 - **The roots** are a knot of thick, twisting roots, each its own, mossy on top. Before, they looked like a brick kiln, and their pale hanging tips like teeth.
 - **He slides through the roots,** behind the right leg, not across the front (Scott's). Stood still behind it, he shows through. If he goes over the top, he comes down in front.
 - **The pit is a hole,** with an earth wall behind it and roots hanging down. Before, the sky and trees showed through it, and the biggest moment in the game

@@ -21,7 +21,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 **Decided.** The game’s road begins ordinary and twists further with every area, so a player always feels deeper in. Each line below is a first sketch.
 
 1. **The verdant field.** Almost Earth. Green, bright and calm; at first the only strangeness is the plants that turn to follow the player as they move around the level. Then, in the second level, the grass strikes.
-2. **The lake.** Still water and reflections; something under the surface. A threat, half seen.
+2. **The lake.** Still water and reflections; something under the surface. A threat, half seen. A drowned valley: stacks of slate stand straight up out of water so still that they stand in it twice; weeping trees on scraps of ground; reeds; mist lying on the water. The light is pearl, lilac and rose, the ground slate and jade, where the field is warm green. Some of the stacks have shoulders and a head. They’re only stone, but the moving mountains are next. One area runs out into the next as he travels, the farthest hills first: a place never changes while he stands still.
 3. **The moving mountains.** Stone giants fighting: the land itself moves, slow and huge. The player may wish to stop and watch the battle raging in the background.
 4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in. Bright blue veins within the cavern walls light the path. The veins are painted bright, not lit: the planet never glows (see Glow).
 5. **The glass river.** A long winding river of shimmering glass, light splitting into colours, refracting through the water. Fantastical, and beautiful. Barnes will travel along it, and the world will be mesmerising to him and the player.
@@ -64,7 +64,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Boots** *(noun)*. Immortal’s first gift to Barnes, from the pit in level 3.
 
-**Decided.** Dark until they’re given, then gold. The faster he runs, the brighter they are: a line of gold trails from his heels, with sparks coming off it, and both fade as he slows. Sliding, he goes down on one hip with his boots out in front. Skimming across water, each bounce throws up white spray and leaves a ring that spreads. The gold is hers, the water is only water: spray and rings are never gold.
+**Decided.** Dark until they’re given, then gold. The faster he runs, the brighter they are: a line of gold trails from his heels, with sparks coming off it, and both fade as he slows. Sliding, he goes down on one hip with his boots out in front. Skimming across water, each bounce throws up white spray and leaves a ring that spreads. Out of his depth, he swims: leaning forward, legs out behind him, the boots kicking up white foam with their gold light trailing under it. Still, he bobs upright. The gold is hers, the water is only water: spray and rings are never gold.
 
 *See also:* Gold, Water.
 
@@ -188,7 +188,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 **Decided.** Immortal is bigger than the screen. She is only ever seen in parts (a tendril, a glow, a shape under the ice) until the reveal, and even then she doesn’t fit. Any time we see her though, she is highly detailed. And ancient being, and she looks it.
 
-**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over dark blue she turns a muddy olive (seen on the Scale Line). The one exception is her deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape so she still reads. It is the only part of her that is painted. Her tendrils carry a thin warm-white highlight down their lit side, for character depth (not focal depth): she reads as round and alive, not a flat line. It fades out as a tendril thins to its tip. Her tendrils are smooth: no hairs, nothing sticking out of them.
+**Decided.** Immortal is light, never paint. Her gold is added to whatever is behind her, the way light falls, so it stays gold over anything. Painted on as see-through gold, over dark blue she turns a muddy olive (seen on the Scale Line). The one exception is her deep gold edge: over snow, ice and other pale ground, where added light disappears, a thin rim of deep amber marks her shape so she still reads. It is the only part of her that is painted. Her tendrils carry a thin warm-white highlight down their lit side, for character depth (not focal depth): she reads as round and alive, not a flat line. It fades out as a tendril thins to its tip. Her tendrils are smooth: no hairs, nothing sticking out of them. They look the same by day as by night: thick at the root, thin at the tip, with light running up them. By day the morning dims a little while she’s there.
 
 *See also:* Glow, Gold, Scale.
 
@@ -440,7 +440,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Water weed** *(noun)*. The lake’s: long ribbons under the surface.
 
-**Decided.** Dark ribbons, swaying. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank.
+**Decided.** Dark ribbons, swaying: outlined, barbed up both edges, pale at the point, and turning over as they go, so they show one side and then the other. They hear: when Moon calls his loudest, every one of them turns to where the call came from. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank. In the lake (level 4) they’re only in the last water, where they snatch at him and just miss, until they have him, and Immortal makes them let go. Then they wind round her and drag her under instead. However many there are, and whatever they’re doing, it’s the same ribbon.
 
 *See also:* Planet life, Tell.
 

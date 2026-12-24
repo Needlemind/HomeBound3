@@ -33,6 +33,9 @@ the top of the next session's work.
 
 | Date | Found by | Part | Level | What was wrong |
 |---|---|---|---|---|
+| 2026-12-24 | Scott | graphics | Lake | The water weed looked like a different plant when it snatched at him and when Immortal held it: those had their own drawing, thicker and spikier. All of it's one ribbon now |
+| 2026-12-23 | Scott | graphics | Lake | A hard-edged box of darker water around his legs as he swam: the water in front of him was tinted as a rectangle. It's now only over him, in his own shape |
+| 2026-12-23 | Scott | graphics | Lake | Loose strands of weed drawn over his boots, following him about, whenever the weed had brushed him |
 | 2026-12-22 | Scott | game | Field 1 | The crawl space hiding Moon's crumb looked open but Barnes couldn't get in (its mouth a pixel too low) |
 | 2026-12-22 | Scott | game | Field 1 | Barnes jittered skidding down the steep bank, as if he could climb it (now a cliff he can't) |
 | 2026-12-22 | Scott | engine | all | Crawling, Barnes's head stuck too far forward in his helmet |
@@ -47,6 +50,8 @@ the top of the next session's work.
 | 2026-12-23 | Claude | game | Level 3 | A dark seam across the crown of the new root arches (9677bf3; logged late) |
 | 2026-12-23 | Scott | game | Levels 2, 3 | No way on from the end of level 2 (or level 3): the end's clock was set again every frame, so its screen never came and no key worked |
 | 2026-12-23 | Scott | game | Level 3 | Jumping back up out of the pit, Barnes caught on the very edge of its left side, standing on thin air, and couldn't walk left onto the ground |
+| 2026-12-23 | Scott | engine | all | On a phone he couldn't slide or skim: Down was under the same thumb as Left and Right, and he stops as soon as that thumb lifts (now an Action button on the other side) |
+| 2026-12-24 | Scott | game | Level 4 | It was slow to draw, and slower the deeper the water: at the last lake a frame took nearly twice as long as in level 1. The water was drawn a column at a time and the background was mostly empty picture (now painted once, and cut to size) |
 
 ## Recovered from history
 
@@ -58,3 +63,10 @@ The commit is in brackets.
 |---|---|---|---|---|
 | 2026-12-20 | Claude | engine | all | At 60 Hz a quarter of the screen's refreshes held the picture and the next jumped two steps (about 1,670 hitches a minute): the frame loop, as inherited from HOMEBOUND 2 (053e274) |
 | 2026-12-20 | Scott? | music | Playground | Repeated plucked notes clicked (each pick started at full volume; now it fades in over 2ms) (f517651) |
+| 2026-12-24 | Scott | game | 4 | On the bank between the first two waters, Moon called to the water behind him instead of the one ahead (from over half of it), so the log never came and there was no way on. The same between the second and third. The test only ever called from right at the edge |
+| 2026-12-24 | Scott | game | 4 | He snagged as soon as he started to skim in the first water: the weed heaped up just where his second bounce lands; and it drifted home while he walked back for another run-up, so every second try failed. The test only tried first goes |
+| 2026-12-24 | Scott | game | 4 | In Lake he could jump up through the long ledge from underneath, against the rule level 1 teaches (a platform is solid, and he bangs his head) |
+| 2026-12-24 | Scott | game | 4 | At the end of Lake the view closed in to the left of Barnes, then lurched over to him: the zoom and the move across were timed separately |
+| 2026-12-24 | Claude | game | 3 | The high road could be jumped up through from underneath, against the rule level 1 teaches |
+| 2026-12-24 | Claude | art | 4 | The weed that strikes was the same green as the weed that only sways, against the brighter rule |
+| 2026-12-24 | Claude | art | 3 | On the widest screens a hill had a faint seam where the lake first comes into sight: two pictures of it overlapped by 4 px |
