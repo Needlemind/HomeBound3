@@ -59,7 +59,9 @@ Then the far bank, and the end of the fight. **Nothing answers Moon.** (The firs
 Scott: "The background doesn't read as 'new area'... Can we please give Lakes a more unique look?" It was level 1's hills in level 1's light. Now (`game/lake-art.js`), for him to judge:
 
 - **A drowned valley.** Stacks of slate standing out of still water, with their reflections; weeping trees; reeds along every bank; mist on the water. Pearl, lilac and rose above, slate and jade below.
-- **The night opens onto it.** The dawn at the end of level 3 comes up on the new place, so there's still no cut.
+- **He travels to it.** The first version had the dawn come up on a new place. Scott: "it's as though Barnes changes location even though he hasn't moved. It's unrealistic." So the lake now arrives behind level 3's run (`LEVEL_03.md`), and the night changes only the light.
+- **The weeping trees move,** a little, each strand just behind the one beside it (Scott: "just a gentle bit of movement").
+- **The slate's beds are uneven:** thick and thin, leaning, stopping part of the way across (Scott, of the first ones: "a little too regular and not natural").
 - **Some of the stacks look like figures.** Shoulders and a head, never moving: a first hint of the stone giants.
 - It's one look for all the Lake levels (4 to 6), painted once.
 

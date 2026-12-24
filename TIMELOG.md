@@ -67,3 +67,4 @@ MEASURING.md.
 | 2026-12-23 | Phase 3 level design | 21:56–22:25 | 34 | story | Lake: the weed, Immortal holding it back and what it costs her; he swims with his boots; two glitches round his legs fixed |
 | 2026-12-24 | Phase 3 level design | 05:42–05:48 | 11 | story | Lake: the weed takes hold of Barnes and Immortal frees him; the water weed drawn as one plant |
 | 2026-12-24 | Phase 3 level design | 05:49–05:59 | 15 | art | The Lakes' own look: a drowned valley of slate stacks, opened onto by the night |
+| 2026-12-24 | Phase 3 level design | 06:05–06:25 | 25 | art | The lake arrives behind level 3's run; swaying willows, uneven slate; Lake four times quicker to draw |

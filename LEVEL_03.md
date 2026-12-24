@@ -118,6 +118,7 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 ## Its art (first pass, 2026-12-23, for Scott to judge)
 
 `game/level-03-art.js`. The dusk itself is as it was.
+- **The Field ends, and the lake begins, behind him as he runs** (`game/lake-art.js`). Scott: "we're going to have to transition to it throughout the background in Level 3, so that when Barnes arrives at the lake the background is already in place." Each range of hills runs down into the water in a headland, with the slate stacks beyond it. Nothing fades: the farthest range ends first, about two thirds of the way through, and the nearest just before the shore. The pale line that stood for the lake before is gone.
 - **The roots** are a knot of thick, twisting roots, each its own, mossy on top. Before, they looked like a brick kiln, and their pale hanging tips like teeth.
 - **He slides through the roots,** behind the right leg, not across the front (Scott's). Stood still behind it, he shows through. If he goes over the top, he comes down in front.
 - **The pit is a hole,** with an earth wall behind it and roots hanging down. Before, the sky and trees showed through it, and the biggest moment in the game

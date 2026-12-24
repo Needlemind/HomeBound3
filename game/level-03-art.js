@@ -3,7 +3,7 @@
 //   THE SNAPPERS  no two alike beside each other: narrow, plump or tall, and leaning either way
 //   THE PIT       a hole, with a back to it, not a gap with the sky in it: the biggest moment in the game happens at the bottom
 //   THE BOULDERS  sunk in the turf, with grass grown up round them
-//   THE WAY DOWN  he's coming to water, and it shows: reeds, more of them and taller; and the lake itself, far off, a pale line between the hills
+//   THE WAY DOWN  he's coming to water, and it shows: reeds, more of them and taller; and the lake itself, past the ends of the hills (lake-art.js)
 const l3Down = x => l3Clamp((x - F3.marks.drops) / (F3.marks.last + 1600 - F3.marks.drops));           // how near the water is: 0 at the three drops, 1 on the last hill
 
 // a round, tapering thing drawn along a path: at(t) its middle, r(t) half its thickness; lit from above, its bark running the way it runs
@@ -64,14 +64,6 @@ const l3ReedArt = (k, s, f) => faGet('reed' + k + s + f, () => { const W = 44, H
     if(head){ const X = x0 + bend * 0.8, Y = H - 3 - h; for(let q = 0; q < 7 + s; q++) for(let w = 0; w < 3; w++) T.set(X + w - 1, Y + 1 + q, w === 2 ? L3_BARK[1] : w ? L3_BARK[3] : L3_BARK[2]); T.set(X, Y, L3_BARK[2]); T.set(X, Y - 1, L3_BARK[2]); T.set(X, Y - 2, L3_BARK[2]); } }
   return T.done(); });
 function l3Reeds(){ for(const r of L3_REEDS) if(r.x > camX - 30 && r.x < camX + VW + 30) ctx.drawImage(l3ReedArt(r.k, r.s, Math.round(1 + Math.sin(frame / 34 + r.p + r.x * 0.02))), r.x - 22, r.g - 70); }
-
-// ── the lake, far off ── behind the nearer hills
-F1.hills = (i, cx, y) => { if(!F1_S.three || i !== 2 || FA.i !== 2) return; const k = l3Down(l1Mid()) * (1 - nightDark() * 0.35) * l3Clamp(1 - F1_S.lake / 150); if(k <= 0.02) return;
-  const Y = Math.round(y) - 6 - Math.round(4 * k), h = 5 + 13 * k, w = VW * (0.3 + 0.75 * k), x = VW * 0.66 - w * 0.5, C = hex(faLight().sky.at(-1)), D = hex(faLight().sky.at(-2)); ctx.save();
-  // its shape: long, thin at both ends, its near bank lost behind the trees
-  ctx.beginPath(); ctx.moveTo(x, Y); ctx.lineTo(x + w, Y); for(let q = 24; q >= 0; q--) ctx.lineTo(x + w * q / 24, Y + h * Math.pow(Math.sin(q / 24 * Math.PI), 0.55)); ctx.closePath();
-  const g = ctx.createLinearGradient(0, Y, 0, Y + h); g.addColorStop(0, `rgba(${C},0.95)`); g.addColorStop(0.35, `rgba(${D},0.85)`); g.addColorStop(1, `rgba(${D},0.35)`); ctx.globalAlpha = Math.min(1, k * 1.4); ctx.fillStyle = g; ctx.fill();
-  for(let j = 0; j < 16; j++){ const u = 0.12 + 0.76 * hash2(j, 930), a = Math.max(0, Math.sin(frame / 40 + j * 2.1)); ctx.globalAlpha = k * a * 0.8; ctx.fillStyle = '#f4dcd8'; ctx.fillRect(Math.round(x + u * w), Y + 1 + Math.round(hash2(j, 932) * h * 0.6), 3 + hash2(j, 931) * 8, 1); } ctx.restore(); };
 
 // all of it painted a piece a frame from the moment the level starts, so nothing's painted in the middle of the run
 const L3_WARM = [...[...new Set(F3.arches.map(a => a.w))].map(w => () => rnArchArt(w)), ...L3_FOOT.map(b => () => l3Foot(b, true)), ...[0, 1, 2, 3].flatMap(k => [false, true].flatMap(hot => Array.from({length: 24}, (_, n) => () => l3JawArt(n, hot, k)))), ...[0, 1, 2, 3].flatMap(k => [0, 1, 2].flatMap(s => [0, 1, 2].map(f => () => l3ReedArt(k, s, f))))];

@@ -54,14 +54,17 @@ function faTree(T, x, g, s, pal, side, seed){
 // the line of a range's top, at x along it
 const faTop = (D, x) => { let h = 0.5 * faSin(x, D.crag ? 3 : 2, D.seed) + 0.3 * faSin(x, D.crag ? 7 : 5, D.seed * 2) + 0.14 * faSin(x, 13, D.seed * 3);
     if(D.giant) { const pk = (f, s) => 1 - Math.abs(faSin(x, f, s)); h = 0.95 * Math.pow(pk(1.5, D.seed), 1.9) + 0.6 * Math.pow(pk(3.5, 2), 1.7) + 0.24 * pk(9, 4) + 0.1 * pk(21, 1) + 0.04 * pk(47, 3) - 0.3; } else if(D.crag) h += (Math.abs(faSin(x, 11, D.seed)) + 0.5 * Math.abs(faSin(x, 23, D.seed * 1.7))) * 0.38 - 0.3; return FA.TOP - D.amp * h; };
-function faLayer(L, D){                                                    // one range of hills, as wide as it takes to come round again (and no deeper than the next one hides)
-  const T = new Pix(FA.W, D.k > 0.3 ? FA.H : 142), top = new Float32Array(FA.W);
-  for(let x = 0; x < FA.W; x++) top[x] = faTop(D, x);
-  if(D.trees) for(let i = 0; i < D.trees; i++){ const x = Math.round((i + hash2(i, D.seed) * 0.9) / D.trees * FA.W) % FA.W, n = hash2(i, D.seed + 1) < 0.4 ? 3 : 1;
-    for(let j = 0; j < n; j++){ const X = (x + j * Math.round(11 * D.small)) % FA.W; faTree(T, X, Math.round(top[X]) + 2, D.small * (0.8 + hash2(i, j) * 0.4), D.pal, L.side, i * 7 + j + D.seed * 100); } }
-  for(let x = 0; x < FA.W; x++){ const slope = (top[(x + 6) % FA.W] - top[(x + FA.W - 6) % FA.W]) / 12;
-    for(let y = Math.round(top[x]); y < T.h; y++){ const d = y - top[x], fold = D.crag ? Math.sin((x + d * 0.7) * 0.13 + D.seed) * 0.14 + Math.sin((x - d * 0.5) * 0.31) * 0.06 : FA_N(x * 64 / FA.W * 2, y * 0.09 + D.seed) * 0.34 - 0.17;
-      T.set(x, y, ramp(D.pal, d < 1.2 ? 0.98 : 0.7 - d / (D.crag ? 90 : 60) + slope * L.side * 0.5 + fold, x, y)); } }
+function faLayer(L, D, end){                                                    // one range of hills, as wide as it takes to come round again (and no deeper than the next one hides)
+  // (end: the last of the range, where it runs down into the lake: game/lake-art.js. {at: where its picture stops, along the range; len: how long the headland is; y: how low it meets the water})
+  const T = new Pix(FA.W, D.k > 0.3 ? FA.H : 142), top = new Float32Array(FA.W), off = end ? (((end.at % FA.W) + FA.W) % FA.W) : 0, tip = FA.W - 40, to = x => end ? Math.max(0, Math.min(1, (x - FA.W + end.len) / (end.len - 40))) : 0, line = x => { const e = to(x), h = faTop(D, (x + off + FA.W) % FA.W); return x > tip ? h : h + (end ? (end.y - h) * Math.pow(e, 1.7) : 0); }, foot = x => { const e = to(x); return !e ? T.h : end.y + 0.6 + (T.h - end.y) * Math.pow(1 - e, 2) * (1 + 0.12 * Math.sin(x * 0.07) * e) + Math.sin(x * 0.21) * (1 - e); };
+  for(let x = 0; x < FA.W; x++) top[x] = line(x);
+  if(D.trees) for(let i = 0; i < D.trees; i++){ const x = (Math.round((i + hash2(i, D.seed) * 0.9) / D.trees * FA.W) + FA.W - off) % FA.W, n = hash2(i, D.seed + 1) < 0.4 ? 3 : 1;
+    for(let j = 0; j < n; j++){ const X = (x + j * Math.round(11 * D.small)) % FA.W; if(end && to(X) > 0.72 && X < FA.W - 24) continue; faTree(T, X, Math.round(top[X]) + 2, D.small * (0.8 + hash2(i, j) * 0.4), D.pal, L.side, i * 7 + j + D.seed * 100); } }
+  for(let x = 0; x < FA.W; x++){ const slope = end ? (line(Math.min(tip, x + 6)) - line(x - 6)) / 12 : (top[(x + 6) % FA.W] - top[(x + FA.W - 6) % FA.W]) / 12, X = (x + off) % FA.W, low = Math.min(T.h, foot(x));
+    if(end && x > tip){ for(let y = 0; y < T.h; y++) T.d[y * T.w + x] = 0; continue; }
+    for(let y = Math.round(top[x]); y < low; y++){ const d = y - top[x], fold = D.crag ? Math.sin((X + d * 0.7) * 0.13 + D.seed) * 0.14 + Math.sin((X - d * 0.5) * 0.31) * 0.06 : FA_N(X * 64 / FA.W * 2, y * 0.09 + D.seed) * 0.34 - 0.17;
+      T.set(x, y, ramp(D.pal, d < 1.2 ? 0.98 : 0.7 - d / (D.crag ? 90 : 60) + slope * L.side * 0.5 + fold, x, y)); }
+    if(low < T.h){ const f = Math.round(low); for(let j = 0; j < 30 && f + j < T.h; j++){ const q = T.d[Math.max(0, f - 1 - Math.round(j * 1.2)) * T.w + x]; if(!(q >>> 24)) break; T.d[(f + j) * T.w + x] = (q & 0xffffff) | (Math.round(150 * Math.pow(1 - j / 30, 1.2)) << 24); } } }                    // (and stands in the water, upside down)
   T.done();
   if(D.mist){ const g = T.g, M = hex(L.mist), gr = g.createLinearGradient(0, FA.TOP - 10, 0, FA.TOP + 50); gr.addColorStop(0, `rgba(${M},0)`); gr.addColorStop(1, `rgba(${M},${D.mist})`);   // mist, lying in the valley: soft
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = gr; g.fillRect(0, 0, FA.W, T.h); g.globalCompositeOperation = 'source-over'; }
@@ -86,7 +89,7 @@ function faBackground(cx, cy){ if(faLight().lake) return laBackground(cx, cy); c
   if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5; faGlow(x, Y, r * (L.low ? 10 : 7), L.sunCol, L.low ? [[0, 0.9], [0.12, 0.5], [0.4, 0.2], [1, 0]] : [[0, 0.8], [0.15, 0.42], [1, 0]]); ctx.fillStyle = L.low ? '#fff0d8' : '#fffaf0'; ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fill(); }
   depthLayer(1, () => {
   faWrap(faGet('clouds', () => faClouds(L)), cx * 0.012 + frame * 0.02, -lift * 0.4, 1.1, 0.12);
-  L.layers.forEach((D, i) => { faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, D.y - FA.TOP - lift * (0.6 + D.k * 3), D.blur, D.haze); if(F1.hills) F1.hills(i, cx, D.y - lift * (0.6 + D.k * 3));
+  if(typeof laNear === 'function' && laNear(cx)) laRanges(L, cx, lift); else L.layers.forEach((D, i) => { faWrap(faGet('l' + i, () => faLayer(L, D)), cx * D.k, D.y - FA.TOP - lift * (0.6 + D.k * 3), D.blur, D.haze);
     if(i > 0 && i < 4){ ctx.globalAlpha = L.bank; faWrap(faGet('bank', () => faBank(L)), cx * (D.k + 0.03) + frame * (0.03 + i * 0.02) + i * 300, D.y - 26 + i * 5 - lift * (0.6 + D.k * 3)); ctx.globalAlpha = 1; }
     if(L.sun && (i === 1 || i === 3)){ const [sx, sy, r] = L.sun; ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(sx, sy + 8, r * 6, L.sunCol, [[0, i === 1 ? 0.5 : L.low ? 0.36 : 0.28], [1, 0]]); ctx.restore(); } }); }, {baked: true});                 // the sun, bleeding over the hills' edges
 }

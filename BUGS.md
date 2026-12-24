@@ -51,6 +51,7 @@ the top of the next session's work.
 | 2026-12-23 | Scott | game | Levels 2, 3 | No way on from the end of level 2 (or level 3): the end's clock was set again every frame, so its screen never came and no key worked |
 | 2026-12-23 | Scott | game | Level 3 | Jumping back up out of the pit, Barnes caught on the very edge of its left side, standing on thin air, and couldn't walk left onto the ground |
 | 2026-12-23 | Scott | engine | all | On a phone he couldn't slide or skim: Down was under the same thumb as Left and Right, and he stops as soon as that thumb lifts (now an Action button on the other side) |
+| 2026-12-24 | Scott | game | Level 4 | It was slow to draw, and slower the deeper the water: at the last lake a frame took nearly twice as long as in level 1. The water was drawn a column at a time and the background was mostly empty picture (now painted once, and cut to size) |
 
 ## Recovered from history
 
