@@ -1,50 +1,45 @@
 # Level 5: Reeds
 
-**The rough version is built (2026-12-24). Scott: "Rework entirely, I think." He likes the weed holding logs and Barnes; it needs a puzzle, a mystery and a point, and the telling-off goes (NOTES.md). What follows is the version being replaced.** `game/level-05.js`, `game/level-05-art.js`, on ground carried on from level 4's (`game/level-05-land.js`). On the title, press 5, or play on from level 4. Its test: `tests/level05.js`. **Bold** is Decided; the rest is Claude's proposal.
+**The second rough version is built (2026-12-24), for Scott to judge:** `game/level-05.js`, `game/level-05-art.js`, on `game/level-05-land.js`. On the title, press 5, or play on from level 4. Its test: `tests/level05.js`.
 
-**Decided (Scott, 2026-12-24):** "Moon frees him, Barnes doesn't notice, and call it Reeds". Then, to the design and to all three of its questions (Barnes tells Moon off; the weed can't catch a skim; the shape is a sleeping giant): "let's try it, all of those things."
+The first version (five waters of being grabbed and prodded, and Barnes telling Moon off) was thrown away. Scott: "this is just a repeat of the previous level, with water weeds grabbing us (which I quite like) but there's no puzzle, there's no mystery and the whole Moon approach doesn't work", "What's the point of it? How does it progress the story? Rework entirely, I think." To the idea below, and to all three of its questions (Moon frees the wrong prisoner; the giant only looks at him, and we don't say if it's grateful; Barnes pats his boots): **"Yes to all three, build the rough version"**.
 
-**What the level is for:** the first time the son saves the father, and nobody says thank you.
+## The point
 
-Three things:
-- **Moon** calls for her, and she doesn't come: he saw what it cost her last time. **So he does it himself.**
-- **Barnes** **doesn't notice.** He feels something snap at him, turns round, and there's Moon, poking at the plants again. **So he tells him off.**
-- **The player** learns what Moon's prodding is for. In levels 1 to 4 it's been mischief, or a door. Now it's a skill.
+**The planet can't let go of things, and Moon can make it.** It's the flaw the whole game ends on (the bible: the planet learns to let go), seen here for the first time.
 
-## The one rule
+**The mystery: what's in the reeds?** In Lake, Moon saw the weed drag Immortal under. Now there's something huge tied down in the reeds, with a pale light under it. He thinks it's her, and so does the player. Barnes sees a hill in his way.
 
-**Prod the weed and it lets go of whatever it has.** It's the prod they already know (the plant snaps), used on purpose: to snap at Moon it has to open.
+- **Moon** learns that he can free things. That's what she'll need him for.
+- **Barnes** gets it wrong, cheerfully. Whenever something throws him clear he looks down, and gives his golden boots a grateful pat. Three times: funny the first, a little sad by the third.
+- **The player** learns that the planet keeps prisoners, and that Moon has let one go.
 
-- **The prod is Down (Action on a phone),** whenever the weed has Barnes, or has a log he's near. Moon hops over and jabs it.
-- **It slings Barnes on,** about 100 pixels, the way he's holding. That's how he crosses: the current would take him back, and the weed is the only thing out there that holds still. So the thing that's after him is also the way over.
-- **It holds one thing at a time.** While it has a log, it can't take him.
-- **It can't catch a skim** (Decided). In Lake it did, once, because the whole lake came.
-- **Reeds stop a skim dead.** So he's quick in open water and slow in the reeds, and the weed lives where he's slow. They're harmless: they part as he passes, and they're duller than the weed.
+## The shape
 
-**No traps.** If nobody prods, Moon does it himself after about five and a half seconds. Barnes is loose, but he isn't slung, and the current takes him back to the bank. A log that's left behind out on the water is let go, and goes home. Nothing in the level hurts him.
+One lake, not a row of ponds, and the shape lying in it: knees, hip, shoulder, head. **Three great knots of weed hold it down. Each one undone, it heaves itself up a bit further, with him on it, and what was drowned is ground to climb.** Barnes only ever sees a hill.
 
-## The five waters
+**The light** is under whichever knot's next, so it's always a bit further on. It's pale, never gold. It was only ever the sun on wet stone, which goes along with whoever's looking. (Claude's proposal.)
 
-| Water | What's new | What happens |
+## The rule
+
+**Prod the weed and it lets go of whatever it has. And it can only hold one thing.** The prod is Down (Action on a phone).
+
+| Knot | The puzzle | What's worked out |
 |---|---|---|
-| 1. The first reeds | The hold | It has him. Moon calls: nobody comes. He pulls: it's no use. He stops, and jabs it. Nobody needs to press anything. On the bank, Barnes tells him off |
-| 2. The prod | The player does it | Two knots of weed, one after the other. Held, prod, slung to the next; held, prod, and over. It can't be swum, jumped or skimmed |
-| 3. The held log | It holds other things too | The log's held at the bank. Prod, and ride. It's caught again half way. Prod, and ride |
-| 4. The last hill | The skim, and then the weed | Down the hill and over a lily pad, till the reeds stop him. Two prods |
-| 5. The ledge | **When not to** | The log's caught beside a floating stone, and that's the only place it's any use: step off before prodding. (Prod it, and it goes to a dead end and comes back.) Up on the ledge, along it, and off the end into the last reeds. All of the weed is there. One prod isn't enough: it takes three |
+| 1. The knees | A log's held under the water. Prod it from the bank and it leaps out, with nobody on it. Get over it first, and it throws him up to a ledge he can't jump to. Right for the long one; left for a little one, and a crumb | Where to be when it goes |
+| 2. The shoulder | An arm of weed stands in the reeds and has him however he comes: swimming, jumping or off the ledge. There's a log under the reeds in front of it. Let that one go **without** being on it, and the arm snatches it out of the air, and won't let go | Give it something else to hold |
+| 3. The head | Another arm, and nothing to give it but himself. Held, hold Right: Moon goes on alone over the reeds, and stops twice to look back. Let go, and he comes back to his father. At the far end, he undoes it himself | Let him go |
 
-**This time Moon doesn't call first.** In the first water he calls, then pulls, then prods. By the last he goes straight to it.
+**No traps.** Nothing hurts him. Held and doing nothing, Moon has him down again after about seven seconds, back where he came from. A log's always pulled under again for another go. Left alone anywhere in the water, he's carried to dry ground. No knot can be got past while it's tied. Skimming, the weed can't catch him (Decided); the reeds stop a skim.
 
 ## The end
 
-Barnes gets his breath, turns round, and tells Moon off, longer than before. Then he walks on and doesn't look back. Moon stays where he is, looking at the water. He doesn't call to it. Then he hurries after his father.
+The last knot goes and all of it gets up. Moon's on top of it, looking for the light: one way, then the other. There's a wet stone with the sun on it, and it dries. He gets smaller. His father comes up the hill, and they slide off the far side of it.
 
-## The hill that isn't one
-
-A stone giant, asleep on his side behind the reeds under the long ledge: knees, hip, shoulder, head, with moss on him and a willow growing on his hip. His eyes are shut, and he breathes, just. Nobody points him out. **In level 6 one of the mountains moves.**
+Barnes gets to the bank and walks on. Moon looks back. **It opens its eyes, and looks at him.** Barnes doesn't look round. Moon goes after him. In level 6 one of the mountains moves.
 
 ## For Scott to judge
 
-- Being slung from one knot to the next: is it a pleasure, or a nuisance?
-- The music is all level 1's, lent.
-- The art's a first go: the reeds, and the giant.
+- The music's all level 1's, lent.
+- The art's a first go: the shape, the knots, the arms, the eyes.
+- How long it takes a person. The test, which knows the answers, takes a minute.

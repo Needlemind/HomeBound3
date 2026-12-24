@@ -390,7 +390,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Stone giants** *(noun)*. The moving mountains’ own: the land itself, fighting (area 3).
 
-**Decided.** Background only: huge, slow and hazy, fighting in the distance, bigger than the screen, and never close enough to touch. They are built of mountain granite, boulder on boulder, and the mountains’ air hazes them, more the further off they stand. A blow takes many seconds and ends in dust. The player may stop and watch. They are not Rocks.
+**Decided.** Background only: huge, slow and hazy, fighting in the distance, bigger than the screen, and never close enough to touch. The one exception is the first, asleep in the Reeds (level 5): he climbs all over it and never knows, because it lies so still, under so much moss, that it’s only a hill. It’s smaller than the ones that fight, and lake stone, not granite. They are built of mountain granite, boulder on boulder, and the mountains’ air hazes them, more the further off they stand. A blow takes many seconds and ends in dust. The player may stop and watch. They are not Rocks.
 
 *See also:* Areas, Rocks, Scale.
 
@@ -440,7 +440,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Water weed** *(noun)*. The lake’s: long ribbons under the surface.
 
-**Decided.** Dark ribbons, swaying: outlined, barbed up both edges, pale at the point, and turning over as they go, so they show one side and then the other. They hear: when Moon calls his loudest, every one of them turns to where the call came from. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank. In the lake (level 4) they’re only in the last water, where they snatch at him and just miss, until they have him, and Immortal makes them let go. Then they wind round her and drag her under instead. However many there are, and whatever they’re doing, it’s the same ribbon; what’s after him is a slightly brighter green. Prod it and it lets go of whatever it has: it has to open, to snap at Moon. It can hold one thing at a time, and it can’t catch him skimming (level 5).
+**Decided.** Dark ribbons, swaying: outlined, barbed up both edges, pale at the point, and turning over as they go, so they show one side and then the other. They hear: when Moon calls his loudest, every one of them turns to where the call came from. Their tell: they all stop and point. Watching: they drift towards him under the water. Warning: they brush his legs and slow him. Striking: they wrap his legs and hold him where he is, but never pull him under. Hunting: they rise above the surface and reach for the bank. In the lake (level 4) they’re only in the last water, where they snatch at him and just miss, until they have him, and Immortal makes them let go. Then they wind round her and drag her under instead. However many there are, and whatever they’re doing, it’s the same ribbon; what’s after him is a slightly brighter green. Prod it and it lets go of whatever it has: it has to open, to snap at Moon. It can hold one thing at a time, and it can’t catch him skimming. In the Reeds (level 5) it also stands up out of the water in plaited arms, and lies in great knots over whatever it’s keeping.
 
 *See also:* Planet life, Tell.
 

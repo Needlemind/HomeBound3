@@ -74,3 +74,4 @@ MEASURING.md.
 | 2026-12-24 | Phase 3 level design | 17:05–17:23 | 23 | levels | Lake finished and merged; the jukebox caught up; Reeds designed |
 | 2026-12-24 | Phase 3 level design | 18:25–18:30 | 9 | levels | Lake finished and merged; the jukebox caught up; Reeds designed |
 | 2026-12-24 | Phase 3 level design | 21:00–21:12 | 17 | levels | Level 5, Reeds: the rough version, start to finish |
+| 2026-12-24 | Phase 3 level design | 21:24–22:04 | 45 | levels | Reeds: its first version judged, then thought out again and rebuilt |
