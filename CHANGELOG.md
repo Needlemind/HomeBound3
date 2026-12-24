@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-24 | The Lakes have their own look: a drowned valley of slate stacks and their reflections, weeping trees, reeds and mist, in pearl, lilac, slate and jade. The night by the lake opens onto it (`game/lake-art.js`) | Scott: "it feels like more field locations. Can we please give Lakes a more unique look?" What it looks like is Claude's, for him to judge |
 | 2026-12-24 | Lake: the weed does get Barnes, in the last water, and Immortal frees him. He thinks he kicked free. Level 4 comes off the list of levels with no new strikes | Scott: "it would work better if the creeper vines actually get Barnes, and he has to be freed by Immortal". That Moon now sees her, and not just a glow, is Claude's, for Scott to judge |
 | 2026-12-23 | Lake: the weed nearly gets Barnes, and Immortal holds it back, once, in the last water, to her own theme (bright, no sitar). He doesn't see; Moon sees the glow; the weed drags her under for it, so she's gone until level 8. The bible's four steps are five. The trick of taking the weed for her is dropped | Scott: "the planet is fighting with itself". The cost, Moon's glimpse and only once are Claude's, agreed by Scott |
 | 2026-12-23 | He swims with his boots: leaning forward, legs behind, a gold and white wake. Half as quick again as wading, and the current still wins | Scott: "he just walks in the water? Doesn't feel right, not for someone with shiny golden boots!" |

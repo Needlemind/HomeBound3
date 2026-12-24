@@ -107,7 +107,7 @@ function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, B = F1_C.buds.fin
   play.camera = function(){ if(cam) cam.call(this); const S = F1_S; if(!S.four) return; if(S.fresh4){ const k = 0.02 + 0.98 * TK.ease((S.four - L4.FREE) / 160); camX = S.cx += (camX - S.cx) * k; camY = S.cy += (camY - S.cy) * k; }                     // (from where the night left it)
     if(S.grab > 30){ S.look4 += ((S.over < L4H.LOOK + 40 ? 1 : 0) - S.look4) * 0.035; } };
   play.drawBackground = function(cx, cy){ const S = F1_S; if(!S.four) return back.call(this, cx, cy); const f = frame, y = cy - Math.max(0, cy - 320) * 0.76; frame = f + (S.sky || 0); try { back.call(this, cx, y); } finally { frame = f; } };
-  play.drawWorld = function(){ const S = F1_S; if(S.four && camX < LK.SHORE + 300) runDraw(); world.call(this); if(!S.four) return; l3Water(); l4Weed(); l4FightDraw(); l4Top(); };
+  play.drawWorld = function(){ const S = F1_S; if(S.four && camX < LK.SHORE + 300) runDraw(); world.call(this); if(!S.four) return; laReeds(); l3Water(); l4Weed(); l4FightDraw(); l4Top(); };
   play.drawWorldFront = function(){ if(F1_S.four) bootsDraw(F1_S); front.call(this); if(F1_S.four){ l4Front(); l4FightDraw(true); } };
   play.drawFG = function(cx, cy){ fg.call(this, cx, cy); const S = F1_S; if(!S.four) return; const a = 0.75 * 0.55 * (1 - 0.6 * TK.ease((l1Mid() - LK.SHORE) / 2600)); ctx.globalAlpha = a; faWrap(faGet('bank', () => faBank(faLight())), cx * 0.5 + (frame + (S.sky || 0)) * 0.12 - (S.sky || 0) * 0.12, LK.Y - cy - 34); ctx.globalAlpha = 1; };      // the mist, thinning as the morning goes on
   F1.guide = () => F1_S.four ? l4Guide() : guide();

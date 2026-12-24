@@ -81,7 +81,7 @@ function faBank(L){ const cv = depthCanvas(FA.W, 60), g = cv.getContext('2d'), C
     for(const o of [-FA.W, 0, FA.W]){ g.save(); g.translate(x + o, y); g.scale(rx, ry); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, `rgba(${C},${a})`); q.addColorStop(0.5, `rgba(${C},${a * 0.45})`); q.addColorStop(1, `rgba(${C},0)`); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); } } return cv; }
 function faGlow(x, y, r, col, stops){ const g = ctx.createRadialGradient(x, y, 0, x, y, r), C = hex(col); for(const [at, a] of stops) g.addColorStop(at, `rgba(${C},${a})`); ctx.fillStyle = g; const X = Math.max(0, x - r), Y = Math.max(0, y - r); ctx.fillRect(X, Y, Math.min(VW, x + r) - X, Math.min(VH, y + r) - Y); }
 
-function faBackground(cx, cy){ const L = faLight(), lift = (cy - 400) * 0.1, sky = ctx.createLinearGradient(0, 0, 0, 140); L.sky.forEach((c, i) => sky.addColorStop(i / (L.sky.length - 1), c)); ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
+function faBackground(cx, cy){ if(faLight().lake) return laBackground(cx, cy); const L = faLight(), lift = (cy - 400) * 0.1, sky = ctx.createLinearGradient(0, 0, 0, 140); L.sky.forEach((c, i) => sky.addColorStop(i / (L.sky.length - 1), c)); ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
   if(L.stars && !(F1_S.turn > 0.1)) for(let i = 0; i < 46; i++){ ctx.globalAlpha = (1 - Math.min(1, (F1_S.turn || 0) * 10)) * (0.35 + 0.5 * hash2(i, 3)) * (0.75 + 0.25 * Math.sin(frame / 40 + i)); ctx.fillStyle = '#e4e8ff'; ctx.fillRect(hash2(i, 1) * VW | 0, hash2(i, 2) * 74 | 0, 1, 1); } ctx.globalAlpha = 1; if(F1.sky) F1.sky(cx, cy);                 // (and whatever else a level has up there: level 3's stars)
   if(L.sun){ const [x, y, r] = L.sun, Y = y - lift * 0.5; faGlow(x, Y, r * (L.low ? 10 : 7), L.sunCol, L.low ? [[0, 0.9], [0.12, 0.5], [0.4, 0.2], [1, 0]] : [[0, 0.8], [0.15, 0.42], [1, 0]]); ctx.fillStyle = L.low ? '#fff0d8' : '#fffaf0'; ctx.beginPath(); ctx.arc(x, Y, r, 0, 7); ctx.fill(); }
   depthLayer(1, () => {
@@ -169,7 +169,7 @@ F1_C.moonLit = M => faLit('moon', M.x, M.y - 4);
 let F1_TERRAIN = null;
 function faSet(i){ FA.i = i; const L = faLight(); L.turf.forEach((c, k) => F1_TURF[k] = c); L.earth.forEach((c, k) => F1_EARTH[k] = c); if(F1_TERRAIN) terrainFree(F1_TERRAIN); }
 const faBuild = () => F1_TERRAIN = tiledTerrain(F1, faPaint, 64);          // (small tiles: a big one takes long enough to paint to be felt)
-{ F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % F1_LIGHTS.length),
+{ F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % 3),
     tune = () => `${TOUCH ? 'TAP' : 'V'}  ${SND.want === 'morning' ? 'NEW' : 'OLD'} MUSIC`, swap = () => { const to = SND.want === 'morning' ? 'playground' : 'morning'; LEVELS[lv].song = to; SND.want = to; if(MUSIC.context) MUSIC.play(to, {at: 'bar', section: to === 'playground' && {trail: 'walk', trail2: 'water'}[MUSIC.state.sec] || MUSIC.state.sec, fade: 1}); };   // (while Scott's choosing)
   play.drawFG = (cx, cy) => faFront(cx, cy);
   const far = 'VIEW (Z)', back = () => { if(F1_S.epic) return; VIEW && !VIEW.to.home ? viewHome(120) : viewTo(0.35, {frames: 150}); };               // (to try the drawn-back view while playing: engine/view.js)

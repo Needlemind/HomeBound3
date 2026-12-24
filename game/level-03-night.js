@@ -18,12 +18,12 @@ const NT_EDGE = (() => { let x = LK.SHORE - 30; while(f1y(x) <= LK.Y) x++; retur
 function l3Lake(){ const S = F1_S, m = l1Mid(); if(!S.lake){ if(m < LK.SHORE - 150 || !P.grnd) return; S.lake = 1; S.skid = Math.max(1, P.vx); S.seenNight = !!SAVE.get('sawNight', 0); } const t = ++S.lake; l2Hold(); P.dir = 1;
   if(S.skid > 0.12){ S.skid *= 0.962; P.push = 2; P.pushV = S.skid; if(t % 2) FL.dust.push({x: m + 5, y: P.y + P.h - 1, vx: 0.8 * S.skid * Math.random(), vy: -0.35 * Math.random() - 0.1, t: 0, life: 24, w: 2, g: false}); }
   if(TOUCH && K.Space) nightSkip(); if(S.dip > 0) S.dip--;
-  if(t > 60 && t % 7 === 0) nightReady(t); if(t > 200 && t < NT.LIGHT && !NT.day) nightLight(0, () => terrainWarm(NT.terrain, camX, camY, VW, VH, 3));
+  if(t > 60 && t % 7 === 0) nightReady(t); if(t > 200 && t < NT.LIGHT && !NT.day) nightLight(LAKE, () => terrainWarm(NT.terrain, camX, camY, VW, VH, 3));
   // how fast the night's going by: the sky's own clock runs on ahead of his
   const rush = nkE(NT.DARK - 40, NT.DARK + 80) * (1 - nkE(NT.DAY - 120, NT.DAY + 90)); S.sky += 26 * rush; S.turn += 0.00135 * rush;
   if(t === 130) F1K.moon('gaze'); if(t === NT.LAP) F1K.moon('nestle'); if(t === NT.RISE - 60) SND.sfx('farCall'); if(t === NT.HOLD - 20) SND.sfx('farGo');
   if(t === NT.MOON){ F1K.moon('early'); SND.sfx('moonNear', {gain: 0.5}); }
-  if(t === NT.DAY){ NT.day = true; faSet(0); CUR.terrain = NT.terrain; }                  // the morning's the only light now
+  if(t === NT.DAY){ NT.day = true; faSet(LAKE); CUR.terrain = NT.terrain; }                  // the morning's the only light now, and it's another place's (lake-art.js)
   if(t > NT.END){ SAVE.set('sawNight', 1); P.vx = 0; l4Go(); } }                                            // and it's level 4, without a cut (level-04.js)
 function nightSkip(){ const S = F1_S; if(S.seenNight && S.lake > NT.SIT + 30 && S.lake < NT.LIGHT){ S.lake = NT.DAY - 60; S.dip = 30; S.turn = 0.8; F1K.moon('early'); S.moon.x = NT_EDGE - 7; } }
 // straight to it, while Scott's looking at it: N, or a tap on its label, anywhere in level 3 (to come out again with L, V and Z)
@@ -38,14 +38,14 @@ function nightStart(){ NT.day = NT.drawing = false; Object.assign(F1_S, {sky: 0,
 function nightLight(i, fn){ const was = FA.i, set = k => { FA.i = k; const L = faLight(); L.turf.forEach((c, n) => F1_TURF[n] = c); L.earth.forEach((c, n) => F1_EARTH[n] = c); }; if(!NT.terrain) NT.terrain = tiledTerrain(F1, faPaint, 64); set(i); try { fn(); } finally { set(was); } }
 function nightSheet(fn){ if(!NT.sheet || NT.sheet.width !== VIEW_W * SCALE){ NT.sheet = document.createElement('canvas'); NT.sheet.width = VIEW_W * SCALE; NT.sheet.height = VIEW_H * SCALE; } const main = ctx; ctx = NT.sheet.getContext('2d'); ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false; try { fn(); } finally { ctx = main; } }
 // its hills and clouds, one of them every few frames while nothing much is happening, so none of it is felt
-function nightReady(t){ const L = F1_LIGHTS[0], n = Math.floor((t - 60) / 7), jobs = [['clouds', () => faClouds(L), 1.1, 0.12], ...L.layers.map((D, i) => ['l' + i, () => faLayer(L, D), D.blur, D.haze]), ['bank', () => faBank(L), 0, 0]]; const j = jobs[n - 1]; if(!j) return;
-  nightLight(0, () => nightSheet(() => depthLayer(1, () => faWrap(faGet(j[0], j[1]), 0, 0, j[2], j[3]), {baked: true}))); }
+function nightReady(t){ const L = F1_LIGHTS[LAKE], n = Math.floor((t - 60) / 7), jobs = laJobs(L); const j = jobs[n - 1]; if(!j) return;
+  nightLight(LAKE, () => nightSheet(() => depthLayer(1, () => faWrap(faGet(j[0], j[1]), 0, 0, j[2], j[3]), {baked: true}))); }
 // and laid over the night, once it's drawn (the whole scene again, in the morning's light)
 function nightDawn(){ const k = nightDay(); if(k <= 0 || NT.day || NT.drawing) return; const B = levelPlay(), [cx, cy] = camPixels(), dusk = CUR.terrain;
-  nightLight(0, () => nightSheet(() => { NT.drawing = true; CUR.terrain = NT.terrain; try { B.drawBackground(cx, cy); drawPlane(B, cx, cy); drawNear(B, cx, cy); } finally { NT.drawing = false; CUR.terrain = dusk; } }));
+  nightLight(LAKE, () => nightSheet(() => { NT.drawing = true; CUR.terrain = NT.terrain; try { B.drawBackground(cx, cy); drawPlane(B, cx, cy); drawNear(B, cx, cy); } finally { NT.drawing = false; CUR.terrain = dusk; } }));
   ctx.globalAlpha = k; ctx.drawImage(NT.sheet, 0, 0, VW, VH); ctx.globalAlpha = 1; }
 // the sun's below the hills to begin with, and rises (it's drawn behind them)
-function nightSun(fn){ const L = F1_LIGHTS[0], y = L.sun[1]; if(NT.day || NT.drawing) L.sun[1] = y + 74 * (1 - nkE(NT.LIGHT + 60, NT.END)); try { fn(); } finally { L.sun[1] = y; } }
+function nightSun(fn){ const L = F1_LIGHTS[LAKE], y = L.sun[1]; if(NT.day || NT.drawing) L.sun[1] = y + 74 * (1 - nkE(NT.LIGHT + 60, NT.END)); try { fn(); } finally { L.sun[1] = y; } }
 
 // ── the lake ── it lies over the shore, so its edge is the slope's own: it starts at nothing where the ground goes under, and deepens with it
 const NT_WATER = {night: {deep: '4,5,14', a: 0.97, top: '70,78,140', ta: 0.4, line: '#6a72a2', glint: '#c4cced', ring: '#aab4dc'}, day: {deep: '34,84,100', a: 0.86, top: '214,232,226', ta: 0.62, line: '#f6f4e2', glint: '#ffffff', ring: '#ffffff'}};
@@ -90,7 +90,7 @@ function nightSky(){ const n = nightDark(); if(n <= 0) return; const g = ctx.cre
 // over it all: the dark itself, thinner in the sky; and Moon, who's never quite dark, slowly, as he breathes
 function nightShade(){ const n = nightDark(); if(n > 0){ const g = ctx.createLinearGradient(0, 40, 0, 130); g.addColorStop(0, 'rgba(52,60,124,0.5)'); g.addColorStop(1, 'rgba(34,42,92,0.72)'); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = n; ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH); ctx.restore();
     const M = F1_S.moon, [cx, cy] = camPixels(), b = 0.5 + 0.5 * Math.sin(F1_S.lake / 46), a = nightIn(); ctx.save(); ctx.globalCompositeOperation = 'screen'; faGlow(M.x - cx, M.y - 6 - cy, 26 + 4 * b + 8 * a, '#e08ca4', [[0, (0.34 + 0.12 * b + 0.3 * a) * n], [0.4, (0.13 + 0.12 * a) * n], [1, 0]]); ctx.restore(); }            // (and brighter, with her that near: he hears her in his sleep)
-  if(NT.day || NT.drawing){ const [cx, cy] = camPixels(), L = F1_LIGHTS[0], a = 0.75 * (1 - 0.45 * nkE(NT.DAY, NT.END)); ctx.globalAlpha = a; faWrap(faGet('bank', () => faBank(L)), cx * 0.5 + frame * 0.12, LK.Y - cy - 34); ctx.globalAlpha = 1; } }      // mist, lying on the water
+  if(NT.day || NT.drawing){ const [cx, cy] = camPixels(), L = F1_LIGHTS[LAKE], a = 0.75 * (1 - 0.45 * nkE(NT.DAY, NT.END)); ctx.globalAlpha = a; faWrap(faGet('bank', () => faBank(L)), cx * 0.5 + frame * 0.12, LK.Y - cy - 34); ctx.globalAlpha = 1; } }      // mist, lying on the water
 const nightHUD = () => { const S = F1_S, t = S.lake; if(!t) return; const h = Math.round(9 * Math.min(nkE(NT.SIT, NT.SIT + 60), 1 - nkE(NT.END - 60, NT.END))); if(h > 0){ ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, h); ctx.fillRect(0, VH - h, VW, h); if(S.seenNight && t < NT.LIGHT && h > 7) pxc(TOUCH ? 'JUMP TO SKIP' : 'SPACE TO SKIP', VH - 7, FRM.help); }
   if(S.dip > 0){ ctx.globalAlpha = S.dip / 30; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } };
 

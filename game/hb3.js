@@ -13,7 +13,7 @@ LEVELS.push(
   {L: F1, num: 3, name: 'BOOTS', password: 'DUSK', hint: '', song: 'morning',   // (the rough version: game/level-03.js)
    light: 2, from: {x: L3.X - 5, y: f1y(L3.X) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
   {L: F1, num: 4, name: 'LAKE', password: 'MIST', hint: '', song: 'morning',   // (the rough version: game/level-04.js)
-   light: 0, from: {x: LK.SHORE - 22, y: f1y(LK.SHORE - 17) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
+   light: LAKE, from: {x: LK.SHORE - 22, y: f1y(LK.SHORE - 17) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
 const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, KESTREL', 1], ['THE SKIM, A TEST', 'skim'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};

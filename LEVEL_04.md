@@ -54,8 +54,17 @@ Then the far bank, and the end of the fight. **Nothing answers Moon.** (The firs
 - The test's player, who knows the answers, takes about two minutes. Someone working them out will take longer.
 - Its music is level 1's, lent, except her theme in the fight.
 
+## How it looks
+
+Scott: "The background doesn't read as 'new area'... Can we please give Lakes a more unique look?" It was level 1's hills in level 1's light. Now (`game/lake-art.js`), for him to judge:
+
+- **A drowned valley.** Stacks of slate standing out of still water, with their reflections; weeping trees; reeds along every bank; mist on the water. Pearl, lilac and rose above, slate and jade below.
+- **The night opens onto it.** The dawn at the end of level 3 comes up on the new place, so there's still no cut.
+- **Some of the stacks look like figures.** Shoulders and a head, never moving: a first hint of the stone giants.
+- It's one look for all the Lake levels (4 to 6), painted once.
+
 ## Not built yet
 
-- Its art: the lily pads and the water are placeholders, and the weed and the fight are a first pass. The weed's variation (Visual Dictionary: subtle variation in every type).
+- Its art: the lily pads and the water he swims in are placeholders, and the weed, the fight and the background are a first pass. The weed's variation (Visual Dictionary: subtle variation in every type).
 - The rest of its own music.
 - A better picture of the Kestrel's wake: for now, only bubbles at the far side of each water.

@@ -21,7 +21,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 **Decided.** The game’s road begins ordinary and twists further with every area, so a player always feels deeper in. Each line below is a first sketch.
 
 1. **The verdant field.** Almost Earth. Green, bright and calm; at first the only strangeness is the plants that turn to follow the player as they move around the level. Then, in the second level, the grass strikes.
-2. **The lake.** Still water and reflections; something under the surface. A threat, half seen.
+2. **The lake.** Still water and reflections; something under the surface. A threat, half seen. A drowned valley: stacks of slate stand straight up out of water so still that they stand in it twice; weeping trees on scraps of ground; reeds; mist lying on the water. The light is pearl, lilac and rose, the ground slate and jade, where the field is warm green. Some of the stacks have shoulders and a head. They’re only stone, but the moving mountains are next. *(Proposed, built in level 4 for Scott to judge.)*
 3. **The moving mountains.** Stone giants fighting: the land itself moves, slow and huge. The player may wish to stop and watch the battle raging in the background.
 4. **Inside the mountains.** The shelter. Warm dark, a faint gold leaking in. Bright blue veins within the cavern walls light the path. The veins are painted bright, not lit: the planet never glows (see Glow).
 5. **The glass river.** A long winding river of shimmering glass, light splitting into colours, refracting through the water. Fantastical, and beautiful. Barnes will travel along it, and the world will be mesmerising to him and the player.
