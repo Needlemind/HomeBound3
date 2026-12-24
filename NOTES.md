@@ -584,3 +584,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **Worries, only real ones (Scott, 2026-12-24):** "Why do you keep telling me a worry every time? Please Only give me genuine worries (bugs or inconsistencies in logic or story or contradictions to the official documentation)." So a reply has no standing worry section: if there's nothing of that kind, there's nothing said.
 
 **Lake, approved (Scott, 2026-12-24):** asked to fix the weed's brightness and the seam, then merge into `main` and push: "Yes please. That's superb"
+
+**Level 5 (Scott, 2026-12-24):** asked how Barnes gets free if nobody comes, whether he notices it was Moon, and the name: "Moon frees him, Barnes doesn't notice, and call it Reeds"
