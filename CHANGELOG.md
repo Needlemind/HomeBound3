@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-24 | Lake's weed is a shade brighter where it strikes; the faint seam in level 3's hills on the widest screens is gone. Lake (level 4) merged into `main` | Scott: "Yes please. That's superb" |
 | 2026-12-24 | Lake's two logs are old trees, each its own: a fallen willow with a branch in leaf, and a hollow one things live on (`game/level-04-art.js`) | Scott: "Give the log more character" |
 | 2026-12-24 | Lake's art pass: the water, the water weed, the lily pads, and Immortal drawn the same by day as by night (`game/level-04-art.js`) | Scott: "making sure Immortals tentacle visually matches the one seen at the end of level 3" |
 | 2026-12-24 | Level 3's high road is solid underneath, and hangs about 30 px higher, out of reach of any jump; the leaves throw him higher to match (`game/level-03-land.js`) | Scott: "Yes on all of these" |

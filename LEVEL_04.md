@@ -79,11 +79,12 @@ Scott: "The background doesn't read as 'new area'... Can we please give Lakes a 
 
 ## The art pass
 
-Scott, 2026-12-24: "I want to focus on the water, the water creeper, and making sure Immortals tentacle visually matches the one seen at the end of level 3". Built the same day, in `game/level-04-art.js`, for him to judge.
+Scott, 2026-12-24: "I want to focus on the water, the water creeper, and making sure Immortals tentacle visually matches the one seen at the end of level 3". Built the same day, in `game/level-04-art.js`. **Approved (Scott, 2026-12-24): "That's superb".**
 
 - **The water** is cut through, so you see into it: pale green at the top, blue and dim at the bottom, drowned rocks further off, sunlight slanting down and wandering over the bottom, specks hanging, and a top that's never quite still. Level 3's morning shows the same water, so nothing changes between the levels.
 - **On the top:** petals in place of white dashes, and lily pads that are leaves, with stalks and a flower.
 - **The weed** is a barbed ribbon that turns over as it goes. One drawing for all of it: growing, following, snatching, holding him, and dragging her under.
+- What strikes (the knot that follows, and the fight) is a shade brighter than what only sways: the brighter rule.
 - **Immortal** is drawn by the same code in both levels (`herArm`, `game/level-03-night.js`). By day there's a patch of night under her shape, so her light has something to show against, and the morning dims while she's there.
 - **The logs** ("Give the log more character") are two old trees. The first is a willow, not long fallen: roots still on it, and one branch in leaf that hangs back as it goes and shivers when Barnes lands. The second's been in the water for years: hollow, silvered, with moss, shelf fungus and toadstools. Each bobs on its own, settles under his feet, and pushes the water ahead of it. The toadstools aren't red: that's Moon's.
 - **Not touched:** the ledges, the banks, the background.

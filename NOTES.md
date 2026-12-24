@@ -582,3 +582,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **The logs in Lake (Scott, 2026-12-24):** "Give the log more character"
 
 **Worries, only real ones (Scott, 2026-12-24):** "Why do you keep telling me a worry every time? Please Only give me genuine worries (bugs or inconsistencies in logic or story or contradictions to the official documentation)." So a reply has no standing worry section: if there's nothing of that kind, there's nothing said.
+
+**Lake, approved (Scott, 2026-12-24):** asked to fix the weed's brightness and the seam, then merge into `main` and push: "Yes please. That's superb"
