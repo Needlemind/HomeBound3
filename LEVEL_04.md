@@ -56,12 +56,13 @@ Three things:
 
 - In the third water, if Barnes doesn't follow, Moon comes back over the lilies after a while, and it can all be done again.
 - The log waits a few seconds for him to get on.
+- On a bank with water on both sides, he always calls to the water ahead, from anywhere on it. Before the second water the view leans over, so the log, the stone and the ledge are all in sight before he calls.
 - **Gone from the first version:** the shallows (Scott's call), the drifting water and the long root over its shallows (level 5 could use them), and the hill with the eye-plant and the vine-door (Claude's: the calling does its job, and they belong to the Field).
 
 ## As built
 
 - **No cut from the night.** The morning at the end of level 3 is this level's morning: he, Moon and the view are where they were. (Scott's rule: a fade means time has passed, and here the night has just shown it passing.) Level 3 has no end screen any more.
-- Words come up only for someone who's stuck in the first water, and only for the buttons: PRESS DOWN BY THE WATER, then RUN, AND HOLD DOWN AT THE WATER (on a phone, ACTION). He can be about half a second early and still skim.
+- Words come up only for someone who's stuck, and only for the buttons: PRESS DOWN BY THE WATER, and in the first water RUN, AND HOLD DOWN AT THE WATER (on a phone, ACTION). He can be about half a second early and still skim.
 - When Moon crosses the lilies the view draws back and leans over, so both banks are in it.
 - Six crumbs.
 - The test's player, who knows the answers, takes a little over two minutes. Someone working them out will take longer.

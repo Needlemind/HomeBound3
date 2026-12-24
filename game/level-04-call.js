@@ -19,7 +19,9 @@ function l4CallStart(on){ Object.assign(F1_S, {sing: null, at: null, calls: 0, c
 
 // ── where he can call from ── the water's edge, either side; standing, or no quicker than a walk
 function l4Spot(any){ const S = F1_S, m = l1Mid(); if(S.four < L4.FREE || !any && S.moon.mode !== 'pack' || S.at || S.over || !P.grnd || l4Riding() || P.slide || P.skim || Math.abs(P.y + P.h - LK.Y) > 26) return null;
-  for(const c of L4_CHOKED) for(const [e, side] of [[c.na, -1], [c.fb, 1]]) if(Math.abs(m - e) < L4C.REACH) return {c, side}; return null; }
+  // on a bank with water both sides, he always calls to the one ahead, from anywhere on it. (Behind them's done with; and it took the call for itself, so nothing came)
+  for(const [i, c] of L4_CHOKED.entries()) if(m < c.na + L4C.REACH && m > (i ? L4_CHOKED[i - 1].fb - 30 : c.na - L4C.REACH)) return {c, side: -1};
+  const c = L4_CHOKED.at(-1); return Math.abs(m - c.fb) < L4C.REACH ? {c, side: 1} : null; }
 // the ACTION button (Down) is his to call with, there; and on the log, where dropping through it would only be a ducking
 function l4DownTaken(){ const S = F1_S; if(S.taken) return true; if(Math.abs(P.vx) > L4C.SLOW) return false; const at = !S.downWas && l4Spot(true); if(at){ S.taken = true; if(S.moon.mode === 'pack') l4Send(at); else S.want = true; return true; }           // (off after a crumb? As soon as he's back)
   return !!l4Riding(); }

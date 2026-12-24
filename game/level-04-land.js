@@ -16,7 +16,7 @@ const F4 = (() => {
   crumb(-190, 56); go(26, 9);
   // 2 not enough dry land to run on. Over his head there's a long ledge, out over the water, and under the end of it a stone he can't reach from here
   mark('b'); into(); { const e = marks.w2 + 24; roads.push([e - 240, W - 98, 430, 12]); boxes.push([e + 128, W - 50, 34, 12]); crumbs.push([e - 216, W - 130]); }
-  out(400, 0, {heap: 64, log: {home: marks.w2 + 290, w: 128}});
+  out(400, 0, {heap: 64, log: {home: marks.w2 + 254, w: 128}});
   // 3 as small, and nothing overhead. Lily pads, all the way over
   mark('c'); go(56, 12); crumb(-30, 70); into(); { const e = marks.w3 + 24; for(let i = 0; i < 5; i++) lilies.push({x: e + 158 + i * 68 + [0, 7, -5, 6, -4][i], w: [30, 24, 34, 26, 32][i], k: 0}); crumbs.push([e + 436, W - 58]); }
   out(330, 0, {heap: 60, over: true, log: {home: marks.w3 + 92, w: 104, wait: 170}});

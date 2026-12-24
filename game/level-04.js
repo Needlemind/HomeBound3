@@ -82,7 +82,7 @@ function l4Over(){ const S = F1_S; if(!S.over){ if(l1Mid() < L4_END || !P.grnd) 
   if(t > L4.END && !gameover){ gameover = win = true; overAt = frame; P.vx = 0; } }
 
 // words, for the buttons only, and only for whoever's stuck: how he's sent to call; then how a skim's done
-function l4Say(){ const S = F1_S; if(S.four < L4.FREE || S.over || l1Mid() > L4_CHOKED[0].fb) return; const slow = S.idle > 200 && S.four > L4.FREE + 420; if(!S.calls1 && (slow || S.dips > 0 || S.choked > 0) && l4Spot()) showToast(TOUCH ? 'PRESS ACTION BY THE WATER' : 'PRESS DOWN BY THE WATER', 20);
+function l4Say(){ const S = F1_S; if(S.four < L4.FREE || S.over) return; if(l1Mid() > L4_CHOKED[0].fb - 30){ const at = l4Spot(); if(at && at.side < 0 && S.idle > 300) showToast(TOUCH ? 'PRESS ACTION BY THE WATER' : 'PRESS DOWN BY THE WATER', 20); return; } const slow = S.idle > 200 && S.four > L4.FREE + 420; if(!S.calls1 && (slow || S.dips > 0 || S.choked > 0) && l4Spot()) showToast(TOUCH ? 'PRESS ACTION BY THE WATER' : 'PRESS DOWN BY THE WATER', 20);
   else if(S.calls1 && !S.skims && (S.dips > 0 || slow)) showToast(TOUCH ? 'RUN, AND HOLD ACTION AT THE WATER' : 'RUN, AND HOLD DOWN AT THE WATER', 20); }
 // the arrow, for a player who's stood still eight seconds: the next thing to do
 function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, [A, B, C] = L4_CHOKED; if(S.over || S.four < L4.FREE || S.idle < 480) return null; const at = (x, y = f1y(x) - 34) => ({x, y}), called = c => c.stay > 60;
@@ -96,7 +96,7 @@ function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, [A, B, C] = L4_CH
     Object.assign(S, {take: 1, show: 4, settled: 0.5, look: -1, walked: true, jumped: true, crawled: true, found: true, free2: true}); Object.assign(LG_S, {win: 0, shove: null, support: null, earned: 0, rescue: 0, pend: null}); GM_STATE.flash = 0;
     Object.assign(F1E.R, {on: false, gone: 1, free: true, x: 8180}); F1E.E.clock = 1e6; for(const s of F1_STIRS) s.t = 99; for(const m of F1_HEAPS) m.k = 1; for(const c of F1_C.crumbs) c.got = c.x < LK.SHORE; F1K.moon('shore'); S.moon.x = NT_EDGE - 7; S.moon.y = f1y(NT_EDGE - 7) - 1; S.moon.placed = true; };
   play.tick = function(){ const S = F1_S; tick.call(this); if(!S.four) return; S.four++; if(S.fresh4) S.fresh4++; if(S.four < L4.FREE || S.over) l2Hold();
-    bootsTick(S, true, true, 0.02); l4Moon(); l4CallTick(); if(S.at) S.calls1 = 1; S.peer += ((S.at && S.at.c.w.over && l1Mid() < S.at.c.fb - 130 ? 1 : 0) - S.peer) * 0.025; l4WaterTick(); l4Snatch(); l4Over(); l4Fight(); l4Say(); };
+    bootsTick(S, true, true, 0.02); l4Moon(); l4CallTick(); if(S.at) S.calls1 = 1; { const at = l4Spot(), B = L4_CHOKED[1]; S.peer += ((S.at && S.at.c.w.over && l1Mid() < S.at.c.fb - 130 || at && at.c === B && B.stay <= 0 ? 1 : 0) - S.peer) * 0.025; } l4WaterTick(); l4Snatch(); l4Over(); l4Fight(); l4Say(); };          // (the view leans over: to where he's gone; or, before he's called, to the log that's out there)
   // (it's got him through a hop as well, or he could hop all the way across)
   play.wind = () => F1_S.four && !l4Held() && !P.skim && !P.grnd && (P.wet && P.y + P.h > LK.Y + 8 || F1_S.deep > 0) ? l4Flow(l1Mid()) : 0;
   play.downTaken = () => F1_S.four > 0 && l4DownTaken();
