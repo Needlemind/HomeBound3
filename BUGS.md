@@ -70,3 +70,4 @@ The commit is in brackets.
 | 2026-12-24 | Claude | game | 3 | The high road could be jumped up through from underneath, against the rule level 1 teaches |
 | 2026-12-24 | Claude | art | 4 | The weed that strikes was the same green as the weed that only sways, against the brighter rule |
 | 2026-12-24 | Claude | art | 3 | On the widest screens a hill had a faint seam where the lake first comes into sight: two pictures of it overlapped by 4 px |
+| 2026-12-24 | Scott | game | jukebox | Lake was missing two of its parts, the open lake and the fight: the list is written by hand and had fallen behind |

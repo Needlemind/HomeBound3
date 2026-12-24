@@ -10,6 +10,10 @@ const path = require('path');
   const st = () => E(() => ({ mode, on: JB_TRACKS[JB.playing].name, part: JB.part, piece: MUSIC.state.piece && MUSIC.state.piece.name, sec: MUSIC.state.sec, want: JB_TRACKS[JB.playing].parts[JB.part][0], at: +jbAt().toFixed(1), loud: MUSIC.spectrum(JB.bins) ? Math.max(...JB.bins) : 0 }));
   const real = await E(() => JB_TRACKS.flatMap(T => T.parts.filter(q => !MUSIC.pieces[T.piece].sections[q[0]]).map(q => T.name + ':' + q[0])));
   check('partsExist', real.length === 0, { real });
+  // every part a level asks for is in its song (but a hush, 'still', needn't be): the list is written by hand, and this is what says when it's behind
+  const src = f => require('fs').readFileSync(path.resolve(__dirname, '..', 'game', f), 'utf8'), cues = await E(() => Object.fromEntries(JB_TRACKS.map(T => [T.name, T.parts.map(q => q[0])]))), secs = await E(() => Object.keys(MUSIC.pieces.morning.sections)), missing = [];
+  for (const [name, files] of [['KESTREL', ['level-01.js', 'field-life.js']], ['GRASS', ['level-02.js']], ['BOOTS', ['level-03.js', 'level-03-night.js']], ['LAKE', ['level-04.js']]]) for (const f of files) for (const line of src(f).split('\n').filter(l => /musicNow = |nightCue = |F1\.music = /.test(l) && !/start = play\.start/.test(l))) for (const [, s] of line.matchAll(/'(\w+)'/g)) if (secs.includes(s) && s !== 'still' && !cues[name].includes(s)) missing.push(name + ':' + s);
+  check('nothingMissing', missing.length === 0, { missing });
   await key('KeyJ'); await wait(1500); const inn = await st(); check('fromTheTitle', inn.mode === 'jukebox' && inn.piece === 'title' && inn.loud > 20, inn);
   const each = []; for (let i = 0; i < await E(() => JB_TRACKS.length); i++) { if (i) await key('ArrowDown'); if (i) await key('Enter'); await wait(1600); each.push(await st()); }
   check('everySong', each.every(s => s.part === 0 && s.sec === s.want && s.loud > 20) && new Set(each.map(s => s.on)).size === each.length, { each: each.map(s => `${s.on} ${s.sec} ${s.loud}`) });
