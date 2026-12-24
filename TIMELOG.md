@@ -76,3 +76,4 @@ MEASURING.md.
 | 2026-12-24 | Phase 3 level design | 21:00–21:12 | 17 | levels | Level 5, Reeds: the rough version, start to finish |
 | 2026-12-24 | Phase 3 level design | 21:24–22:04 | 45 | levels | Reeds: its first version judged, then thought out again and rebuilt |
 | 2026-12-24 | Phase 3 level design | 22:12–22:30 | 23 | levels | Level 5 thought out again: Ridge, a mountain that breathes; the rough version |
+| 2026-12-24 | Phase 3 level design | 22:54–23:02 | 13 | music | The Ridge's own music, all stone; every level's notes moved into the score |

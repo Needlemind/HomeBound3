@@ -77,6 +77,13 @@ MUSIC.stinger('slither', {inst: 'slither', notes: [[0, 1, 4, 0.8]]});
 MUSIC.instrument('swish', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.1, grains: 420, tick: 0.0015, from: 2600, to: 1500, q: 0.6, reverb: 0.03});
 MUSIC.instrument('swishLong', {synth: 'scrape', gain: 0.5, pan: 0, len: 0.2, grains: 420, tick: 0.0018, from: 2400, to: 900, q: 0.5, reverb: 0.05});
 MUSIC.instrument('tread', {synth: 'scrape', gain: 1, pan: 0, len: 0.07, grains: 300, tick: 0.006, from: 170, to: 90, q: 0.9, reverb: 0.02});
+// ONE SOUND, NOW  what a level can ask for with SND.hit(name, how hard, which): at once, not on the beat. The level says what's happened; what that sounds like is all in here (Scott: the music
+// never "lives within the level itself"). Each gives [instrument, how hard, note, length]
+const SCORE_SKIM = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86, 88, 90];          // (a skim, going up: a note a bounce)
+const SCORE_HITS = {
+  leafUp: v => [['leafUp', 0.9 * v]], crumble: v => [['crumble', 0.55 * v]], podLeaf: v => [['podLeaf', 0.8 * v]], podOpen: v => [['podOpen', 0.8 * v]], podRise: (v, n) => [[['podA', 'podB', 'podC'][n % 3], v]],
+  skim: (v, n) => [['skimHop', v, SCORE_SKIM[Math.max(0, Math.min(SCORE_SKIM.length - 1, n))]]],
+};
 const SCORE_FEET = {grass: {step: [['swish', 0.42], ['tread', 0.5]], jump: [['swish', 0.55]], land: [['swishLong', 0.5], ['tread', 0.8]]}};
 // a Snapper shutting, and one opening at Moon's tap (level 3). Scott: "the snapper 'ding' is a bit off putting, not plant-like enough". So no note in it: big wet leaves clapped
 // together, and a hollow pod behind them, three sizes of it in turn; and a stalk creaking as it's eased open

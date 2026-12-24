@@ -9,7 +9,7 @@
 // THE WAY DOWN nothing new: run, slide, leap, skim
 // NO TRAPS   nothing hurts him. Miss, and he's a step or three down, and it comes round again
 //   S.br  frames of breath    S.off  how far each plate is from its middle, now    S.sigh  frames on the sighing plate    S.over  frames of the end    S.out  how far it's all sunk, at the end
-const L5 = {BLACK: 20, UP: 110, FREE: 290, T: 230, LAG: 0.3, SIGH: 72, HUSH: 70, RISE: 100, HOLD: 90, FALL: 110, REST: 60, OUT: 56, VIEW: 330, END: 860};
+const L5 = {BLACK: 20, UP: 110, FREE: 290, T: 230, LAG: 1 / 3, FALL5: 0.12, SIGH: 72, HUSH: 70, RISE: 100, HOLD: 90, FALL: 110, REST: 60, OUT: 56, VIEW: 330, END: 860};
 const l5On = () => CUR && CUR.L === F1 && CUR.num === 5, L5_END = F5.marks.far + 40;
 const l5Breath = (p, br) => p.A * Math.sin((br / L5.T - p.n * L5.LAG) * Math.PI * 2);
 const l5Sigh = t => { t %= L5.HUSH + L5.RISE + L5.HOLD + L5.FALL + L5.REST; const a = t - L5.HUSH, b = a - L5.RISE - L5.HOLD; return L5.SIGH * (TK.ease(a / L5.RISE) - TK.ease(b / L5.FALL)); };
@@ -38,16 +38,19 @@ const l5Moon = (mode, hear) => { F1_S.moon.at = undefined; F1_S.hear = hear; F1K
 
 // ── it breathes ── before he moves: everything goes to where it is this frame, and whatever he's standing on takes him with it
 function l5Move(){ const S = F1_S, on = l5OnIt() ? l5Plate() : null, slab = l5OnSlab(), y0 = l5Foot(), s0 = slab && l5SlabY(slab), hush = S.sigh > 0 && on && on.sigh ? 0 : 1;
-  S.pace += (hush - S.pace) * 0.05; S.br += S.pace; if(on && on.sigh && S.five > L5.FREE) S.sigh++; else if(S.sigh && P.grnd) S.sigh = 0; S.lift += (l5Sigh(S.sigh) - S.lift) * (S.sigh ? 1 : 0.03);
+  S.pace += (hush - S.pace) * 0.05; S.br += S.pace * (1 + l5InTime()); if(on && on.sigh && S.five > L5.FREE) S.sigh++; else if(S.sigh && P.grnd) S.sigh = 0; S.lift += (l5Sigh(S.sigh) - S.lift) * (S.sigh ? 1 : 0.03); if(S.sigh % (L5.HUSH + L5.RISE + L5.HOLD + L5.FALL + L5.REST) === L5.HUSH && hush === 0){ SND.hit('ridgeSigh'); }
   for(const p of F5.plates) S.off[p.i] = l5Breath(p, S.br) * (p.sigh ? S.pace : 1) + (p.sigh ? S.lift : 0) - S.out * Math.min(1, p.h / 160);
   for(const s of F5.slabs){ s.off = l5Breath(s, S.br); s.c.y = l5SlabY(s); }
   if(slab) P.y += l5SlabY(slab) - s0; else if(on && P.vy >= 0) P.y += l5Foot() - y0;
   // (a ledge coming down on his head takes him down with it; it can't be in him)
   for(const s of F5.slabs){ const y = l5SlabY(s); if(l5Over5(s) && P.y < y + 13 && P.y > y + 2 && !slab){ P.y = y + 13; if(P.vy < 0.5) P.vy = 0.5; } } }
+// it breathes in time with its music: a bar's a breath. If they've slipped (he paused; a phone was busy), it goes a shade quicker or slower till they haven't
+function l5InTime(){ const bar = F1_S.pace < 0.9 ? null : SND.bar(); if(bar === null) return 0; let d = bar + L5.FALL5 - F1_S.br / L5.T; d -= Math.round(d); return Math.max(-0.08, Math.min(0.08, d)); }
 // what it sounds like: in, and out; and a slow thud, under everything, that he feels more than hears. Louder the higher he goes
 function l5Sound(){ const S = F1_S, p = l5Plate(), m = l1Mid(); if(S.thud > 0) S.thud--; const high = l3Clamp((LK.Y - P.y) / 1200), near = l3Clamp((m - G5.X + 200) / 300) * l3Clamp((F5.marks.far + 200 - m) / 400), q = Math.floor((S.br / L5.T - (p ? p.n : 0) * L5.LAG) * 2 + 0.5); if(near <= 0 || S.pace < 0.3 && !S.over) return;
-  if(q !== S.half){ const first = S.half === null; S.half = q; if(!first && S.br - S.said > L5.T * 0.3){ S.said = S.br; MUSIC.tap('wind', (0.16 + 0.3 * high) * near, q % 2 ? 66 : 73, 1.7); if(q % 2 === 0) S.beat = 1; } }
-  if(S.beat){ if(S.beat === 1 || S.beat === 19){ MUSIC.tap('timpani', (S.beat === 1 ? 0.3 : 0.2) * (0.6 + 0.6 * high) * near, 36, 0.8); S.thud = 14; } if(++S.beat > 20) S.beat = 0; } }
+  if(q !== S.half){ const first = S.half === null; S.half = q; if(!first && S.br - S.said > L5.T * 0.3){ S.said = S.br; SND.hit(q % 2 ? 'breathOut' : 'breathIn', (0.1 + 0.2 * high) * near); } }
+  const fall = Math.floor(S.br / L5.T - (p ? p.n : 0) * L5.LAG - L5.FALL5); if(fall !== S.fall){ if(S.fall !== null && S.br - S.fell > L5.T * 0.6){ S.beat = 1; S.fell = S.br; } S.fall = fall; }          // (the big one: the next step's as low as it gets, or just about to be)
+  if(S.beat){ if(S.beat === 1 || S.beat === 19){ SND.hit(S.beat === 1 ? 'ridgeFall' : 'ridgeAfter', (0.7 + 0.5 * high) * near); S.thud = 14; } if(++S.beat > 20) S.beat = 0; } }
 // the air in the cracks: out it comes as a plate goes down
 function l5Air(){ const S = F1_S; for(const p of S.air){ p.t++; p.x += p.vx; p.y += p.vy; p.vx *= 0.97; p.vy *= 0.98; } S.air = S.air.filter(p => p.t < p.n); if(frame % 3) return;
   for(const p of F5.plates){ if(!p.i || p.A < 3 && !S.out) continue; const x = G5.X + p.u, d = Math.cos((S.br / L5.T - p.n * L5.LAG) * Math.PI * 2), hard = S.out > 1 ? 1 : p.sigh ? (S.sigh > L5.HUSH + L5.RISE ? 1 : 0) : S.pace < 0.3 ? 0 : l3Clamp(-d * 1.4 - 0.2) * Math.min(1, p.A / 12); if(!l4See(x, 60) || Math.random() > hard * 0.8 || S.air.length > 140) continue;
@@ -57,7 +60,7 @@ function l5Air(){ const S = F1_S; for(const p of S.air){ p.t++; p.x += p.vx; p.y
 function l5Top(){ const S = F1_S; if(!S.top){ if(Math.abs(l1Mid() - F5.marks.top) > 14 || !l5OnIt() || S.over) return; S.top = 1; viewTo(0.42, {frames: 90, x: F5.marks.top, y: P.y, at: [0.4, 0.42]}); l5Moon('listen5', 230); } if(S.top > L5.VIEW) return; if(++S.top < L5.VIEW - 30) l2Hold(); P.dir = 1; if(S.top === L5.VIEW - 80) viewHome(110); }
 // ── the end ── he walks on. Behind them, all of it breathes out
 function l5Over(){ const S = F1_S; if(!S.over){ if(l1Mid() < L5_END || !P.grnd) return; S.over = 1; viewTo(0.6, {frames: 110, x: F5.marks.far + 20, y: LK.Y, at: [0.6, 0.72]}); } l2Hold(); const t = ++S.over; P.dir = 1; if(t === 40) l5Moon('look5'); if(t > 60 && t < 130) K.ArrowRight = true;
-  if(t === 170) viewTo(0.3, {frames: 150, x: F5.marks.foot - 760, y: LK.Y - 420, at: [0.5, 0.5]}); if(t === 560) viewTo(0.6, {frames: 130, x: F5.marks.far + 50, y: LK.Y, at: [0.55, 0.72]}); S.out = L5.OUT * (TK.ease((t - 330) / 190)); if(t === 330){ MUSIC.tap('wind', 0.7, 62, 4); SND.sfx('drop'); } if(t === 530 || t === 550) MUSIC.tap('timpani', 0.35, 36, 0.8);
+  if(t === 170) viewTo(0.3, {frames: 150, x: F5.marks.foot - 760, y: LK.Y - 420, at: [0.5, 0.5]}); if(t === 560) viewTo(0.6, {frames: 130, x: F5.marks.far + 50, y: LK.Y, at: [0.55, 0.72]}); S.out = L5.OUT * (TK.ease((t - 330) / 190)); if(t === 330){ SND.hit('ridgeOut'); SND.sfx('drop'); } if(t === 530 || t === 550) SND.hit('ridgeFall', 0.8);
   if(t > L5.END && !gameover){ gameover = win = true; overAt = frame; P.vx = 0; } }
 // words, for the buttons only: the slide, if he's come to the way down without one
 function l5Say(){ const S = F1_S, p = l5Plate(); if(S.over || S.five < L5.FREE) return; if(P.slide) S.slid5 = true; if(p && p.down && !S.slid5 && p.i > F5.plates.findIndex(q => q.top) + 1 && p.i < F5.plates.length - 3) showToast(TOUCH ? 'RUN, AND HOLD ACTION' : 'RUN, AND HOLD DOWN', 20); }
@@ -66,7 +69,7 @@ function l5Guide(){ const S = F1_S, m = l1Mid(), p = l5Plate(), at = x => ({x, y
   if(p.rest){ const s = l5OnSlab(), n = F5.slabs[s ? F5.slabs.indexOf(s) + 1 : 0]; if(n) return {x: n.x + n.w / 2, y: l5SlabY(n) - 34}; } const q = F5.plates[p.i + 1]; return at(q ? G5.X + q.u + 24 : F5.marks.shore); }
 
 { const play = F1.play, start = play.start, tick = play.tick, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, camy = play.camY, before = play.beforeStep, guide = F1.guide, pose = F1.pose, now = F1.musicNow, watching = play.watching;
-  play.start = function(){ start.call(this); const S = F1_S, on = l5On(); Object.assign(S, {five: on ? 1 : 0, br: 0, pace: 1, off: new Float32Array(F5.plates.length), sigh: 0, lift: 0, out: 0, half: null, said: -999, beat: 0, thud: 0, air: [], top: 0, slid5: false, heard5: false, still5: 0, cam5: 0, hear: 0});
+  play.start = function(){ start.call(this); const S = F1_S, on = l5On(); Object.assign(S, {five: on ? 1 : 0, br: 0, pace: 1, off: new Float32Array(F5.plates.length), sigh: 0, lift: 0, out: 0, half: null, said: -999, fall: null, fell: -999, beat: 0, thud: 0, air: [], top: 0, slid5: false, heard5: false, still5: 0, cam5: 0, hear: 0});
     for(const c of L5_COL) c.y = -9999; for(const s of F5.slabs){ s.off = 0; s.c.y = -9999; } L4.wall.x = on ? F5.marks.a - 130 : LK.SHORE - 550; if(!on) return;
     S.four = L4.FREE + 1; for(const c of F1_C.crumbs) c.got = c.x < F5.marks.a - 100; F1K.moon('pack'); S.moon.placed = false; };
   // it's under his feet: the columns go along with him; and running uphill he's lifted to the next of them, or a steep bit would stop him like a wall
@@ -78,7 +81,7 @@ function l5Guide(){ const S = F1_S, m = l1Mid(), p = l5Plate(), at = x => ({x, y
   play.camY = function(){ const S = F1_S, y = camy.call(this); if(!S.five) return y; const p = l5Plate(), to = !p ? 0 : p.down ? 34 : p.top ? 0 : P.vy > 3 ? 14 : -16; if(P.vy > 3) S.cam5 += (to - S.cam5) * 0.05; S.cam5 += (to - S.cam5) * 0.03; return y + S.cam5; };                                                     // (going up he looks up; going down, down)
   F1.guide = () => F1_S.five ? l5Guide() : guide();
   F1.pose = () => { const S = F1_S; if(!S.five) return pose(); if(S.top > 1 && S.top < L5.VIEW - 30) return 'idle'; return pose(); };
-  F1.musicNow = () => { const S = F1_S, p = l5Plate(); return !S.five ? now() : S.over > 150 ? 'dawn' : S.sigh > 0 && S.pace < 0.5 ? 'still' : !p ? l1Mid() > G5.X ? 'trail2' : 'water' : p.down ? 'trail2' : p.top ? 'view' : p.h > 500 ? 'walk' : 'water'; };          // (level 1's, lent)
+  F1.musicNow = () => { const S = F1_S, p = l5Plate(); return !S.five ? now() : S.over ? 'out' : S.sigh > 0 || S.lift > 20 ? 'sigh' : !p ? l1Mid() > G5.X ? 'down' : 'foot' : p.down ? 'down' : p.top ? 'top' : p.i > F5.plates.findIndex(q => q.rest) ? 'shoulder' : p.i > 2 ? 'climb' : 'foot'; };          // (its own: game/score-ridge.js)
   play.watching = () => F1_S.five > 0 && (F1_S.five < L5.FREE || F1_S.top > 0 && F1_S.top < L5.VIEW - 30 || F1_S.over > 0) || watching();
   play.drawHUD = function(){ const S = F1_S, t = S.five; hud.apply(this, arguments); if(!t) return; const a = 1 - TK.ease((t - L5.BLACK) / (L5.UP - L5.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } if(t > 30 && t < 230) l2Card(t - 30); };
   play.drawWorld = function(){ if(F1_S.five) l5Ridge(); world.call(this); if(F1_S.five) l5AirDraw(); }; }

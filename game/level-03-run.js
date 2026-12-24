@@ -21,8 +21,8 @@ function runTick(){ const S = F1_S, m = l1Mid(), y = P.y + P.h; F1.slide = S.boo
   if(S.boots && !S.epic && !S.lake && Math.abs(P.vx) > 1.5){ for(const a of RN_ARCH) seen(P.dir > 0 ? a.x : a.x + a.w, a.g, -1); for(const l of RN_LEAF) seen(l.x, l.y, 1); } S.brace = P.slide ? -1 : next || 0;
   if(S.boots && !S.slid && !S.lake && m > F3.marks.under + 20 && m < F3.marks.both) showToast(TOUCH ? 'HOLD ACTION TO SLIDE' : 'HOLD DOWN TO SLIDE', 20); }
 
-F1.play.onSpring = l => { if(F1_S.boots && Math.abs(P.vx) > 0.4) P.runT = Math.max(P.runT, 160); MUSIC.tap('leafUp', 0.9); burst(l.x, l.y - 6, PL_TIPS[1], 7); };
-F1.play.onGive = s => { if(s.i % 2 === 0) MUSIC.tap('crumble', 0.55); };
+F1.play.onSpring = l => { if(F1_S.boots && Math.abs(P.vx) > 0.4) P.runT = Math.max(P.runT, 160); SND.hit('leafUp'); burst(l.x, l.y - 6, PL_TIPS[1], 7); };
+F1.play.onGive = s => { if(s.i % 2 === 0) SND.hit('crumble'); };
 F1.play.onGone = s => burst(s.x + RN.SEG / 2, s.y + 6, COL.wood[2], 3);
 
 // ── drawing ──

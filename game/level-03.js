@@ -22,7 +22,7 @@ const l3Clamp = v => Math.max(0, Math.min(1, v));
 const L3_JAWS = (() => { let sec = 0; return F3.jaws.filter(j => Math.abs(f1y(j.x - 16) - f1y(j.x + 16)) < 14).sort((a, b) => a.x - b.x).map((j, i) => { const q = {...j, i, sec, g: f1y(j.x), o: 0, shut: true, hot: false, open: false, q: 0, c: {x: j.x - 11, y: -999, w: 22, h: j.stop ? 180 : 150, t: 'g'}}; if(j.stop) sec++; return q; }); })();
 for(const j of L3_JAWS) F1.colliders.push(j.c);
 const L3_EYE = F1_C.buds.find(b => b.look);
-function l3Snap(j){ const S = F1_S, near = l3Clamp(1 - Math.abs(j.x - l1Mid()) / 300), v = (j.stop ? 1.3 : 1) * (0.25 + 0.75 * near); j.q = 10; MUSIC.tap('podLeaf', 0.8 * v); MUSIC.tap(['podA', 'podB', 'podC'][S.scale++ % 3], v);     // (leaves clapped together, and the hollow of the pod behind them. No notes: it's a plant)
+function l3Snap(j){ const S = F1_S, near = l3Clamp(1 - Math.abs(j.x - l1Mid()) / 300), v = (j.stop ? 1.3 : 1) * (0.25 + 0.75 * near); j.q = 10; SND.hit('podLeaf', v); SND.hit('podRise', v, S.scale++);     // (leaves clapped together, and the hollow of the pod behind them. No notes: it's a plant)
   if(near > 0.3) burst(j.x, j.g - 20, PL_TIPS[1], 4); }
 // the shut one Moon would tap: the nearest, on the side Barnes is facing if there's one there
 function l3Next(){ const m = l1Mid(), y = P.y + P.h; let best = null, bd = 64; for(const j of L3_JAWS){ if(!j.shut || Math.abs(y - j.g) > 60) continue; const d = Math.abs(j.x - m) + ((j.x - m) * P.dir < 0 ? 24 : 0); if(d < bd){ best = j; bd = d; } } return best; }
@@ -63,7 +63,7 @@ let l3Jaw;                                                                  // d
 Object.assign(F1_C.moonDoes, {
   prod(M, px0, py0){ const S = F1_S, j = S.tapped, t = M.t, first = !S.taps || S.first; if(!j && t < 12){ M.bud = {}; F1K.moon('joy'); return 4; } if(j){ M.jx = j.x; M.jy = j.g - 24; S.first = !S.taps; }          // out, a tap, and back: from whichever side he's on
     const e = Math.sign(M.jx - px0) || 1, k = t < 12 ? TK.ease(t / 12) : 1 - TK.ease((t - 14) / 14), tx = px0 + e * Math.min(48, Math.max(0, Math.abs(M.jx - px0) - 14)), b = TK.ease(t / 10);
-    M.x = M.fx + (px0 + (tx - px0) * k - M.fx) * b; M.y = M.fy + (py0 + (M.jy - py0) * k - M.fy) * b; if(t === 12 && j){ MUSIC.tap('podOpen', 0.8); burst(M.jx - e * 12, M.jy, PL_TIPS[1], 5); l3Tap(j); if(first) S.armT = 64; }
+    M.x = M.fx + (px0 + (tx - px0) * k - M.fx) * b; M.y = M.fy + (py0 + (M.jy - py0) * k - M.fy) * b; if(t === 12 && j){ SND.hit('podOpen'); burst(M.jx - e * 12, M.jy, PL_TIPS[1], 5); l3Tap(j); if(first) S.armT = 64; }
     if(t > 28){ M.bud = {}; F1K.moon('joy'); } return 4 * e; },
   quiet(M, px0, py0){ M.x += (px0 - 1 - M.x) * 0.1; M.y += (py0 + 4 - M.y) * 0.1; return 0; },
   // he's not looking at the boots

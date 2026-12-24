@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-24 | The Ridge has its own music, all stone, a bar to a breath; no more silence at the sigh. Every note a level plays is in the score now | Scott asked for a "mountain giant specific theme", and for the music not to live in the level |
 | 2026-12-24 | Level 5 is Ridge now, not Reeds: a mountain that breathes, climbed by its breath, and down the far side on his boots. The reeds, the knots and the arms are gone | Scott: the weed had "gone from threat to convenient object to tap" |
 | 2026-12-24 | Level 5, Reeds: rebuilt. Three knots, three puzzles, and the shape in the water that gets up; Barnes's telling-off is gone | Scott: "Rework entirely, I think." |
 | 2026-12-24 | Level 5, Reeds: the rough version. Moon's prod makes the weed let go | Scott: "let's try it, all of those things." |

@@ -16,7 +16,7 @@
 const L4 = {CARD: 40, STONE: 190, CALL: 290, BACK: 395, FREE: 440, BLACK: 30, UP: 130, WALL: LK.SHORE - 540, TURN: 0.68, FLOW: 1.35, END: 540, wall: {x: LK.SHORE - 550, y: -999, w: 10, h: 900, t: 'g'}};
 F1.colliders.push(L4.wall); for(const p of LKS.pads) F1.colliders.push(p);
 const l4On = () => CUR && CUR.L === F1 && (CUR.num === 4 || CUR.num === 5);                   // (level 5's the same lake, and all of this is on in it: S.five says which)
-const L4_END = F4.marks.far + 74, L4_NOTES = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86, 88, 90];
+const L4_END = F4.marks.far + 74;
 const L4_WET = (() => { const out = []; let a = -1; for(let x = LK.SHORE; x <= F1.w; x++){ const wet = x < F1.w && F1_Y[x] > LK.Y; if(wet && a < 0) a = x; if(!wet && a >= 0){ out.push([a, x]); a = -1; } } return out; })();       // every stretch of it, shallow or deep
 const L4_LAST = F4.waters.at(-1), l4Water = x => LKS.waters.find(w => x > w.a && x < w.b);
 const l4Flow = x => { const w = l4Water(x); if(!w) return 0; const u = (x - w.a) / (w.b - w.a), turn = w.turn || L4.TURN, edge = l3Clamp(Math.min(x - w.a, w.b - x) / 40 + 0.25); return edge * (w.flow > 0 || u > turn ? L4.FLOW : -L4.FLOW); };
@@ -37,7 +37,7 @@ Object.assign(F1_C.moonDoes, {
   sees(M, px0, py0){ const x = L4_END - 40, k = TK.ease(M.t / 50); if(F1_S.over > L4H.ON - 10){ F1K.moon('pack'); return 0; } M.x = M.fx + (x - M.fx) * k; M.y = M.fy + (f1y(M.x) - 1 - M.fy) * TK.ease(M.t / 26) - (k < 1 ? Math.abs(Math.sin(M.t / 6)) * 4 : 0); return -4 - Math.sin(M.t / 24); },
 });
 function l4Moon(){ const S = F1_S, m = l1Mid(); S.brace = P.skim ? 1 : 0;                                  // (out over the water, he's up on tiptoe for all of it)
-  const s = S.stone; if(s){ s.t++; s.x += s.v; s.vy += 0.14; s.y += s.vy; if(s.y >= LK.Y - 1 && s.vy > 0){ s.n++; if(s.n > 6){ burst(s.x, LK.Y - 1, '#eaf6f0', 4); S.stone = null; } else { s.y = LK.Y - 1; s.v *= 0.86; s.vy = -(1.5 - s.n * 0.17); } l4Ring(s.x, 0.5); MUSIC.tap('skimHop', 0.35, L4_NOTES[s.n + 1]); } } }
+  const s = S.stone; if(s){ s.t++; s.x += s.v; s.vy += 0.14; s.y += s.vy; if(s.y >= LK.Y - 1 && s.vy > 0){ s.n++; if(s.n > 6){ burst(s.x, LK.Y - 1, '#eaf6f0', 4); S.stone = null; } else { s.y = LK.Y - 1; s.v *= 0.86; s.vy = -(1.5 - s.n * 0.17); } l4Ring(s.x, 0.5); SND.hit('skim', 0.35, s.n + 1); } } }
 
 // ── the water ──
 function l4Ring(x, k){ F1_S.rings.push({x, t: 0, k}); }
@@ -100,7 +100,7 @@ function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, [A, B] = L4_LOGS;
   play.downTaken = () => F1_S.four > 0 && (Math.abs(P.vx) < 1.3 && !!l4Riding());                       // (he'd only drop through the log, for a ducking)
   { const before = play.beforeStep; play.beforeStep = function(){ if(before) before.call(this); for(const p of LKS.pads) p.y = F1_S.four && P.skim ? LK.Y - 1 : -999; }; }       // (a lily pad will bounce him, going over it. It won't hold him)
   play.speed = () => l4Held() ? 0 : F1_S.four && P.wet ? 1 - 0.3 * F1_S.hold : 1;
-  play.onSkim = (x, v, n) => { if(!F1_S.four) return; l4Ring(x, v / 3.2); burst(x - P.dir * 3, LK.Y - 1, '#eaf6f0', 2 + Math.round(v)); burst(x, LK.Y - 1, '#9ccfd0', 2); MUSIC.tap('skimHop', 0.35 + 0.15 * v, L4_NOTES[Math.min(L4_NOTES.length - 1, n - 2)] || 62); };
+  play.onSkim = (x, v, n) => { if(!F1_S.four) return; l4Ring(x, v / 3.2); burst(x - P.dir * 3, LK.Y - 1, '#eaf6f0', 2 + Math.round(v)); burst(x, LK.Y - 1, '#9ccfd0', 2); SND.hit('skim', 0.35 + 0.15 * v, n - 2); };
   play.skimOn = on => { if(on !== 'p' || !F1_S.four) return false; const p = LKS.pads.find(p => P.x + P.w > p.x && P.x < p.x + p.w && Math.abs(P.y + P.h - p.y) < 3); if(!p) return false; p.k = 1; P.skimV = Math.sign(P.skimV) * Math.min(4, Math.abs(P.skimV) + 0.75); return true; };
   play.key = function(e){ const S = F1_S; if(S.four && S.four < L4.FREE && !e.repeat && (e.code === 'Space' || e.code === 'Enter') && SAVE.get('sawLake', 0) && S.four > L4.UP){ S.four = L4.FREE; S.stone = null; S.moon.bud = {}; F1K.moon('joy'); return; } key.call(this, e); };
   play.camX = function(){ const S = F1_S; if(!S.four) return camx.call(this); const x = l1Mid() - VW / 2 + S.lead * (1 - S.look4) - ((l1Mid() - S.wx) / 2 + 12) * S.look4 + 60 * S.peer, at = f1Glance(); return x + (at ? (at.g.x - VW / 2 - x) * at.k : 0); };
