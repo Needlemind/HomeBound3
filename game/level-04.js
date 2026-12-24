@@ -61,7 +61,7 @@ function l4Claw(){ const F = F1_S.fol, t = F.sn; if(t < L4_SN.TELL) return null;
 // Once he's on the bank it turns on her instead: winds round her, and drags her under
 //   S.fight, S.grab, S.her, S.free   frames since it rose, since it had him, since she came, since he was loose    S.gx  where it's got him
 //   S.wx, S.wh   where it is, how far up (0 to 1)    S.turn, S.sink   how far round her it's wound; how far down they've gone
-const L4H = {CRY: 640, GO: 430, CATCH: 215, BACK: 34, HELD: 104, FREE: 58, TURN: [110, 190], SINK: [205, 320], CALL: 350, LOOK: 384, ON: 470};
+const L4H = {CRY: 640, GO: 430, CATCH: 215, BACK: 34, HELD: 104, FREE: 58, TURN: [110, 190], SINK: [205, 320], HOME: 330, CLOSE: 170, CALL: 350, LOOK: 384, ON: 470};
 const l4Held = () => F1_S.grab > 0 && !F1_S.free;
 function l4Fight(){ const S = F1_S, w = L4_LAST, m = l1Mid(); if(!S.fight){ if(m < w.b - L4H.GO || m > w.b - 110) return; S.fight = 1; S.wx = m - 130; viewTo(0.66, {frames: 80}); SND.sfx('tell'); return; }
   S.fight++; S.wh = Math.min(1, S.wh + 1 / 60);
@@ -77,7 +77,7 @@ function l4Fight(){ const S = F1_S, w = L4_LAST, m = l1Mid(); if(!S.fight){ if(m
 
 // ── the end ── dry land. He gets his breath, looking the way he's going. Behind him it goes for her; Moon sees the last of the light, and calls. So Barnes looks round: and there's only water
 function l4Over(){ const S = F1_S; if(!S.over){ if(l1Mid() < L4_END || !P.grnd) return; S.over = 1; } l2Hold(); if(S.over === 30 && S.fight && S.her < 190){ P.dir = 1; return; }                          // (let her hold it a while first)
-  const t = ++S.over; if(t === 2) P.dir = 1; if(t === L4H.TURN[0] - 24) F1K.moon('sees'); if(t === L4H.TURN[0]) SND.sfx('weed'); if(t === L4H.CALL){ SND.sfx('moonNear', {gain: 1}); S.note = 46; } if(t === L4H.CALL - 20) viewHome(150); if(t === L4H.LOOK) P.dir = -1; if(t === L4H.ON) P.dir = 1;
+  const t = ++S.over; if(t === 2) P.dir = 1; if(t === L4H.TURN[0] - 24) F1K.moon('sees'); if(t === L4H.TURN[0]) SND.sfx('weed'); if(t === L4H.CALL){ SND.sfx('moonNear', {gain: 1}); S.note = 46; } if(t === L4H.HOME) viewHome(L4H.CLOSE); if(t === L4H.LOOK) P.dir = -1; if(t === L4H.ON) P.dir = 1;
   if(t > L4.END && !gameover){ gameover = win = true; overAt = frame; P.vx = 0; } }
 
 // words, for the buttons only, and only for whoever's stuck at the first water
@@ -106,7 +106,7 @@ function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, [A, B] = L4_LOGS;
   play.camX = function(){ const S = F1_S; if(!S.four) return camx.call(this); const x = l1Mid() - VW / 2 + S.lead * (1 - S.look4) - ((l1Mid() - S.wx) / 2 + 12) * S.look4 + 60 * S.peer, at = f1Glance(); return x + (at ? (at.g.x - VW / 2 - x) * at.k : 0); };
   play.camY = function(){ const S = F1_S, y = camy.call(this); return S.four ? y + 44 * (S.up4 += ((P.grnd ? P.y + P.h < LK.Y - 80 && l1Mid() > F4.marks.w3 && l1Mid() < F4.marks.e ? 1 : 0 : S.up4) - S.up4) * 0.05) : y; };      // (up on the long ledge, he can see the water he's making for)
   play.camera = function(){ if(cam) cam.call(this); const S = F1_S; if(!S.four) return; if(S.fresh4){ const k = 0.02 + 0.98 * TK.ease((S.four - L4.FREE) / 160); camX = S.cx += (camX - S.cx) * k; camY = S.cy += (camY - S.cy) * k; }                     // (from where the night left it)
-    if(S.grab > 30){ S.look4 += ((S.over < L4H.LOOK + 40 ? 1 : 0) - S.look4) * 0.035; } };
+    if(S.over >= L4H.HOME) S.look4 = 1 - TK.ease((S.over - L4H.HOME) / L4H.CLOSE); else if(S.grab > 30) S.look4 += (1 - S.look4) * 0.035; };          // (closing in on him is one move, not two: it comes across to him just as it comes in, and they finish together)
   play.drawBackground = function(cx, cy){ const S = F1_S; if(!S.four) return back.call(this, cx, cy); const f = frame, y = cy - Math.max(0, cy - 320) * 0.76; frame = f + (S.sky || 0); try { back.call(this, cx, y); } finally { frame = f; } };
   play.drawWorld = function(){ const S = F1_S; if(S.four && camX < LK.SHORE + 300) runDraw(); world.call(this); if(!S.four) return; laReeds(); l3Water(); for(const L of L4_LOGS) l4LogDraw(L); l4Weed(); l4FightDraw(); l4Top(); };
   play.drawWorldFront = function(){ if(F1_S.four) bootsDraw(F1_S); front.call(this); if(F1_S.four){ l4Front(); l4FightDraw(true); } };

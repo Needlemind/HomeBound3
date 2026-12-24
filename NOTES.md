@@ -572,3 +572,5 @@ I will make is that I liked the newer eyeball plant visual."
 **Build it up gradually (Scott, 2026-12-24):** "It's all too complicated. We need to remove the weed until the last pond, to give the player time to learn the rules without the threat. So a simple skim in pond 1, learn how the moving platforms work in pond 2, etc... build it up gradually.  
 
 Also being able to jump up from one platform directly to the one above it breaks the rules fe earlier levels where Barnes bangs his head on the underside of platforms."
+
+**The closing-in at Lake's end (Scott, 2026-12-24):** "Can we smooth the movement of the camera on the zoom in at the end. It seems to zoom in just left of Barnes, then realise he's not the centre of attention and move over to him. Feels clunky."
