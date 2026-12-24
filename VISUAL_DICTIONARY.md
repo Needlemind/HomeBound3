@@ -390,7 +390,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Stone giants** *(noun)*. The moving mountains’ own: the land itself, fighting (area 3).
 
-**Decided.** Background only: huge, slow and hazy, fighting in the distance, bigger than the screen, and never close enough to touch. The one exception is the ridge in level 5, asleep: they climb right over it. It’s natural, not creature shaped: plates of lake stone with moss and trees on, no face and no limbs, and only its breathing gives it away. They are built of mountain granite, boulder on boulder, and the mountains’ air hazes them, more the further off they stand. A blow takes many seconds and ends in dust. The player may stop and watch. They are not Rocks.
+**Decided.** Background only: huge, slow and hazy, fighting in the distance, bigger than the screen, and never close enough to touch. The one exception is the ridge in level 5, asleep: they climb right over it. It’s natural, not creature shaped: plates of lake stone with moss and trees on, no face and no limbs, and only its breathing gives it away. Its loose boulders, the ones Barnes can roll, are the only round, pale, worn-smooth stones on it. They are built of mountain granite, boulder on boulder, and the mountains’ air hazes them, more the further off they stand. A blow takes many seconds and ends in dust. The player may stop and watch. They are not Rocks.
 
 *See also:* Areas, Rocks, Scale.
 

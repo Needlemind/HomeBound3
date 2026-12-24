@@ -7,6 +7,7 @@
 //   the flank     one step at a time, each a bit too high, till it isn't
 //   the wall      ledges, out over a drop
 //   the shoulder  the same, but deeper breaths, and less room
+//   the stones    two boulders, and what to do with them: game/level-05-stone.js
 //   the top       it holds its breath; and then it sighs
 //   the far side  down, all of it on the soles of his boots: run, slide, leap, and a skim at the bottom
 const F5 = (() => {
@@ -20,15 +21,17 @@ const F5 = (() => {
   plate(0, 240, 50, 0); plate(54, 160, 10, 3); plate(60, 150, 12, 5); crumb(X + 320, 190);
   plate(79, 130, 8, 10); plate(86, 124, 8, 14); crumb(X + 740, 420); plate(90, 120, 8, 15);
   const rest = plate(85, 360, 0, 6, {rest: true}), R = rest.h; slab(226, R + 60, 66, 4); slab(146, R + 136, 60, 13); slab(72, R + 214, 58, 14); crumb(X + u - 200, R + 214);
-  plate(290, 140, 8, 5); plate(89, 108, 6, 20); plate(100, 104, 6, 22); crumb(X + u - 50, h + 82); plate(100, 104, 6, 23); plate(90, 140, 0, 5, {sigh: true}); const top = plate(127, 340, 0, 5, {top: true}); marks.top = X + top.u + 170;
+  plate(290, 140, 8, 5); plate(89, 108, 6, 20); plate(100, 104, 6, 22); crumb(X + u - 50, h + 82); const step = plate(86, 250, 0, 6, {stone: true}), first = plate(115, 210, 0, 18, {flat: true}), crack = plate(26, 270, 0, 18, {flat: true}), last = plate(14, 250, 0, 5, {flat: true, sigh: true});
+  const stones = [{home: X + step.u + 92, from: step.i, to: step.i}, {home: X + first.u + 84, from: first.i, to: last.i}], cracks = [{i: crack.i, x: X + crack.u + 160}, {i: last.i, x: X + last.u + 158, last: true}];          // (level-05-stone.js)
+  const top = plate(127, 340, 0, 5, {top: true}); marks.top = X + top.u + 170;
   const N = 11, lips = {4: 32, 8: 34}, each = (h - 14 + 32 + 34) / N; for(let i = 0; i < N; i++){ const k = lips[i], step = k || -Math.round(each * 0.34), w = 236 + 40 * hash2(i, 810); if(i === 4 || i === 8) crumb(X + Math.round(u) + 24, h + 74); plate(step, Math.round(w), i === N - 1 ? 14 - h - step : -Math.round(each * 0.66), i > N - 3 ? 0 : 7, {down: true}); }
   marks.foot = X + u; x = X + u; land.push([x, W - 14]); y = -14;
   go(120, 9); marks.shore = x; go(60, -18); go(36, -62); go(440, -62); go(36, -18); go(62, 7); marks.far = x; waters.push({a: marks.shore + 34, b: x - 36, flow: 1}); go(110, 16); go(300, 26); go(320, 40); dry.push([marks.foot, marks.shore], [marks.far, x]);
   const clear = Q => dry.some(([a, b]) => Q > a + 12 && Q < b - 12), along = (every, seed) => { const o = []; for(let Q = F4.end + 20, i = 0; Q < x - 30; Q += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(Q))) o.push(Math.round(Q)); return o; };
-  return {land, boxes: [], crumbs, waters, pads: [], plates, slabs, marks, end: x, W: u, flowers: along(70, 601), rocks: along(300, 602)};
+  return {land, boxes: [], crumbs, waters, pads: [], plates, slabs, stones, cracks, marks, end: x, W: u, flowers: along(70, 601), rocks: along(300, 602)};
 })();
 const F5_W = F5.end;                                                          // where the world ends
 const LKS = {waters: [...F4.waters, ...F5.waters], pads: F4.pads};            // the lake, all of it: level 4's and level 5's
 // how high it is along it, breathing apart; and which plate that is. Worn: no plate's quite flat; its lip's rounded off, and there's scree piled up at the foot of the next (no hard square edges: Scott)
 const G5 = {X: F5.marks.ridge, W: F5.W, at: new Uint8Array(F5.W + 1), h: new Float32Array(F5.W + 1)};
-for(const p of F5.plates) for(let q = 0; q <= p.w; q++){ const k = q / p.w, e = Math.min(q, p.w - q), dome = p.top ? 18 * Math.sin(k * Math.PI) : 0, wave = p.i && p.i < F5.plates.length - 1 ? 2.2 * Math.sin(q / 19 + p.i * 2) * Math.min(1, e / 24) : 0; if(p.u + q <= F5.W && q < p.w + (p.i === F5.plates.length - 1)){ G5.at[p.u + q] = p.i; const nx = F5.plates[p.i + 1], pv = F5.plates[p.i - 1], up = nx && nx.h > p.h + p.along + 8, down = nx && nx.h < p.h + p.along - 8, from = pv && pv.h + pv.along < p.h - 8, under = pv && pv.h + pv.along > p.h + 8, sq = (d, n) => Math.pow(Math.max(0, 1 - d / n), 2); G5.h[p.u + q] = p.h + p.along * k + dome + wave + (up ? 7 * sq(p.w - q, 26) : 0) + (under ? 7 * sq(q, 26) : 0) - (from ? 10 * sq(q, 20) : 0) - (down ? 9 * sq(p.w - q, 20) : 0); } }
+for(const p of F5.plates) for(let q = 0; q <= p.w; q++){ const k = q / p.w, e = Math.min(q, p.w - q), dome = p.top ? 18 * Math.sin(k * Math.PI) : 0, wave = p.i && !p.flat && p.i < F5.plates.length - 1 ? 2.2 * Math.sin(q / 19 + p.i * 2) * Math.min(1, e / 24) : 0; if(p.u + q <= F5.W && q < p.w + (p.i === F5.plates.length - 1)){ G5.at[p.u + q] = p.i; const nx = F5.plates[p.i + 1], pv = F5.plates[p.i - 1], up = nx && nx.h > p.h + p.along + 8, down = nx && nx.h < p.h + p.along - 8, from = pv && pv.h + pv.along < p.h - 8, under = pv && pv.h + pv.along > p.h + 8, soft = nx && nx.flat && p.flat ? 0 : 1, sq = (d, n) => Math.pow(Math.max(0, 1 - d / n), 2); G5.h[p.u + q] = p.h + p.along * k + dome + wave + (up && soft ? 7 * sq(p.w - q, 26) : 0) + (under ? 7 * sq(q, 26) : 0) - (from && !(p.flat && pv.flat) ? 10 * sq(q, 20) : 0) - (down ? 9 * sq(p.w - q, 20) : 0); } }

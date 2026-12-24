@@ -375,9 +375,9 @@ const MUSIC = (() => {
       return {end};
     },
     stone(ctx, t, m, dur, v, o, dest){                // a slab of stone, struck: a free bar's partials, and it's rock, so they die fast, the high ones first; and the knock of what struck it.
-      const f = hz(m), out = ctx.createGain(); out.connect(dest); let end = t;   // ring (seconds), hard (0..1: how sharp the knock). sub: a boulder, that drops as it lands, with weight under it
-      for(const [p, k, d] of [[1, 1, 1], [2.756, 0.42, 0.36], [5.404, 0.2, 0.16], [8.933, 0.09, 0.08]]){ if(f * p > 12000) continue; const s = ctx.createOscillator(), g = ctx.createGain(), len = Math.max(0.05, (o.ring ?? 0.9) * d);
-        s.frequency.setValueAtTime(f * p * (o.sub ? 1.5 : 1.012), t); s.frequency.exponentialRampToValueAtTime(f * p, t + (o.sub ? 0.07 : 0.02)); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * k * 0.6, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0003, t + len);
+      const f = hz(m), out = ctx.createGain(); out.connect(dest); let end = t;   // ring (seconds), hard (0..1: how sharp the knock), body (how loud everything over the note itself: a phone can't play the lowest, but it can play these). sub: a boulder, that drops as it lands, with weight under it
+      for(const [p, k, d] of o.sub ? [[1, 1, 1], [2.756, 0.6, 0.5], [5.404, 0.4, 0.25], [8.933, 0.22, 0.12]] : [[1, 1, 1], [2.756, 0.42, 0.36], [5.404, 0.2, 0.16], [8.933, 0.09, 0.08]]){ if(f * p > 12000) continue; const s = ctx.createOscillator(), g = ctx.createGain(), len = Math.max(0.05, (o.ring ?? 0.9) * d);
+        s.frequency.setValueAtTime(f * p * (o.sub ? 1.5 : 1.012), t); s.frequency.exponentialRampToValueAtTime(f * p, t + (o.sub ? 0.07 : 0.02)); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * k * (p > 1 ? o.body ?? 1 : 1) * 0.6, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0003, t + len);
         s.connect(g); g.connect(out); s.start(t); s.stop(t + len + 0.01); end = Math.max(end, t + len + 0.01); }
       const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain(), nl = o.sub ? 0.16 : 0.035; n.buffer = noiseBuf(ctx); bp.type = o.sub ? 'lowpass' : 'bandpass'; bp.frequency.value = o.sub ? 420 : Math.min(7000, Math.max(900, f * 4)); bp.Q.value = 0.8;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (o.hard ?? 0.5), t + 0.001); g.gain.exponentialRampToValueAtTime(0.0003, t + nl); n.connect(bp); bp.connect(g); g.connect(out); n.start(t, (t * 3.1) % 0.5); n.stop(t + nl + 0.01);

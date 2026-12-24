@@ -5,7 +5,7 @@
 //   Barnes     wants the view, and a sight of the ship. The ground's shaky, that's all
 //   the player works out what they're standing on, by climbing it
 // THE BREATH one, for all of it: S.br goes round once every L5.T frames, and gets to each plate a bit later than the one below (L5.LAG). Air comes out of the cracks as it breathes out
-// THE SIGH   on the last plate under the top it holds its breath, and then lets go a great one that lifts him (S.sigh)
+// THE SIGH   with a stone stuck in it (level-05-stone.js) it holds its breath, and then lets go a great one that lifts him to the top (S.sigh)
 // THE WAY DOWN nothing new: run, slide, leap, skim
 // NO TRAPS   nothing hurts him. Miss, and he's a step or three down, and it comes round again
 //   S.br  frames of breath    S.off  how far each plate is from its middle, now    S.sigh  frames on the sighing plate    S.over  frames of the end    S.out  how far it's all sunk, at the end
@@ -14,7 +14,7 @@ const l5On = () => CUR && CUR.L === F1 && CUR.num === 5, L5_END = F5.marks.far +
 const l5Breath = (p, br) => p.A * Math.sin((br / L5.T - p.n * L5.LAG) * Math.PI * 2);
 const l5Sigh = t => { t %= L5.HUSH + L5.RISE + L5.HOLD + L5.FALL + L5.REST; const a = t - L5.HUSH, b = a - L5.RISE - L5.HOLD; return L5.SIGH * (TK.ease(a / L5.RISE) - TK.ease(b / L5.FALL)); };
 // the top of it, in the world, where it is now; or, off it, somewhere under everything
-const g5y = x => { const u = Math.round(x - G5.X); return u < 0 || u > G5.W ? 1e6 : LK.Y - Math.round(G5.h[u] + (F1_S.off ? F1_S.off[G5.at[u]] : 0)); };
+const g5y = x => { const u = Math.round(x - G5.X); if(u < 0 || u > G5.W) return 1e6; let y = LK.Y - Math.round(G5.h[u] + (F1_S.off ? F1_S.off[G5.at[u]] : 0)); if(F1_S.cw) F5.cracks.forEach((c, i) => { const d = F1_S.cw[i] / 2 - Math.abs(x - c.x); if(d > 0) y += Math.round(Math.min(11, d * 1.4)); }); return y; };          // (a crack's a dip in it, choked with rubble: he can walk through)
 const l5SlabY = s => LK.Y - Math.round(s.up + (s.off || 0));
 const l5Foot = () => { let y = 1e6; for(let x = Math.floor(P.x); x < P.x + P.w - 0.01; x++) y = Math.min(y, g5y(x)); return y; };
 const l5OnIt = () => P.grnd && Math.abs(P.y + P.h - l5Foot()) < 3;
@@ -37,9 +37,9 @@ Object.assign(F1_C.moonDoes, {
 const l5Moon = (mode, hear) => { F1_S.moon.at = undefined; F1_S.hear = hear; F1K.moon(mode); };
 
 // ── it breathes ── before he moves: everything goes to where it is this frame, and whatever he's standing on takes him with it
-function l5Move(){ const S = F1_S, on = l5OnIt() ? l5Plate() : null, slab = l5OnSlab(), y0 = l5Foot(), s0 = slab && l5SlabY(slab), hush = S.sigh > 0 && on && on.sigh ? 0 : 1;
-  S.pace += (hush - S.pace) * 0.05; S.br += S.pace * (1 + l5InTime()); if(on && on.sigh && S.five > L5.FREE) S.sigh++; else if(S.sigh && P.grnd) S.sigh = 0; S.lift += (l5Sigh(S.sigh) - S.lift) * (S.sigh ? 1 : 0.03); if(S.sigh % (L5.HUSH + L5.RISE + L5.HOLD + L5.FALL + L5.REST) === L5.HUSH && hush === 0){ SND.hit('ridgeSigh'); }
-  for(const p of F5.plates) S.off[p.i] = l5Breath(p, S.br) * (p.sigh ? S.pace : 1) + (p.sigh ? S.lift : 0) - S.out * Math.min(1, p.h / 160);
+function l5Move(){ const S = F1_S, on = l5OnIt() ? l5Plate() : null, slab = l5OnSlab(), y0 = l5Foot(), s0 = slab && l5SlabY(slab), hush = S.gulp || S.sigh > 0 && on && on.sigh ? 0 : 1;
+  S.pace += (hush - S.pace) * 0.05; S.br += S.pace * (1 + l5InTime()); if(S.blown && (on && on.sigh || S.sigh && !P.grnd)) S.sigh++; else if(S.sigh) S.sigh = 0; S.lift += (l5Sigh(S.sigh) - S.lift) * (S.sigh ? 1 : 0.03); if(S.sigh % (L5.HUSH + L5.RISE + L5.HOLD + L5.FALL + L5.REST) === L5.HUSH && S.sigh > L5.HUSH) SND.hit('ridgeSigh'); const G = S.gulp, sh = G ? Math.sin(G.t * 1.7) * Math.min(2, G.t / 50) : 0;
+  for(const p of F5.plates) S.off[p.i] = l5Breath(p, S.br) * (p.sigh ? S.pace : 1) + (p.sigh ? S.lift : 0) + (G && Math.abs(p.i - G.c.i) < 2 ? sh : 0) + (S.bump && p.i === S.bumpAt ? 20 * Math.sin(S.bump / 40 * Math.PI) : 0) - S.out * Math.min(1, p.h / 160);
   for(const s of F5.slabs){ s.off = l5Breath(s, S.br); s.c.y = l5SlabY(s); }
   if(slab) P.y += l5SlabY(slab) - s0; else if(on && P.vy >= 0) P.y += l5Foot() - y0;
   // (a ledge coming down on his head takes him down with it; it can't be in him)
@@ -66,14 +66,14 @@ function l5Over(){ const S = F1_S; if(!S.over){ if(l1Mid() < L5_END || !P.grnd) 
 function l5Say(){ const S = F1_S, p = l5Plate(); if(S.over || S.five < L5.FREE) return; if(P.slide) S.slid5 = true; if(p && p.down && !S.slid5 && p.i > F5.plates.findIndex(q => q.top) + 1 && p.i < F5.plates.length - 3) showToast(TOUCH ? 'RUN, AND HOLD ACTION' : 'RUN, AND HOLD DOWN', 20); }
 // the arrow, for a player who's stood still eight seconds: the next step up
 function l5Guide(){ const S = F1_S, m = l1Mid(), p = l5Plate(), at = x => ({x, y: l5Ground(x) - 34}); if(S.over || S.idle < 480) return null; if(!p) return at(Math.min(F5.end - 20, m + 90));
-  if(p.rest){ const s = l5OnSlab(), n = F5.slabs[s ? F5.slabs.indexOf(s) + 1 : 0]; if(n) return {x: n.x + n.w / 2, y: l5SlabY(n) - 34}; } const q = F5.plates[p.i + 1]; return at(q ? G5.X + q.u + 24 : F5.marks.shore); }
+  if(p.rest){ const s = l5OnSlab(), n = F5.slabs[s ? F5.slabs.indexOf(s) + 1 : 0]; if(n) return {x: n.x + n.w / 2, y: l5SlabY(n) - 34}; } if(p.stone){ const s = F5.stones[0], x = G5.X + p.u + p.w - 26; return Math.abs(s.x - x) < 14 ? at(x + 40) : {x: s.x, y: s.y - 40}; } if(p.flat && !F1_S.blown){ const s = F5.stones[1]; return s.gone || Math.abs(s.x - m) > 90 ? {x: s.x, y: s.y - 40} : at((F5.cracks[1]).x); } const q = F5.plates[p.i + 1]; return at(q ? G5.X + q.u + 24 : F5.marks.shore); }
 
 { const play = F1.play, start = play.start, tick = play.tick, hud = play.drawHUD, world = play.drawWorld, front = play.drawWorldFront, camy = play.camY, before = play.beforeStep, guide = F1.guide, pose = F1.pose, now = F1.musicNow, watching = play.watching;
   play.start = function(){ start.call(this); const S = F1_S, on = l5On(); Object.assign(S, {five: on ? 1 : 0, br: 0, pace: 1, off: new Float32Array(F5.plates.length), sigh: 0, lift: 0, out: 0, half: null, said: -999, fall: null, fell: -999, beat: 0, thud: 0, air: [], top: 0, slid5: false, heard5: false, still5: 0, cam5: 0, hear: 0});
-    for(const c of L5_COL) c.y = -9999; for(const s of F5.slabs){ s.off = 0; s.c.y = -9999; } L4.wall.x = on ? F5.marks.a - 130 : LK.SHORE - 550; if(!on) return;
-    S.four = L4.FREE + 1; for(const c of F1_C.crumbs) c.got = c.x < F5.marks.a - 100; F1K.moon('pack'); S.moon.placed = false; };
+    for(const c of L5_COL) c.y = -9999; for(const s of F5.slabs){ s.off = 0; s.c.y = -9999; } l5StonesStart(false); L4.wall.x = on ? F5.marks.a - 130 : LK.SHORE - 550; if(!on) return;
+    l5StonesStart(true); S.four = L4.FREE + 1; for(const c of F1_C.crumbs) c.got = c.x < F5.marks.a - 100; F1K.moon('pack'); S.moon.placed = false; };
   // it's under his feet: the columns go along with him; and running uphill he's lifted to the next of them, or a steep bit would stop him like a wall
-  play.beforeStep = function(){ if(before) before.call(this); if(!F1_S.five) return; l5Move(); const x0 = Math.floor(P.x) - 19; L5_COL.forEach((c, i) => { c.x = x0 + i; const y = g5y(c.x); c.y = y > 1e5 ? -9999 : y; }); if(P.vy < 0) return; const f = P.y + P.h; let y = 1e6; for(let x = Math.floor(P.x + P.vx); x <= P.x + P.vx + P.w; x++) y = Math.min(y, g5y(x)); if(y < f && f - y < 7) P.y = y - P.h; };
+  play.beforeStep = function(){ if(before) before.call(this); if(!F1_S.five) return; l5Move(); l5Stones(); const x0 = Math.floor(P.x) - 19; L5_COL.forEach((c, i) => { c.x = x0 + i; const y = g5y(c.x); c.y = y > 1e5 ? -9999 : y; }); if(P.vy < 0) return; const f = P.y + P.h; let y = 1e6; for(let x = Math.floor(P.x + P.vx); x <= P.x + P.vx + P.w; x++) y = Math.min(y, g5y(x)); if(y < f && f - y < 7) P.y = y - P.h; };
   play.tick = function(){ const S = F1_S; if(S.five && S.five < L5.FREE) l2Hold(); tick.call(this); if(!S.five) return; S.five++; l5Warm(S.five); if(S.five === 60) viewTo(0.4, {frames: 70, x: F5.marks.a, y: LK.Y - 10, at: [0.14, 0.86]}); if(S.five === 80) l5Moon('listen5', 150); if(S.five === L5.FREE - 40) viewHome(90);
     // stood still on it, Moon's down there again
     const p = l5Plate(); S.still5 = p && !p.down && Math.abs(P.vx) < 0.1 && P.grnd ? S.still5 + 1 : 0; if(S.still5 === 110 && S.moon.mode === 'pack' && !S.top && p.rest) l5Moon('listen5', 170);
@@ -81,7 +81,7 @@ function l5Guide(){ const S = F1_S, m = l1Mid(), p = l5Plate(), at = x => ({x, y
   play.camY = function(){ const S = F1_S, y = camy.call(this); if(!S.five) return y; const p = l5Plate(), to = !p ? 0 : p.down ? 34 : p.top ? 0 : P.vy > 3 ? 14 : -16; if(P.vy > 3) S.cam5 += (to - S.cam5) * 0.05; S.cam5 += (to - S.cam5) * 0.03; return y + S.cam5; };                                                     // (going up he looks up; going down, down)
   F1.guide = () => F1_S.five ? l5Guide() : guide();
   F1.pose = () => { const S = F1_S; if(!S.five) return pose(); if(S.top > 1 && S.top < L5.VIEW - 30) return 'idle'; return pose(); };
-  F1.musicNow = () => { const S = F1_S, p = l5Plate(); return !S.five ? now() : S.over ? 'out' : S.sigh > 0 || S.lift > 20 ? 'sigh' : !p ? l1Mid() > G5.X ? 'down' : 'foot' : p.down ? 'down' : p.top ? 'top' : p.i > F5.plates.findIndex(q => q.rest) ? 'shoulder' : p.i > 2 ? 'climb' : 'foot'; };          // (its own: game/score-ridge.js)
+  F1.musicNow = () => { const S = F1_S, p = l5Plate(); return !S.five ? now() : S.over ? 'out' : S.gulp || S.sigh > 0 || S.lift > 20 ? 'sigh' : !p ? l1Mid() > G5.X ? 'down' : 'foot' : p.down ? 'down' : p.top ? 'top' : p.i > F5.plates.findIndex(q => q.rest) ? 'shoulder' : p.i > 2 ? 'climb' : 'foot'; };          // (its own: game/score-ridge.js)
   play.watching = () => F1_S.five > 0 && (F1_S.five < L5.FREE || F1_S.top > 0 && F1_S.top < L5.VIEW - 30 || F1_S.over > 0) || watching();
   play.drawHUD = function(){ const S = F1_S, t = S.five; hud.apply(this, arguments); if(!t) return; const a = 1 - TK.ease((t - L5.BLACK) / (L5.UP - L5.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } if(t > 30 && t < 230) l2Card(t - 30); };
-  play.drawWorld = function(){ if(F1_S.five) l5Ridge(); world.call(this); if(F1_S.five) l5AirDraw(); }; }
+  play.drawWorld = function(){ if(F1_S.five) l5Ridge(); world.call(this); if(F1_S.five){ l5StonesDraw(); l5AirDraw(); } }; }

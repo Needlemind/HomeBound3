@@ -603,4 +603,6 @@ Also being able to jump up from one platform directly to the one above it breaks
 
 **Music lives in the score, never in a level (Scott, 2026-12-24):** "please make sure it doesn't live within the level itself. The music should all be contained within the separate Score file". So a level says what's happened (`SND.hit`, `SND.sfx`, `musicNow`), and `game/score.js` or `game/score-ridge.js` says what that sounds like. Levels 3 and 4 had a few notes of their own; they've moved too, sounding the same. `tests/jukebox.js` (scoreOnly) checks it.
 
-**The Ridge's puzzle:** pitched to Scott (the boulder: `LEVEL_05.md`), waiting for his answer. Not built.
+**The Ridge's puzzle:** pitched to Scott (the boulder: `LEVEL_05.md`); he said yes, and it's built, for him to judge.
+
+**Ridge, second verdict (Scott, 2026-12-24):** "The music needs to be an octave or two lower, it's too twinkly. There needs to be weight behind it. That's what I mean by heavy. Reverb would help, like a mountain echo." On Moon and the boulder: "let them have a little conflict here, but more of Moon being enthusiastic, rather than an argument. Yes please build the puzzle and i'll check it out".

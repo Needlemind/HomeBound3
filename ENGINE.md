@@ -340,6 +340,6 @@ Screenshots and traces go to `tests/out/`, which git ignores.
 
 ## Stone (added for level 5)
 
-- Two made instruments in `engine/music.js`: `stone` (a slab, struck; `sub: true` for a boulder) and `grind` (rock rubbed on rock; `sung` for how much of it's a note).
+- Two made instruments in `engine/music.js`: `stone` (a slab, struck; `sub: true` for a boulder, `body` for more of what a phone can play) and `grind` (rock rubbed on rock; `sung` for how much of it's a note).
 - `SND.hit(name, how hard, which)`: one sound, at once. What it sounds like is in the score (`SCORE_HITS`). Levels never call `MUSIC` for a note.
 - A piece can say `whole: true` (its sections only change on a bar line) and `breath: true` (a level can move in time with it: `SND.bar()`, 0 to 1 through the bar).
