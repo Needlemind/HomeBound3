@@ -574,3 +574,5 @@ I will make is that I liked the newer eyeball plant visual."
 Also being able to jump up from one platform directly to the one above it breaks the rules fe earlier levels where Barnes bangs his head on the underside of platforms."
 
 **The closing-in at Lake's end (Scott, 2026-12-24):** "Can we smooth the movement of the camera on the zoom in at the end. It seems to zoom in just left of Barnes, then realise he's not the centre of attention and move over to him. Feels clunky."
+
+**Lake and the high road (Scott, 2026-12-24):** asked whether Barnes's look back still lands at Lake's end, whether level 3's high road should be solid underneath too, and whether he can climb onto a log from the water: "Yes on all of these".

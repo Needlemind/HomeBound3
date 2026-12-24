@@ -67,3 +67,4 @@ The commit is in brackets.
 | 2026-12-24 | Scott | game | 4 | He snagged as soon as he started to skim in the first water: the weed heaped up just where his second bounce lands; and it drifted home while he walked back for another run-up, so every second try failed. The test only tried first goes |
 | 2026-12-24 | Scott | game | 4 | In Lake he could jump up through the long ledge from underneath, against the rule level 1 teaches (a platform is solid, and he bangs his head) |
 | 2026-12-24 | Scott | game | 4 | At the end of Lake the view closed in to the left of Barnes, then lurched over to him: the zoom and the move across were timed separately |
+| 2026-12-24 | Claude | game | 3 | The high road could be jumped up through from underneath, against the rule level 1 teaches |

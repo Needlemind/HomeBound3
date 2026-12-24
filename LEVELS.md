@@ -120,7 +120,7 @@ Proposed, for him to choose from. Each level changes what the slide is *for*:
 title, THE SKIM (`game/study-skim.js`): a short crossing, one that needs a hill, a log to leap and roots to stay under, and lily pads. At the middle
 settings, running speed carries him about 430 pixels and a long hill more than 730. **Decided (Scott):** those settings ("I like the initial settings the best"), and sinking to his waist where he stops ("it's perfect").
 
-**Platforms are solid underneath (Scott, 2026-12-24):** "being able to jump up from one platform directly to the one above it breaks the rules fe earlier levels where Barnes bangs his head on the underside of platforms." So a ledge is climbed from beside it, never through it. (Level 3's high road can still be jumped up through: to be settled with him. A log in the water can be climbed onto from the water.)
+**Platforms are solid underneath (Scott, 2026-12-24):** "being able to jump up from one platform directly to the one above it breaks the rules fe earlier levels where Barnes bangs his head on the underside of platforms." So a ledge is climbed from beside it, never through it. (Level 3's high road too, since 2026-12-24. The one exception he's agreed: a log in the water can be climbed onto from the water.)
 
 **No underwater levels (Scott, 2026-12-23):** "we must make sure the lake doesn't get too deep, or if it does he doesn't sink down but floats - no underwater
 levels in this game (we've done that to death in HB1 and 2)." So the weed holds him; it never pulls him under.

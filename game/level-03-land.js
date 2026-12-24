@@ -17,8 +17,10 @@ const F3 = (() => {
   const grass = (from, to, at = []) => meadows.push({x0: x + from, x1: x + to, strikes: at.length > 0, at});     // the tall grass: where a patch of it wakes, if any does
 
   // what the run's made of (level-03-run.js). A height up is from the ground here, where it's written
-  const arch = (from, w, g) => arches.push({x: x + from, w, g}), leaf = (from, up, g) => leaves.push({x: x + from, up, g});             // roots to slide under (g: on the high road, at that height); a leaf that flings him up
-  const road = (from, up, w) => roads.push([x + from, y - up, w, 12]), give = (from, up, n) => gives.push({x: x + from, y: y - up, n});       // the high road; and a stretch of it, in pieces, that drops out behind him
+  // the high road's solid, so it hangs higher than it's written (66 to 86, or 148 for the one above it): no jump from the low road ever meets the underside of it
+  const H = up => up > 140 ? H(74) + 74 : Math.round(110 + (up - 66) * 0.2), hi = g => g === undefined ? g : y - H(y - g);
+  const arch = (from, w, g) => arches.push({x: x + from, w, g: hi(g)}), leaf = (from, up, g) => leaves.push({x: x + from, up, g: hi(g)});             // roots to slide under (g: on the high road, at that height); a leaf that flings him up
+  const road = (from, up, w) => roads.push([x + from, y - H(up), w, 12]), give = (from, up, n) => gives.push({x: x + from, y: y - H(up), n});       // the high road; and a stretch of it, in pieces, that drops out behind him
 
   // ── grass and eye-plants ── the last two levels, once more, climbing all the way. Scott: "Could the first half of the level be a bit more like level 1 & 2, grass
   // and eyeball plant (plus one vine-door)? Just to ease the transition from level to level"
@@ -50,19 +52,19 @@ const F3 = (() => {
   row(3, 100, 0); go(340, 48); flat(140);
   mark('both'); for(const [a, n] of ['o250', 'u220', 'o220', 'd200', 'u210', 'u190', 'o200', 'u180', 'd190'].map(q => [q[0], +q.slice(1)])){ if(a === 'o') over(n); if(a === 'u') under(n); if(a === 'd') gap(n); go(40, 6); }      // 4 over, or under?
   row(3, 100, 0); go(340, 54); flat(100);
-  mark('leaves'); leaf(80); road(140, 84, 420); road(620, 76, 330); crumb(790, 122); flat(180); over(270); go(100, 14); gap(200); over(260, 30); flat(120);            // 5 THE LEAF: up onto a road with nothing wrong with it
+  mark('leaves'); leaf(80); road(140, 84, 420); road(620, 76, 330); crumb(790, H(76) + 46); flat(180); over(270); go(100, 14); gap(200); over(260, 30); flat(120);            // 5 THE LEAF: up onto a road with nothing wrong with it
   row(3, 100, 0); go(340, 50); flat(120);
   mark('gives'); leaf(80); road(140, 84, 130); give(270, 84, 7); road(480, 84, 130); give(670, 74, 9); road(940, 74, 170); flat(200); gap(230); go(80, 10); flat(40); under(230, 50); over(280); flat(180);       // 6 GROUND THAT GIVES, on the way to a crumb
-  crumb(-130, 100);
+  crumb(-130, H(74) + 16);
   mark('drops'); go(220, -26); go(120, 0); go(90, 60); go(190, 4); go(84, 58); go(210, 4); go(80, 56); go(300, 6);          // 7 up on a brow, and off it: three drops, each a flight. A breath
   row(4, 100, 0); go(420, 20); flat(80);
   // 8 two ways, all the way. Up: gaps, a slide, ground that gives, and a leaf up to a higher one still. Down: everything he's learnt, and a leaf back up halfway
-  mark('high'); leaf(80); road(140, 86, 250); road(450, 80, 340); arch(620, 40, y - 80); give(855, 74, 7); road(1065, 74, 190); leaf(1165, 11, y - 74); road(1235, 148, 230); crumb(1350, 190);
+  mark('high'); leaf(80); road(140, 86, 250); road(450, 80, 340); arch(620, 40, y - 80); give(855, 74, 7); road(1065, 74, 190); leaf(1165, 11, y - 74); road(1235, 148, 230); crumb(1350, H(148) + 42);
   flat(220); over(230); gap(210); under(220); go(120, 14); over(200, 30); gap(180); flat(120);
   leaf(60); road(120, 80, 220); give(395, 74, 5); road(545, 74, 120); give(725, 66, 5); road(875, 66, 330); arch(1040, 40, y - 66); flat(220); under(230); go(100, 12); gap(200); under(180); over(250, 30); flat(160);
   row(4, 100, 0); go(420, 56); flat(100);
   // 9 all of it, and quick
-  mark('all'); over(190); under(170); gap(190); under(170, 50); over(200, 30); leaf(60); give(125, 80, 8); road(420, 74, 200); arch(560, 34, y - 74); give(675, 66, 7); road(885, 66, 100); flat(170); gap(130); gap(150); over(240); flat(180);
+  mark('all'); over(190); under(170); gap(190); under(170, 50); over(200, 30); leaf(60); give(125, 80, 8); road(420, 74, 200); arch(560, 34, y - 74); give(675, 66, 7); road(885, 66, 70); flat(170); gap(130); gap(150); over(240); flat(180);
   under(170); gap(180); over(180, 30); under(170); gap(190); row(2, 100, 0); go(150, -14); go(100, 0); go(100, 60); go(260, 6);
   const shoreY = 1560, left = shoreY - 4 - y;                               // 7 the last of it: nothing in the way, nowhere to stop, and one long hill, all the way down
   mark('last'); row(27, 104, 0); go(300, Math.round(left * 0.05)); go(900, Math.round(left * 0.34)); go(260, Math.round(left * 0.03)); go(900, Math.round(left * 0.38)); go(420, Math.round(left * 0.12)); go(380, shoreY - 4 - y); go(140, 4); mark('shore');

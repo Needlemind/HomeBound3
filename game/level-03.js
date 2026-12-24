@@ -145,7 +145,7 @@ function l3Guide(){ const S = F1_S, m = l1Mid(); if(S.epic || S.lake || S.three 
   play.beforeStep = function(){ if(F1_S.three) return lgBeforeStep(); if(before) before.call(this); };
   play.key = function(e){ if(F1_S.three && F1_S.lake && !e.repeat && (e.code === 'Space' || e.code === 'Enter')) return nightSkip(); if(F1_S.epic && !e.repeat && (e.code === 'Space' || e.code === 'Enter')) return l3Skip(); key.call(this, e); };
   play.camX = function(){ const S = F1_S; if(!S.three) return camx.call(this); const x = l1Mid() - VW / 2 + S.lead + (S.lake ? 96 * TK.ease((S.lake - 40) / 160) : 0), at = f1Glance(); return x + (at ? (at.g.x - VW / 2 - x) * at.k : 0); };
-  play.camY = function(){ return camy.call(this) + (F1_S.three ? 30 * TK.ease(F1_S.high) : 0); };                       // (on the high road he can see the low one)
+  play.camY = function(){ return camy.call(this) + (F1_S.three ? 60 * TK.ease(F1_S.high) : 0); };                       // (on the high road he can see the low one)
   play.drawWorld = function(){ if(F1_S.three) runDraw(); world.call(this); if(F1_S.three) l3Water(); for(const j of L3_JAWS) if(j.x > camX - 60 && j.x < camX + VW + 60) l3Jaw(j); };
   play.drawWorldFront = function(){ if(F1_S.three){ bootsDraw(F1_S); for(const j of L3_JAWS) if(j.x > camX - 60 && j.x < camX + VW + 60) l3Jaw(j, true); } front.call(this); l3Coming(); };
   play.drawBackground = function(cx, cy){ const S = F1_S, y = high(cy), now = frame; if(S.three && S.lake) frame = now + S.sky; try { nightSun(() => back.call(this, cx, y)); } finally { frame = now; } l3Far(cx, y); };

@@ -53,8 +53,8 @@ const F1_BOX = [
   [1546, 345, 70, 12], [1615, 290, 80, 12],                                // over the meadow, for a crumb
   [3120, 360, 160, 14],                                                    // in the bowl
   [1850, 354, 84, 14],                                                     // the first eye-plant's, back from its door
-  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12], ...F2.boxes, ...F3.boxes, ...F3.roads.map(b => [...b, 'p']), ...F4.boxes, ...F4.roads.map(b => [...b, 'p'])];         // the shelf the second lives on, and the way up to it
-for(const b of F1_BOX) b[4] ? F1.solids.push({x: b[0], y: b[1], w: b[2], h: 6, t: 'p'}) : solid(...b);          // (level 3's high road is stood on from above, and jumped up through)
+  [2220, 290, 130, 14], [2412, 366, 60, 14], [2364, 328, 40, 12], ...F2.boxes, ...F3.boxes, ...F3.roads, ...F4.boxes, ...F4.roads.map(b => [...b, 'p'])];         // the shelf the second lives on, and the way up to it
+for(const b of F1_BOX) b[4] ? F1.solids.push({x: b[0], y: b[1], w: b[2], h: 6, t: 'p'}) : solid(...b);          // ('p': stood on from above, and jumped up through. Ledges are never that: he bangs his head on them)
 LEVEL = null;
 F1.colliders = [...F1.solids];
 F1.spawn = {x: 400, y: 616};
