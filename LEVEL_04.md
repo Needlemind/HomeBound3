@@ -85,4 +85,5 @@ Scott, 2026-12-24: "I want to focus on the water, the water creeper, and making 
 - **On the top:** petals in place of white dashes, and lily pads that are leaves, with stalks and a flower.
 - **The weed** is a barbed ribbon that turns over as it goes. One drawing for all of it: growing, following, snatching, holding him, and dragging her under.
 - **Immortal** is drawn by the same code in both levels (`herArm`, `game/level-03-night.js`). By day there's a patch of night under her shape, so her light has something to show against, and the morning dims while she's there.
-- **Not touched:** the log, the ledges, the banks, the background.
+- **The logs** ("Give the log more character") are two old trees. The first is a willow, not long fallen: roots still on it, and one branch in leaf that hangs back as it goes and shivers when Barnes lands. The second's been in the water for years: hollow, silvered, with moss, shelf fungus and toadstools. Each bobs on its own, settles under his feet, and pushes the water ahead of it. The toadstools aren't red: that's Moon's.
+- **Not touched:** the ledges, the banks, the background.

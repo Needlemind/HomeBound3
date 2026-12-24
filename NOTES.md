@@ -578,3 +578,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **Lake and the high road (Scott, 2026-12-24):** asked whether Barnes's look back still lands at Lake's end, whether level 3's high road should be solid underneath too, and whether he can climb onto a log from the water: "Yes on all of these".
 
 **Lake's art pass (Scott, 2026-12-24):** level 3 with its high road solid: "It plays fine to me." Then: "Let's complete the art pass for level 4 before merging. I want to focus on the water, the water creeper, and making sure Immortals tentacle visually matches the one seen at the end of level 3"
+
+**The logs in Lake (Scott, 2026-12-24):** "Give the log more character"

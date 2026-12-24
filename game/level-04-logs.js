@@ -21,10 +21,4 @@ Object.assign(F1_C.moonDoes, {
 // where he calls to her by himself: once on each log, as it takes them out
 function l4Calls(){ const S = F1_S, w = L4_LAST, m = l1Mid(), L = l4Riding(); if(S.cry) S.cry++; if(S.moon.mode !== 'pack' || S.over) return;
   if(!S.cry && m > w.b - L4H.CRY && m < w.b - 110){ S.cry = 1; F1K.moon('cry'); } else if(L && !S.asked.has(L) && Math.abs(L.v) > 0.8){ S.asked.add(L); F1K.moon('ask'); } }
-
-// ── drawing ──
-const L4_LOG = ['#3a2a26', '#5d4438', '#7d6250', '#a08a72'];
-function l4LogDraw(L){ const w = L.w; if(!l4See(L.x, w)) return; const x = Math.round(L.x - w / 2), y = LK.Y - 5 + Math.round(L.dip + Math.sin(frame / 40 + w) * 0.6);
-  for(let i = 0; i < w; i++){ const e = Math.min(i, w - 1 - i), r = e < 3 ? 3 - e : 0, b = hash2(i >> 3, w) < 0.3 ? 1 : 0; ctx.fillStyle = L4_LOG[1]; ctx.fillRect(x + i, y + r + b, 1, 9 - 2 * r); ctx.fillStyle = L4_LOG[hash2(i >> 2, 7) < 0.4 ? 2 : 3]; ctx.fillRect(x + i, y + r + b, 1, 1); ctx.fillStyle = L4_LOG[0]; ctx.fillRect(x + i, y + 7 - r, 1, 2); if(hash2(i, 9) < 0.2) ctx.fillRect(x + i, y + 3 + (i % 3), 2, 1); }
-  ctx.fillStyle = L4_LOG[2]; ctx.fillRect(x + 1, y + 2, 3, 5); ctx.fillStyle = L4_LOG[0]; ctx.fillRect(x + 2, y + 3, 1, 3); const s = Math.round(w * 0.72); ctx.fillStyle = L4_LOG[1]; ctx.fillRect(x + s, y - 5, 3, 6); ctx.fillStyle = L4_LOG[3]; ctx.fillRect(x + s, y - 5, 3, 1);               // (a stub of a branch)
-}
+// (how they're drawn: level-04-art.js)
