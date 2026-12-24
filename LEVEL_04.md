@@ -11,13 +11,16 @@ Three things:
 
 ## The fight
 
-**The weed's after him, bolder at every water. In the last one it closes in, and Immortal holds it off him. Barnes never knows.** (Scott: "vindictive weeds that almost get Barnes, but get restrained by Immortal's golden tentacle... the planet is fighting with itself".) This replaces the first version's trick, where the player was meant to take the weed for her. Nobody did.
+**The weed's after him, bolder at every water. In the last one it gets him, and Immortal makes it let go. Barnes never knows.** (Scott: "it would work better if the creeper vines actually get Barnes, and he has to be freed by Immortal".) It replaces two earlier versions: the player taking the weed for her, which nobody did, and her holding it off before it reached him.
 
-- **It builds:** in the shallows it follows, and brushes his legs. From the second water on it also snatches at him: it stops and points (its tell), it lunges, and it closes on nothing. It can't reach him, whatever he does.
-- **The open lake:** all of it comes up behind him at once, higher than he is, and closes. One gold tendril comes up out of the deep, goes round it and holds it there. It's played, not watched: he goes on, skimming or swimming, facing the far bank.
+- **It builds:** in the shallows it follows, and brushes his legs. From the second water on it also snatches at him: it stops and points (its tell), it lunges, and it closes on nothing.
+- **It has him.** In the open lake, in sight of the far bank, all of it comes up behind him, higher than he is, and takes him, out of the skim if he's skimming. It goes round his chest and his legs. The music turns to level 1's chase.
+- **He can't get out of it.** He can pull, and it pulls harder. Moon, thrown clear, hauls at him from in front. It never hurts him or takes him under, and it's under three seconds: the player has to believe it, not be stuck in it.
+- **She makes it let go.** One gold tendril comes up out of the deep behind him, goes round the weed, and tightens till it opens. His boots flare and he's off. He was facing the bank all along: he thinks he kicked free. Whatever the player does, or doesn't, she comes.
+- **Moon sees her.** He stops hauling, and stares past his father.
 - **Her theme plays, bright, on flute and bells. No sitar.** It's the first time it's been heard in a major key.
-- **It costs her.** On the bank he gets his breath, looking ahead. Behind him the weed turns on her, winds round her and drags her under. Moon has gone to the water's edge, and sees the light go out. He calls. Barnes looks round, and there's only water.
-- That's why she isn't in level 5, and why the weed can take hold of him there. She's next seen in level 8, which has to be bigger.
+- **It costs her.** On the bank he gets his breath, looking ahead. Behind him the weed turns on her, winds round her and drags her under. Moon has gone to the water's edge for another look at her, and sees the light go out. He calls. Barnes looks round, and there's only water.
+- That's why she isn't in level 5, and why level 5 can ask the question this level sets up: it's got him again, and nobody comes. She's next seen in level 8, which has to be bigger.
 
 ## The water
 

@@ -33,6 +33,7 @@ the top of the next session's work.
 
 | Date | Found by | Part | Level | What was wrong |
 |---|---|---|---|---|
+| 2026-12-24 | Scott | graphics | Lake | The water weed looked like a different plant when it snatched at him and when Immortal held it: those had their own drawing, thicker and spikier. All of it's one ribbon now |
 | 2026-12-23 | Scott | graphics | Lake | A hard-edged box of darker water around his legs as he swam: the water in front of him was tinted as a rectangle. It's now only over him, in his own shape |
 | 2026-12-23 | Scott | graphics | Lake | Loose strands of weed drawn over his boots, following him about, whenever the weed had brushed him |
 | 2026-12-22 | Scott | game | Field 1 | The crawl space hiding Moon's crumb looked open but Barnes couldn't get in (its mouth a pixel too low) |

@@ -65,3 +65,4 @@ MEASURING.md.
 | 2026-12-23 | Phase 3 level design | 19:19, 20:08–20:12 | 14 | engine | Scott tries Lake on a phone: the Action button, and a test played with two fingers |
 | 2026-12-23 | Phase 3 level design | 21:22–21:42 | 25 | engine | Phones: the buttons moved into the engine and redesigned; a level fills the screen, on sideways phones and computers |
 | 2026-12-23 | Phase 3 level design | 21:56–22:25 | 34 | story | Lake: the weed, Immortal holding it back and what it costs her; he swims with his boots; two glitches round his legs fixed |
+| 2026-12-24 | Phase 3 level design | 05:42–05:48 | 11 | story | Lake: the weed takes hold of Barnes and Immortal frees him; the water weed drawn as one plant |

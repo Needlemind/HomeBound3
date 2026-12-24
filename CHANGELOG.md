@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-24 | Lake: the weed does get Barnes, in the last water, and Immortal frees him. He thinks he kicked free. Level 4 comes off the list of levels with no new strikes | Scott: "it would work better if the creeper vines actually get Barnes, and he has to be freed by Immortal". That Moon now sees her, and not just a glow, is Claude's, for Scott to judge |
 | 2026-12-23 | Lake: the weed nearly gets Barnes, and Immortal holds it back, once, in the last water, to her own theme (bright, no sitar). He doesn't see; Moon sees the glow; the weed drags her under for it, so she's gone until level 8. The bible's four steps are five. The trick of taking the weed for her is dropped | Scott: "the planet is fighting with itself". The cost, Moon's glimpse and only once are Claude's, agreed by Scott |
 | 2026-12-23 | He swims with his boots: leaning forward, legs behind, a gold and white wake. Half as quick again as wading, and the current still wins | Scott: "he just walks in the water? Doesn't feel right, not for someone with shiny golden boots!" |
 | 2026-12-23 | The far-off answer to Moon at the end of Lake taken out: it came moments after she was dragged under | Claude, for Scott to judge |
