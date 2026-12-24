@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-24 | Level 5 is Ridge now, not Reeds: a mountain that breathes, climbed by its breath, and down the far side on his boots. The reeds, the knots and the arms are gone | Scott: the weed had "gone from threat to convenient object to tap" |
 | 2026-12-24 | Level 5, Reeds: rebuilt. Three knots, three puzzles, and the shape in the water that gets up; Barnes's telling-off is gone | Scott: "Rework entirely, I think." |
 | 2026-12-24 | Level 5, Reeds: the rough version. Moon's prod makes the weed let go | Scott: "let's try it, all of those things." |
 | 2026-12-24 | Lake's weed is a shade brighter where it strikes; the faint seam in level 3's hills on the widest screens is gone. Lake (level 4) merged into `main` | Scott: "Yes please. That's superb" |

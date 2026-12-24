@@ -97,7 +97,7 @@ function l4Guide(){ const S = F1_S, m = l1Mid(), M = F4.marks, [A, B] = L4_LOGS;
     bootsTick(S, true, true, 0.02); l4Moon(); if(!S.five) l4Calls(); l4LogsTick(); S.peer += ((l4Riding() ? 1 : 0) - S.peer) * 0.025; l4WaterTick(); if(S.five) return; l4Snatch(); l4Over(); l4Fight(); l4Say(); };          // (out on a log, the view leans ahead, to what it's going to)
   // (it's got him through a hop as well, or he could hop all the way across)
   play.wind = () => F1_S.four && !l4Held() && !(F1_S.sling > 0) && !P.skim && !P.grnd && (P.wet && P.y + P.h > LK.Y + 8 || F1_S.deep > 0) ? l4Flow(l1Mid()) : 0;
-  play.downTaken = () => F1_S.four > 0 && (Math.abs(P.vx) < 1.3 && !!l4Riding() || F1_S.five > 0 && !!l5Reach());                       // (he'd only drop through the log, for a ducking)
+  play.downTaken = () => F1_S.four > 0 && (Math.abs(P.vx) < 1.3 && !!l4Riding());                       // (he'd only drop through the log, for a ducking)
   { const before = play.beforeStep; play.beforeStep = function(){ if(before) before.call(this); for(const p of LKS.pads) p.y = F1_S.four && P.skim ? LK.Y - 1 : -999; }; }       // (a lily pad will bounce him, going over it. It won't hold him)
   play.speed = () => l4Held() ? 0 : F1_S.four && P.wet ? 1 - 0.3 * F1_S.hold : 1;
   play.onSkim = (x, v, n) => { if(!F1_S.four) return; l4Ring(x, v / 3.2); burst(x - P.dir * 3, LK.Y - 1, '#eaf6f0', 2 + Math.round(v)); burst(x, LK.Y - 1, '#9ccfd0', 2); MUSIC.tap('skimHop', 0.35 + 0.15 * v, L4_NOTES[Math.min(L4_NOTES.length - 1, n - 2)] || 62); };

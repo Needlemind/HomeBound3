@@ -1,30 +1,34 @@
 // ═══ Level 5: its ground (LEVEL_05.md) ═══
-// The far bank of level 4's lake, and on east: one more water, with something very big lying in it, held down in the reeds. level-01.js adds this to its own and builds all five; what happens
-// on it is game/level-05.js. Heights are from the water, up is dry.
-// THE SHAPE  isn't ground: it moves. It lies on the bed from G5.X on, and G5_H says how high every bit of it is, four times over: held by three knots, by two, by one, and free
-// Three knots, three different things to work out:
-//   1 the knees      a log held under. Get over it and prod: it throws him up to a ledge he can't jump to
-//   2 the shoulder   the weed can only hold one thing. Give it a log, and it hasn't a hand left for him
-//   3 the head       it's got him, and it won't let go for less. So Moon goes on without him
+// The far bank of level 4's lake, and on east: a ridge, and it's in the way. level-01.js adds this to its own and builds all five; what happens on it is game/level-05.js.
+// Heights are from the water, up is dry.
+// THE RIDGE  isn't ground: it moves. It's plates of rock, one against the next (F5.plates), and it breathes. A breath starts at the bottom and goes up it, plate by plate, like a swell. So
+//            the step up to the next one's always changing: ride the swell up, and jump while the next is still low
+//   the foot      a hill. It hardly stirs
+//   the flank     one step at a time, each a bit too high, till it isn't
+//   the wall      ledges, out over a drop
+//   the shoulder  the same, but deeper breaths, and less room
+//   the top       it holds its breath; and then it sighs
+//   the far side  down, all of it on the soles of his boots: run, slide, leap, and a skim at the bottom
 const F5 = (() => {
-  const W = LK.Y, land = [], boxes = [], crumbs = [], waters = [], beds = [], marks = {}, dry = []; let x = F4.end, y = -30;
-  const go = (dx, h) => { x += dx; y = -h; land.push([x, W + y]); }, crumb = (X, up) => crumbs.push([X, W - up]), box = (X, up, w) => boxes.push([X, W - up, w, 12]), bed = (a, b) => beds.push({a, b});
-  go(110, 16); go(60, 12); go(110, 15); dry.push([F4.end, x]); marks.shore = x; marks.a = x - 76; go(60, -18); go(36, -62);
-  const D = marks.deep = x, G = marks.giant = D + 250;                                             // where the deep water starts; where the shape does
-  const under = [{x: D + 30, w: 62, n: 0}, {x: G + 600, w: 62, n: 1}, {x: G + 785, w: 58, n: 0, give: true}], arms = [{x: G + 850, r: 60, up: 215}, {x: G + 1370, r: 72, up: 190, last: true}], knots = [{x: G + 130, w: 74}, {x: G + 990, w: 84}, {x: G + 1590, w: 120, far: true}];
-  box(D - 72, 122, 44); box(D + 52, 128, 238); box(G + 622, 128, 133);
-  bed(D + 84, D + 214); bed(G + 676, G + 900); bed(G + 1236, G + 1500); bed(G + 1520, G + 1670);
-  crumb(marks.a + 34, 92); crumb(D - 70, 160); crumb(D + 200, 166); crumb(G + 480, 104); crumb(G + 735, 168); crumb(G + 1150, 116);
-  waters.push({a: D - 62, b: G + 70, flow: 0, turn: 0.82}, {a: G + 70, b: G + 960, flow: 0, turn: 0.787}, {a: G + 1100, b: G + 1620, flow: 0, turn: 1.1}, {a: G + 1620, b: G + 1852, flow: 1});
-  go(2040, -62); go(36, -18); go(62, 7); marks.far = x; go(110, 16); go(260, 26); go(300, 40); dry.push([marks.far, x]);
-  const clear = X => dry.some(([a, b]) => X > a + 12 && X < b - 12), along = (every, seed) => { const o = []; for(let X = F4.end + 20, i = 0; X < x - 30; X += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(X))) o.push(Math.round(X)); return o; };
-  return {land, boxes, crumbs, waters, pads: [], beds, under, arms, knots, marks, end: x, flowers: along(70, 601), rocks: along(300, 602)};
+  const W = LK.Y, land = [], crumbs = [], waters = [], plates = [], slabs = [], marks = {}, dry = []; let x = F4.end, y = -30, u = 0, h = 14, n = 0;
+  const go = (dx, up) => { x += dx; y = -up; land.push([x, W + y]); }, crumb = (X, up) => crumbs.push([X, W - up]);
+  go(110, 16); marks.a = x + 60; go(220, 14); dry.push([F4.end, x]);
+  const X = marks.ridge = x;
+  // a plate: this much higher (or lower) than the last one's end, this wide, going up (or down) this much along it; and A, how far it goes either way as it breathes
+  const plate = (step, w, along, A, more) => { h += step; const p = {i: plates.length, u, w, h, along, A, n: n++, ...more}; plates.push(p); u += w; h += along; return p; };
+  const slab = (back, up, w, A) => slabs.push({x: X + u - back, w, up, A, n: n++});
+  plate(0, 240, 50, 0); plate(54, 160, 10, 3); plate(60, 150, 12, 5); crumb(X + 320, 190);
+  plate(79, 130, 8, 10); plate(86, 124, 8, 14); crumb(X + 740, 420); plate(90, 120, 8, 15);
+  const rest = plate(85, 360, 0, 6, {rest: true}), R = rest.h; slab(226, R + 60, 66, 4); slab(146, R + 136, 60, 13); slab(72, R + 214, 58, 14); crumb(X + u - 200, R + 214);
+  plate(290, 140, 8, 5); plate(89, 108, 6, 20); plate(100, 104, 6, 22); crumb(X + u - 50, h + 82); plate(100, 104, 6, 23); plate(90, 140, 0, 5, {sigh: true}); const top = plate(127, 340, 0, 5, {top: true}); marks.top = X + top.u + 170;
+  const N = 11, lips = {4: 32, 8: 34}, each = (h - 14 + 32 + 34) / N; for(let i = 0; i < N; i++){ const k = lips[i], step = k || -Math.round(each * 0.34), w = 236 + 40 * hash2(i, 810); if(i === 4 || i === 8) crumb(X + Math.round(u) + 24, h + 74); plate(step, Math.round(w), i === N - 1 ? 14 - h - step : -Math.round(each * 0.66), i > N - 3 ? 0 : 7, {down: true}); }
+  marks.foot = X + u; x = X + u; land.push([x, W - 14]); y = -14;
+  go(120, 9); marks.shore = x; go(60, -18); go(36, -62); go(440, -62); go(36, -18); go(62, 7); marks.far = x; waters.push({a: marks.shore + 34, b: x - 36, flow: 1}); go(110, 16); go(300, 26); go(320, 40); dry.push([marks.foot, marks.shore], [marks.far, x]);
+  const clear = Q => dry.some(([a, b]) => Q > a + 12 && Q < b - 12), along = (every, seed) => { const o = []; for(let Q = F4.end + 20, i = 0; Q < x - 30; Q += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(Q))) o.push(Math.round(Q)); return o; };
+  return {land, boxes: [], crumbs, waters, pads: [], plates, slabs, marks, end: x, W: u, flowers: along(70, 601), rocks: along(300, 602)};
 })();
 const F5_W = F5.end;                                                          // where the world ends
 const LKS = {waters: [...F4.waters, ...F5.waters], pads: F4.pads};            // the lake, all of it: level 4's and level 5's
-// how high the shape is above the water, along it: [how far along, held by three knots, by two, by one, free]. Knees, hip, shoulder, head. No step in it's more than a pixel, so it's all walkable
-const G5 = {X: F5.marks.giant, W: 1810, UP: 150};
-const G5_KEYS = [[0, -58, -58, -58, -58], [72, 8, 12, 16, 16], [130, 24, 30, 34, 36], [200, 14, 38, 44, 46], [270, -22, 54, 58, 62], [330, -34, 78, 84, 88], [400, -30, 88, 94, 100], [470, -38, 62, 80, 90], [530, -46, 18, 56, 68], [600, -58, -36, 38, 54], [660, -58, -54, 30, 48], [780, -58, -54, 28, 50],
-  [860, -56, -48, 38, 62], [920, -26, -22, 62, 82], [975, 12, 14, 82, 100], [1040, 20, 22, 98, 116], [1100, 10, 12, 98, 118], [1160, -34, -32, 72, 108], [1220, -58, -56, 26, 94], [1290, -58, -58, -32, 82], [1360, -58, -58, -54, 80], [1440, -58, -58, -56, 92], [1510, -48, -46, -44, 112], [1590, -36, -34, -32, 124], [1650, -44, -42, -40, 112], [1710, -56, -56, -56, 66], [1770, -58, -58, -58, 14], [1810, -58, -58, -58, -20]];
-const G5_H = [1, 2, 3, 4].map(k => { const raw = new Float32Array(G5.W + 1); for(let i = 1; i < G5_KEYS.length; i++){ const A = G5_KEYS[i - 1], B = G5_KEYS[i]; for(let u = A[0]; u <= B[0]; u++) raw[u] = A[k] + (B[k] - A[k]) * (u - A[0]) / (B[0] - A[0]); }
-  return raw.map((_, u) => { let s = 0; for(let d = -12; d <= 12; d++) s += raw[Math.max(0, Math.min(G5.W, u + d))]; return s / 25; }); });
+// how high it is along it, breathing apart; and which plate that is. Worn: no plate's quite flat; its lip's rounded off, and there's scree piled up at the foot of the next (no hard square edges: Scott)
+const G5 = {X: F5.marks.ridge, W: F5.W, at: new Uint8Array(F5.W + 1), h: new Float32Array(F5.W + 1)};
+for(const p of F5.plates) for(let q = 0; q <= p.w; q++){ const k = q / p.w, e = Math.min(q, p.w - q), dome = p.top ? 18 * Math.sin(k * Math.PI) : 0, wave = p.i && p.i < F5.plates.length - 1 ? 2.2 * Math.sin(q / 19 + p.i * 2) * Math.min(1, e / 24) : 0; if(p.u + q <= F5.W && q < p.w + (p.i === F5.plates.length - 1)){ G5.at[p.u + q] = p.i; const nx = F5.plates[p.i + 1], pv = F5.plates[p.i - 1], up = nx && nx.h > p.h + p.along + 8, down = nx && nx.h < p.h + p.along - 8, from = pv && pv.h + pv.along < p.h - 8, under = pv && pv.h + pv.along > p.h + 8, sq = (d, n) => Math.pow(Math.max(0, 1 - d / n), 2); G5.h[p.u + q] = p.h + p.along * k + dome + wave + (up ? 7 * sq(p.w - q, 26) : 0) + (under ? 7 * sq(q, 26) : 0) - (from ? 10 * sq(q, 20) : 0) - (down ? 9 * sq(p.w - q, 20) : 0); } }

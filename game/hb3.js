@@ -14,7 +14,7 @@ LEVELS.push(
    light: 2, from: {x: L3.X - 5, y: f1y(L3.X) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
   {L: F1, num: 4, name: 'LAKE', password: 'MIST', hint: '', song: 'morning',   // (the rough version: game/level-04.js)
    light: LAKE, from: {x: LK.SHORE - 22, y: f1y(LK.SHORE - 17) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
-  {L: F1, num: 5, name: 'REEDS', password: 'RUSHES', hint: '', song: 'morning',   // (the rough version: game/level-05.js)
+  {L: F1, num: 5, name: 'RIDGE', password: 'STONE', hint: '', song: 'morning',   // (the rough version: game/level-05.js)
    light: LAKE, from: {x: F5.marks.a - 5, y: f1y(F5.marks.a) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 

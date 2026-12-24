@@ -1,45 +1,48 @@
-# Level 5: Reeds
+# Level 5: Ridge
 
-**The second rough version is built (2026-12-24), for Scott to judge:** `game/level-05.js`, `game/level-05-art.js`, on `game/level-05-land.js`. On the title, press 5, or play on from level 4. Its test: `tests/level05.js`.
+**The rough version is built (2026-12-24), for Scott to judge:** `game/level-05.js`, `game/level-05-art.js`, on `game/level-05-land.js`. On the title, press 5, or play on from level 4. Its test: `tests/level05.js`.
 
-The first version (five waters of being grabbed and prodded, and Barnes telling Moon off) was thrown away. Scott: "this is just a repeat of the previous level, with water weeds grabbing us (which I quite like) but there's no puzzle, there's no mystery and the whole Moon approach doesn't work", "What's the point of it? How does it progress the story? Rework entirely, I think." To the idea below, and to all three of its questions (Moon frees the wrong prisoner; the giant only looks at him, and we don't say if it's grateful; Barnes pats his boots): **"Yes to all three, build the rough version"**.
+Two versions called Reeds came first, and both were thrown away. Of the second, Scott said: "the water reeds really aren't working as a game mechanic here, are they? They gone from threat to convenient object to tap (a bit like the eyeball plants)." What to keep in mind from them: **once the player can switch a threat off with a button, it isn't a threat.**
+
+His idea, in his words: "We start exactly where the previous level ends, we get through the first pond (let's swim through it, chased by water creepers, they get close but we always escape. Just) and find that the land elevates sharply. We have platforms to climb. Barnes and Moon don't realise what they're doing is climbing the body of a mountain giant". And then: "Let's get the breathing stone giant mountain thing working first (remember, there are no animals on this world, whatever the mountain is, it's natural not creature shaped."
+
+**Not built yet: the swim, and the weed after him.** The mountain comes first, as he asked.
 
 ## The point
 
-**The planet can't let go of things, and Moon can make it.** It's the flaw the whole game ends on (the bible: the planet learns to let go), seen here for the first time.
+**What they're climbing is alive.** Nobody says so. The player works it out with their feet.
 
-**The mystery: what's in the reeds?** In Lake, Moon saw the weed drag Immortal under. Now there's something huge tied down in the reeds, with a pale light under it. He thinks it's her, and so does the player. Barnes sees a hill in his way.
+- **Moon** has been quiet since the lake. He puts himself flat to the ground, and listens. There's a slow thud in it. He thinks it's her.
+- **Barnes** wants the view, and a sight of the ship. The ground's a bit shaky, that's all.
+- **The player** learns to climb by its breathing.
 
-- **Moon** learns that he can free things. That's what she'll need him for.
-- **Barnes** gets it wrong, cheerfully. Whenever something throws him clear he looks down, and gives his golden boots a grateful pat. Three times: funny the first, a little sad by the third.
-- **The player** learns that the planet keeps prisoners, and that Moon has let one go.
+It never wakes (Scott: "we don't see these things fighting and moving in anger until we're in the mountains").
 
-## The shape
+## What it is
 
-One lake, not a row of ponds, and the shape lying in it: knees, hip, shoulder, head. **Three great knots of weed hold it down. Each one undone, it heaves itself up a bit further, with him on it, and what was drowned is ground to climb.** Barnes only ever sees a hill.
-
-**The light** is under whichever knot's next, so it's always a bit further on. It's pale, never gold. It was only ever the sun on wet stone, which goes along with whoever's looking. (Claude's proposal.)
+Rock: plates of it, one against the next, with moss and trees on. No face, no limbs, no shape of anything. The one thing that gives it away is that it moves.
 
 ## The rule
 
-**Prod the weed and it lets go of whatever it has. And it can only hold one thing.** The prod is Down (Action on a phone).
+**It breathes, and the breath goes up it like a swell, plate by plate.** So the step up to the next plate is always changing. Ride the swell up, and jump while the next one's still low. Air comes out of the cracks as a plate goes down. There's no button for any of it.
 
-| Knot | The puzzle | What's worked out |
-|---|---|---|
-| 1. The knees | A log's held under the water. Prod it from the bank and it leaps out, with nobody on it. Get over it first, and it throws him up to a ledge he can't jump to. Right for the long one; left for a little one, and a crumb | Where to be when it goes |
-| 2. The shoulder | An arm of weed stands in the reeds and has him however he comes: swimming, jumping or off the ledge. There's a log under the reeds in front of it. Let that one go **without** being on it, and the arm snatches it out of the air, and won't let go | Give it something else to hold |
-| 3. The head | Another arm, and nothing to give it but himself. Held, hold Right: Moon goes on alone over the reeds, and stops twice to look back. Let go, and he comes back to his father. At the far end, he undoes it himself | Let him go |
+| Part | What's asked of him |
+|---|---|
+| The foot | Nothing. It hardly stirs |
+| The flank | Each step's too high, till it isn't. He can go about a quarter of the time |
+| The wall | Three ledges, out over a drop. Miss, and he's back at the bottom of them |
+| The shoulder | The same as the flank; but it breathes deeper, and there's less room |
+| The sigh | The last step's always too high. It holds its breath, and everything goes quiet. Then it lets go a great one, and lifts him up to the top. It comes round again if he misses it |
+| The top | The view draws back. Moon listens |
+| The way down | **Nothing new** (Scott: "coming down off this mountain thing uses skills we already have"): run, slide, leap off the edges, jump two lips, and skim the water at the bottom |
 
-**No traps.** Nothing hurts him. Held and doing nothing, Moon has him down again after about seven seconds, back where he came from. A log's always pulled under again for another go. Left alone anywhere in the water, he's carried to dry ground. No knot can be got past while it's tied. Skimming, the weed can't catch him (Decided); the reeds stop a skim.
+**No traps.** Nothing hurts him. Every step comes back within reach on every breath. Fallen off, he's a few steps down.
 
 ## The end
 
-The last knot goes and all of it gets up. Moon's on top of it, looking for the light: one way, then the other. There's a wet stone with the sun on it, and it dries. He gets smaller. His father comes up the hill, and they slide off the far side of it.
-
-Barnes gets to the bank and walks on. Moon looks back. **It opens its eyes, and looks at him.** Barnes doesn't look round. Moon goes after him. In level 6 one of the mountains moves.
+On the far bank he walks on. Moon looks back. The view goes back up the whole mountainside, and all of it breathes out, and sinks. Then Moon goes after his father. In level 6, one of the mountains moves.
 
 ## For Scott to judge
 
-- The music's all level 1's, lent.
-- The art's a first go: the shape, the knots, the arms, the eyes.
-- How long it takes a person. The test, which knows the answers, takes a minute.
+- The music's all level 1's, lent. The breath and the thud are sounds the engine had already.
+- How long it takes a person. The test, which knows when to jump, takes a minute and twenty seconds.
