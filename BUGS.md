@@ -64,3 +64,4 @@ The commit is in brackets.
 | 2026-12-20 | Claude | engine | all | At 60 Hz a quarter of the screen's refreshes held the picture and the next jumped two steps (about 1,670 hitches a minute): the frame loop, as inherited from HOMEBOUND 2 (053e274) |
 | 2026-12-20 | Scott? | music | Playground | Repeated plucked notes clicked (each pick started at full volume; now it fades in over 2ms) (f517651) |
 | 2026-12-24 | Scott | game | 4 | On the bank between the first two waters, Moon called to the water behind him instead of the one ahead (from over half of it), so the log never came and there was no way on. The same between the second and third. The test only ever called from right at the edge |
+| 2026-12-24 | Scott | game | 4 | He snagged as soon as he started to skim in the first water: the weed heaped up just where his second bounce lands; and it drifted home while he walked back for another run-up, so every second try failed. The test only tried first goes |

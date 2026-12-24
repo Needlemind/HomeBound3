@@ -18,9 +18,9 @@ Three things:
 - **Three of the four waters are choked with weed, bank to bank, and weed kills a skim.** So the skim is how they travel, not the point.
 - **Barnes brings him to the water's edge and presses ACTION** (Down on a keyboard), as with the eye-plants. On either bank.
 - **He wants to.** He leans out for it before he's asked, hops down by himself, calls, looks along the water for her, and calls again. Claude's worry, to be judged by playing it: "If it feels like parking him on a switch, it's failed."
-- **Nobody's left behind.** He goes on calling until his father comes past at a run, and jumps on as he goes by. The weed stays where it was for five or six seconds after that, then drifts home.
+- **Nobody's left behind.** He goes on calling until his father comes past at a run, and jumps on as he goes by. The weed stays where it is until they're over, so a missed skim costs another run-up and nothing else.
 - **It's never used up.** He can call as often as they like, and walking up to him fetches him back.
-- **The opening shows all of it, with no words.** Moon flicks a stone, and the weed has it. He calls, and the weed heaps up at his feet. He flicks another, and it skips all the way over.
+- **The opening shows all of it, with no words.** Moon flicks a stone, and the weed has it. He calls, and the weed climbs out and heaps up round his feet. He flicks another, and it skips all the way over.
 
 ## The fight
 
@@ -49,7 +49,7 @@ Three things:
 
 | Water | The question | The answer |
 |---|---|---|
-| 1. The shore | It's choked with weed | Moon calls from the edge, and it heaps up at his feet. Then a run-up from the last hill of level 3, over the heap and away. Skimmed or jumped, either will do |
+| 1. The shore | It's choked with weed | Moon calls from the edge, and it climbs out and heaps up round his feet. All the water's clear. Then a run-up, from the last hill of level 3 |
 | 2. The ledge | Choked, and not enough dry land to run on. There's a long ledge overhead, and a stone under the end of it that he can't reach | The weed brings a fallen log with it. From the log he can reach the stone, from the stone the ledge, and the ledge is the run-up |
 | 3. The lilies | Choked, no run-up, and nothing overhead. Calling from here brings the weed here | It has to come from the far side. The lily pads hold Moon, and tip under his father. So Moon goes, by himself, and calls; and the log goes to him, with his father on it |
 | 4. The open lake | None. It's strangely clear | The whole of the last hill, then lily pads that bounce him on. And then Moon calls |

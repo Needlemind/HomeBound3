@@ -566,3 +566,5 @@ I will make is that I liked the newer eyeball plant visual."
 **The weed hears him (Scott, 2026-12-24):** "1. Let's try it and see. 2. Yes. 3 agreed. Let's see how this looks. Also the shallow pond that he has to walk slowly through, that needs to go. It brings nothing to the level." (Said of: 1, the level's point, Moon wanting something for himself for the first time, and the search being what gets them across and into trouble; 2, Moon being the innocent cause of the weed taking Barnes, and of what it costs her; 3, Barnes bringing him to the right spot and pressing ACTION.)
 
 **The second water (Scott, 2026-12-24):** "How do you get past the weeds in the second pond?" Then: "The log didn't come. I didn't know what to do" (It was a bug: BUGS.md.)
+
+**Snagging (Scott, 2026-12-24):** "Skimming isn't as smooth anymore. It's difficult to even get going in pond 1. Barnes seems to snag on something as soon as he starts skimming." (A bug: BUGS.md. Once called, the weed now stays away till he's over.)

@@ -2,7 +2,7 @@
 // Morning, and the same lake they slept beside, carried on east from level 3's shore. level-01.js adds this to its own and builds all four. What happens on it is
 // game/level-04.js. Every height here is from the water: up is dry.
 // Every water but the last is choked with weed, and weed kills a skim. It comes to Moon when he calls. So each water's a question: where does he call from?
-//   1 the shore       from the edge. It heaps up at his feet, and the rest of the water's clear
+//   1 the shore       from the edge. It climbs out and heaps up round his feet, and all the water's clear
 //   2 the ledge       it brings a fallen log with it, and the log's the way up to a long dry ledge, and that's the run-up
 //   3 the lily pads   from the far side. They'll hold him, and not his father, who comes over on the log
 //   4 the open lake   it's clear already. Off the last hill, and all the way
@@ -12,7 +12,7 @@ const F4 = (() => {
   const into = () => { dry.push([from, x]); mark('w' + (waters.length + 1)); go(60, -18); go(36, -62); from = x - 62; }, out = (n, flow, more) => { go(n, -62); waters.push({a: from, b: x + 62, flow, thick: !flow, ...more}); go(36, -18); go(62, 7); from = x; };
   const crumb = (dx, up) => crumbs.push([x + dx, W - up]);
   // 1 the first water: right where the morning finds them. (Its near side's as it was for the night)
-  go(140, -56); from = LK.SHORE + 104; x = LK.SHORE + 300; land.push([x, W + 58]); waters.push({a: LK.SHORE + 74, b: x + 56, flow: 0, thick: true, heap: 9}); go(34, -18); go(60, 7); from = x; mark('a');
+  go(140, -56); from = LK.SHORE + 104; x = LK.SHORE + 300; land.push([x, W + 58]); waters.push({a: LK.SHORE + 74, b: x + 56, flow: 0, thick: true, heap: 10, ashore: true}); go(34, -18); go(60, 7); from = x; mark('a');
   crumb(-190, 56); go(26, 9);
   // 2 not enough dry land to run on. Over his head there's a long ledge, out over the water, and under the end of it a stone he can't reach from here
   mark('b'); into(); { const e = marks.w2 + 24; roads.push([e - 240, W - 98, 430, 12]); boxes.push([e + 128, W - 50, 34, 12]); crumbs.push([e - 216, W - 130]); }
