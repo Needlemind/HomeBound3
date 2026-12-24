@@ -588,3 +588,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **Level 5 (Scott, 2026-12-24):** asked how Barnes gets free if nobody comes, whether he notices it was Moon, and the name: "Moon frees him, Barnes doesn't notice, and call it Reeds"
 
 **Reeds, rough version built (2026-12-24):** Scott, to the design, and to Barnes telling Moon off, the weed not catching a skim, and the sleeping giant: "let's try it, all of those things." Next: his verdict. Not merged to `main` (that needs asking).
+
+**Reeds, first verdict (Scott, 2026-12-24):** "The whole level needs going over, but something VERY weird happens at the end with the camera, we zoom off to some grey scenery then end on a snapper plant". The camera is fixed (BUGS.md), and `tests/level05.js` now watches the view on every frame. What needs going over: asked.

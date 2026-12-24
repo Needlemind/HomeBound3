@@ -1,6 +1,6 @@
 # Level 5: Reeds
 
-**The rough version is built (2026-12-24), for Scott to judge:** `game/level-05.js`, `game/level-05-art.js`, on ground carried on from level 4's (`game/level-05-land.js`). On the title, press 5, or play on from level 4. Its test: `tests/level05.js`. **Bold** is Decided; the rest is Claude's proposal.
+**The rough version is built (2026-12-24). Scott: "The whole level needs going over"; what, is being asked.** `game/level-05.js`, `game/level-05-art.js`, on ground carried on from level 4's (`game/level-05-land.js`). On the title, press 5, or play on from level 4. Its test: `tests/level05.js`. **Bold** is Decided; the rest is Claude's proposal.
 
 **Decided (Scott, 2026-12-24):** "Moon frees him, Barnes doesn't notice, and call it Reeds". Then, to the design and to all three of its questions (Barnes tells Moon off; the weed can't catch a skim; the shape is a sleeping giant): "let's try it, all of those things."
 
