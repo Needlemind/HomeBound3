@@ -69,4 +69,5 @@ MEASURING.md.
 | 2026-12-24 | Phase 3 level design | 05:49–05:59 | 15 | art | The Lakes' own look: a drowned valley of slate stacks, opened onto by the night |
 | 2026-12-24 | Phase 3 level design | 06:05–06:25 | 25 | art | The lake arrives behind level 3's run; swaying willows, uneven slate; Lake four times quicker to draw |
 | 2026-12-24 | Phase 3 level design | 09:33–10:23 | 55 | story | Lake rebuilt twice: first around the weed hearing Moon, then simplified to one new thing a pond, with the weed only in the last |
-| 2026-12-24 | Phase 3 level design | 10:24–17:04 | 400 | art | Lake: one-move camera at the end; level 3's high road solid; art pass on the water, the weed and Immortal by day; the two logs |
+| 2026-12-24 | Phase 3 level design | 10:24–11:42 | 78 | art | Lake: one-move camera at the end; level 3's high road solid; art pass on the water, the weed and Immortal by day |
+| 2026-12-24 | Phase 3 level design | 16:59–17:05 | 5 | art | Lake's two logs |
