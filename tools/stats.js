@@ -135,6 +135,6 @@ out.push(`**${logged.filter(fixed).length}** fixed and logged as they happened, 
 const all = logged.concat(recovered);
 out.push(`- Found by: ${fmt(sum(all, r => finder(r[1]), () => 1))}`);
 out.push(`- Fixed in: ${fmt(sum(all.filter(fixed), r => r[2] || '?', () => 1))}`);
-out.push(`- Where: ${fmt(sum(all, r => r[3] || '?', () => 1))}`);
+out.push(`- Where: ${fmt(sum(all.flatMap(r => (r[3] || '?').split(/,\s*/)), x => x, () => 1))}`);   // (a bug in two levels counts in each)
 if (tlTotal && all.length) out.push(`- One bug for every ${hm(tlTotal / all.length)} of work`);
 console.log(out.join('\n'));
