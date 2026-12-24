@@ -76,3 +76,13 @@ Scott: "The background doesn't read as 'new area'... Can we please give Lakes a 
 - Its art: the log, the lily pads and the water he swims in are placeholders, and the weed, the fight and the background are a first pass. The weed's variation (Visual Dictionary: subtle variation in every type).
 - The rest of its own music.
 - A better picture of the Kestrel's wake: for now, only bubbles at the far side of each water.
+
+## The art pass
+
+Scott, 2026-12-24: "I want to focus on the water, the water creeper, and making sure Immortals tentacle visually matches the one seen at the end of level 3". Built the same day, in `game/level-04-art.js`, for him to judge.
+
+- **The water** is cut through, so you see into it: pale green at the top, blue and dim at the bottom, drowned rocks further off, sunlight slanting down and wandering over the bottom, specks hanging, and a top that's never quite still. Level 3's morning shows the same water, so nothing changes between the levels.
+- **On the top:** petals in place of white dashes, and lily pads that are leaves, with stalks and a flower.
+- **The weed** is a barbed ribbon that turns over as it goes. One drawing for all of it: growing, following, snatching, holding him, and dragging her under.
+- **Immortal** is drawn by the same code in both levels (`herArm`, `game/level-03-night.js`). By day there's a patch of night under her shape, so her light has something to show against, and the morning dims while she's there.
+- **Not touched:** the log, the ledges, the banks, the background.
