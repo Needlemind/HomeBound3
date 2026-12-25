@@ -85,3 +85,4 @@ MEASURING.md.
 | 2026-12-25 | Phase 3 level design | 12:47–12:58 | 16 | levels | The Ridge's swim: one pond, the weed at his heels, and its music |
 | 2026-12-25 | Phase 3 level design | 15:04–15:08 | 9 | levels | The Ridge's music brought down; level 14's hunt written into the plan |
 | 2026-12-24 | Measuring | 21:49–21:58, 23:13–23:15 | 21 | measuring | Christmas Eve's update; the bug log tidied (one name for each level); the naming rule sent to the Phase 3 chat |
+| 2026-12-25 | Phase 3 level design | 16:40–16:48 | 13 | planning | The Ridge approved and merged into `main`; level 6's interview begun |
