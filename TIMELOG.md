@@ -82,3 +82,4 @@ MEASURING.md.
 | 2026-12-25 | Phase 3 level design | 08:35–08:43 | 13 | engine | The background draws back with the level, in the engine |
 | 2026-12-25 | Phase 3 level design | 09:28–09:31 | 8 | levels | The Ridge: one zoom, for the launch |
 | 2026-12-25 | Phase 3 level design | 09:32–09:39 | 12 | art | The Ridge's art pass: rock, boulders, the push |
+| 2026-12-25 | Phase 3 level design | 12:47–12:58 | 16 | levels | The Ridge's swim: one pond, the weed at his heels, and its music |

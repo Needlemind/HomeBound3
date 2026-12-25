@@ -614,3 +614,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **Zooms (Scott, 2026-12-25):** "There are too many zooms in level 5. We only need it for the boulder launch (with Barnes on top). No other time actually requires it. And yes the zoom works well now." Level 5 has the one now.
 
 **The Ridge's art pass (Scott, 2026-12-25):** "It works. Now we need the art pass. More detail, more character. Especially the mountain rock and boulders". So the mountain, as a level, is approved; its looks are for him to judge.
+
+**The Ridge's swim (Scott, 2026-12-25):** "Yes please swim next." Built from his first idea for it: "let's swim through it, chased by water creepers, they get close but we always escape. Just" (`LEVEL_05.md`, `game/level-05-swim.js`). Claude's, for him to judge: the arches he leaps, the rises, being held for a second if he's slow, Moon keeping quiet, and its music. Open: `LEVELS.md` and the Visual Dictionary keep the weed's hunt for level 14, and this comes close to one.

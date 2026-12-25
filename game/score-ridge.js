@@ -40,6 +40,14 @@ MUSIC.motif('mountain', [[0, 1, 4, 1], [4, 5, 6, 0.95], [10, 6, 2, 0.8], [12, 5,
   const pebbles = (n, L, R, v) => [{inst: 'ridgePebL', notes: bars(n, (i, at) => L.map((b, k) => [at + b, 50 + (b * 5 + i) % 5, 0.3, v * (k % 2 ? 0.6 : 1)]))}, {inst: 'ridgePebR', notes: bars(n, (i, at) => R.map((b, k) => [at + b, 54 + (b * 3 + i) % 5, 0.3, v * (k % 2 ? 0.55 : 0.9)]))}];
   const HOOK = [[0, 53, 4, 1], [4, 60, 6, 0.95], [10, 62, 2, 0.8], [12, 60, 10, 0.95]];
   MUSIC.piece('ridge', {bpm: 12 * 3600 / 230, beats: 12, key: 65, mode: 'lydian', start: 'foot', whole: true, breath: true, sections: {          // (whole: it only ever changes on a bar line. breath: the level moves in time with it. game/sound.js)
+    // the bank, where the lake left them: wind, and the planet's theme a long way down, with gaps in it
+    bank: {bars: 8, tracks: [wind(8, 0.5), {inst: 'cello', notes: planet(-2, 6, 0.5, 0.95)}, {inst: 'ridgeChime', notes: [[42, 57, 4, 0.7], [90, 60, 4, 0.6]]}]},
+    // the weed's after him (quick: it can't wait for a bar line). Low, and close, and never still: a figure that keeps turning back on itself, and the planet's own theme over it, gone minor
+    weed: {bars: 8, bpm: 216, beats: 6, quick: true, tracks: [
+      {inst: 'racing', notes: Array.from({length: 48}, (_, i) => [i, [38, 38, 34, 36][(i / 12) | 0] + [0, 7, 3, 7, 2, 7][i % 6], 0.9, i % 3 ? 0.55 : 0.95])},
+      {inst: 'bass', notes: Array.from({length: 8}, (_, b) => { const r = [38, 38, 34, 36][b >> 1]; return [[b * 6, r, 2.6, 0.8], [b * 6 + 3, r, 2.4, 0.6]]; }).flat()},
+      {inst: 'timpani', notes: Array.from({length: 8}, (_, b) => [[b * 6, 38, 1, 0.75], [b * 6 + 1, 38, 1, 0.4], [b * 6 + 3, 38, 1, 0.55], ...(b % 2 ? [[b * 6 + 5, 45, 1, 0.5]] : [])]).flat()},
+      {inst: 'cello', notes: [0, 24].flatMap(at => vel(MUSIC.theme('planet', {key: 50, mode: 'minor', at}), 0.9))}, {inst: 'ridgeScree', notes: [[21, 60, 3, 0.4], [45, 60, 3, 0.5]]}]},
     // a hill, with something under it: the heart, a long way down; and the first four notes, twice, as if it's trying to remember the rest
     foot: {bars: 8, tracks: [wind(8, 0.55), heart(8, 0.62), rub(8, 0.4), {inst: 'ridgeTune', notes: [...vel(HOOK, 0.75), ...vel(HOOK, 0.85).map(n => [n[0] + 48, ...n.slice(1)])]}, {inst: 'ridgeCave', notes: vel(HOOK, 0.55).map(n => [n[0] + 72, n[1] - 12, n[2], n[3]])}, scree(8, 0.25)]},
     // up it: the whole tune, struck, over the heart and a rocking bass

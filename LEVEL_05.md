@@ -6,7 +6,7 @@ Two versions called Reeds came first, and both were thrown away. Of the second, 
 
 His idea, in his words: "We start exactly where the previous level ends, we get through the first pond (let's swim through it, chased by water creepers, they get close but we always escape. Just) and find that the land elevates sharply. We have platforms to climb. Barnes and Moon don't realise what they're doing is climbing the body of a mountain giant". And then: "Let's get the breathing stone giant mountain thing working first (remember, there are no animals on this world, whatever the mountain is, it's natural not creature shaped."
 
-**Not built yet: the swim, and the weed after him.** The mountain comes first, as he asked.
+The mountain came first, as he asked. He's approved it ("It works."). The swim before it's built now (2026-12-25), for him to judge: `game/level-05-swim.js`.
 
 ## The point
 
@@ -21,6 +21,26 @@ It never wakes (Scott: "we don't see these things fighting and moving in anger u
 ## What it is
 
 Rock: plates of it, one against the next, with moss and trees on. No face, no limbs, no shape of anything. The one thing that gives it away is that it moves.
+
+## The swim
+
+It starts on the very spot where Lake ends. There's one more pond, about eleven seconds of it, and the current's on his side.
+
+- **Moon** looks back at the lake that took her. Then, in the water, he keeps quiet: he called to the weed once. He's down behind his father's shoulder, watching it come.
+- **Barnes** kicked free of it by himself the last time, or so he thinks. If it gets him here, this time he does.
+- **The player** can't fight it. There's only going on.
+
+| Part | What's asked of him |
+|---|---|
+| The first stretch | Keep swimming. It comes up behind him, and it's always a hand's breadth short of his heels |
+| Two low rises | Scramble over. He's slower on his feet than in the water, and it reaches up after him |
+| The second stretch | The water stirs ahead, and a ribbon arches up out of it. Leap it |
+| The third | Two more |
+| The bank | It comes up out of the water after him, falls short, and goes back |
+
+**If he dawdles, or swims into an arch,** it has his ankle. It holds him about a second; then his boots kick him clear, further on than he was. There's no button for it (above: a threat he can switch off isn't one). It never hurts, never pulls him under, and never costs him more than a few steps. It can't catch a skim, so a good run off the first bank gets him a head start.
+
+Only once he's across, and at the foot of the ridge, does Moon hear the thud.
 
 ## The rule
 
@@ -63,6 +83,8 @@ Of the first go he said: "The music needs to be an octave or two lower, it's too
 
 Of the second: "could probably do with more of a beat, like a heartbeat, but low and slow. I also want it to feel more tuneful, not just a soundscape. I want people to remember this music - as there will be a darker version of it coming up with the battling mountains."
 
+**The swim has its own two parts:** the bank (wind, and the planet's theme a long way down), and the weed: low strings that keep turning back on themselves, drums, and the planet's own theme gone minor. The mountain's music only starts when he's out of the water. The rest of this is about that.
+
 Everything in it's stone, and wind. There are two things to remember it by:
 
 - **The heart:** lub-dub, three to a bar, low and slow (47 a minute). It goes on under all of it. It gets quicker as the mountain holds its breath.
@@ -92,6 +114,7 @@ Scott: "It works. Now we need the art pass. More detail, more character. Especia
 
 ## For Scott to judge
 
+- The swim: how close it gets, whether the leaps are fair, and its music.
 - The tune and the heart. Nobody's listened to them but the tests.
 - The art pass: the rock, and the two boulders.
 - How long it takes a person. The test, which knows when to jump, takes about two minutes.

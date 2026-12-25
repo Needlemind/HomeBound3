@@ -342,6 +342,7 @@ Screenshots and traces go to `tests/out/`, which git ignores.
 
 - Two made instruments in `engine/music.js`: `stone` (a slab, struck; `sub: true` for a boulder, `body` for more of what a phone can play) and `grind` (rock rubbed on rock; `sung` for how much of it's a note).
 - `SND.hit(name, how hard, which)`: one sound, at once. What it sounds like is in the score (`SCORE_HITS`). Levels never call `MUSIC` for a note.
+- A section can say `quick: true`: changes into it and out of it come on the next beat, whatever its piece says (the Ridge's chase).
 - A piece can say `whole: true` (its sections only change on a bar line) and `breath: true` (a level can move in time with it: `SND.bar()`, 0 to 1 through the bar).
 - `stone` and `grind` can be `tuned: true`: they ring true, and can carry a tune.
 - `LEVEL.top`: how high the camera can go, if there's more to a level than its top edge (less than 0).

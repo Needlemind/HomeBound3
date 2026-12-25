@@ -1,6 +1,7 @@
 // ═══ Level 5: its ground (LEVEL_05.md) ═══
 // The far bank of level 4's lake, and on east: a ridge, and it's in the way. level-01.js adds this to its own and builds all five; what happens on it is game/level-05.js.
 // Heights are from the water, up is dry.
+// THE POND   first (game/level-05-swim.js): three stretches of deep water, with two low rises between them, and the weed after him all the way over
 // THE RIDGE  isn't ground: it moves. It's plates of rock, one against the next (F5.plates), and it breathes. A breath starts at the bottom and goes up it, plate by plate, like a swell. So
 //            the step up to the next one's always changing: ride the swell up, and jump while the next is still low
 //   the foot      a hill. It hardly stirs
@@ -13,7 +14,10 @@
 const F5 = (() => {
   const W = LK.Y, land = [], crumbs = [], waters = [], plates = [], slabs = [], marks = {}, dry = []; let x = F4.end, y = -30, u = 0, h = 14, n = 0;
   const go = (dx, up) => { x += dx; y = -up; land.push([x, W + y]); }, crumb = (X, up) => crumbs.push([X, W - up]);
-  go(110, 16); marks.a = x + 60; go(220, 14); dry.push([F4.end, x]);
+  marks.start = F4.marks.far + 74;                                           // (exactly where level 4 ends: Scott)
+  go(90, 22); go(80, 9); dry.push([F4.end, x]); marks.in = x; go(60, -18); go(36, -62); go(350, -62); go(40, -18); go(36, 5); marks.one = x + 26; go(52, 7); go(36, -18); go(40, -62); const two = x; go(360, -62); go(40, -18); go(32, 4); marks.two = x + 16; go(32, 4); go(32, -18); go(40, -62); const three = x;
+  go(430, -62); go(36, -18); go(62, 7); marks.out = x; waters.push({a: marks.in + 26, b: x - 18, flow: 1}); const trips = [two + 215, three + 150, three + 335];          // (trips: where the weed comes up ahead of him)
+  go(110, 16); marks.a = x + 60; go(220, 14); dry.push([marks.out, x]);
   const X = marks.ridge = x;
   // a plate: this much higher (or lower) than the last one's end, this wide, going up (or down) this much along it; and A, how far it goes either way as it breathes
   const plate = (step, w, along, A, more) => { h += step; const p = {i: plates.length, u, w, h, along, A, n: n++, ...more}; plates.push(p); u += w; h += along; return p; };
@@ -28,7 +32,7 @@ const F5 = (() => {
   marks.foot = X + u; x = X + u; land.push([x, W - 14]); y = -14;
   go(120, 9); marks.shore = x; go(60, -18); go(36, -62); go(440, -62); go(36, -18); go(62, 7); marks.far = x; waters.push({a: marks.shore + 34, b: x - 36, flow: 1}); go(110, 16); go(300, 26); go(320, 40); dry.push([marks.foot, marks.shore], [marks.far, x]);
   const clear = Q => dry.some(([a, b]) => Q > a + 12 && Q < b - 12), along = (every, seed) => { const o = []; for(let Q = F4.end + 20, i = 0; Q < x - 30; Q += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(Q))) o.push(Math.round(Q)); return o; };
-  return {land, boxes: [], crumbs, waters, pads: [], plates, slabs, stones, cracks, marks, end: x, W: u, flowers: along(70, 601), rocks: along(300, 602)};
+  return {land, boxes: [], crumbs, waters, pads: [], plates, slabs, stones, cracks, trips, marks, end: x, W: u, flowers: along(70, 601), rocks: along(300, 602)};
 })();
 const F5_W = F5.end;                                                          // where the world ends
 const LKS = {waters: [...F4.waters, ...F5.waters], pads: F4.pads};            // the lake, all of it: level 4's and level 5's

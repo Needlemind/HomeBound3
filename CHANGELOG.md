@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-25 | The Ridge starts with a swim, exactly where Lake ends: one pond, the weed at his heels, three arches of it to leap. It never catches him while he keeps going | Scott: "they get close but we always escape. Just". The arches and the second's hold are Claude's, for him to judge |
 | 2026-12-25 | The Ridge's art pass: carved rock in folded beds, moss, scree, hanging roots; two boulders with a look of their own; Barnes pushes | Scott: "More detail, more character. Especially the mountain rock and boulders" |
 | 2026-12-25 | The Ridge: the view draws back once, for the launch, with him on the boulder. A shorter start and end, and nothing stops him at the top | Scott: "There are too many zooms in level 5" |
 | 2026-12-25 | The background draws back with the level everywhere, and it's the engine that does it | Scott: "We should fix the background zoom in the engine not in specific levels" |

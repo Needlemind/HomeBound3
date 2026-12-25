@@ -26,6 +26,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 - `game/level-03.js`, `game/level-03-land.js`, `game/level-03-run.js`, `game/level-03-night.js`, `game/level-03-art.js`, `game/level-03-dusk.js`: level 3, on ground carried on from level 2's, what its run is made of, the night by the lake, its art, and the sunset going into dusk as level 2 runs into it
 - `game/level-04.js`, `game/level-04-land.js`, `game/level-04-logs.js` (its moving platforms, and Moon's calls), `game/level-04-art.js` (its water, its weed, and Immortal by day): level 4, Lake, on the same lake as level 3's end; `game/lake-art.js`: the Lakes' look, and the way the Field runs out into it behind level 3
 - `game/score-ridge.js`: level 5's music and its sounds, all stone (the rest of the score's in `game/score.js`)
+- `game/level-05-swim.js`: level 5's first pond, and the weed after him
 - `game/level-05.js`, `game/level-05-land.js`, `game/level-05-art.js` (the ridge that breathes: its plates, its ledges, the way down), `game/level-05-stone.js` (its boulders, and the puzzle): level 5, on level 4's lake; test `tests/level05.js`
 - `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (on the title's menu)
 - `game/jukebox.js`: the jukebox (J on the title)
