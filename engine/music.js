@@ -375,19 +375,19 @@ const MUSIC = (() => {
       return {end};
     },
     stone(ctx, t, m, dur, v, o, dest){                // a slab of stone, struck: a free bar's partials, and it's rock, so they die fast, the high ones first; and the knock of what struck it.
-      const f = hz(m), out = ctx.createGain(); out.connect(dest); let end = t;   // ring (seconds), hard (0..1: how sharp the knock), body (how loud everything over the note itself: a phone can't play the lowest, but it can play these). sub: a boulder, that drops as it lands, with weight under it
-      for(const [p, k, d] of o.sub ? [[1, 1, 1], [2.756, 0.6, 0.5], [5.404, 0.4, 0.25], [8.933, 0.22, 0.12]] : [[1, 1, 1], [2.756, 0.42, 0.36], [5.404, 0.2, 0.16], [8.933, 0.09, 0.08]]){ if(f * p > 12000) continue; const s = ctx.createOscillator(), g = ctx.createGain(), len = Math.max(0.05, (o.ring ?? 0.9) * d);
+      const f = hz(m), out = ctx.createGain(); out.connect(dest); let end = t;   // ring (seconds), hard (0..1: how sharp the knock), body (how loud everything over the note itself: a phone can't play the lowest, but it can play these). tuned: a slab cut to ring true (as stone chimes are, two octaves up and more), so it can carry a tune. sub: a boulder, that drops as it lands, with weight under it
+      for(const [p, k, d] of o.tuned ? [[1, 1, 1], [4, 0.34, 0.42], [10, 0.12, 0.14]] : o.sub ? [[1, 1, 1], [2.756, 0.6, 0.5], [5.404, 0.4, 0.25], [8.933, 0.22, 0.12]] : [[1, 1, 1], [2.756, 0.42, 0.36], [5.404, 0.2, 0.16], [8.933, 0.09, 0.08]]){ if(f * p > 12000) continue; const s = ctx.createOscillator(), g = ctx.createGain(), len = Math.max(0.05, (o.ring ?? 0.9) * d);
         s.frequency.setValueAtTime(f * p * (o.sub ? 1.5 : 1.012), t); s.frequency.exponentialRampToValueAtTime(f * p, t + (o.sub ? 0.07 : 0.02)); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * k * (p > 1 ? o.body ?? 1 : 1) * 0.6, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0003, t + len);
         s.connect(g); g.connect(out); s.start(t); s.stop(t + len + 0.01); end = Math.max(end, t + len + 0.01); }
       const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain(), nl = o.sub ? 0.16 : 0.035; n.buffer = noiseBuf(ctx); bp.type = o.sub ? 'lowpass' : 'bandpass'; bp.frequency.value = o.sub ? 420 : Math.min(7000, Math.max(900, f * 4)); bp.Q.value = 0.8;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (o.hard ?? 0.5), t + 0.001); g.gain.exponentialRampToValueAtTime(0.0003, t + nl); n.connect(bp); bp.connect(g); g.connect(out); n.start(t, (t * 3.1) % 0.5); n.stop(t + nl + 0.01);
       return {end};
     },
-    grind(ctx, t, m, dur, v, o, dest){                // stone rubbed on stone: a rumble with a note in it, catching and slipping. rough (0..1): how much it catches; sung (0..1): how much of it's the note
+    grind(ctx, t, m, dur, v, o, dest){                // stone rubbed on stone: a rumble with a note in it, catching and slipping. rough (0..1): how much it catches; sung (0..1): how much of it's the note; tuned: it sings true, like wind over the mouth of a cave
       const f = hz(m), g = ctx.createGain(), catchy = ctx.createGain(), os = []; catchy.gain.value = 1 - 0.45 * (o.rough ?? 0.6); catchy.connect(g); g.connect(dest);
       for(const [r, d] of [[5.3, 0.5], [7.9, 0.3], [12.7, 0.2]]){ const l = ctx.createOscillator(), lg = ctx.createGain(); l.type = 'triangle'; l.frequency.value = r; lg.gain.value = 0.45 * (o.rough ?? 0.6) * d; l.connect(lg); lg.connect(catchy.gain); os.push(l); }
       const n = ctx.createBufferSource(); n.buffer = noiseBuf(ctx); n.loop = true;
-      for(const [p, k, q] of [[1, 3, 14], [2.756, 1.1, 18], [5.404, 0.4, 20]]){ const b = ctx.createBiquadFilter(), bg = ctx.createGain(); b.type = 'bandpass'; b.frequency.value = Math.min(9000, f * p); b.Q.value = q; bg.gain.value = k; n.connect(b); b.connect(bg); bg.connect(catchy);
+      for(const [p, k, q] of o.tuned ? [[1, 3, 22], [2, 1.5, 24], [3, 0.8, 26], [5, 0.25, 26]] : [[1, 3, 14], [2.756, 1.1, 18], [5.404, 0.4, 20]]){ const b = ctx.createBiquadFilter(), bg = ctx.createGain(); b.type = 'bandpass'; b.frequency.value = Math.min(9000, f * p); b.Q.value = q; bg.gain.value = k; n.connect(b); b.connect(bg); bg.connect(catchy);
         const s = ctx.createOscillator(), sg = ctx.createGain(); s.frequency.value = f * p; sg.gain.value = (o.sung ?? 0.4) * k * 0.22; s.connect(sg); sg.connect(catchy); os.push(s); }
       const end = adsr(g.gain, t, dur, v, o.attack ?? 0.6, 0.1, 1, o.release ?? 0.8); n.start(t, (t * 1.7) % 0.5); n.stop(end + 0.02); for(const s of os){ s.start(t); s.stop(end + 0.02); }
       return {end};

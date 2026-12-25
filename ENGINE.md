@@ -343,3 +343,6 @@ Screenshots and traces go to `tests/out/`, which git ignores.
 - Two made instruments in `engine/music.js`: `stone` (a slab, struck; `sub: true` for a boulder, `body` for more of what a phone can play) and `grind` (rock rubbed on rock; `sung` for how much of it's a note).
 - `SND.hit(name, how hard, which)`: one sound, at once. What it sounds like is in the score (`SCORE_HITS`). Levels never call `MUSIC` for a note.
 - A piece can say `whole: true` (its sections only change on a bar line) and `breath: true` (a level can move in time with it: `SND.bar()`, 0 to 1 through the bar).
+- `stone` and `grind` can be `tuned: true`: they ring true, and can carry a tune.
+- `LEVEL.top`: how high the camera can go, if there's more to a level than its top edge (less than 0).
+- When the view draws back, the distance stays the size it was, unless the level's own `drawBackground` draws back too. The Lakes' does (`laWide`, `game/lake-art.js`).

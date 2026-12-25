@@ -4,6 +4,8 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-25 | The Lakes' background draws back with the level | Scott: "right now the willows appear to grow into giants whenever we zoom out in this area" |
+| 2026-12-25 | The Ridge: he rides the boulder up to the top, and that's the only way; the first crack fires the boulder up a ledge; Moon's on top of it, not pushing against him. Its music has a tune and a heartbeat | Scott: the last crack wasn't clear, the second felt like the first again, and the music should be one "people remember" |
 | 2026-12-24 | The Ridge has a puzzle: boulders to roll, cracks that open and shut, and the sigh is his doing. Its music is two octaves lower, with an echo | Scott: "we need a puzzle to solve here"; and the music was "too twinkly" |
 | 2026-12-24 | The Ridge has its own music, all stone, a bar to a breath; no more silence at the sigh. Every note a level plays is in the score now | Scott asked for a "mountain giant specific theme", and for the music not to live in the level |
 | 2026-12-24 | Level 5 is Ridge now, not Reeds: a mountain that breathes, climbed by its breath, and down the far side on his boots. The reeds, the knots and the arms are gone | Scott: the weed had "gone from threat to convenient object to tap" |

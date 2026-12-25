@@ -12,7 +12,7 @@
 // Calling viewTo again while it's back goes on from there, to somewhere else.
 //
 // It is the real level, all of it that would be seen: nothing is a picture of it. What's far off (drawBackground)
-// stays the size it was, as distance does when you step back; his plane shrinks into it.
+// stays the size it was, as distance does when you step back; his plane shrinks into it. (Unless a level's own drawBackground draws back too: the Lakes' does, laWide in game/lake-art.js.)
 // HOW: while the world is drawn, VW and VH are the size of the wider view, and camX, camY its corner, so whatever
 // asks "is it on screen?" (camX + VW) gets the right answer without knowing. In that: drawTerrain, drawWorld, him,
 // drawWorldFront, drawLight, drawGlow, water. As ever, in the ordinary view: drawBackground, drawFG (tints, rays: laid over

@@ -161,7 +161,7 @@ function reset(){
   Object.assign(P,{x:SPAWN.x,y:SPAWN.y,vx:0,vy:0,grnd:false,dir:1,anim:0,at:0,inv:0,drop:0,on:'',
                    apexY:SPAWN.y,wet:false,push:0,pushV:0,afloat:false,h:STAND_H,crouch:false,slide:0,skim:0,runT:0,runDir:0});
   abilities('reset');
-  camX=Math.max(0,Math.min(WW-VW,SPAWN.x-VW/2)); camY=Math.max(0,Math.min(CAM_MAXY,SPAWN.y-VH*0.55));   // start framed on him
+  camX=Math.max(0,Math.min(WW-VW,SPAWN.x-VW/2)); camY=Math.max(LEVEL.top||0,Math.min(CAM_MAXY,SPAWN.y-VH*0.55));   // start framed on him
   if(GAME.onPlayerReset) GAME.onPlayerReset();       // (after the framing: a game can place him and the camera its own way)
 }
 // reaching a level unlocks it (the level select offers every level up to the furthest one reached)
@@ -224,7 +224,7 @@ function update(){
     camX+=(tx-camX)*(VIS.k>0?0.03:0.10);
     camY+=(ty-camY)*(VIS.k>0?0.03:0.08); }
   camX=Math.max(0,Math.min(WW-VW,camX));
-  camY=Math.max(0,Math.min(CAM_MAXY,camY));
+  camY=Math.max(LEVEL.top||0,Math.min(CAM_MAXY,camY));          // (LEVEL.top: how high the camera can go, if there's more to a level than its top edge: less than 0)
   if(levelPlay().camera) levelPlay().camera();               // the last word on the camera
 
   if(levelPlay().update&&levelPlay().update()) return;       // the level's own world; true stops the frame here
@@ -238,7 +238,7 @@ function update(){
 // gap between them really changes, and the world steps exactly when he does.
 function camPixels(){
   const sx=Math.round(P.x)-Math.round(P.x-camX), sy=Math.round(P.y)-Math.round(P.y-camY);
-  return [Math.max(0,Math.min(Math.max(0,WW-VW),sx)), Math.max(0,Math.min(CAM_MAXY,sy))];
+  return [Math.max(0,Math.min(Math.max(0,WW-VW),sx)), Math.max(LEVEL.top||0,Math.min(CAM_MAXY,sy))];
 }
 function draw(){
   fitView(mode==='play');                            // (turned on its side, or upright again; or back to the title)

@@ -33,7 +33,7 @@ Rock: plates of it, one against the next, with moss and trees on. No face, no li
 | The wall | Three ledges, out over a drop. Miss, and he's back at the bottom of them |
 | The shoulder | The same as the flank; but it breathes deeper, and there's less room |
 | The stones | Two boulders, and a puzzle: below |
-| The sigh | He's stopped its breath with a boulder. It can't hold it for ever: it lets go a great one, and lifts him up to the top. It comes round again if he misses it |
+| The sigh | The wall's far too high. He stops the mountain's breath with a boulder, stands on it, and goes up with it |
 | The top | The view draws back. Moon listens |
 | The way down | **Nothing new** (Scott: "coming down off this mountain thing uses skills we already have"): run, slide, leap off the edges, jump two lips, and skim the water at the bottom |
 
@@ -46,12 +46,14 @@ Scott: "we need a puzzle to solve here, as challenge to the player beyond the ra
 There are loose boulders up there, round and pale, and Barnes can roll them by walking into them.
 
 1. **It's a step.** One ledge is too high even at the best of the breath. Off the top of a boulder, it isn't.
-2. **It wants bringing along.** The second only rolls on to the next plate while that's no higher than this one. Then there's a crack in the way, that opens and shuts as the mountain breathes. Shut, it rolls over. Open, it drops in, the mountain chokes on it, and coughs it back to where it started. (So he's seen what a stone in a crack does, before he needs it.)
-3. **It stops its breath.** The top's far too high, stone or not. There's one more crack, and this time he wants it open. The stone jams, the mountain holds its breath and shudders, and then the sigh blows the stone out and lifts him to the top. **The sigh's his doing now.** Barnes was only moving a rock.
+2. **A crack fires the boulder.** The second only rolls on to the next plate while that's no higher than this one. There's a crack there, and it drops in. The mountain can't breathe out. It shudders, and coughs the stone up on to the next ledge, where he could never have rolled it. He climbs after it.
+3. **A crack fires him.** Now there's a wall far too high for anything, and another crack at the foot of it. In it goes. The view draws back so he can see the wall. Up goes the stone, higher than the wall, and down it comes again, back in the crack; and again, for as long as he likes. **He has to be standing on it.** At the top of its flight he steps off.
 
-**Moon helps.** Scott: "let them have a little conflict here, but more of Moon being enthusiastic, rather than an argument." On the last plate he can't keep still. He's off, and round the far side of it, shoving with all he's got: the wrong way. It hardly moves. Then he sees, hops over, and shoves his father from behind, and it goes quicker than ever. When it jams he puts himself flat to the ground. The thud's stopped.
+The first version had him steer round the first crack and jam the second, and then the whole plate lifted. Scott: "The last crack, I didn't get what was supposed to happen, Moon pushing against me made me feel I shouldn't go that way (which isn't the right feeling, I know). the second crack felt like a repeat of the first. I think we should have to stand on the little boulder as it fires into the air, and that's the only way we can get to the highest ridge?"
 
-**No traps.** A boulder that goes over the edge, another comes down in its place. Up against a wall, it settles back, so there's always room behind it.
+**Moon has the idea first.** Scott: "let them have a little conflict here, but more of Moon being enthusiastic, rather than an argument." When the first one jams he puts himself flat to the ground, listening: the thud's stopped. When it goes up, he's thrilled. From then on he's up on top of the boulder, running along as his father rolls it. When it jams in the last crack he jumps up and down on it, and looks round at him. Barnes is only moving a rock. **He never pushes the wrong way.**
+
+**No traps.** A boulder that goes over the edge, another comes down in its place. Up against a wall, it settles back, so there's always room behind it. Coming down, it never lands on him.
 
 ## Its music
 
@@ -59,7 +61,16 @@ Scott: "stone-heavy music, mountain giant specific theme. Something that doesn't
 
 Of the first go he said: "The music needs to be an octave or two lower, it's too twinkly. There needs to be weight behind it. That's what I mean by heavy. Reverb would help, like a mountain echo." So it went down two octaves, the bright pebbles went, and the big stones come back off the far side of the valley, in time.
 
-Everything in it's stone, and wind: slabs struck, boulders dropped, pebbles, scree, and rock rubbed on rock till it sings. It's the planet's own theme, low and slow, with the planet's cycles going round out of step, and no B (that's Immortal's note). **One bar's one breath.** Whichever plate he's on, a big boulder falls on a strong beat just as the next step comes within reach, so he can climb it by ear.
+Of the second: "could probably do with more of a beat, like a heartbeat, but low and slow. I also want it to feel more tuneful, not just a soundscape. I want people to remember this music - as there will be a darker version of it coming up with the battling mountains."
+
+Everything in it's stone, and wind. There are two things to remember it by:
+
+- **The heart:** lub-dub, three to a bar, low and slow (47 a minute). It goes on under all of it. It gets quicker as the mountain holds its breath.
+- **The tune** (the motif `mountain`): up a fifth, and reaching one past it; again; and then the long way down, home. The foot of the hill only has its first four notes. The climb has all of it, the mountain sings it on the shoulder, it's wide open at the top, and twice as fast on the way down.
+
+**For the darker one:** the same tune in the minor (`mode: 'minor'`). The note it reaches for drops by a semitone, and leans.
+
+No B in it (that's Immortal's note). **One bar's one breath.** Whichever plate he's on, a big boulder falls on a strong beat just as the next step comes within reach, so he can climb it by ear.
 
 It's all in the score, `game/score-ridge.js`. The level only says what's happened.
 
@@ -69,7 +80,7 @@ On the far bank he walks on. Moon looks back. The view goes back up the whole mo
 
 ## For Scott to judge
 
-- The heavier music, and its echo. Nobody's listened to it but the tests.
-- The puzzle: is it plain what the cracks do? Is the one that coughs the stone back fair?
+- The tune and the heart. Nobody's listened to them but the tests.
+- Is it plain now that he has to be on the boulder?
 - He's no pushing pose yet: he walks into it. That's for the art pass.
 - How long it takes a person. The test, which knows when to jump, takes about two minutes.
