@@ -80,9 +80,18 @@ On the far bank he walks on. Moon looks back. Behind them the whole mountain bre
 
 **One view draws back, in the whole level:** the launch. Scott: "There are too many zooms in level 5. We only need it for the boulder launch (with Barnes on top). No other time actually requires it." There were five: the start, the stone in the crack, the top, and two at the end.
 
+## Its looks
+
+Scott: "It works. Now we need the art pass. More detail, more character. Especially the mountain rock and boulders". (`game/level-05-art.js`)
+
+- **The rock's carved, not coloured in.** It lies in beds, folded long ago, thick and thin. The beds are cracked into blocks, and some stand further out than others. The light, the shadow under a ledge, the moss that's settled on it and the wet running down it all come from that shape. Each plate's a different piece of it.
+- **What gives it away is what moving has done to it.** Where one plate has rubbed up and down another, the edge is worn pale. Scree lies at the foot of each step. Moss and roots hang under the lips, and swing as the rock goes up and down. When the big boulder falls, inside, grit comes off the edges.
+- **There's no mistaking one boulder for the other.** The first (the step) is banded, a slice of the old beds, with moss and a tuft of grass on what was once its top. The second (the one that goes in the cracks) is pitted down one side, with a white vein right through it.
+- **Barnes puts his shoulder to it:** head down, arms out, legs driving.
+- **Never a face.** No two marks either side of a line, no rings. It's a mountain.
+
 ## For Scott to judge
 
 - The tune and the heart. Nobody's listened to them but the tests.
-- Is it plain now that he has to be on the boulder?
-- He's no pushing pose yet: he walks into it. That's for the art pass.
+- The art pass: the rock, and the two boulders.
 - How long it takes a person. The test, which knows when to jump, takes about two minutes.

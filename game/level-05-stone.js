@@ -34,7 +34,7 @@ function l5Stones(){ const S = F1_S, on = l5OnStone(), right = K.ArrowRight || K
       const u = Math.round(s.x - G5.X), at = G5.at[Math.max(0, Math.min(G5.W, u))]; s.lost = at < s.from || at > s.to ? s.lost + 1 : 0; if(s.lost > 70){ s.x = s.home + 190; s.y = g5y(s.home) - 260; s.lost = 0; l5Fly(s, s.home, 80, 0); } }          // (another one, from further up)
     s.rot += (s.x - x0) / 13; if(s.fly) continue; s.c.x = s.x - R5.W / 2; s.c.y = l5StoneTop(s);
     if(on === s){ P.x += s.x - x0; P.y += l5StoneTop(s) - (y0 - R5.H); } else if(ov(P.x, P.y, P.w, P.h, s.c.x, s.c.y, R5.W, R5.H - 1)){ if(P.y + P.h < s.c.y + 9){ P.y = s.c.y - P.h; } else P.x = P.x + P.w / 2 < s.x ? s.c.x - P.w : s.c.x + R5.W; } }
-  if(S.pushing > 0) S.pushing--; if(S.rolling && ++S.rolled % 16 === 1) SND.hit('stoneRoll'); l5Gulp(); l5View(); }
+  if(S.pushing > 0) S.pushing--; if(S.rolling && ++S.rolled % 16 === 1) SND.hit('stoneRoll'); if(S.rolling && S.rolled % 7 === 0){ const s = F5.stones.find(s => Math.abs(s.x - l1Mid()) < 40); if(s) burst(s.x + P.dir * 5, s.y - 1, S.rolled % 2 ? '#86c79c' : '#a6b2b6', 2); } l5Gulp(); l5View(); }
 const l5Seat = s => LK.Y - Math.round(G5.h[s.in.x - G5.X] + F1_S.off[s.in.i]) + Math.min(R5.DEEP, s.sunk);
 // it's stuck. No breath out; it shudders, with the air whistling out round it; and up it goes. The last one goes when the bar comes round, if there's music. Once he's up on the top, it's let be
 function l5Gulp(){ const S = F1_S, s = F5.stones[1], p = l5Plate(), c = s.in; if(S.bump > 0) S.bump--; if(!c || c.last && p && p.i > c.i && !l5OnStone()){ S.gulp = null; return; }

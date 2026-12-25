@@ -161,6 +161,11 @@ const HERO_POSES = {
   // reaching out for something he can't get to: the arm coming up, then out, his weight on the front foot (a level asks for it: LEVEL.pose)
   reach0: {n:[8,6], f:[-8,5], nArm:[34,34], fArm:[-14,12]},
   reach1: {lean:1, n:[17,14], f:[-17,6], nArm:[68,6], fArm:[-30,18]},
+  // his shoulder to something heavy: both arms out, head down, and his legs driving, one and then the other
+  push0: {lean:2, head:[1,2], n:[34,34], f:[-34,8], nArm:[62,24], fArm:[74,14]},
+  push1: {lean:2, head:[1,2], n:[10,16], f:[-14,34], nArm:[60,28], fArm:[72,18]},
+  push2: {lean:2, head:[1,2], n:[-34,8], f:[34,34], nArm:[62,24], fArm:[74,14]},
+  push3: {lean:2, head:[1,2], n:[-14,34], f:[10,16], nArm:[60,28], fArm:[72,18]},
   // sinking through water: arms floating up and out, legs trailing loose, two frames to sway between
   sink0: {lean:-1, n:[16,40], f:[-4,30], nArm:[115,40], fArm:[-110,-45]},
   sink1: {lean:-1, n:[8,30], f:[-12,42], nArm:[100,55], fArm:[-125,-30]},

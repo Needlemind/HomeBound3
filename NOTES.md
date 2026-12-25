@@ -612,3 +612,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **Drawing back (Scott, 2026-12-25):** "when we zoom out the background appears to scale up (because it doesn't scale down) which breaks the illusion of the zoom. The background should zoom out equal to the level itself... right now the willows appear to grow into giants whenever we zoom out in this area." First done for the Lakes alone. Scott: "We should fix the background zoom in the engine not in specific levels". So it's the engine's now (`viewBackground`, `engine/view.js`), for every level, level 3's drawing back for the tendril included. The stars stay the size they are, and so does the point of gold on the hills.
 
 **Zooms (Scott, 2026-12-25):** "There are too many zooms in level 5. We only need it for the boulder launch (with Barnes on top). No other time actually requires it. And yes the zoom works well now." Level 5 has the one now.
+
+**The Ridge's art pass (Scott, 2026-12-25):** "It works. Now we need the art pass. More detail, more character. Especially the mountain rock and boulders". So the mountain, as a level, is approved; its looks are for him to judge.
