@@ -1,6 +1,6 @@
 # Level 5: Ridge
 
-**The rough version is built (2026-12-24), for Scott to judge:** `game/level-05.js`, `game/level-05-art.js`, on `game/level-05-land.js`. On the title, press 5, or play on from level 4. Its test: `tests/level05.js`.
+**Approved by Scott (2026-12-25), all of it: the swim, the mountain, its looks and its music.** `game/level-05.js`, `-land`, `-stone`, `-swim`, `-art`; its music, `game/score-ridge.js`. On the title, press 5, or play on from level 4. Its test: `tests/level05.js`.
 
 Two versions called Reeds came first, and both were thrown away. Of the second, Scott said: "the water reeds really aren't working as a game mechanic here, are they? They gone from threat to convenient object to tap (a bit like the eyeball plants)." What to keep in mind from them: **once the player can switch a threat off with a button, it isn't a threat.**
 
@@ -115,9 +115,3 @@ Scott: "It works. Now we need the art pass. More detail, more character. Especia
 - **There's no mistaking one boulder for the other.** The first (the step) is banded, a slice of the old beds, with moss and a tuft of grass on what was once its top. The second (the one that goes in the cracks) is pitted down one side, with a white vein right through it.
 - **Barnes puts his shoulder to it:** head down, arms out, legs driving.
 - **Never a face.** No two marks either side of a line, no rings. It's a mountain.
-
-## For Scott to judge
-
-- The tune and the heart. Nobody's listened to them but the tests.
-- The art pass: the rock, and the two boulders.
-- How long it takes a person. The test, which knows when to jump, takes about two minutes.

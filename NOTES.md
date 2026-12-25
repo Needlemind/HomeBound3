@@ -616,3 +616,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **The Ridge's art pass (Scott, 2026-12-25):** "It works. Now we need the art pass. More detail, more character. Especially the mountain rock and boulders". So the mountain, as a level, is approved; its looks are for him to judge.
 
 **The Ridge's swim (Scott, 2026-12-25):** "Yes please swim next." Built from his first idea for it: "let's swim through it, chased by water creepers, they get close but we always escape. Just" (`LEVEL_05.md`, `game/level-05-swim.js`). Claude's, for him to judge: the arches he leaps, the rises, being held for a second if he's slow, Moon keeping quiet, and its music. Scott's verdict, the same day: "Yes to all questions." So it's close enough, the three leaps are fair, level 14 is where the weed leaves the water completely and goes for Moon, and the music from the climb on comes down (the top was about 3.5 dB louder than the loudest part of level 1).
+
+**Level 5, Ridge, approved (Scott, 2026-12-25):** asked if it was approved as a whole, whether to merge it to `main`, and whether to start on level 6 with an interview: "Yep. Proceed".
