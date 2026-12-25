@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-25 | Level 6, working name Teeth: the rough version. The jaws strike; Barnes says no to Moon, then has to ask; a run in time with the jaws; and far off, the land moves (`LEVEL_06.md`) | Scott: "I agree with all of your points", and "It has to feel like the planet moving, not a creature". The wave, the name and the clamped jaw that doesn't bite are Claude's, for him to judge |
 | 2026-12-25 | Level 5, Ridge, approved, and merged into `main` with the engine's background zoom | Scott: "Yep. Proceed" |
 | 2026-12-25 | The Ridge's swim is approved. The weed's hunt is level 14's: it leaves the water completely there, and it's Moon it's after. The Ridge's music comes down to the other levels' loudest | Scott: "Yes to all questions" |
 | 2026-12-25 | The Ridge starts with a swim, exactly where Lake ends: one pond, the weed at his heels, three arches of it to leap. It never catches him while he keeps going | Scott: "they get close but we always escape. Just". The arches and the second's hold are Claude's, for him to judge |

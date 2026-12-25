@@ -372,9 +372,9 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Snappers** *(noun)*. Trap plants with jaws.
 
-**Decided.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly, like breathing. Warning: they snap shut behind him once he’s clear, never on him. Striking: they snap at him. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
+**Decided.** Paired, tooth-edged leaf jaws on a stalk, dark green. Their tell: the jaws open wide and hold still. Watching: the jaws open and close slowly, like breathing. Warning: they snap shut behind him once he’s clear, never on him. Striking: they open by themselves, hold still, and the hood comes down slowly before it snaps, so he can still slide under; from then on they’re a shade brighter than before. Hunting: a row of them snaps shut ahead of him like a gate, then opens behind.
 
-**Decided.** Until they strike, Snappers answer Moon and never Barnes. When Barnes stands still, Moon taps the nearest shut one, from either side, and it opens. If Barnes then runs, the tap travels ahead of him down the row, opening each one just before he gets there. The first time they strike, they open by themselves.
+**Decided.** Until they strike, Snappers answer Moon and never Barnes. When Barnes stands still, Moon taps the nearest shut one, from either side, and it opens. If Barnes then runs, the tap travels ahead of him down the row, opening each one just before he gets there. The first time they strike, they open by themselves. After that they keep their own beat, whatever Barnes does, and a row of them opens one after another in a wave.
 
 **Decided.** A **Stop Point** is a Snapper chosen by level design to end a run. The travelling tap doesn’t open it; only a tap of its own does, once Barnes has stopped. It’s the same plant and about the same size as the rest. What’s different is its mouth, not just its colour: clamped shut, the hood’s lip pulled down over it, and no teeth showing until it’s tapped.
 
@@ -390,7 +390,7 @@ Everything is alive (Bible Rule #8), so the planet acts through movement, never 
 
 **Stone giants** *(noun)*. The moving mountains’ own: the land itself, fighting (area 3).
 
-**Decided.** Background only: huge, slow and hazy, fighting in the distance, bigger than the screen, and never close enough to touch. The one exception is the ridge in level 5, asleep: they climb right over it. It’s natural, not creature shaped: plates of lake stone with moss and trees on, no face and no limbs, and only its breathing gives it away. Its loose boulders, the ones Barnes can roll, are the only round, pale, worn-smooth stones on it. They are built of mountain granite, boulder on boulder, and the mountains’ air hazes them, more the further off they stand. A blow takes many seconds and ends in dust. The player may stop and watch. They are not Rocks.
+**Decided.** Background only: huge, slow and hazy, fighting in the distance, bigger than the screen, and never close enough to touch. The one exception is the ridge in level 5, asleep: they climb right over it. It’s natural, not creature shaped: plates of lake stone with moss and trees on, no face and no limbs, and only its breathing gives it away. Its loose boulders, the ones Barnes can roll, are the only round, pale, worn-smooth stones on it. They are built of mountain granite, boulder on boulder, and the mountains’ air hazes them, more the further off they stand. A blow takes many seconds and ends in dust. The player may stop and watch. They are not Rocks. Seen from the lakes, before the mountains are reached, it must feel like the planet moving, not a creature: a fault in the far range, one side sinking and the other rising past it, once, slowly, with dust off the break. Its new edge is sheer and flat, never rounded, or it reads as a head.
 
 *See also:* Areas, Rocks, Scale.
 

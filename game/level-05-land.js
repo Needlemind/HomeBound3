@@ -34,7 +34,6 @@ const F5 = (() => {
   const clear = Q => dry.some(([a, b]) => Q > a + 12 && Q < b - 12), along = (every, seed) => { const o = []; for(let Q = F4.end + 20, i = 0; Q < x - 30; Q += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(Q))) o.push(Math.round(Q)); return o; };
   return {land, boxes: [], crumbs, waters, pads: [], plates, slabs, stones, cracks, trips, marks, end: x, W: u, flowers: along(70, 601), rocks: along(300, 602)};
 })();
-const F5_W = F5.end;                                                          // where the world ends
 const LKS = {waters: [...F4.waters, ...F5.waters], pads: F4.pads};            // the lake, all of it: level 4's and level 5's
 // how high it is along it, breathing apart; and which plate that is. Worn: no plate's quite flat; its lip's rounded off, and there's scree piled up at the foot of the next (no hard square edges: Scott)
 const G5 = {X: F5.marks.ridge, W: F5.W, at: new Uint8Array(F5.W + 1), h: new Float32Array(F5.W + 1)};

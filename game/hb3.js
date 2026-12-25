@@ -1,6 +1,6 @@
 // ═══ HOMEBOUND 3: the game's wiring ═══
 // The list of levels, and GAME: the game-wide hooks the engine calls (see ENGINE.md). For now the Playground
-// (game/playground.js) and the rough versions of levels 1 to 5 (game/level-01.js to level-05.js). Everything here is the game's to change; engine/ needn't.
+// (game/playground.js) and the rough versions of levels 1 to 6 (game/level-01.js to level-06.js). Everything here is the game's to change; engine/ needn't.
 
 LEVELS.push(
   {L: PG, num: 0, name: 'THE PLAYGROUND', password: 'PLAY', hint: 'ARROWS MOVE. UP OR SPACE JUMPS. DOWN CROUCHES', song: 'playground',
@@ -16,6 +16,8 @@ LEVELS.push(
    light: LAKE, from: {x: LK.SHORE - 22, y: f1y(LK.SHORE - 17) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
   {L: F1, num: 5, name: 'RIDGE', password: 'STONE', hint: '', song: 'ridge',   // (the rough version: game/level-05.js)
    light: LAKE, from: {x: F5.marks.start - 5, y: f1y(F5.marks.start) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
+  {L: F1, num: 6, name: 'TEETH', password: 'NERVE', hint: '', song: 'morning',   // (the rough version: game/level-06.js. The name's a stand-in, and so is the music)
+   light: LAKE, from: {x: F6.marks.start - 5, y: f1y(F6.marks.start) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
 const TITLE = {at: 0, y: 131, rows: [['LEVEL 1, KESTREL', 1], ['THE SKIM, A TEST', 'skim'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
@@ -30,7 +32,7 @@ Object.assign(GAME, {
   // the title's menu, while the game's being made: up and down choose, Space or Enter starts, or click one; 1 is still level 1, and J the jukebox (game/jukebox.js). A click
   // anywhere else only gives the game the keyboard (Scott: a click used to start the Playground, so 1 could never be pressed)
   titleKey(e){ const go = n => { if(n === 'jukebox'){ openJukebox(); return true; } if(n === 'skim'){ skimGo(); return true; } testRun = true; beginLevel(n); return true; };
-    if(e.code === 'Digit1') return go(1); if(e.code === 'Digit2') return go(2); if(e.code === 'Digit3') return go(3); if(e.code === 'Digit4') return go(4); if(e.code === 'Digit5') return go(5); if(e.code === 'KeyJ') return go('jukebox');
+    if(e.code === 'Digit1') return go(1); if(e.code === 'Digit2') return go(2); if(e.code === 'Digit3') return go(3); if(e.code === 'Digit4') return go(4); if(e.code === 'Digit5') return go(5); if(e.code === 'Digit6') return go(6); if(e.code === 'KeyJ') return go('jukebox');
     if(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowDown' || e.code === 'KeyS'){ const n = TITLE.rows.length; TITLE.at = (TITLE.at + (e.code === 'ArrowUp' || e.code === 'KeyW' ? n - 1 : 1)) % n; return true; }
     return e.code === 'Space' || e.code === 'Enter' ? go(TITLE.rows[TITLE.at][1]) : false; },
   titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * 11 - 3) < 5.6);

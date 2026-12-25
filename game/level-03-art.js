@@ -34,7 +34,7 @@ function rnLeg(a, y = a.g - RN.GAP - RN.TALL - 14, h = RN.TALL + RN.GAP + 23){ c
   ctx.globalAlpha = over ? L3_LEG.a : 1; ctx.drawImage(art, cut, 0, art.width - cut, art.height, a.x + a.w, y, art.width - cut, h); ctx.globalAlpha = 1; }
 
 // ── the boulders ── the turf comes up over their feet
-const L3_FOOT = F3.stones.map(([x, w]) => ({x: x - w / 2 - 9, w: w + 18, bx: x - w / 2, bw: w}));
+const L3_FOOT = [...F3.stones, ...F6.stones].map(([x, w]) => ({x: x - w / 2 - 9, w: w + 18, bx: x - w / 2, bw: w}));
 function l3Foot(b, only){ const y0 = f1y(b.bx + b.bw / 2) - 22, art = faGet('foot' + b.x, () => { const T = new Pix(b.w, 44), L = faLight();
     for(let i = 0; i < b.w; i++){ const x = Math.round(b.x + i), g = f1y(x) - y0, l = x - b.bx, e = Math.min(Math.abs(l), Math.abs(l - b.bw + 1)), inside = l >= 0 && l < b.bw, up = inside ? Math.max(0, 3.4 - e * 0.45) + hash2(x >> 1, 71) * 1.6 : 0, E = faTurfEnds(x);
       if(inside) for(let d = -up; d < E[2]; d++) T.set(i, g + d, L.turf[d < 1 - up ? 1 : d < E[0] ? 2 : d < E[1] ? 2 : 3]);
