@@ -22,7 +22,7 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | 11 | River 1 (Barnes) | **Fungi and moss strike**; Crystals met | **Alone.** The pack is empty and nobody pushes the buttons. | Old puzzles, without Moon |
 | 12 | Moon 1 | Nothing new | **Jelly's vision**, then the river through a child's eyes. | **Hops** |
 | 13 | River 2 (Barnes) | Crystals strike | The glass closes in on him. | **Sword of flame** |
-| 14 | Moon 2 (the Frozen Sea's edge) | **Hunting**: Water weed, Rocks | He grows fast. **Ends on the reveal: Immortal, vast beneath the ice.** | **Climbs, glows** |
+| 14 | Moon 2 (the Frozen Sea's edge) | **Hunting**: Water weed, Rocks | He grows fast. **The weed leaves the water completely, and it's Moon it's after, not Barnes (Decided).** **Ends on the reveal: Immortal, vast beneath the ice.** | **Climbs, glows** |
 | 15 | River 3 (Barnes) | **Puffers strike** | The player knows what's waiting. Barnes doesn't. The river opens out. | **The boots return**; sword and boots together |
 | | **Act 3: together, then apart** | | | |
 | 16 | Forest 1 | **Hunting**: Turners, Fungi and moss. Trees strike | **The reunion at the river's mouth. He left a baby; he meets a teenager, too big for the pack.** | **Moon follows, and defends his own way** |
@@ -150,7 +150,7 @@ to distrust whatever was safe last time. The tell never lies: it's shown the fir
 | Family | First met | Strikes | Gap | Hunts | How the meeting plays |
 |---|---|---|---|---|---|
 | Blades | **1** | **2** | 1 | 17 | **He walks through unhurt; then the same grass strikes.** Quiet again for the rest of the field |
-| Water weed | 4 | 5 | 1 | 14 | Only in the last water: snatches and just misses; comes to Moon's call; then has him, once, till Immortal makes it let go. In 5 it chases him over a pond, always just short; if he's slow it has his ankle for a second, and he kicks free. Nobody helps: she's gone. Forgotten until it rises for Moon at the sea's edge |
+| Water weed | 4 | 5 | 1 | 14 | Only in the last water: snatches and just misses; comes to Moon's call; then has him, once, till Immortal makes it let go. In 5 it chases him over a pond, always just short; if he's slow it has his ankle for a second, and he kicks free. Nobody helps: she's gone. Forgotten until the sea's edge, in 14: there it leaves the water completely, and it's Moon it wants (Decided: that's what makes 14 the hunt, and 5 only a chase) |
 | Crystals | 11 | 13 | 2 | 19 | The prettiest thing on the river, turning to catch him |
 | Roots | 6 | 10 | 4 | 18 | A ridge in the ground follows his steps |
 | Snappers | 1 | 6 | 5 | 17 | Jaws opening and closing like breathing. In level 3 they open for Moon and never for Barnes; without Moon they're a much harder threat |

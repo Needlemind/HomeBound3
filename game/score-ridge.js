@@ -38,8 +38,10 @@ MUSIC.motif('mountain', [[0, 1, 4, 1], [4, 5, 6, 0.95], [10, 6, 2, 0.8], [12, 5,
   // the walk under the tune: root, fifth, octave, two beats each, rocking
   const rock = (n, v, up = 12) => ({inst: 'ridgeSlab', notes: bars(n, (i, at) => { const r = root(i) + up; return [[at, r, 2, v], [at + 2, r + 7, 2, v * 0.6], [at + 4, r + 12, 2, v * 0.75], [at + 6, r + 7, 2, v * 0.6], [at + 8, r + 12, 2, v * 0.75], [at + 10, r + 7, 2, v * 0.6]]; })});
   const pebbles = (n, L, R, v) => [{inst: 'ridgePebL', notes: bars(n, (i, at) => L.map((b, k) => [at + b, 50 + (b * 5 + i) % 5, 0.3, v * (k % 2 ? 0.6 : 1)]))}, {inst: 'ridgePebR', notes: bars(n, (i, at) => R.map((b, k) => [at + b, 54 + (b * 3 + i) % 5, 0.3, v * (k % 2 ? 0.55 : 0.9)]))}];
+  // how loud each part is, all of it together: the top's the most there is in the level, and no louder than the most there is in any other
+  const LOUD = {climb: 0.8, shoulder: 0.62, sigh: 0.7, top: 0.45, down: 0.78, out: 0.6}, ridgeLoud = parts => { for(const k in LOUD) for(const t of parts[k].tracks) t.notes = t.notes.map(n => [n[0], n[1], n[2], (n[3] ?? 0.9) * LOUD[k], ...n.slice(4)]); return parts; };
   const HOOK = [[0, 53, 4, 1], [4, 60, 6, 0.95], [10, 62, 2, 0.8], [12, 60, 10, 0.95]];
-  MUSIC.piece('ridge', {bpm: 12 * 3600 / 230, beats: 12, key: 65, mode: 'lydian', start: 'foot', whole: true, breath: true, sections: {          // (whole: it only ever changes on a bar line. breath: the level moves in time with it. game/sound.js)
+  MUSIC.piece('ridge', {bpm: 12 * 3600 / 230, beats: 12, key: 65, mode: 'lydian', start: 'foot', whole: true, breath: true, sections: ridgeLoud({          // (whole: it only ever changes on a bar line. breath: the level moves in time with it. game/sound.js)
     // the bank, where the lake left them: wind, and the planet's theme a long way down, with gaps in it
     bank: {bars: 8, tracks: [wind(8, 0.5), {inst: 'cello', notes: planet(-2, 6, 0.5, 0.95)}, {inst: 'ridgeChime', notes: [[42, 57, 4, 0.7], [90, 60, 4, 0.6]]}]},
     // the weed's after him (quick: it can't wait for a bar line). Low, and close, and never still: a figure that keeps turning back on itself, and the planet's own theme over it, gone minor
@@ -63,5 +65,5 @@ MUSIC.motif('mountain', [[0, 1, 4, 1], [4, 5, 6, 0.95], [10, 6, 2, 0.8], [12, 5,
     down: {bars: 8, tracks: [heart(8, 1), boulders(8, 0.8), {inst: 'ridgeTune', notes: [...tune(0, 1, {speed: 2}), ...tune(0, 1, {speed: 2, at: 48})]}, {inst: 'ridgeCave', notes: tune(-1, 0.6, {speed: 2, at: 48})}, {inst: 'ridgeSlab', notes: bars(8, (i, at) => { const r = [29, 26, 29, 24][i % 4] + 12; return Array.from({length: 12}, (_, k) => [at + k, r + [0, 12, 7][k % 3], 1, k % 3 ? 0.5 : 0.8]); })}, ...pebbles(8, [0, 2, 4, 6, 8, 10], [1, 3, 5, 7, 9, 11], 0.55), {inst: 'ridgeScree', notes: bars(8, (i, at) => i % 2 ? [[at + 6, 60, 3, 0.45]] : [])}]},
     // and it breathes out: once more, slowly, and home; and the heart goes on
     out: {bars: 8, tracks: [wind(8, 0.55), heart(8, 0.6), rub(8, 0.3), {inst: 'ridgeCave', notes: tune(0, 0.6)}, {inst: 'ridgeCave', pan: -0.4, notes: tune(-1, 0.55)}, {inst: 'ridgeTune', notes: vel(HOOK, 0.6).map(n => [n[0] + 72, n[1] - 12, n[2], n[3]])}]},
-  }});
+  })});
 }

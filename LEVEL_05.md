@@ -6,7 +6,7 @@ Two versions called Reeds came first, and both were thrown away. Of the second, 
 
 His idea, in his words: "We start exactly where the previous level ends, we get through the first pond (let's swim through it, chased by water creepers, they get close but we always escape. Just) and find that the land elevates sharply. We have platforms to climb. Barnes and Moon don't realise what they're doing is climbing the body of a mountain giant". And then: "Let's get the breathing stone giant mountain thing working first (remember, there are no animals on this world, whatever the mountain is, it's natural not creature shaped."
 
-The mountain came first, as he asked. He's approved it ("It works."). The swim before it's built now (2026-12-25), for him to judge: `game/level-05-swim.js`.
+The mountain came first, as he asked. He's approved it ("It works."). The swim before it's built too, and approved (2026-12-25): `game/level-05-swim.js`.
 
 ## The point
 
@@ -39,6 +39,8 @@ It starts on the very spot where Lake ends. There's one more pond, about eleven 
 | The bank | It comes up out of the water after him, falls short, and goes back |
 
 **If he dawdles, or swims into an arch,** it has his ankle. It holds him about a second; then his boots kick him clear, further on than he was. There's no button for it (above: a threat he can switch off isn't one). It never hurts, never pulls him under, and never costs him more than a few steps. It can't catch a skim, so a good run off the first bank gets him a head start.
+
+**It stays in its pond.** It reaches up the bank, and goes back. Leaving the water completely is saved for level 14, and there it's Moon it's after (Scott agreed, 2026-12-25).
 
 Only once he's across, and at the foot of the ridge, does Moon hear the thud.
 
@@ -94,6 +96,8 @@ Everything in it's stone, and wind. There are two things to remember it by:
 
 No B in it (that's Immortal's note). **One bar's one breath.** Whichever plate he's on, a big boulder falls on a strong beat just as the next step comes within reach, so he can climb it by ear.
 
+**How loud:** the top's the most there is, and no louder than the most there is in any other level (`LOUD`, in the score).
+
 It's all in the score, `game/score-ridge.js`. The level only says what's happened.
 
 ## The end
@@ -114,7 +118,6 @@ Scott: "It works. Now we need the art pass. More detail, more character. Especia
 
 ## For Scott to judge
 
-- The swim: how close it gets, whether the leaps are fair, and its music.
 - The tune and the heart. Nobody's listened to them but the tests.
 - The art pass: the rock, and the two boulders.
 - How long it takes a person. The test, which knows when to jump, takes about two minutes.

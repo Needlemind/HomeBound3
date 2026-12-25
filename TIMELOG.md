@@ -83,3 +83,4 @@ MEASURING.md.
 | 2026-12-25 | Phase 3 level design | 09:28–09:31 | 8 | levels | The Ridge: one zoom, for the launch |
 | 2026-12-25 | Phase 3 level design | 09:32–09:39 | 12 | art | The Ridge's art pass: rock, boulders, the push |
 | 2026-12-25 | Phase 3 level design | 12:47–12:58 | 16 | levels | The Ridge's swim: one pond, the weed at his heels, and its music |
+| 2026-12-25 | Phase 3 level design | 15:04–15:08 | 9 | levels | The Ridge's music brought down; level 14's hunt written into the plan |
