@@ -80,3 +80,4 @@ MEASURING.md.
 | 2026-12-24 | Phase 3 level design | 23:09–23:20 | 16 | levels | The Ridge's boulder puzzle; its music heavier, lower, with an echo |
 | 2026-12-25 | Phase 3 level design | 05:45–05:59 | 19 | levels | The Ridge: riding the boulder; its tune and heartbeat; the Lakes' background draws back |
 | 2026-12-25 | Phase 3 level design | 08:35–08:43 | 13 | engine | The background draws back with the level, in the engine |
+| 2026-12-25 | Phase 3 level design | 09:28–09:31 | 8 | levels | The Ridge: one zoom, for the launch |

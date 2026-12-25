@@ -8,8 +8,9 @@
 // THE SIGH   with a stone stuck in it (level-05-stone.js) it holds its breath, and then lets go a great one, and the stone goes up like a cork; with him on it, if he's got the idea
 // THE WAY DOWN nothing new: run, slide, leap, skim
 // NO TRAPS   nothing hurts him. Miss, and he's a step or three down, and it comes round again
+// ONE VIEW   draws back, in all of it: as the stone goes up with him on it (Scott: "There are too many zooms in level 5. We only need it for the boulder launch (with Barnes on top)")
 //   S.br  frames of breath    S.off  how far each plate is from its middle, now    S.over  frames of the end    S.out  how far it's all sunk, at the end
-const L5 = {BLACK: 20, UP: 110, FREE: 290, T: 230, LAG: 1 / 3, FALL5: 0.12, OUT: 56, VIEW: 330, END: 860};
+const L5 = {BLACK: 20, UP: 110, FREE: 230, T: 230, LAG: 1 / 3, FALL5: 0.12, OUT: 56, END: 540};
 const l5On = () => CUR && CUR.L === F1 && CUR.num === 5, L5_END = F5.marks.far + 40;
 const l5Breath = (p, br) => p.A * Math.sin((br / L5.T - p.n * L5.LAG) * Math.PI * 2);
 // the top of it, in the world, where it is now; or, off it, somewhere under everything
@@ -30,7 +31,7 @@ Object.assign(F1_C.moonDoes, {
   listen5(M, px0, py0){ const S = F1_S, t = M.t, x = M.at ?? (M.at = l1Mid() + P.dir * 17), g = l5Ground(x) - 1, n = S.hear || 150, k = TK.ease(t / 18), back = TK.ease((t - n) / 18), hop = S.thud > 0 ? Math.sin(S.thud / 14 * Math.PI) * 2.5 : 0; if(back >= 1){ F1K.moon('pack'); return 0; }
     M.x = M.fx + (x - M.fx) * k; M.y = M.fy + (g + 2 - hop - M.fy) * k - Math.sin(k * Math.PI) * 12; if(back > 0){ M.x = x + (px0 - x) * back; M.y = g + (py0 - g) * back - Math.sin(back * Math.PI) * 12; } return t < 18 ? P.dir * 4 : 0; },
   // on the far bank, behind his father's back: he looks round at it, while it breathes out; and he goes after him
-  look5(M, px0, py0){ const t = M.t, x = M.at ?? (M.at = l1Mid() - 14), k = TK.ease(t / 20), go = TK.ease((t - 690) / 50); if(go >= 1){ F1K.moon('pack'); return 0; }
+  look5(M, px0, py0){ const t = M.t, x = M.at ?? (M.at = l1Mid() - 14), k = TK.ease(t / 20), go = TK.ease((t - 350) / 50); if(go >= 1){ F1K.moon('pack'); return 0; }
     const y = f1y(x) - 1; M.x = M.fx + (x - M.fx) * k; M.y = M.fy + (y - M.fy) * k - Math.sin(k * Math.PI) * 6; if(go > 0){ M.x = x + (px0 - x) * go; M.y = f1y(M.x) - 1 + (py0 - f1y(px0) + 1) * go - Math.abs(Math.sin(t / 5)) * 5; } return go > 0 ? 4 : t < 40 ? 2 : -5; },
 });
 const l5Moon = (mode, hear) => { F1_S.moon.at = undefined; F1_S.hear = hear; F1K.moon(mode); };
@@ -55,11 +56,12 @@ function l5Air(){ const S = F1_S; for(const p of S.air){ p.t++; p.x += p.vx; p.y
   for(const p of F5.plates){ if(!p.i || p.A < 3 && !S.out) continue; const x = G5.X + p.u, d = Math.cos((S.br / L5.T - p.n * L5.LAG) * Math.PI * 2), hard = S.out > 1 ? 1 : S.pace < 0.3 ? 0 : l3Clamp(-d * 1.4 - 0.2) * Math.min(1, p.A / 12); if(!l4See(x, 60) || Math.random() > hard * 0.8 || S.air.length > 140) continue;
     const lo = Math.max(g5y(x - 2), g5y(x + 2)); S.air.push({x: x + (Math.random() - 0.5) * 4, y: lo - 1 - Math.random() * 5, vx: (p.down ? 1 : -1) * (0.3 + Math.random() * 0.7), vy: -0.15 - Math.random() * 0.35, t: 0, n: 44 + Math.random() * 40, s: 3 + Math.random() * 4}); } }
 
-// ── the top ── he's come for the view, and he gets it. Moon's come for the other thing
-function l5Top(){ const S = F1_S; if(!S.top){ if(Math.abs(l1Mid() - F5.marks.top) > 14 || !l5OnIt() || S.over) return; S.top = 1; viewTo(0.42, {frames: 90, x: F5.marks.top, y: P.y, at: [0.4, 0.42]}); l5Moon('listen5', 230); } if(S.top > L5.VIEW) return; if(++S.top < L5.VIEW - 30) l2Hold(); P.dir = 1; if(S.top === L5.VIEW - 80) viewHome(110); }
-// ── the end ── he walks on. Behind them, all of it breathes out
-function l5Over(){ const S = F1_S; if(!S.over){ if(l1Mid() < L5_END || !P.grnd) return; S.over = 1; viewTo(0.6, {frames: 110, x: F5.marks.far + 20, y: LK.Y, at: [0.6, 0.72]}); } l2Hold(); const t = ++S.over; P.dir = 1; if(t === 40) l5Moon('look5'); if(t > 60 && t < 130) K.ArrowRight = true;
-  if(t === 170) viewTo(0.3, {frames: 150, x: F5.marks.foot - 760, y: LK.Y - 420, at: [0.5, 0.5]}); if(t === 560) viewTo(0.6, {frames: 130, x: F5.marks.far + 50, y: LK.Y, at: [0.55, 0.72]}); S.out = L5.OUT * (TK.ease((t - 330) / 190)); if(t === 330){ SND.hit('ridgeOut'); SND.sfx('drop'); } if(t === 530 || t === 550) SND.hit('ridgeFall', 0.8);
+// ── the top ── he's come for the view. Moon's come for the other thing
+function l5Top(){ const S = F1_S; if(S.top) S.top++; else if(Math.abs(l1Mid() - F5.marks.top) <= 14 && l5OnIt() && !S.over){ S.top = 1; l5Moon('listen5', 230); } }
+// ── the end ── he walks on. Behind them, all of it breathes out, and the breath comes to them over the water
+function l5Over(){ const S = F1_S; if(!S.over){ if(l1Mid() < L5_END || !P.grnd) return; S.over = 1; } l2Hold(); const t = ++S.over; P.dir = 1; if(t === 40) l5Moon('look5'); if(t > 60 && t < 130) K.ArrowRight = true;
+  S.out = L5.OUT * TK.ease((t - 160) / 190); if(t === 160){ SND.hit('ridgeOut'); SND.sfx('drop'); } if(t === 340 || t === 360){ SND.hit('ridgeFall', 0.8); S.thud = 14; }
+  if(t > 175 && t < 340 && t % 3 === 0) S.air.push({x: camX - 30 + Math.random() * VW * 0.75, y: LK.Y - 2 - Math.random() * 70, vx: 1.6 + Math.random() * 2, vy: -0.05 - Math.random() * 0.15, t: 0, n: 90 + Math.random() * 60, s: 2 + Math.random() * 4});
   if(t > L5.END && !gameover){ gameover = win = true; overAt = frame; P.vx = 0; } }
 // words, for the buttons only: the slide, if he's come to the way down without one
 function l5Say(){ const S = F1_S, p = l5Plate(); if(S.over || S.five < L5.FREE) return; if(P.slide) S.slid5 = true; if(p && p.down && !S.slid5 && p.i > F5.plates.findIndex(q => q.top) + 1 && p.i < F5.plates.length - 3) showToast(TOUCH ? 'RUN, AND HOLD ACTION' : 'RUN, AND HOLD DOWN', 20); }
@@ -73,14 +75,14 @@ function l5Guide(){ const S = F1_S, m = l1Mid(), p = l5Plate(), at = x => ({x, y
     l5StonesStart(true); S.four = L4.FREE + 1; for(const c of F1_C.crumbs) c.got = c.x < F5.marks.a - 100; F1K.moon('pack'); S.moon.placed = false; };
   // it's under his feet: the columns go along with him; and running uphill he's lifted to the next of them, or a steep bit would stop him like a wall
   play.beforeStep = function(){ if(before) before.call(this); if(!F1_S.five) return; l5Move(); l5Stones(); const x0 = Math.floor(P.x) - 19; L5_COL.forEach((c, i) => { c.x = x0 + i; const y = g5y(c.x); c.y = y > 1e5 ? -9999 : y; }); if(P.vy < 0) return; const f = P.y + P.h; let y = 1e6; for(let x = Math.floor(P.x + P.vx); x <= P.x + P.vx + P.w; x++) y = Math.min(y, g5y(x)); if(y < f && f - y < 7) P.y = y - P.h; };
-  play.tick = function(){ const S = F1_S; if(S.five && S.five < L5.FREE) l2Hold(); tick.call(this); if(!S.five) return; S.five++; l5Warm(S.five); if(S.five === 60) viewTo(0.4, {frames: 70, x: F5.marks.a, y: LK.Y - 10, at: [0.14, 0.86]}); if(S.five === 80) l5Moon('listen5', 150); if(S.five === L5.FREE - 40) viewHome(90);
+  play.tick = function(){ const S = F1_S; if(S.five && S.five < L5.FREE) l2Hold(); tick.call(this); if(!S.five) return; S.five++; l5Warm(S.five); if(S.five === 80) l5Moon('listen5', 150);
     // stood still on it, Moon's down there again
     const p = l5Plate(); S.still5 = p && !p.down && Math.abs(P.vx) < 0.1 && P.grnd ? S.still5 + 1 : 0; if(S.still5 === 110 && S.moon.mode === 'pack' && !S.top && p.rest) l5Moon('listen5', 170);
     l5Sound(); l5Air(); l5Top(); l5Over(); l5Say(); l5Ride(); };
   play.camY = function(){ const S = F1_S, y = camy.call(this); if(!S.five) return y; const p = l5Plate(), to = !p ? 0 : p.down ? 34 : p.top ? 0 : P.vy > 3 ? 14 : -16; if(P.vy > 3) S.cam5 += (to - S.cam5) * 0.05; S.cam5 += (to - S.cam5) * 0.03; return y + S.cam5; };                                                     // (going up he looks up; going down, down)
   F1.guide = () => F1_S.five ? l5Guide() : guide();
-  F1.pose = () => { const S = F1_S; if(!S.five) return pose(); if(S.top > 1 && S.top < L5.VIEW - 30) return 'idle'; return pose(); };
+  F1.pose = () => { const S = F1_S; if(!S.five) return pose(); return pose(); };
   F1.musicNow = () => { const S = F1_S, p = l5Plate(); return !S.five ? now() : S.over ? 'out' : (!p || !p.down && !p.top || l5OnStone()) && (F5.stones[1].in === F5.cracks[1] || F5.stones[1].fly && F5.stones[1].fly.up) ? 'sigh' : !p ? l1Mid() > G5.X ? 'down' : 'foot' : p.down ? 'down' : p.top ? 'top' : p.i > F5.plates.findIndex(q => q.rest) ? 'shoulder' : p.i > 2 ? 'climb' : 'foot'; };          // (its own: game/score-ridge.js)
-  play.watching = () => F1_S.five > 0 && (F1_S.five < L5.FREE || F1_S.top > 0 && F1_S.top < L5.VIEW - 30 || F1_S.over > 0) || watching();
+  play.watching = () => F1_S.five > 0 && (F1_S.five < L5.FREE || F1_S.over > 0) || watching();
   play.drawHUD = function(){ const S = F1_S, t = S.five; hud.apply(this, arguments); if(!t) return; const a = 1 - TK.ease((t - L5.BLACK) / (L5.UP - L5.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } if(t > 30 && t < 230) l2Card(t - 30); };
   play.drawWorld = function(){ if(F1_S.five) l5Ridge(); world.call(this); if(F1_S.five){ l5StonesDraw(); l5AirDraw(); } }; }

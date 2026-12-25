@@ -34,7 +34,7 @@ Rock: plates of it, one against the next, with moss and trees on. No face, no li
 | The shoulder | The same as the flank; but it breathes deeper, and there's less room |
 | The stones | Two boulders, and a puzzle: below |
 | The sigh | The wall's far too high. He stops the mountain's breath with a boulder, stands on it, and goes up with it |
-| The top | The view draws back. Moon listens |
+| The top | The view he came for. Moon listens. He can walk on whenever he likes |
 | The way down | **Nothing new** (Scott: "coming down off this mountain thing uses skills we already have"): run, slide, leap off the edges, jump two lips, and skim the water at the bottom |
 
 **No traps.** Nothing hurts him. Every step comes back within reach on every breath. Fallen off, he's a few steps down.
@@ -47,7 +47,7 @@ There are loose boulders up there, round and pale, and Barnes can roll them by w
 
 1. **It's a step.** One ledge is too high even at the best of the breath. Off the top of a boulder, it isn't.
 2. **A crack fires the boulder.** The second only rolls on to the next plate while that's no higher than this one. There's a crack there, and it drops in. The mountain can't breathe out. It shudders, and coughs the stone up on to the next ledge, where he could never have rolled it. He climbs after it.
-3. **A crack fires him.** Now there's a wall far too high for anything, and another crack at the foot of it. In it goes. The view draws back so he can see the wall. Up goes the stone, higher than the wall, and down it comes again, back in the crack; and again, for as long as he likes. **He has to be standing on it.** At the top of its flight he steps off.
+3. **A crack fires him.** Now there's a wall far too high for anything, and another crack at the foot of it. In it goes. Up goes the stone, higher than the wall, and down it comes again, back in the crack; and again, for as long as he likes. **He has to be standing on it.** As it goes up with him, the view draws back, to show how far; at the top of its flight he steps off.
 
 The first version had him steer round the first crack and jam the second, and then the whole plate lifted. Scott: "The last crack, I didn't get what was supposed to happen, Moon pushing against me made me feel I shouldn't go that way (which isn't the right feeling, I know). the second crack felt like a repeat of the first. I think we should have to stand on the little boulder as it fires into the air, and that's the only way we can get to the highest ridge?"
 
@@ -76,7 +76,9 @@ It's all in the score, `game/score-ridge.js`. The level only says what's happene
 
 ## The end
 
-On the far bank he walks on. Moon looks back. The view goes back up the whole mountainside, and all of it breathes out, and sinks. Then Moon goes after his father. In level 6, one of the mountains moves.
+On the far bank he walks on. Moon looks back. Behind them the whole mountain breathes out. We don't see it: we hear it, and its breath comes drifting over the water, and there's a thud in the ground. Then Moon goes after his father. In level 6, one of the mountains moves.
+
+**One view draws back, in the whole level:** the launch. Scott: "There are too many zooms in level 5. We only need it for the boulder launch (with Barnes on top). No other time actually requires it." There were five: the start, the stone in the crack, the top, and two at the end.
 
 ## For Scott to judge
 
