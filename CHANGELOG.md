@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-25 | The background draws back with the level everywhere, and it's the engine that does it | Scott: "We should fix the background zoom in the engine not in specific levels" |
 | 2026-12-25 | The Lakes' background draws back with the level | Scott: "right now the willows appear to grow into giants whenever we zoom out in this area" |
 | 2026-12-25 | The Ridge: he rides the boulder up to the top, and that's the only way; the first crack fires the boulder up a ledge; Moon's on top of it, not pushing against him. Its music has a tune and a heartbeat | Scott: the last crack wasn't clear, the second felt like the first again, and the music should be one "people remember" |
 | 2026-12-24 | The Ridge has a puzzle: boulders to roll, cracks that open and shut, and the sigh is his doing. Its music is two octaves lower, with an echo | Scott: "we need a puzzle to solve here"; and the music was "too twinkly" |

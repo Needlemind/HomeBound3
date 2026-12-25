@@ -345,4 +345,4 @@ Screenshots and traces go to `tests/out/`, which git ignores.
 - A piece can say `whole: true` (its sections only change on a bar line) and `breath: true` (a level can move in time with it: `SND.bar()`, 0 to 1 through the bar).
 - `stone` and `grind` can be `tuned: true`: they ring true, and can carry a tune.
 - `LEVEL.top`: how high the camera can go, if there's more to a level than its top edge (less than 0).
-- When the view draws back, the distance stays the size it was, unless the level's own `drawBackground` draws back too. The Lakes' does (`laWide`, `game/lake-art.js`).
+- When the view draws back, the engine draws the background back with it, just as much, in every level. A level's `drawBackground` only has to cover `viewBox()` (left, top, right, bottom), which is more than the screen then. `viewFar(fn)` is for what's too far off to shrink: the stars. `tests/view.js` checks every level: the same size as his plane, no jump as it starts, nothing left bare.

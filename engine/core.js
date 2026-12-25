@@ -251,7 +251,7 @@ function draw(){
   const B=levelPlay(), [cx,cy]=camPixels();
   if(B.preDraw) B.preDraw();                                          // e.g. shaking the screen
   const far=viewWhere(); viewWarm();                 // drawn back? the world's drawn in the wider view (engine/view.js)
-  if(B.drawBackground) B.drawBackground(cx,far?far.sky:cy);
+  if(B.drawBackground){ if(far) viewBackground(B,far); else B.drawBackground(cx,cy); }
   else { ctx.fillStyle='#000'; ctx.fillRect(0,0,VW,VH); }
   if(far){ viewBegin(); try{ drawPlane(B,viewNow.cx,viewNow.cy); drawOver(B,viewNow.cx,viewNow.cy); } finally{ viewEnd(); } drawNear(B,cx,cy); }
   else { drawPlane(B,cx,cy); drawNear(B,cx,cy); drawOver(B,cx,cy); }

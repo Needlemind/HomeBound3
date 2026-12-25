@@ -68,9 +68,10 @@ function pgSky(){
   return PG_SKYCV = cv;
 }
 function pgBackground(cx, cy){
-  ctx.drawImage(pgSky(), 0, -Math.round(cy * 0.3));
-  for(let i = 0; i < 40; i++){ const sx = ((i * 97 - cx * 0.1) % VW + VW) % VW, sy = (i * 53) % 120;   // far stars
-    ctx.fillStyle = (frame + i * 13) % 90 < 4 ? '#ffffff' : '#6a80b0'; ctx.fillRect(sx | 0, sy, 1, 1); }
+  const [l, t, r, b] = viewBox(), sky = pgSky(), y = -Math.round(cy * 0.3); if(y > t){ ctx.fillStyle = ramp(PG_SKY, 0, 0, 0); ctx.fillRect(l, t, r - l, y - t + 1); } if(y + sky.height < b) { ctx.fillStyle = ramp(PG_SKY, sky.height / 240, 0, 0); ctx.fillRect(l, y + sky.height - 1, r - l, b - y - sky.height + 1); }
+  for(let x = Math.floor(l / VW) * VW; x < r; x += VW) ctx.drawImage(sky, x, y);
+  viewFar(() => { for(let i = 0; i < 40; i++){ const sx = ((i * 97 - cx * 0.1) % VW + VW) % VW, sy = (i * 53) % 120;   // far stars
+    ctx.fillStyle = (frame + i * 13) % 90 < 4 ? '#ffffff' : '#6a80b0'; ctx.fillRect(sx | 0, sy, 1, 1); } });
 }
 
 PG.play = {
