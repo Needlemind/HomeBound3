@@ -4,26 +4,27 @@
 //   the slabs    rock on a stone, under Barnes's weight. So where he stands is where it goes: it comes right over his head. In its middle, up on the boulder, he tips nothing
 //   and he       has till the next blow to get round to the far side of it, or he's sent it back again
 // STEP    the ledge is too high to jump to. Off the boulder, it isn't
+//         It starts in the middle of the row: so the first blow, wherever he's stood, it goes somewhere, and that's how he finds out. And the ledge is on the screen by the time he's on the first slab
 // THROWN  the ledge is too high for that, too. But it goes up, on a level slab, higher than any ledge; and he can be on it
 // ACROSS  both, over water
 // NO TRAPS  the boulder only ever goes from slab to slab, and there's no way off the ends. What comes down on him knocks him back (level 2's 48 pixels). R: this one again. G: the next
 const BL = {T: 240, TELL: 74, G: 300, R: 16, H: 31, UP: 122, AIR: 92, OVER: 66, HOP: 42, HALF: 40, TIP: 5, WATER: 316};
 const BL_ROOMS = [
-  {x: 0, at: 40, y: 300, start: 0, cells: [[260, 1], [348, 1], [436, 0]]},
+  {x: 0, at: 30, y: 300, start: 1, cells: [[140, 1], [228, 1], [316, 0]]},
   {x: 540, at: 556, y: 300, start: 1, cells: [[620, 1], [708, 1], [796, 1]]},
   {x: 900, at: 916, y: 300, start: 0, cells: [[1010, 1], [1122, 1], [1234, 1], [1346, 1]]}];
 const BL_SLABS = [], BL_STONES = [];
 for(const [r, R] of BL_ROOMS.entries()){ R.cells = R.cells.map(([x, rock]) => { const c = {x, y: BL.G, rock: !!rock, tip: 0, want: 0, bits: []}; if(rock){ for(let i = 0; i < 10; i++) c.bits.push({x: x - BL.HALF + i * 8, y: c.y, w: 8, h: 9, t: 'g', slope: true, u: (i - 4.5) / 4.5}); BL_SLABS.push(c); } return c; });
   BL_STONES.push({room: R, r, c: {x: 0, y: -9999, w: BL.R * 2, h: BL.H - 1, t: 'g'}}); }
 LEVEL = PG;
-solid(0, 300, 216, 100); solid(216, 318, 178, 82); solid(394, 300, 84, 100); solid(478, 219, 62, 181); solid(463, 219, 15, 12);                 // STEP: the rocking slabs' trough, a firm bit, the ledge
+solid(0, 300, 96, 100); solid(96, 318, 178, 82); solid(274, 300, 84, 100); solid(358, 219, 182, 181); solid(343, 219, 15, 12);                 // STEP: the rocking slabs' trough, a firm bit, the ledge
 solid(540, 300, 36, 100); solid(576, 318, 262, 82); solid(838, 160, 62, 240); solid(823, 160, 15, 12);                                         // THROWN
 solid(900, 300, 66, 100); solid(966, 362, 422, 38); solid(1388, 160, 62, 240); solid(1373, 160, 15, 12); solid(1450, 300, LB_BT_W - 1450, 100);  // ACROSS
 LEVEL = null;
 PG.colliders = [...PG.solids, ...PG.plats, ...PG.colliders.filter(c => !PG.solids.includes(c) && !PG.plats.includes(c)), ...BL_SLABS.flatMap(c => c.bits), ...BL_STONES.map(s => s.c)];
 const BL_C = {ship: -9999, shipG: BL.G, take: 300, sees: () => false, watches: () => false, hides: [{x: 0, g: 0}], buds: [], gates: [], rocks: [], flowers: []};
-const BLK = fieldKit(PG, BL_C), BL_S = {t: 0, jolt: 0, blows: 0};
-const BL_PEBBLES = Array.from({length: 60}, (_, i) => { const x = 20 + i * 24 + hash2(i, 3) * 14; return {x, big: hash2(i, 5) < 0.3 ? 3 : 2, up: 5 + hash2(i, 7) * 9}; }).filter(p => !(p.x > 210 && p.x < 396 || p.x > 474 && p.x < 542 || p.x > 572 && p.x < 902 || p.x > 962 && p.x < 1452));
+const BLK = fieldKit(PG, BL_C), BL_S = {t: 0, jolt: 0, blows: 0, lead: 64};
+const BL_PEBBLES = Array.from({length: 60}, (_, i) => { const x = 20 + i * 24 + hash2(i, 3) * 14; return {x, big: hash2(i, 5) < 0.3 ? 3 : 2, up: 5 + hash2(i, 7) * 9}; }).filter(p => !(p.x > 90 && p.x < 276 || p.x > 338 && p.x < 542 || p.x > 572 && p.x < 902 || p.x > 962 && p.x < 1452));
 const blIn = () => P.x < LB_BT_W, blRoom = () => { const m = l1Mid(); return m < 540 ? 0 : m < 900 ? 1 : 2; };
 const blTop = s => s.y - BL.H, blOver = s => P.x + P.w > s.x - BL.R && P.x < s.x + BL.R, blOn = s => P.grnd && blOver(s) && Math.abs(P.y + P.h - blTop(s)) < 3;
 const blFloor = c => { let y = 999; for(const b of c.bits) if(P.x + P.w > b.x && P.x < b.x + b.w) y = Math.min(y, b.y); return y; };
@@ -58,7 +59,8 @@ function blDraw(){ const F = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRec
   for(const c of BL_SLABS){ if(c.x < camX - 60 || c.x > camX + VW + 60) continue; const wet = c.x > 960; for(let i = 0; i < 6; i++) F(i ? '#3a5080' : '#4a6e9a', c.x - 3 - i, c.y + 9 + i * 2, 7 + i * 2, 2); if(wet) F('#2e4070', c.x - 8, c.y + 21, 17, 42);
     for(const b of c.bits){ F('#56708e', b.x, b.y, 8, 9); F('#d8e6f4', b.x, b.y, 8, 1); F('#34486a', b.x, b.y + 7, 8, 2); } F('#34486a', c.x - BL.HALF, c.bits[0].y, 1, 9); F('#34486a', c.x + BL.HALF - 1, c.bits[9].y, 1, 9); }
   const u = BL_S.t % BL.T; for(const p of BL_PEBBLES){ const k = u / 22, h = k < 1 && BL_S.blows ? p.up * 4 * k * (1 - k) : 0; F('#8a7f88', p.x, BL.G - p.big - h, p.big + 1, p.big); }
-  for(const s of BL_STONES){ const wob = !s.fly && BL.T - u < BL.TELL ? (frame >> 1 & 1) * ((BL.TELL - BL.T + u) / BL.TELL > 0.45 ? 1 : 0) : 0; if(s.fly) F('rgba(4,8,18,0.5)', s.x - 12, BL.G, 24, 2); ctx.save(); ctx.translate(Math.round(s.x) + wob, Math.round(s.y - 16)); ctx.rotate(Math.round(s.rot * 5) / 5); ctx.drawImage(BL_BALL, -17, -17); ctx.restore(); }
+  for(const s of BL_STONES){ const wob = !s.fly && BL.T - u < BL.TELL ? (frame >> 1 & 1) * ((BL.TELL - BL.T + u) / BL.TELL > 0.45 ? 1 : 0) : 0; if(s.fly) F('rgba(4,8,18,0.5)', s.x - 12, BL.G, 24, 2); ctx.save(); ctx.translate(Math.round(s.x + (s.fly ? 0 : 5 * (s.room.cells[s.i].tip || 0))) + wob, Math.round(s.y - 16)); ctx.rotate(Math.round((s.rot + (s.fly ? 0 : 0.3 * (s.room.cells[s.i].tip || 0))) * 10) / 10); ctx.drawImage(BL_BALL, -17, -17); ctx.restore(); }
+  for(const [x, y] of [[372, 219], [846, 160], [1396, 160]]){ const b = Math.round(Math.sin(frame / 14) * 2); for(let i = 0; i < 7; i++) F('#f4efe6', x + b + i, y - 30 + i, 2, 14 - i * 2); F('#f4efe6', x + b - 10, y - 25, 10, 4); }          // (the way on)
   BLK.draw(); }
 PG_SIGNS.push([60, 'STEP'], [548, 'THROWN'], [906, 'ACROSS']);
 { const y0 = PG.water, x0 = PG.waterX, play = PG.play, tick = play.tick, start = play.start, back = play.drawBackground, world = play.drawWorld, front = play.drawWorldFront, hud = play.drawHUD, key = play.key, step = play.beforeStep;
@@ -70,6 +72,7 @@ PG_SIGNS.push([60, 'STEP'], [548, 'THROWN'], [906, 'ACROSS']);
   play.drawBackground = function(cx, cy){ back.call(this, cx, cy); if(blIn()) blFar(); };
   play.drawWorld = function(){ const j = blIn() && BL_S.jolt > 0 ? Math.round(Math.sin(BL_S.jolt * 1.9) * BL_S.jolt / 13) : 0; if(j) ctx.translate(0, j); if(camX < LB_BT_W + 20) blDraw(); world.call(this); if(j) ctx.translate(0, -j); };
   play.drawWorldFront = function(){ if(front) front.call(this); if(blIn()){ BLK.drawFront(); ctx.fillStyle = 'rgba(70,146,160,0.4)'; ctx.fillRect(966, BL.WATER, 422, 46); ctx.fillStyle = '#d6efe8'; ctx.fillRect(966, BL.WATER, 422, 1); } };
+  const cam = play.camX; play.camX = function(){ if(!blIn()) return cam ? cam.call(this) : P.x - VW / 2 + 5; const l = blRoom() === 0 ? 64 : 44; BL_S.lead += ((P.x > 1380 ? 0 : l) - BL_S.lead) * 0.04; return P.x - VW / 2 + 5 + BL_S.lead; };          // (where he's got to get to is on the screen)
   play.drawHUD = function(){ if(hud) hud.call(this); if(blIn() && !TOUCH) px('R  AGAIN    G  NEXT', 6, 6, '#8aa8d0'); };
   play.key = function(e){ if(blIn() && !e.repeat && (e.code === 'KeyR' || e.code === 'KeyG')){ const n = blRoom() + (e.code === 'KeyG' ? 1 : 0), r = BL_ROOMS[n] || {at: LB_BT_W + 5, y: BL.G}; setCrouch(false); Object.assign(P, {x: r.at, y: r.y - P.h, vx: 0, vy: 0, push: 0}); LG_S.shove = null; blReset(); return; }
     if(key) key.call(this, e); }; }

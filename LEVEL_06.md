@@ -29,7 +29,7 @@ Scott: "Steady beat, and yes, build the boulder room first".
 - **The blow** comes every four seconds. Far off, a great block goes slowly up, and comes down on the beat; the ground rumbles first, and the boulder shivers.
 - **The boulder** can't be pushed. On level ground a blow throws it straight up and it comes down where it was. On a tipping slab it goes over to the next one, that way.
 - **The slabs** rock under Barnes's weight. So he stands where he wants it to go, and it comes right over his head. Then he has till the next blow to get round the far side of it, or he sends it back.
-- **Step:** the ledge is too high to jump to, but not from on top of the boulder.
+- **Step:** the ledge is too high to jump to, but not from on top of the boulder. (Scott, on the first version: "I like what I'm seeing with the tilting platforms and boulder and background smash. But I don't understand how I solve that first step". The ledge had been off the screen, the first blow did nothing, and it took two moves. Now it's one move, the first blow always sends the boulder somewhere, it leans the way it'll go, and an arrow marks each way on.)
 - **Thrown:** the ledge is too high for that as well. He has to be on it when the blow comes (the Ridge's launch).
 - **Across:** both, over water.
 - If it comes down on him it's the usual knock. It can't leave its slabs, so nobody's stuck.
