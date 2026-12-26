@@ -67,7 +67,7 @@ So nothing here can trap him: standing still is always enough. They sound like p
 | 9 | All of it, and quick |
 | 10 | The last hill: nothing in the way, as fast as he can go |
 
-**Rules for it:** each thing comes alone and safe first. What comes next is always in sight for more than a second. A mistake on the high road costs the high road, nothing else. Boulders are only on the low one once there are two. Left out on purpose: enemies to bounce on (nothing new strikes in this level), and anything chasing him (level 10 needs that).
+**Rules for it:** each thing comes alone and safe first. What comes next is always in sight for more than a second. A mistake on the high road costs the high road, nothing else. Boulders are only on the low one once there are two. Left out on purpose: enemies to bounce on (nothing new strikes in this level), and anything chasing him (level 9 needs that).
 
 ## The moment he gets them
 
@@ -86,7 +86,7 @@ It's the biggest thing that has happened in the game, and it happens to a tired 
 
 - **Failing must be fair.** On foot the pit can't be cleared, so it must never look as if it could with one better jump: he falls visibly short.
 - **Nobody waits long for the boots.** They come after the first fall, whatever the player does.
-- **The planet doesn't attack him here.** In level 6 the Snappers open by themselves, just before they strike: the same betrayal as the grass.
+- **The planet doesn't attack him here.** The Snappers first strike in level 10, when Barnes is alone and has nobody to tap them.
 - **Without Moon, Snappers are a much harder threat.** "And that's good, too." (Scott)
 - **Moon sees where the light came from.** It's the start of his being called away, and nobody remarks on it.
 

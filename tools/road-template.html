@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>HOMEBOUND 3: the road</title>
-<meta name="claude:search" content="A picture of HOMEBOUND 3's 19 levels as one road, from the green field to the Frozen Sea. Shows the landscape, when Barnes and Moon are together or apart, when each power is lent, and when each family of planet life is met, strikes and hunts. Point at or tap a level to read it. A level map, timeline or game design overview on a night-blue ground.">
+<meta name="claude:search" content="A picture of HOMEBOUND 3's 18 levels as one road, from the green field to the Frozen Sea. Shows the landscape, when Barnes and Moon are together or apart, when each power is lent, and when each family of planet life is met, strikes and hunts. Point at or tap a level to read it. A level map, timeline or game design overview on a night-blue ground.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
@@ -35,9 +35,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;v
  table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{padding:10px 0;border-bottom:1px solid var(--line)}td::before{content:attr(data-l);display:block;color:var(--dim);font-size:13px}}
 </style></head><body>
 <header><h1>HOMEBOUND 3: the road</h1>
-<p>19 levels, left to right. Point at or tap any level to read it below. In the text, <b>bold is decided</b> and the rest is still a proposal.</p></header>
+<p>18 levels, left to right. Point at or tap any level to read it below. In the text, <b>bold is decided</b> and the rest is still a proposal.</p></header>
 <section>
-<div class="scroll" id="sc"><div id="chart"><div id="names" aria-hidden="true"></div><svg id="s" tabindex="0" role="img" aria-label="The 19 levels as a road, with Barnes and Moon's paths, the lent powers and the twelve families of planet life. Use the left and right arrow keys to move between levels; the same facts are in the list at the end."></svg></div></div>
+<div class="scroll" id="sc"><div id="chart"><div id="names" aria-hidden="true"></div><svg id="s" tabindex="0" role="img" aria-label="The 18 levels as a road, with Barnes and Moon's paths, the lent powers and the twelve families of planet life. Use the left and right arrow keys to move between levels; the same facts are in the list at the end."></svg></div></div>
 <div id="key"></div>
 </section>
 <div id="panel" aria-live="polite"><div class="in"><div class="who"><h3 id="pn"></h3><small id="pa"></small></div><div id="pw"></div><div><small>New to play</small><span id="pp"></span></div><div><small>The planet</small><span id="pl"></span></div><div class="nav"><button id="prev" aria-label="Previous level">‹</button> <button id="next" aria-label="Next level">›</button></div></div></div>
@@ -47,13 +47,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;v
 <script>{
 // Built from LEVELS.md by tools/road.py: change that file, not this page.
 const D=/*DATA*/null/*END*/;
-const $=i=>document.getElementById(i),N=19,esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const $=i=>document.getElementById(i),N=18,esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const C={gold:'#ffd060',moon:'#f0592e',silver:'#cfd8e6',blue:'#5f9ff5',ice:'#eef6ff',dim:'#a3b2c9',line:'#26334c',bg:'#070b16'};
-// ── the landscape: pixels, 24 to a level ──
-const U=24,H=72,cv=document.createElement('canvas');cv.width=N*U;cv.height=H;
+// ── the landscape: pixels, 24 to a level (drawn as it was with 19, and the third lake level cut out of it) ──
+const U=24,H=72,cv=document.createElement('canvas');cv.width=19*U;cv.height=H;
 {const g=cv.getContext('2d'),r=(x,y=0)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5;return v-Math.floor(v)},px=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
  const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
- for(let x=0;x<N*U;x++)for(let y=0;y<H;y++){const t=x/(N*U),d=(r(x,y)-.5)*.12,k=Math.min(1,t*1.15);px(mix(mix('#3f7fc0','#0a1020',k),mix('#a8d8f0','#2a4468',k),Math.max(0,Math.min(1,y/H*1.2+d))),x,y)}
+ for(let x=0;x<19*U;x++)for(let y=0;y<H;y++){const t=x/(19*U),d=(r(x,y)-.5)*.12,k=Math.min(1,t*1.15);px(mix(mix('#3f7fc0','#0a1020',k),mix('#a8d8f0','#2a4468',k),Math.max(0,Math.min(1,y/H*1.2+d))),x,y)}
  for(let i=0;i<70;i++)px('#dfe9ff',190+r(i)*266,r(i,2)*30);
  const col=(x,h,cs)=>{for(let y=0;y<h;y++)px(cs[Math.min(cs.length-1,y===0?0:1+Math.floor((y+r(x,y)*4)/9))],x,H-h+y)};
  const at=(a,b,f)=>{for(let x=(a-1)*U;x<b*U;x++)f(x,x-(a-1)*U)};
@@ -76,7 +76,8 @@ const U=24,H=72,cv=document.createElement('canvas');cv.width=N*U;cv.height=H;
  at(19,19,(x,i)=>{if(i<8)col(x,34-(i>5?4:0),SN);else col(x,8+Math.abs(Math.sin(x/3))*3,['#f2f8ff','#5aa0ac','#2a6a78','#123c48'])});
  const q=g.createRadialGradient(449,H,1,449,H,15);q.addColorStop(0,'rgba(255,208,96,.95)');q.addColorStop(1,'rgba(255,190,60,0)');g.fillStyle=q;g.fillRect(434,H-16,22,16);
  for(let k=-4;k<=4;k++)px('#f0592e',446+k,22+Math.abs(k)*.6,1,3);for(let y=26;y<36;y++)px('#f0592e',446,y);px('#ffd060',445,36,3,2);px('#cfd8e6',445,38,3,4)}
-const IMG=cv.toDataURL();
+const cut=document.createElement("canvas");cut.width=N*U;cut.height=H;{const g=cut.getContext("2d");g.drawImage(cv,0,0,5*U,H,0,0,5*U,H);g.drawImage(cv,6*U,0,13*U,H,5*U,0,13*U,H)}
+const IMG=cut.toDataURL();
 // ── the chart ──
 const Y={act:14,land:28,lh:150,num:198,area:217,b0:330,pow:396,fam:492},FH=27,HT=Y.fam+D.families.length*FH+4;
 const nm=[['Level',Y.num,1],['Barnes and Moon',290,1],['Speed boots',Y.pow],['Sword of flame',Y.pow+24],['Golden wings',Y.pow+48],...D.families.map((f,i)=>[f.name,Y.fam+i*FH+12])];
@@ -86,21 +87,21 @@ const cx=n=>(n-.5)*cw,shape=(k,x,y)=>k==='met'?`<circle cx="${x}" cy="${y}" r="5
 function draw(){
  const w=Math.max(1080,$('sc').clientWidth-104);if(w===W)return;W=w;cw=W/N;const s=$('s');s.setAttribute('width',W);s.setAttribute('height',HT);let o='';
  const T=(x,y,t,a='middle',f='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${f}>${esc(t)}</text>`;
- for(const [a,b,t] of [[1,10,'Act 1: Moon on the pack'],[11,15,'Act 2: apart'],[16,18,'Act 3: together, then apart'],[19,19,'Final']])o+=T((a-1)*cw+(a>1?6:0),Y.act,t,'start','style="font-size:14px;font-weight:700"');
+ for(const [a,b,t] of [[1,9,'Act 1: Moon on the pack'],[10,14,'Act 2: apart'],[15,17,'Act 3: together, then apart'],[18,18,'Final']])o+=T((a-1)*cw+(a>1?6:0),Y.act,t,'start','style="font-size:14px;font-weight:700"');
  o+=`<image href="${IMG}" x="0" y="${Y.land}" width="${W}" height="${Y.lh}" preserveAspectRatio="none" style="image-rendering:pixelated"/><rect id="hl" y="${Y.land}" height="${HT-Y.land}" width="${cw}" fill="#fff" opacity=".12"/>`;
- for(const x of [10,15,18])o+=`<path d="M${x*cw} 0V${HT}" stroke="#4a5d82" stroke-width="1.5"/>`;
+ for(const x of [9,14,17])o+=`<path d="M${x*cw} 0V${HT}" stroke="#4a5d82" stroke-width="1.5"/>`;
  for(let n=1;n<=N;n++)o+=T(cx(n),Y.num+4,n,'middle','style="font-size:18px;font-weight:700"');
- for(const [a,b,t] of [[1,3,'The field'],[4,6,'The lake'],[7,8,'Mountains'],[9,9,'Shelter'],[10,10,'Down'],[11,11,'River'],[12,12,'Moon'],[13,13,'River'],[14,14,'Moon'],[15,15,'River'],[16,18,'The Ice Forest'],[19,19,'The sea']])o+=T((cx(a)+cx(b))/2,Y.area+5,t,'middle',`style="fill:${C.dim}"`);
+ for(const [a,b,t] of [[1,3,'The field'],[4,5,'The lake'],[6,7,'Mountains'],[8,8,'Shelter'],[9,9,'Down'],[10,10,'River'],[11,11,'Moon'],[12,12,'River'],[13,13,'Moon'],[14,14,'River'],[15,17,'The Ice Forest'],[18,18,'The sea']])o+=T((cx(a)+cx(b))/2,Y.area+5,t,'middle',`style="fill:${C.dim}"`);
  // Barnes and Moon: two lines, touching while they're together
  const B=Y.b0-14,M=B-8,U1=262,c=cx,h=cw/2,loop=(n,y,k)=>`L${c(n)-h*k} ${M} C${c(n)-h*k*.6} ${y} ${c(n)+h*k*.6} ${y} ${c(n)+h*k} ${M}`;
- const bar=`M0 ${B}H${c(10)} C${c(10)+h} ${B} ${c(10)+h} ${B+12} ${c(11)} ${B+12}H${c(15)} C${c(15)+h*1.4} ${B+12} ${c(15)+h} ${B} ${c(16)} ${B}H${c(18)} C${c(18)+h} ${B} ${c(18)+h*.8} ${B+12} ${c(19)-h*.6} ${B+12} S${c(19)+h*.3} ${B} ${W-3} ${B}`;
+ const bar=`M0 ${B}H${c(9)} C${c(9)+h} ${B} ${c(9)+h} ${B+12} ${c(10)} ${B+12}H${c(14)} C${c(14)+h*1.4} ${B+12} ${c(14)+h} ${B} ${c(15)} ${B}H${c(17)} C${c(17)+h} ${B} ${c(17)+h*.8} ${B+12} ${c(18)-h*.6} ${B+12} S${c(18)+h*.3} ${B} ${W-3} ${B}`;
  o+=`<path d="${bar}" fill="none" stroke="${C.silver}" stroke-width="5"/>`;
  const P=(d,sw)=>`<path d="${d}" fill="none" stroke="${C.moon}" stroke-width="${sw}" stroke-linecap="round"/>`;
- o+=P(`M2 ${M} ${loop(2,M-34,.6)} ${loop(9,M-46,.75)} L${c(10)} ${M}`,3)+P(`M${c(10)} ${M} C${c(10)+h} ${M} ${c(10)+h} ${U1} ${c(11)} ${U1} H${c(14)}`,5)+P(`M${c(14)} ${U1} H${c(15)} C${c(15)+h*1.4} ${U1} ${c(15)+h} ${M} ${c(16)} ${M} H${c(18)} C${c(18)+h} ${M} ${c(18)+h*.7} ${U1} ${c(19)-h*.6} ${U1} S${c(19)+h*.4} ${M} ${W-4} ${M}`,8);
- for(let n=1;n<=N;n++){const m=n===12||n===14,y=m?U1:n>10&&n<16?B+12:n===19?B+6:B;o+=`<circle cx="${c(n)}" cy="${y}" r="6" fill="${m?C.moon:C.silver}" stroke="#fff" stroke-width="2"/>`}
- for(const [n,y,t] of [[2,272,'Runaway 1'],[9,262,'Runaway 2'],[10,Y.b0+16,'Runaway 3: gone'],[12,248,'Jelly’s vision'],[14,248,'Immortal seen'],[16,Y.b0+16,'Reunion'],[18,248,'Pulled away'],[19,Y.b0+16,'The kite']])o+=T(Math.max(38,c(n)),y,t);
+ o+=P(`M2 ${M} ${loop(2,M-34,.6)} ${loop(8,M-46,.75)} L${c(9)} ${M}`,3)+P(`M${c(9)} ${M} C${c(9)+h} ${M} ${c(9)+h} ${U1} ${c(10)} ${U1} H${c(13)}`,5)+P(`M${c(13)} ${U1} H${c(14)} C${c(14)+h*1.4} ${U1} ${c(14)+h} ${M} ${c(15)} ${M} H${c(17)} C${c(17)+h} ${M} ${c(17)+h*.7} ${U1} ${c(18)-h*.6} ${U1} S${c(18)+h*.4} ${M} ${W-4} ${M}`,8);
+ for(let n=1;n<=N;n++){const m=n===11||n===13,y=m?U1:n>9&&n<15?B+12:n===18?B+6:B;o+=`<circle cx="${c(n)}" cy="${y}" r="6" fill="${m?C.moon:C.silver}" stroke="#fff" stroke-width="2"/>`}
+ for(const [n,y,t] of [[2,272,'Runaway 1'],[8,262,'Runaway 2'],[9,Y.b0+16,'Runaway 3: gone'],[11,248,'Jelly’s vision'],[13,248,'Immortal seen'],[15,Y.b0+16,'Reunion'],[17,248,'Pulled away'],[18,Y.b0+16,'The kite']])o+=T(Math.max(38,c(n)),y,t);
  // the powers she lends
- [[3,10,0],[15,18,0],[13,18,1],[17,18,2]].forEach(([a,b,i],k)=>{const y=Y.pow+i*24;o+=(k===1?'':`<path d="M0 ${y}H${W}" stroke="${C.line}"/>`)+`<rect x="${(a-1)*cw+8}" y="${y-7}" width="${(b-a+1)*cw-16}" height="14" rx="4" fill="${C.gold}"/><path d="M${W-14} ${y-7}l7 7-7 7-7-7z" fill="${C.gold}"/>`});
+ [[3,9,0],[14,17,0],[12,17,1],[16,17,2]].forEach(([a,b,i],k)=>{const y=Y.pow+i*24;o+=(k===1?'':`<path d="M0 ${y}H${W}" stroke="${C.line}"/>`)+`<rect x="${(a-1)*cw+8}" y="${y-7}" width="${(b-a+1)*cw-16}" height="14" rx="4" fill="${C.gold}"/><path d="M${W-14} ${y-7}l7 7-7 7-7-7z" fill="${C.gold}"/>`});
  o+=T(W-4,Y.pow+76,'all three fail in the forest, then hers to give for good','end',`style="fill:${C.dim}"`);
  // the planet's families
  D.families.forEach((f,i)=>{const y=Y.fam+i*FH+12;o+=`<path d="M0 ${y}H${W}" stroke="${C.line}"/><path d="M${c(f.met)} ${y}H${c(f.strike)}" stroke="${C.dim}" stroke-width="2" stroke-dasharray="2 5"/><path d="M${c(f.strike)} ${y}H${c(f.hunt)}" stroke="${C.blue}" stroke-width="2"/>`+shape('met',c(f.met),y)+shape('strike',c(f.strike),y)+shape('hunt',c(f.hunt),y)});

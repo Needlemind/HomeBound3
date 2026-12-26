@@ -17,7 +17,7 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
     window.go = (x, low) => { const d = x > l1Mid() ? 1 : -1; let t = 0; for (; t < 900 && (x - l1Mid()) * d > 0; t++) run([d > 0 ? 'ArrowRight' : 'ArrowLeft', ...(low ? ['ArrowDown'] : [])], 1); return t; };
     window.old = q => { for (let i = 0; i < 6; i++){ go(q.bud.x); run(['ArrowDown'], 40); run([], 40); } return q.bud.pressed; }; });
   // 1: in the grass
-  await E(() => { P.x = LB_SK - 40; run([], 20); go(SK_X + 150); run([], 30); }); await shot('1a_peeking');
+  await E(() => { run([], 20); go(SK_X + 150); run([], 30); }); await shot('1a_peeking');
   await E(() => { go(SKG[0].spots[0] - 50); run([], 12); }); await shot('1b_ducks');
   const s = await E(() => ({ old: old(SKG[0]), tries: SKG[0].tries })); 
   s.frames = await E(() => { go(SK_X + 100); run([], 80); let n = go(SK_X + 172); for (let i = 0; i < 1200 && !SKG[0].bud.pressed; i++){ const d = SKG[0].bud.x - l1Mid(); run(['ArrowDown', ...(Math.abs(d) > 8 ? [d > 0 ? 'ArrowRight' : 'ArrowLeft'] : [])], 1); n++; } return SKG[0].bud.pressed && n; });
@@ -28,6 +28,6 @@ const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
   t.frames = await E(() => { let i = 130; for (; i < 1200 && !SKG[1].bud.pressed; i++) run(['ArrowDown'], 1); return SKG[1].bud.pressed && i; }); await shot('2c_found_him');
   check('his turn to hide', !t.old && t.frames, t);
   const w = await E(() => { run([], 80); const open = SK_C.gates.map(g => +g.k.toFixed(1)); go(SK_END + 5); return { open, past: P.x > SK_END - 20 }; }); check('the way on', w.past && w.open.every(k => k === 1), w);
-  const a = await E(() => { P.x = SK_X + 90; run([], 5); PG.play.key({ code: 'KeyR', repeat: false }); run([], 5); return { pressed: SK_BUDS.filter(b => b.pressed).length, x: Math.round(P.x) }; }); check('again', !a.pressed, a);
+  const a = await E(() => { P.x = 200; run([], 5); PG.play.key({ code: 'KeyR', repeat: false }); run([], 5); return { pressed: SK_BUDS.filter(b => b.pressed).length, x: Math.round(P.x) }; }); check('again', !a.pressed, a);
   console.log(JSON.stringify(errs.slice(0, 5))); await b.close();
 })();

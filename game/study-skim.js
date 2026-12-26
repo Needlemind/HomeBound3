@@ -1,4 +1,4 @@
-// ═══ Study: THE SKIM (levels 4 to 6, LEVELS.md) ═══
+// ═══ Study: THE SKIM (levels 4 and 5, LEVELS.md) ═══
 // Scott, 2026-12-23: "I like the skim idea, if we can make the physics of it work well enough." So: four stretches of water, to feel it on. A study, not level 4, and
 // not its art. The move itself is the engine's (player.js, LEVEL.skim); what's here is the place, and the figures to choose.
 //   1 ACROSS      a short one: get used to it

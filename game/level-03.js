@@ -37,13 +37,13 @@ function l3Rows(){ const S = F1_S, m = l1Mid(), v = P.vx, moving = Math.abs(v) >
     j.o += (want - j.o) * k; j.hot = j.open; if(j.q > 0) j.q--;
     if(want < 1 && j.o < 0.45 && !over) j.shut = true; if(want > 1 && j.o > 0.3) j.shut = false; j.c.y = j.shut ? j.g - j.c.h + 2 : -999; } }
 
-const l3Leaf = hot => hot === 2 ? (faLight().life || {leaf: PL_LEAF[0]}).leaf.map(c => ramp([c, '#b8eeb6'], 0.2)) : hot ? ['#2f6a58', '#62b08a', '#b8eeb6'] : (faLight().life || {leaf: PL_LEAF[0]}).leaf;
+const l3Leaf = hot => hot ? ['#2f6a58', '#62b08a', '#b8eeb6'] : (faLight().life || {leaf: PL_LEAF[0]}).leaf;
 // one of them: a hooded jaw hung from a thorned stalk, and its other half in the turf below; he goes between
 // A Stop Point is the same plant and about the same size (Scott: the first, half as big again and bound in roots, was "too tied up, too big compared to the
 // rest"). What tells him, a long way off and not by its colour, is its mouth: clamped shut, the hood's lip down over the rest, and not a tooth to be seen
 // until it's tapped. That's kind 3 (level-03-art.js: L3_KIND)
 const JW = {W: 68, H: 108, X: 27, G: 102};
-const l3JawArt = (n, hot, kind = 0, low = n) => faGet('jaw' + n + (hot === 2 ? 'b' : hot ? 'h' : '') + kind + (low === n ? '' : '_' + low), () => { const J = JW, tight = kind === 3, [wide, tall] = L3_KIND[kind], T = new Pix(J.W, J.H), o = n / 20, C = l3Leaf(hot), D = ['#0c1626', ...C], cx = J.X, G = J.G, H = (35 - 7 * Math.min(1, o)) * tall, yb = Math.round(G - 20 - 28 * o), yr = Math.round(G - 2 - 20 * Math.max(0, 1 - low / 20)), tip = faLight().life ? faLight().life.tips : PL_TIPS;
+const l3JawArt = (n, hot, kind = 0) => faGet('jaw' + n + (hot ? 'h' : '') + kind, () => { const J = JW, tight = kind === 3, [wide, tall] = L3_KIND[kind], T = new Pix(J.W, J.H), o = n / 20, C = l3Leaf(hot), D = ['#0c1626', ...C], cx = J.X, G = J.G, H = (35 - 7 * Math.min(1, o)) * tall, yb = Math.round(G - 20 - 28 * o), yr = Math.round(G - 2 - 20 * Math.max(0, 1 - o)), tip = faLight().life ? faLight().life.tips : PL_TIPS;
   const p0 = [cx + 20, G + 3], p1 = [cx + 30, G - 98], p2 = [cx + 2, yb - H + 2];
   for(let i = 0; i <= 90; i++){ const t = i / 90, x = (1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * p1[0] + t * t * p2[0], y = (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * p1[1] + t * t * p2[1], w = t < 0.5 ? 2 : 1;
     for(let q = -w; q <= w; q++) for(let s = 0; s < 2; s++) T.set(x + q, y + s, q === w ? C[2] : q === -w ? D[0] : C[1]); if(i % 14 === 7){ T.set(x + w + 1, y - 1, C[2]); T.set(x + w + 2, y - 2, tip[0]); } }

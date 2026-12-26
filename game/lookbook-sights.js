@@ -2,7 +2,7 @@
 // Three spots at the Playground's start (Visual Dictionary: Look, Stone giants, Kite). Studies, not the art (phase 4).
 
 // ── the entrance: one crisp rock beside one soft gold glow (Visual Dictionary: the Look) ──
-const EN_ROCK = {z: 'medium', x: LB_BT_W + 48, face: 0, seed: 9};
+const EN_ROCK = {z: 'medium', x: 48, face: 0, seed: 9};
 function enDraw(){
   EN_ROCK.face = plFace(EN_ROCK.x); plRockDraw(EN_ROCK, 2);                       // pixels for the world: mountain granite, crisp
   const y = PL_G - 8;                                                              // soft light for Immortal: her glow, nothing else
@@ -91,7 +91,7 @@ function ktDraw(){
   ctx.drawImage(f.img, -(f.img.width >> 1), 0); ctx.restore();
 }
 
-PG_SIGNS.push([LB_BT_W + 4, 'THE LOOK'], [LB_GT, 'STONE GIANTS'], [LB_KT, 'THE KITE']);
+PG_SIGNS.push([4, 'THE LOOK'], [LB_GT, 'STONE GIANTS'], [LB_KT, 'THE KITE']);
 { const back0 = PG.play.drawBackground, world0 = PG.play.drawWorld;
   PG.play.drawBackground = function(cx, cy){ back0.call(this, cx, cy); gtDraw(cx, cy); };
   PG.play.drawWorld = function(){ world0.call(this); if(camX < LB_PL){ enDraw(); ktDraw(); } };

@@ -40,7 +40,7 @@ It starts on the very spot where Lake ends. There's one more pond, about eleven 
 
 **If he dawdles, or swims into an arch,** it has his ankle. It holds him about a second; then his boots kick him clear, further on than he was. There's no button for it (above: a threat he can switch off isn't one). It never hurts, never pulls him under, and never costs him more than a few steps. It can't catch a skim, so a good run off the first bank gets him a head start.
 
-**It stays in its pond.** It reaches up the bank, and goes back. Leaving the water completely is saved for level 14, and there it's Moon it's after (Scott agreed, 2026-12-25).
+**It stays in its pond.** It reaches up the bank, and goes back. Leaving the water completely is saved for level 13, and there it's Moon it's after (Scott agreed, 2026-12-25).
 
 Only once he's across, and at the foot of the ridge, does Moon hear the thud.
 
@@ -102,7 +102,7 @@ It's all in the score, `game/score-ridge.js`. The level only says what's happene
 
 ## The end
 
-On the far bank he walks on. Moon looks back. Behind them the whole mountain breathes out. We don't see it: we hear it, and its breath comes drifting over the water, and there's a thud in the ground. Then Moon goes after his father. In level 6, one of the mountains moves.
+On the far bank he walks on. Moon looks back. Behind them the whole mountain breathes out. We don't see it: we hear it, and its breath comes drifting over the water, and there's a thud in the ground. Then Moon goes after his father. Level 6 starts from there, in the mountains.
 
 **One view draws back, in the whole level:** the launch. Scott: "There are too many zooms in level 5. We only need it for the boulder launch (with Barnes on top). No other time actually requires it." There were five: the start, the stone in the crack, the top, and two at the end.
 

@@ -66,8 +66,8 @@ the slope, while Barnes is still staring; he's found by his flute, in the tall g
 - **The colour never lies either.** The blades that strike are a slightly lighter green, always, and never flash (Scott). The grass Moon hides in has none. They stay lighter afterwards, and that's what Barnes looks back at.
 - **The grass never touches Moon.** Not when he hides in it, and not when it strikes. **(Decided.)** Nobody says so. A planet that can't let go has
   seen something it would like to keep.
-- **Found by ear, with help.** The flowers point the way here. In level 9's dark there are none, and it's the flute alone.
-- **He's glad, not cross.** Cross is saved for level 9; panic, fog and silence for level 10.
+- **Found by ear, with help.** The flowers point the way here. In level 8's dark there are none, and it's the flute alone.
+- **He's glad, not cross.** Cross is saved for level 8; panic, fog and silence for level 9.
 - **The first patch is small, and Moon isn't there.** With him gone there's nobody to duck; the second time, there is.
 - **Never colour alone** (Scott: "incredibly valid"). The blades that strike also stand straighter and taller, they lean, there's the low sound, and Moon ducks.
 - **Always the same hiding places.** So a second try isn't luck.

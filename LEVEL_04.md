@@ -24,8 +24,8 @@ Three things:
 - **She makes it let go.** One gold tendril comes up out of the deep behind him, goes round the weed, and tightens till it opens. His boots flare and he's off. He was facing the bank all along: he thinks he kicked free. Whatever the player does, or doesn't, she comes. **She's finally answered him**, and there's a far-off call as she does.
 - **Moon sees her.** He stops hauling, and stares past his father.
 - **Her theme plays, bright, on flute and bells. No sitar.** It's the first time it's been heard in a major key.
-- **He called, she came, and it cost her.** Moon is the innocent cause of it, and that's part of what makes him leave in level 10. On the bank he gets his breath, looking ahead. Behind him the weed turns on her, winds round her and drags her under. Moon has gone to the water's edge for another look at her, and sees the light go out. He calls. Barnes looks round, and there's only water.
-- That's why she isn't in level 5, and why level 5 can ask the question this level sets up: it's got him again, Moon calls, and nobody comes. She's next seen in level 8, which has to be bigger.
+- **He called, she came, and it cost her.** Moon is the innocent cause of it, and that's part of what makes him leave in level 9. On the bank he gets his breath, looking ahead. Behind him the weed turns on her, winds round her and drags her under. Moon has gone to the water's edge for another look at her, and sees the light go out. He calls. Barnes looks round, and there's only water.
+- That's why she isn't in level 5, and why level 5 can ask the question this level sets up: it's got him again, Moon calls, and nobody comes. She's next seen in level 7, which has to be bigger.
 
 ## The water
 
@@ -69,7 +69,7 @@ Scott: "The background doesn't read as 'new area'... Can we please give Lakes a 
 - **The weeping trees move,** a little, each strand just behind the one beside it (Scott: "just a gentle bit of movement").
 - **The slate's beds are uneven:** thick and thin, leaning, stopping part of the way across (Scott, of the first ones: "a little too regular and not natural").
 - **Some of the stacks look like figures.** Shoulders and a head, never moving: a first hint of the stone giants.
-- It's one look for all the Lake levels (4 to 6), painted once.
+- It's one look for all the Lake levels (4 and 5), painted once.
 
 ## Not built yet
 

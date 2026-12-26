@@ -1,4 +1,4 @@
-// ═══ The boots ═══ from level 3 to level 9, and again from 15 (LEVELS.md)
+// ═══ The boots ═══ from level 3 to level 8, and again from 14 (LEVELS.md)
 // No button. Scott: "He runs, and the longer he runs, the faster he goes, with gold at his heels... stopping feels like a loss." And two moves of their own: the
 // SLIDE and the SKIM (engine/player.js). One place for all of it, so they're the same boots in every level. A level keeps their state (S, its own), and calls:
 //   bootsStart(S)                         at its start

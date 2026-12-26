@@ -40,7 +40,7 @@ Playground), ready for it.
 (Those about Moon hiding are level 2's now.)
 
 - **The bud wants Moon, not Barnes.** While Moon's gone it looks for him, and shuts. It's the first, gentlest taste of the empty
-  pack in level 11.
+  pack in level 10.
 - **Moon always looks the same way.** He's staring right, towards the sea and Immortal's call. He'll be facing the same
   way at the end of the second runaway, and the third. Nobody says so.
 - **No panic.** The first runaway keeps the music playing and the visor clear. That look is saved for the third.
