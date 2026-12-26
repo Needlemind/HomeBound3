@@ -1,5 +1,28 @@
 # Level 6: Teeth (a working name)
 
+> **Set aside (2026-12-26). Everything below the line is the old version.** Scott: "This level should take everything we've trained the player for in this area, and ramp it up. There's nothing to work out here, no challenge, no puzzle. We've become too story obsessed, and forgotten this is meant to be played."
+
+## Starting again, from the puzzles
+
+**The idea (agreed by Scott):** a Snapper bites whatever goes into its mouth, and holds on to it. So Barnes has to work out what to feed it.
+
+- Barnes, it knocks back. A boulder, or a log's branch, jams it open. With its mouth full it can't bite, so he can go through.
+- Moon's tap makes it let go. Down beside it asks him. What it had comes out on the side Barnes asked from.
+- A tap opens a jaw. It doesn't make it safe: an open one still bites. (Claude's: otherwise every puzzle is one tap.)
+
+**The puzzles.** Rooms marked * are built, plain, first in the Playground (`game/study-bite.js`, test `tests/bite.js`):
+
+1. * One boulder: roll it in.
+2. * The log: a jaw has it, and it's off as soon as it's let go. So where does he ask from?
+3. Wide water, no room for a run-up, because jaws stand in the way.
+4. * Two jaws, one boulder, and ground between them that rises and falls.
+5. The big one: all of it at once, and "a few minutes of being properly stuck" (agreed by Scott).
+6. The reward: flat out, a slide and a skim, with the weed behind him.
+
+**The rules it's held to:** each puzzle uses one more skill than the last, and nothing explains the answer. Mistakes cost time, and nobody gets stuck. Nothing takes control away, but for a few seconds at the end. Snappers always open for Moon (the bible).
+
+---
+
 **The rough version is built, for Scott to judge.** `game/level-06.js`, `-land`, `-art`. On the title, press 6, or play on from level 5. Its test: `tests/level06.js`. The name and the music are stand-ins (the music is level 1's, lent).
 
 **Agreed by Scott (2026-12-25):** "I agree with all of your points. Let's draw it up and see the rough cut. Please don't make the distant mountain personified. It has to feel like the planet moving, not a creature."

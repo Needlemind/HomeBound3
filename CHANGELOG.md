@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-26 | Level 6 starts again from its puzzles. "Teeth", the rough version, is set aside: only its jaws and the land moving at the end may be kept. The new idea: a Snapper bites whatever goes into its mouth, and holds on to it; Moon's tap makes it let go. Three plain rooms in the Playground first, for Scott to judge | Scott: "There's nothing to work out here, no challenge, no puzzle. We've become too story obsessed, and forgotten this is meant to be played"; yes to the idea, and to a big puzzle that takes a few minutes; "use the playground" |
 | 2026-12-25 | Level 6, working name Teeth: the rough version. The jaws strike; Barnes says no to Moon, then has to ask; a run in time with the jaws; and far off, the land moves (`LEVEL_06.md`) | Scott: "I agree with all of your points", and "It has to feel like the planet moving, not a creature". The wave, the name and the clamped jaw that doesn't bite are Claude's, for him to judge |
 | 2026-12-25 | Level 5, Ridge, approved, and merged into `main` with the engine's background zoom | Scott: "Yep. Proceed" |
 | 2026-12-25 | The Ridge's swim is approved. The weed's hunt is level 14's: it leaves the water completely there, and it's Moon it's after. The Ridge's music comes down to the other levels' loudest | Scott: "Yes to all questions" |

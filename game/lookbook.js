@@ -6,12 +6,13 @@
 
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
-const LB_SK = 80;                                                  // hide and seek with the buds (game/study-seek.js)
-const LB_EC = 1180;                                                  // a reason to go on: the echo, the ridge, crumbs (game/study-echo.js)
-const LB_L1 = 2580, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
-const LB_GR = 4200, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
-const LB_LG = 4960, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
-const LB_IF = 6200, LB_GT = 6820, LB_KT = 7240, LB_PL = 7560, LB_PN = 13180, LB_AS = 13580, LB_FR = 15200, LB_GM = 15620, LB_CW = 16390, LB_GB = 17100, LB_SL = 17540;
+const LB_BT_W = 1700;                                                 // level 6's puzzles, plain: it holds whatever it bites (game/study-bite.js)
+const LB_SK = 1780;                                                  // hide and seek with the buds (game/study-seek.js)
+const LB_EC = 2880;                                                  // a reason to go on: the echo, the ridge, crumbs (game/study-echo.js)
+const LB_L1 = 4280, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
+const LB_GR = 5900, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
+const LB_LG = 6660, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
+const LB_IF = 7900, LB_GT = 8520, LB_KT = 8940, LB_PL = 9260, LB_PN = 14880, LB_AS = 15280, LB_FR = 16900, LB_GM = 17320, LB_CW = 18090, LB_GB = 18800, LB_SL = 19240;
                                                                          // the Ice Forest (game/lookbook-ice.js), the Stone giants and the Kite
                                                                          // (game/lookbook-sights.js), Planet Life (game/lookbook-life.js), Panic (game/lookbook-panic.js),
                                                                          // the Area Strip (game/lookbook-areas.js),
@@ -20,7 +21,7 @@ const LB_IF = 6200, LB_GT = 6820, LB_KT = 7240, LB_PL = 7560, LB_PN = 13180, LB_
                                                                          // Colour Wall, the Glow Bench, the Scale Line
 PG.w += PG_O;
 const GM_X = LB_GM + 30, GM_PIT = {x: GM_X + 390, w: 24, floor: 392};   // the Garden, and its pit (Visual Dictionary: Falls)
-LEVEL = PG; solid(0, 300, LB_L1, 100); solid(LB_GR, 300, LB_LG - LB_GR, 100); solid(LB_LG + LB_LG_W, 300, GM_PIT.x - LB_LG - LB_LG_W, 100);   // (the studies build their own ground)
+LEVEL = PG; solid(LB_BT_W, 300, LB_L1 - LB_BT_W, 100); solid(LB_GR, 300, LB_LG - LB_GR, 100); solid(LB_LG + LB_LG_W, 300, GM_PIT.x - LB_LG - LB_LG_W, 100);   // (the studies build their own ground)
 solid(GM_PIT.x, GM_PIT.floor, GM_PIT.w, 400 - GM_PIT.floor);
 solid(GM_PIT.x + GM_PIT.w, 300, PG_O - GM_PIT.x - GM_PIT.w, 100); LEVEL = null;
 PG.colliders = [...PG.solids, ...PG.plats];

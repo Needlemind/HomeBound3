@@ -29,7 +29,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 - `game/level-06.js`, `game/level-06-land.js`, `game/level-06-art.js` (the jaws that strike, and the land that moves): level 6, the rough version; test `tests/level06.js`
 - `game/level-05-swim.js`: level 5's first pond, and the weed after him
 - `game/level-05.js`, `game/level-05-land.js`, `game/level-05-art.js` (the ridge that breathes: its plates, its ledges, the way down), `game/level-05-stone.js` (its boulders, and the puzzle): level 5, on level 4's lake; test `tests/level05.js`
-- `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (on the title's menu)
+- `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (on the title's menu); `game/study-bite.js`: level 6's puzzle rooms, first in the Playground (test `tests/bite.js`)
 - `game/jukebox.js`: the jukebox (J on the title)
 - `game/level-01.js`: level 1; `game/field-art.js`: the Field's art, morning to dusk (L); `game/field-plants.js`: its plants' colours, eye-plant and boulders; `game/field-taken.js`: the Kestrel taken; `game/field-ridge.js`: the ridge; `game/field-kit.js`, `game/field-echo.js`, `game/field-seek.js` and `game/kestrel.js` (HB2's ship): its scenes, shared with the Playground
 - `samples/`: the orchestra's recorded notes and percussion; `tools/samples.py` and `tools/drums.py` made them
