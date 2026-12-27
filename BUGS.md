@@ -73,3 +73,4 @@ The commit is in brackets.
 | 2026-12-24 | Scott | game | jukebox | Lake was missing two of its parts, the open lake and the fight: the list is written by hand and had fallen behind |
 | 2026-12-24 | Scott | game | 5 Reeds | At the end the view shot off to level 3 and stopped on a Snapper: Lake's closing camera move was still on, aiming at weed that is not in this level |
 | 2026-12-25 | Scott | engine | all | When the view drew back, the background stayed the size it was, so the willows and hills seemed to grow into giants |
+| 2026-12-27 | Scott | game | 6 Giants | The pool's current pulled right up to the edge of the first tipping slab, and the boulder was sat where he'd land, so unless a skim was perfect he was dragged off as he reached for it |

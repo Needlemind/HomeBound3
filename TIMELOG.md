@@ -94,3 +94,4 @@ MEASURING.md.
 | 2026-12-27 | Phase 3 level design | 05:40–05:41 | 6 | levels | Level 6 cut to four puzzles; The Door built in the Playground |
 | 2026-12-27 | Phase 3 level design | 05:48–05:50 | 7 | levels | The Door made simpler |
 | 2026-12-27 | Phase 3 level design | 05:53–06:06 | 18 | levels | Level 6 roughed out, start to finish |
+| 2026-12-27 | Phase 3 level design | 21:08–21:09 | 6 | levels | Level 6: the pool's current fixed |

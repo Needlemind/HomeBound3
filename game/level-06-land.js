@@ -4,7 +4,7 @@
 //   the first  a boulder, by itself, that jumps. Nothing to do about it but see it
 //   1 step     over a slab, and up off the top of it.     1 thrown  the same, but the ledge is out of reach of that, too
 //   2 door     Moon can't stay on the bud. A boulder can
-//   3 pool     too far to jump, and the current's against him: he skims. And then the slabs, and a boulder, over the water
+//   3 pool     too far to jump, and the current's against him till he's halfway: he skims. And then the slabs, the first of them clear to land on, and a boulder, over the water
 //   4 both     two boulders: one down in the pit; and one up on the bank, that he's walked right past. The bud wants one of them, and the ledge the other. Whichever he does first, it comes right
 //   the brow   the giants, near to
 //   the run    down, flat out, with loose rock leaping about in it
@@ -24,7 +24,7 @@ const F6 = (() => {
   // 2 the door
   marks.door = x; { const X = x, g = h; go(120); const R = room(X, [0], [[150, 1], [240, 0, 7]], {door: {x: X + 345, up: 56, bud: 1, at: 2}}); trough(X + 188); go(X + 222 - x); go(3, g - 9); go(30); go(3, g); go(X + 420 - x); rocks.push([X + 325, y(g + 268), 44, 212, 20, 13]); marks.doorway = R.door.x; crumb(X + 400, h + 30); }
   // 3 a hill to run at it from; and the pool, with the current coming down it
-  go(90, h + 16); go(70); go(230, h - 40); go(130, h - 4); marks.pool = x; { const X = x, g = h, w = {a: X + 8, y: y(g - 16)}; go(26, g - 30); go(40, g - 62); const S = X + 330; room(S, [0], [[0, 1], [112, 1], [224, 1]]); rooms.at(-1).g = g; for(const c of rooms.at(-1).cells) c[2] = y(g); go(S + 236 - x); h = g; land.push([x, y(g - 62)]);
+  go(90, h + 16); go(70); go(230, h - 40); go(130, h - 4); marks.pool = x; { const X = x, g = h, w = {a: X + 8, y: y(g - 16)}; go(26, g - 30); go(40, g - 62); const S = X + 330; room(S, [1], [[0, 1], [112, 1], [224, 1]]); rooms.at(-1).g = g; for(const c of rooms.at(-1).cells) c[2] = y(g); go(S + 236 - x); h = g; land.push([x, y(g - 62)]);
     rocks.push([S + 266, y(g + 142), 80, 142 + 76, 0, 0]); boxes.push([S + 251, y(g + 142), 30, 12]); land.push([S + 300, y(g - 62)]); x = S + 306; h = g + 142; land.push([x, y(h)]); go(60); w.b = S + 266; w.slabs = S - 40; marks.water = w; marks.slabs = S; crumb(X + 170, g + 34); }
   go(130); go(120, h + 8); go(70);
   // 4 both. He's up on the bank of it; the pit's below

@@ -21,14 +21,14 @@ It climbs all the way to the brow, and then it's down the far side. The blow com
 | 1 Step | As in the Playground | One move |
 | 1 Thrown | The ledge is out of reach, even off the boulder | The same move, then being on it when the blow comes (5) |
 | 2 The door | As in the Playground | Moon on a bud (2); one move |
-| 3 The pool | A hill to run down, and water too wide to jump, with the current against him. Then slabs and a boulder, over the water | The skim (4), two moves, and the launch (5) |
+| 3 The pool | A hill to run down, and water too wide to jump, with the current against him till he's halfway, and then with him (the Lake's rule). Then slabs, the first one clear to land on, and a boulder, over the water | The skim (4), one move, and the launch (5) |
 | 4 Both | **Two boulders.** One's up on the bank, in his way, and he'll most likely walk past it. The other's down in the pit, with a bud, a tall door and a high ledge | One boulder has to stay on the bud, and the ledge needs one too |
 | The brow | The giants, close. The view draws back (the only time). Moon's down off his father's back to watch, and jumps when it lands | Nothing. Walk on, and Moon comes |
 | The run | Down, with six boulders leaping in the way | The boots (3) |
 
 **The big one can be done either way round.** Send the bank's boulder down on to the bud first, and the pit's is free for the ledge. Or walk past it, use the pit's on the bud, find there's nothing left to climb on, and come back: the boulder on the bud is the step back up to the bank. There's no wrong order, and nothing to restart.
 
-**No traps:** the boulders never leave their places; the pool only ever sends him back to the side he skims from; a door that a boulder's opened stays open.
+**No traps:** the boulders never leave their places; the pool takes him back to the side he skims from, or on to the slabs; a door that a boulder's opened stays open.
 
 **Claude's, for Scott to judge:** the two boulders; the current in the pool; the boulders on the run; Moon watching on the brow; the stand-in name. The music's level 5's, lent. The background's still the lake's, with two mountains behind it, the far one heaved up and dropped: the art pass has to make this somewhere new.
 

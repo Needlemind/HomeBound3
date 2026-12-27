@@ -632,3 +632,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **The Door, simpler (Scott, 2026-12-27):** "I'm not sure how to work out the door (I like the idea, but not how it works in practice) - can we simplify that challenge?" The first go broke the rule Step had taught: one new idea, one move. Now the boulder goes on the bud (`LEVEL_06.md`). No verdict yet on Thrown or Across.
 
 **The Door approved, and level 6 roughed out (Scott, 2026-12-27):** "That's it, now let's build the actual level. Rough it out for me, and we can fix it there and then go for an art pass". Built (`LEVEL_06.md`). So: he plays it, it's fixed, and only then the art pass. Still open: its name; its own background; whether its music's level 5's or its own.
+
+**The pool, fixed (Scott, 2026-12-27):** "The current makes it pretty much impossible to get onto the final tilting platforms (I presume they're the last set?)" It was: a test player who isn't perfect made it 0 times in 24, and now it's 24 (`tests/level06.js`, sloppy). They weren't the last set: the big one's after them. From now on a puzzle's test has a clumsy player in it as well as a perfect one.

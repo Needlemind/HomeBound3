@@ -6,11 +6,11 @@
 //   MOON       wants to stay and watch. On the brow he's down off his father's back, jumping when it lands
 //   BARNES     hurries him on
 //   THE PLAYER puts what he's learnt together: Moon on a bud (2), the skim (4), a boulder to stand on, and to be thrown by (5)
-//   THE POOL   isn't the lake: it's up on the mountain, so the water's wherever he is (l6Water). What comes down it pushes him back to the near bank, but only as far as the first slab
-// NO TRAPS     the boulders always come back within reach; the pool puts him back where he skims from; and once a boulder's on a bud its door's open for good
+//   THE POOL   isn't the lake: it's up on the mountain, so the water's wherever he is (l6Water). Its current's as level 4's is: short of halfway to the slabs it takes him back, and past that it carries him on to them
+// NO TRAPS     the boulders always come back within reach; the pool puts him back where he skims from, or on to the slabs; and once a boulder's on a bud its door's open for good
 // ONE VIEW     draws back, on the brow, for the giants
 //   S.over  frames of the end    S.saw6  the brow's been seen    S.look6  how far the view leans on ahead, to where he's got to get to
-const L6 = {BLACK: 20, UP: 110, FREE: 230, T: 230, FLOW: 1.35, END: 430};
+const L6 = {BLACK: 20, UP: 110, FREE: 230, T: 230, FLOW: 1.35, TURN: 0.5, END: 430};
 const l6On = () => CUR && CUR.L === F1 && CUR.num === 6;
 for(const R of F6.rooms) if(R.door) R.door.b = F1_C.buds.find(b => b.x === R.cells[R.door.bud][0]);
 for(const R of F6.rooms) if(R.cells.length === 1) R.cells[0][2] = f1y(R.cells[0][0]);
@@ -30,7 +30,7 @@ L6K.place(true);
 
 // ── the pool ──
 function l6Water(){ if(P.afloat && l6InPool()) F1_S.deep6 = true; else if(P.grnd || P.skim) F1_S.deep6 = false; const w = F6.marks.water, up = l1Mid() > w.a - 260 && P.y < LK.Y - 60; F1.water = up ? w.y : LK.Y; F1.waterX = up ? [w.a, w.b] : [LK.SHORE - 30, F5.end]; }
-const l6Flow = x => { const w = F6.marks.water; return x > w.a && x < w.slabs - 4 ? -L6.FLOW * l3Clamp((x - w.a) / 40 + 0.25) : 0; };
+const l6Flow = x => { const w = F6.marks.water; const u = (x - w.a) / (w.slabs - w.a); return u <= 0 || u >= 1 ? 0 : u > L6.TURN ? L6.FLOW * 0.6 : -L6.FLOW * l3Clamp((x - w.a) / 40 + 0.25); };
 const l6InPool = () => F1_S.six > 0 && P.y + P.h < LK.Y - 60 && l1Mid() > F6.marks.water.a && l1Mid() < F6.marks.water.b;
 
 // which part of it he's in: its room, or null
