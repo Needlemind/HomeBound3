@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-27 | Level 6: three of its parts to be replaced. The run down becomes The Ride (built, as a test on the title); Thrown becomes The See-saw; the pool's puzzle becomes The Sinking; and the big one's made again out of them | Scott: "we play the same trick multiple times... can we be a bit more inventive here?", and of the run, "It's an anti-climax". The three are Claude's, agreed: "Yes to all three, build The Ride first" |
 | 2026-12-27 | Level 6, the rough version, start to finish: the first boulder, Step, Thrown, the door, the pool with the skim, two boulders at once, the brow, and the run down. The big puzzle and the pool's current are Claude's, for Scott to judge | Scott: "That's it, now let's build the actual level. Rough it out for me, and we can fix it there and then go for an art pass" |
 | 2026-12-27 | The Door made simpler: one move and one idea. The boulder goes on the bud, and holds it down for good, which Moon can't | Scott: "I'm not sure how to work out the door (I like the idea, but not how it works in practice) - can we simplify that challenge?" |
 | 2026-12-27 | Level 6 has four puzzles, not six: the boulder, the door, the water, and the big one. The Door is built, a plain room after Across | Scott: "Yes to four puzzles, build The Door next" |

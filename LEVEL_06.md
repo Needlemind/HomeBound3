@@ -32,6 +32,27 @@ It climbs all the way to the brow, and then it's down the far side. The blow com
 
 **Claude's, for Scott to judge:** the two boulders; the current in the pool; the boulders on the run; Moon watching on the brow; the stand-in name. The music's level 5's, lent. The background's still the lake's, with two mountains behind it, the far one heaved up and dropped: the art pass has to make this somewhere new.
 
+## What changes next (agreed by Scott, 2026-12-27)
+
+Having played it: "The blocks on the pivoting ledges, I do like them, but we play the same trick multiple times (move stone right, stand on stone for final high jump) can we be a bit more inventive here? And that last run of boulders boucing on the ground, I just run under them and get to the end of the level. No real idea what the challenge is intended to be here? It's an anti-climax, that's for sure". And, to all three below: "Yes to all three, build The Ride first".
+
+1. **The Ride takes the place of the run.** One blow too many breaks loose the slab they're standing on, and it goes down the mountain with them on it. It finishes the level's idea: first a boulder's loose, and then it's the ground under him. **He always survives it; playing it well makes it faster and smoother.** Built as a test, on the title (`game/study-ride.js`, `tests/ride.js`). Waiting for his verdict, and not in the level until then.
+2. **The See-saw takes the place of Thrown.** He's been getting out of the boulder's way; here he lets it land on the other end of his slab, and it flings him over a gap. Not begun.
+3. **The Sinking takes the place of the pool's puzzle.** Everywhere else he wants to keep the boulder; here he gets rid of it: into the water, the pool rises, and he floats up to the ledge. He still skims to get there. Not begun.
+4. **The big one's made again, last**, out of those. Step and The Door stay as they are.
+
+**The Ride, as built.** One idea: **where he stands tips it**, as with every slab in the level.
+
+| He | It |
+|---|---|
+| goes forward | goes faster; but its nose is down, and a rock stops it and pitches him forward |
+| goes back | lifts its nose, and rides over a rock with a kick |
+| is level with the ground as it lands (off a ledge, or after a blow) | is off again faster. On one end, it's slowed |
+| jumps | goes on beneath him: that's how he's over a trunk |
+| jumps right on the blow | comes up with him, high |
+
+Moon's at the front, having the time of his life. If Barnes is swept off, Moon digs his heels in and it waits, on the screen; run on ahead of it, and it comes and gets him. Test players: a good one's down in 37 seconds without a knock; a late one 40; one who only leans forward 52; one who stands still 84.
+
 ## The puzzles: four (agreed by Scott, 2026-12-26)
 
 "Yes to four puzzles, build The Door next". (It was six. The falling stones are dropped, as there was nothing to work out; the pool joins the water.)
