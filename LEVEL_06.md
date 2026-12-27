@@ -9,18 +9,20 @@
 - **The new thing: a blow moves everything that's loose.** The stone giants fight in the background, and each blow shakes the path. At first it's a danger. Then the player learns to use it. Each blow is seen and heard coming, so it's always fair.
 - **A few minutes of being properly stuck,** on the biggest puzzle. (Agreed for the old version. Carried over.)
 
-## The puzzles (proposed)
+## The puzzles: four (agreed by Scott, 2026-12-26)
 
-In this order, each with one more skill than the last. To be tried as plain rooms in the Playground first (Bible Rule #5).
+"Yes to four puzzles, build The Door next". (It was six. The falling stones are dropped, as there was nothing to work out; the pool joins the water.)
 
-| | The problem | What they already know | What the blow does |
+| | The problem | What they already know | Where it's got to |
 |---|---|---|---|
-| 1 | Loose stones overhead, and a clear stretch beyond | Running, the slide | Brings them down. Wait for it, then go |
-| 2 | A boulder too heavy to push, and a ledge too high without it | Rolling a boulder, using it as a step (5) | Bounces it on, the way the ground's tipped. So what he changes is the ground |
-| 3 | A door that's only open while Moon's on its bud | Leaving Moon (2), the sprint (3) | Shakes him off. Go straight after one, and he has till the next |
-| 4 | A wide meltwater pool, longer than any skim | The skim (4), the boulder | Drops the boulder in the water, somewhere to land. Where it drops is where he left it |
-| 5 | **The big one.** Two ledges that rise and fall, a door, a boulder, a pool | All of it | Moves every one of them at once. So the order he sets them up in is the puzzle |
-| 6 | The reward: down and away, the ground going behind him | Sprint, slide, skim | It's only noise now, and he's faster than it |
+| 1 | **The boulder:** get it where he can climb it, or be thrown by it | A boulder as a step, and the launch (5) | Built, plain. Step: "it was satisfying to do" (Scott). Thrown: waiting for his verdict |
+| 2 | **The door:** it's only up while Moon's on its bud, and a blow shakes him off. The boulder has to go through as well | Leaving Moon to hold a door (2), the sprint (3) | Built, plain. Waiting for his verdict |
+| 3 | **The water:** the boulder over water, and the skim | The skim (4) | Across is built, without the skim |
+| 4 | **The big one:** all of it at once | All of it | Not begun |
+
+Then the reward: down and away, flat out.
+
+**What every room's held to** (from what made Step work): the goal's in sight; the first thing he tries does something he can see; it shows what it's about to do; one new idea.
 
 ## The boulder room, as built (2026-12-26)
 
@@ -35,6 +37,16 @@ Scott: "Steady beat, and yes, build the boulder room first".
 - If it comes down on him it's the usual knock. It can't leave its slabs, so nobody's stuck.
 
 Claude's, for him to judge: the tipping slabs, four seconds, and riding it.
+
+## The door, as built (2026-12-27)
+
+- Moon sits on the bud, and the door goes up. He shakes as a blow's coming; it has him off, and the door comes down, slowly and then quicker.
+- The boulder can't get through a shut door: it just bumps. Through an open one, on the blow that shakes Moon off, it lands in the doorway, and the door comes down on it, and stops.
+- Then there are two ways on, and either will do. Moon lifts the door again, and Barnes goes over the boulder. Or he runs under the boulder while the next blow has it in the air, with the door riding on top of it.
+- From the far side he sends it on to the ledge, and climbs it.
+- He can get through by himself, with about half a second to spare. It does him no good: the ledge is too high. There's a bud on that side as well, so he can always come back.
+
+Claude's, for him to judge: the second way through, and the second bud.
 
 ## The three things
 
