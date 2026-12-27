@@ -74,9 +74,9 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `lookbook-panic.js` | **Panic**, on the player himself: baby Moon rides along, drifts up out of sight, and Barnes panics (his breath fogs the visor from his mouth, a soft cloud spreading up and back across the glass; each breath adds fog and the glass clears steadily, so faster breathing, with panic and when running, means more fog; standing, he searches left and right; running, 6% faster through the level's `speed()` hook) until Moon comes back and it clears. The music ducks out as the panic grows (`MUSIC.duck`), his breathing is heard in the helmet (filtered noise on `MUSIC.context`, in time with the fog's breaths), and the camera hangs on him, unsteady, through the level's `camX()` hook. |
 | `boots.js` | **The boots**, the same in every level that has them (3 to 8, and from 14): how they build speed, their glow and trail, and the figures for the slide and the skim (`BOOTS`). A level calls `bootsStart`, `bootsTick` and `bootsDraw` |
 | `study-skim.js` | **The Skim**, a test on the title (4): four stretches of water, the last too deep to stand in |
-| `study-ride.js` | **The Ride**, a test on the title (6): a loose slab, down the mountain, steered by where he stands on it |
+| `ride.js` | **The Ride**, the end of level 6: `rideKit(L, o)`, a loose slab, down the mountain, steered by where he stands on it; and `RIDE`, its figures and the way down |
 | `study-blow.js` | **A blow moves everything loose** (level 6), plain, first in the Playground: a heavy boulder, on slabs that tip |
-| `blow.js` | `blowKit(L, K, o)`: **a blow on a steady beat, and what it moves**. Boulders, slabs that tip, doors a boulder can hold open. Level 6 and the Playground share it |
+| `blow.js` | `blowKit(L, K, o)`: **a blow on a steady beat, and what it moves**. Boulders, slabs that tip, doors a boulder can hold open, and a see-saw. Level 6 and the Playground share it |
 | `jukebox.js` | The jukebox (J on the title): every song and its parts |
 | `level-0N….js`, `field-….js` | The levels and the Field's art: README.md lists them, `LEVEL_0N.md` explains them |
 | `hb3.js` | The wiring: `LEVELS` (levels 1 to 3 and the Playground), `GAME` (`id: 'homebound3'`, the way on, the end card, the title's menu), start-up |
