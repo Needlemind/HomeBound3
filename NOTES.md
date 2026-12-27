@@ -640,3 +640,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **The Ride's in (Scott, 2026-12-27):** "Put The Ride into level 6, build The See-saw next". Both done; The See-saw's in the Playground first (Rule #5), and waits for his verdict. Then: into the level in Thrown's place; The Sinking; the big one made again.
 
 **The See-saw's in, and The Sinking (Scott, 2026-12-27):** "Yes, put The See-saw into level 6, start The Sinking (just pop it into level 6, don't worry about playground)". So Rule #5 was set aside for this one, by him. Both are in. Next, on his verdict: the big one made again, out of these.
+
+**The Sinking's approved, and the big one's made again (Scott, 2026-12-27):** "The Sinking works, now rebuild the big one". It's in the level (`LEVEL_06.md`), and waits for his verdict. If it's right, the puzzles are done, and what's left of level 6 is its name, its music, and the art pass.

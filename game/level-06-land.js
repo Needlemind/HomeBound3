@@ -7,7 +7,8 @@
 //   3 door     Moon can't stay on the bud. A boulder can
 //   4 pool     too far to jump, and the current's against him till he's halfway: he skims
 //     sinking  the see-saw the other way about: he comes down on one end, and it's the boulder that goes. Into the hole the water's running out of; and up it comes, and up he comes with it
-//   5 both     two boulders: one down in the pit; and one up on the bank, that he's walked right past. The bud wants one of them, and the ledge the other. Whichever he does first, it comes right
+//   5 the big one  a bud that lets the water in, a hole that lets it out, and one boulder. On the bud it does no good: it's for the hole, and then Moon's few seconds on the bud are enough. Up on the
+//              water; and then a boulder to send over his own head, and beat to the end of a see-saw
 //   the brow   the giants, near to
 //   the ride   down, on the slab they were stood on to watch (game/ride.js: it's a long way, well below the lake)
 // Every wall is a rock with a lip of its own: he can't jump it from the ground
@@ -31,13 +32,14 @@ const F6 = (() => {
   marks.basin = x; { const X = x, e = h, f = e - 205, C = X + 262, w = {a: X, b: X + 400, low: y(f + 4), full: y(f + 182)}; w.y = w.low; rocks.push([X - 34, y(e), 40, 219, 0, 10]); go(1, f); go(92); go(3, f - 9); go(30); go(3, f); go(X + 204 - x); trough(X + 324, 12);
     const R = room(X, [0], [[220, 0, -14], [111, 0, 9]], {saw: {x: C, y: y(f + 14), half: 56, cell: 0}, sink: {cell: 1}}); marks.hole = X + 111; rocks.push([X + 338, y(f + 64), 70, 78, 12, 0]); marks.rock = X + 368; wall(X + 398, 190); marks.sink = w; marks.out = x; crumb(X + 300, f + 120); }
   go(130); go(120, h + 40); go(70);
-  // 5 both. He's up on the bank of it; the pit's below
-  marks.both = x; { const X = x, g = h, low = h - 78; go(60); go(1, g - 18); go(100); const u = X + 100, R = room(u, [0, 2], []); go(u + 57 - x, g - 18); go(3, low); rocks.push([u + 42, y(g), 32, 98, 0, 9]); h = low; const c = u + 104;
-    R.g = low; R.cells = [[u, 1, y(g)], [c, 0, y(low) + 7], [c + 90, 1, y(low)], [c + 178, 1, y(low)], [c + 300, 1, y(low)], [c + 388, 1, y(low)]]; R.door = {x: c + 238, up: 112, bud: 1, at: 4}; marks.pit = u + 74; marks.bud = c;
-    go(c - 18 - x); go(3, low - 9); go(30); go(3, low); go(c + 52 - x); trough(c + 214); go(c + 262 - x); trough(c + 418); rocks.push([c + 219, y(low + 270), 44, 270 - 112, 18, 14]); wall(c + 430, 142); crumb(c + 70, low + 60); }
+  // 5 the big one. Down: a basin, a sluice in the wall he drops in by, its bud up on a hump (so a boulder won't stay on it), a slab with a boulder on, and a hole. Then up on the water, to a shelf:
+  // a slab with a boulder on, and a see-saw a good run away from it. And the ledge, over a dip
+  marks.big = x; { const X = x, e = h, f = e - 205, w = {a: X, b: X + 412, f: y(f), low: y(f - 4), full: y(f + 182)}; w.y = w.low; rocks.push([X - 34, y(e), 40, 219, 0, 10]); go(1, f); go(66); go(10, f + 9); go(32); go(10, f); go(X + 158 - x); trough(X + 242); go(X + 298 - x); go(3, f - 9); go(30); go(3, f);
+    const R = room(X, [1], [[92, 0, -9, 1], [200, 1], [316, 0, 9]], {sink: {cell: 2}, door: {x: X + 15, up: 46, bud: 0, at: 99, sluice: true}}); R.g = f; marks.sluice = X + 15; marks.hole2 = X + 316; marks.flood = w; wall(X + 410, 190); marks.shelf2 = X + 410; crumb(X + 50, f + 150); }
+  { const g = h, S = x + 66, C = S + 122; go(S - 42 - x); marks.race = S; room(S, [0], [[0, 1], [C - S - 42, 0, 0, -1]], {lob: true, saw: {x: C, y: y(g), half: 56, cell: 1, pebs: 3}}); trough(S + 42); go(C - 57 - x); go(1, g - 20); go(112); go(110, g - 66); go(80); wall(C + 290, 136); marks.top = x; }
   // the brow; and down
-  go(120); go(200, h + 56); go(170, h + 14); marks.brow = x; crumb(x - 70, h + 60); marks.browY = y(h) - 120; marks.ride = x - 230; marks.run = marks.ride + RIDE.FLAT; { const X = marks.ride, g = h; for(const [px, py] of RIDE.WAY) if(px >= RIDE.FLAT) land.push([X + px, y(g) + py]); x = land.at(-1)[0]; } marks.end = marks.ride + RIDE.END + 420;
-  const clear = (X, r) => X > marks.basin - 40 && X < marks.out || X > marks.saw + 90 && X < marks.saw + 560 ? false : X > marks.brow + 120 && (X < marks.run || [...RIDE.ROCKS, ...RIDE.LOGS].some(q => Math.abs(marks.ride + q - X) < 50)) ? false : X < marks.water?.a - 20 || X > marks.water?.b + 100 ? !rooms.some(R => R.cells.some(c => Math.abs(c[0] - X) < 56 + r)) && !rocks.some(k => X > k[0] - r - 8 && X < k[0] + k[2] + r) : false;
+  go(120); go(200, h + 40); go(170, h + 14); marks.brow = x; crumb(x - 70, h + 60); marks.browY = y(h) - 120; marks.ride = x - 230; marks.run = marks.ride + RIDE.FLAT; { const X = marks.ride, g = h; for(const [px, py] of RIDE.WAY) if(px >= RIDE.FLAT) land.push([X + px, y(g) + py]); x = land.at(-1)[0]; } marks.end = marks.ride + RIDE.END + 420;
+  const clear = (X, r) => X > marks.basin - 40 && X < marks.out || X > marks.big - 40 && X < marks.top || X > marks.saw + 90 && X < marks.saw + 560 ? false : X > marks.brow + 120 && (X < marks.run || [...RIDE.ROCKS, ...RIDE.LOGS].some(q => Math.abs(marks.ride + q - X) < 50)) ? false : X < marks.water?.a - 20 || X > marks.water?.b + 100 ? !rooms.some(R => R.cells.some(c => Math.abs(c[0] - X) < 56 + r)) && !rocks.some(k => X > k[0] - r - 8 && X < k[0] + k[2] + r) : false;
   const along = (every, r, seed) => { const o = []; for(let X = F5.end + 20, i = 0; X < x - 30; X += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(X), r)) o.push(Math.round(X)); return o; };
   const doors = rooms.filter(R => R.door), buds = doors.map(R => ({x: R.cells[R.door.bud][0], hold: true}));
   return {land, rocks, boxes, rooms, crumbs, marks, buds, end: x, flowers: along(110, 8, 801), rocks2: along(330, 20, 802).filter(X => X < marks.brow), h: Math.max(...land.map(p => p[1])) + 240};

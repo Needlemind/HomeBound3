@@ -76,7 +76,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `study-skim.js` | **The Skim**, a test on the title (4): four stretches of water, the last too deep to stand in |
 | `ride.js` | **The Ride**, the end of level 6: `rideKit(L, o)`, a loose slab, down the mountain, steered by where he stands on it; and `RIDE`, its figures and the way down |
 | `study-blow.js` | **A blow moves everything loose** (level 6), plain, first in the Playground: a heavy boulder, on slabs that tip |
-| `blow.js` | `blowKit(L, K, o)`: **a blow on a steady beat, and what it moves**. Boulders, slabs that tip, doors a boulder can hold open, and a see-saw, that throws him, or that he throws a boulder with. Level 6 and the Playground share it |
+| `blow.js` | `blowKit(L, K, o)`: **a blow on a steady beat, and what it moves**. Boulders, slabs that tip, doors a boulder can hold open, and a see-saw, that throws him, or that he throws a boulder with. A sluice gate, and a boulder he can race. Level 6 and the Playground share it |
 | `jukebox.js` | The jukebox (J on the title): every song and its parts |
 | `level-0N….js`, `field-….js` | The levels and the Field's art: README.md lists them, `LEVEL_0N.md` explains them |
 | `hb3.js` | The wiring: `LEVELS` (levels 1 to 3 and the Playground), `GAME` (`id: 'homebound3'`, the way on, the end card, the title's menu), start-up |

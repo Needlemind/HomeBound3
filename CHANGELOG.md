@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-27 | Level 6: the big one's made again: a sluice, a hole and one boulder; and then a race with a boulder to a see-saw. The two boulders, the bank and the tall door are gone. The title's shortcut goes to it, in place of The Ride's | Scott: "The Sinking works, now rebuild the big one" |
 | 2026-12-27 | Level 6: The See-saw's in, for Thrown. The Sinking's in, for the slabs over the pool: he flings the boulder into the hole the water runs out of, and floats up | Scott: "Yes, put The See-saw into level 6, start The Sinking (just pop it into level 6, don't worry about playground)" |
 | 2026-12-27 | Level 6: The Ride's in it, in place of the run down. The See-saw's in the Playground, to try, before it takes the place of Thrown | Scott: "Put The Ride into level 6, build The See-saw next" |
 | 2026-12-27 | Level 6: three of its parts to be replaced. The run down becomes The Ride (built, as a test on the title); Thrown becomes The See-saw; the pool's puzzle becomes The Sinking; and the big one's made again out of them | Scott: "we play the same trick multiple times... can we be a bit more inventive here?", and of the run, "It's an anti-climax". The three are Claude's, agreed: "Yes to all three, build The Ride first" |
