@@ -33,17 +33,15 @@ const PAGE = 'file://' + path.resolve(__dirname, '..', 'index.html'), OUT = path
   check('ACROSS', await E(() => { b_room(2); const s = BL_STONES[2], a = [b_send(s, 1), b_send(s, 1), b_send(s, 1)], u = b_up(s); window.b_i = [a, u, b_u()]; b_until(() => s.fly && s.fly.t > 40, [], 400); return u && s.i === 3; }), await E(() => ({ i: b_i }))); await shot('3_up');
   check('and away', await E(() => { b_run(['ArrowRight', 'ArrowUp'], 4); b_run(['ArrowRight'], 56); return P.y + P.h === 160 && P.x > 1388; }), await s(2));
   // the door
-  await E(() => { window.b_ask = i => { b_go(BL_C.buds[i].x); b_until(() => b_u() < 40, [], 400); return b_until(() => BLK.S.moon.mode === 'sit', ['ArrowDown'], 90); }; b_room(3); });
-  check('DOOR: shut, it stops the boulder', await E(() => { const s = BL_STONES[3]; b_go(1692); b_until(() => s.fly, []); b_until(() => !s.fly, []); return s.i === 0 && BL_DOOR.h === 0; }), await s(3));
-  check('DOOR: through by himself', await E(() => { b_room(3); const a = b_ask(0), u = b_u(); b_until(() => l1Mid() > 1762, () => [...(P.grnd && l1Mid() > 1612 && l1Mid() < 1636 ? ['ArrowUp'] : []), 'ArrowRight'], 239 - u); window.b_i = [a, u, b_u()]; return l1Mid() > 1762; }), await E(() => ({ i: b_i, him: l1Mid() })));
-  check('DOOR: but the ledge is too high', await E(() => { b_go(1840); let top = 999; for (let t = 0; t < 300; t++) { b_run(t % 60 < 30 ? ['ArrowRight', 'ArrowUp'] : ['ArrowRight'], 1); top = Math.min(top, P.y + P.h); } return top > 225 && P.x < 1878 && BL_DOOR.h === 0; }));
-  check('DOOR: and back again', await E(() => { b_ask(1); return b_go(1700, 170); }), await s(3));
-  const prop = () => E(() => { b_room(3); const s = BL_STONES[3], a = b_ask(0), g = b_go(1692, 200); window.b_i = [a, g, b_u()]; b_until(() => s.fly, []); b_run([], 100); return s.i === 1 && Math.round(BL_DOOR.h) === 31; });
-  check('DOOR: propped', await prop(), await E(() => ({ i: b_i, door: BL_DOOR.h }))); await shot('4_propped');
-  check('DOOR: over it, with Moon', await E(() => { const s = BL_STONES[3]; b_ask(0); const g = b_go(1780, 200); window.b_i = [g, b_u(), Math.round(l1Mid())]; b_until(() => s.fly, []); b_until(() => !s.fly, []); return g && s.i === 2; }), await E(() => ({ i: b_i })));
-  check('DOOR: and up', await E(() => { const s = BL_STONES[3]; b_go(1800); b_up(s); b_run(['ArrowRight', 'ArrowUp'], 20); b_run(['ArrowRight'], 30); return P.y + P.h === 219; }), await s(3));
-  await prop();
-  check('DOOR: or under it, in the air', await E(() => { const s = BL_STONES[3]; b_go(1694); b_until(() => s.fly, [], 400); let t = 0; while (l1Mid() < 1775 && t++ < 120) { b_run(['ArrowRight'], 1); if (t === 34) window.b_h = [P.y, s.y]; } window.b_i = [t, LG_S.win]; return l1Mid() >= 1775 && !LG_S.win; }), await E(() => ({ i: b_i }))); await shot('4_under');
+  await E(() => { b_room(3); window.b_ask = () => { b_until(() => BL_STONES[3].fly, []); b_until(() => !BL_STONES[3].fly, []); b_go(1748); b_until(() => b_u() < 3, [], 400); return b_until(() => BLK.S.moon.mode === 'sit', ['ArrowDown'], 90); }; });
+  check('DOOR: with Moon on the bud, not room enough, even crawling', await E(() => { const a = b_ask(); let top = 0; b_until(() => { top = Math.max(top, BL_DOOR.h); return b_u() === 239; }, []); b_run([], 60); setCrouch(true); const h = P.h; setCrouch(false); window.b_i = [a, top, h]; return a && top > 7 && top < h - 2 && BL_DOOR.h === 0 && BLK.S.moon.mode === 'pack'; }), await E(() => ({ i: b_i }))); 
+  check('DOOR: nor flat out, from the bud', await E(() => { b_room(3); b_ask(); b_until(() => b_u() === 238, ['ArrowRight', 'ArrowDown']); b_run(['ArrowRight', 'ArrowDown'], 60); return P.x + P.w <= 1846; }), await s(3));
+  await E(() => { b_room(3); b_go(1692); b_run([], 15); }); await shot('4_tip');
+  check('DOOR: one move, and it is on the bud', await E(() => { b_room(3); return b_send(BL_STONES[3], 1) && blWedged(); }), await s(3)); await E(() => b_run([], 70)); await shot('4_open');
+  check('DOOR: it stays there, and the door stays up', await E(() => { b_run([], 700); return blWedged() && !BL_STONES[3].fly && BL_DOOR.h === 56; }), await s(3));
+  check('DOOR: and out', await E(() => b_go(1920, 400)), await s(3));
+  check('DOOR: and Moon on the bud when it comes', await E(() => { b_room(3); b_ask(); b_go(1692, 200); b_until(() => blWedged(), [], 900); b_run([], 90); return blWedged() && BLK.S.moon.mode === 'pack' && BL_DOOR.h === 56; }), await E(() => ({ m: BLK.S.moon.mode, h: BL_DOOR.h })));
+  check('DOOR: again, it is shut', await E(() => { b_room(3); return BL_DOOR.h === 0 && !BL_C.buds[0].pressed && BL_STONES[3].i === 0; }));
   check('no catching on the slabs', await E(() => { b_room(0); const s = BL_STONES[0]; let c = 0; b_send(s, -1); b_go(180); b_until(() => b_u() === 100, []); for (let t = 0; t < 14; t++) { const x = P.x; b_run(['ArrowRight'], 1); if (P.x - x < 0.4 && t > 4) c++; } window.b_c = c; return !c; }), await E(() => ({ c: b_c, him: l1Mid() })));
   await E(() => { b_room(2); b_go(1040); b_until(() => BL_STONES[2].fly && BL_STONES[2].fly.t > 20, []); }); await shot('3_over');
   check('out of the water', await E(() => { b_room(2); b_until(() => P.afloat, ['ArrowRight', 'ArrowUp'], 900); const w = P.afloat; return w && b_until(() => P.grnd && P.y + P.h < 308, () => frame % 40 < 20 ? ['ArrowRight', 'ArrowUp'] : ['ArrowRight'], 500); }), await s(2));

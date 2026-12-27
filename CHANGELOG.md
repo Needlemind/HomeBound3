@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-27 | The Door made simpler: one move and one idea. The boulder goes on the bud, and holds it down for good, which Moon can't | Scott: "I'm not sure how to work out the door (I like the idea, but not how it works in practice) - can we simplify that challenge?" |
 | 2026-12-27 | Level 6 has four puzzles, not six: the boulder, the door, the water, and the big one. The Door is built, a plain room after Across | Scott: "Yes to four puzzles, build The Door next" |
 | 2026-12-26 | The boulder room's first part made plainer: one move, not two, with the ledge in sight. The tipping slabs, the boulder and the blow in the background are liked | Scott: "I like what I'm seeing with the tilting platforms and boulder and background smash. But I don't understand how I solve that first step" |
 | 2026-12-26 | The giants' blows come on a steady beat. The first puzzle, one heavy boulder, is a plain room in the Playground: slabs tip under Barnes, and the blow sends the boulder the way they tip (the slabs are Claude's, for Scott to judge) | Scott: "Steady beat, and yes, build the boulder room first" |

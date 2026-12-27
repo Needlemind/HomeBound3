@@ -7,28 +7,29 @@
 //         It starts in the middle of the row: so the first blow, wherever he's stood, it goes somewhere, and that's how he finds out. And the ledge is on the screen by the time he's on the first slab
 // THROWN  the ledge is too high for that, too. But it goes up, on a level slab, higher than any ledge; and he can be on it
 // ACROSS  both, over water
-// THE DOOR  Moon holds it up, sat on its bud (level 2's); but a blow shakes him off, and down it comes. And the boulder's got to go through as well, and it only moves on a blow. So it wants to be in the
-//         doorway as the door comes down, which it stops. Then either: Moon lifts it again, and over the boulder he goes; or he runs under the boulder while it's in the air. There's a bud each side
+// THE DOOR  a bud lifts it, slowly. Moon can work the bud (level 2's), but every blow shakes him off, long before there's room to get under. The boulder's heavier: it goes on the bud, in its hollow, and stays there.
+//         One move, the one from STEP. (The first go had the boulder prop the door itself. Scott: "I'm not sure how to work out the door (I like the idea, but not how it works in practice) - can we simplify that challenge?")
 // NO TRAPS  the boulder only ever goes from slab to slab, and there's no way off the ends. What comes down on him knocks him back (level 2's 48 pixels). R: this one again. G: the next
 const BL = {T: 240, TELL: 74, G: 300, R: 16, H: 31, UP: 122, AIR: 92, OVER: 66, HOP: 42, HALF: 40, TIP: 5, WATER: 316};
 const BL_ROOMS = [
   {x: 0, at: 30, y: 300, start: 1, cells: [[140, 1], [228, 1], [316, 0]]},
   {x: 540, at: 556, y: 300, start: 1, cells: [[620, 1], [708, 1], [796, 1]]},
   {x: 900, at: 916, y: 300, start: 0, cells: [[1010, 1], [1122, 1], [1234, 1], [1346, 1]]},
-  {x: 1480, at: 1530, y: 300, start: 0, cells: [[1660, 1], [1748, 1], [1836, 0]]}];
-// how far up it is (h), and how fast it's coming down (v). It stands over the third room's second slab
-const BL_DOOR = {x: 1748, h: 0, v: 0, up: 128, room: 3, i: 1, c: {x: 1744, y: 0, w: 8, h: 300, t: 'g'}};
+  {x: 1480, at: 1530, y: 300, start: 0, cells: [[1660, 1], [1748, 0, 6]]}];
+// how far up it is (h), and how fast it's coming down (v). SLOW: with Moon on the bud. A blow comes before it's up as far as Barnes is high, crawling
+const BL_DOOR = {x: 1850, h: 0, v: 0, up: 56, SLOW: 0.045, room: 3, i: 1, c: {x: 1846, y: 0, w: 8, h: 300, t: 'g'}}, blWedged = () => { const s = BL_STONES[BL_DOOR.room]; return s.i === BL_DOOR.i && !s.fly; };
 const BL_SLABS = [], BL_STONES = [];
-for(const [r, R] of BL_ROOMS.entries()){ R.cells = R.cells.map(([x, rock]) => { const c = {x, y: BL.G, rock: !!rock, tip: 0, want: 0, bits: []}; if(rock){ for(let i = 0; i < 10; i++) c.bits.push({x: x - BL.HALF + i * 8, y: c.y, w: 8, h: 9, t: 'g', slope: true, u: (i - 4.5) / 4.5}); BL_SLABS.push(c); } return c; });
+for(const [r, R] of BL_ROOMS.entries()){ R.cells = R.cells.map(([x, rock, dip]) => { const c = {x, y: BL.G + (dip || 0), rock: !!rock, tip: 0, want: 0, bits: []}; if(rock){ for(let i = 0; i < 10; i++) c.bits.push({x: x - BL.HALF + i * 8, y: c.y, w: 8, h: 9, t: 'g', slope: true, u: (i - 4.5) / 4.5}); BL_SLABS.push(c); } return c; });
   BL_STONES.push({room: R, r, c: {x: 0, y: -9999, w: BL.R * 2, h: BL.H - 1, t: 'g'}}); }
 LEVEL = PG;
 solid(0, 300, 96, 100); solid(96, 318, 178, 82); solid(274, 300, 84, 100); solid(358, 219, 182, 181); solid(343, 219, 15, 12);                 // STEP: the rocking slabs' trough, a firm bit, the ledge
 solid(540, 300, 36, 100); solid(576, 318, 262, 82); solid(838, 160, 62, 240); solid(823, 160, 15, 12);                                         // THROWN
 solid(900, 300, 66, 100); solid(966, 362, 422, 38); solid(1388, 160, 62, 240); solid(1373, 160, 15, 12); solid(1450, 300, 166, 100);
-solid(1616, 318, 176, 82); solid(1792, 300, 86, 100); solid(1878, 219, 72, 181); solid(1863, 219, 15, 12); solid(1950, 300, LB_BT_W - 1950, 100); solid(1736, 0, 24, 168);          // THE DOOR, and the rock it hangs in  // ACROSS
+// ACROSS
+solid(1616, 318, 88, 82); solid(1704, 300, 28, 100); solid(1732, 306, 32, 94); solid(1764, 300, LB_BT_W - 1764, 100); solid(1838, 0, 24, 240);          // THE DOOR: the slab's trough, the bud's hollow, and the rock the door hangs in
 LEVEL = null;
 PG.colliders = [...PG.solids, ...PG.plats, ...PG.colliders.filter(c => !PG.solids.includes(c) && !PG.plats.includes(c)), ...BL_SLABS.flatMap(c => c.bits), ...BL_STONES.map(s => s.c), BL_DOOR.c];
-const BL_C = {ship: -9999, shipG: BL.G, take: 300, sees: () => false, watches: () => false, hides: [{x: 0, g: 0}], buds: [1598, 1806].map((x, i) => ({x, g: BL.G, gate: i, hold: true})), gates: [0, 1].map(() => ({x: -900, y: 0, h: 1})), rocks: [], flowers: [], moonDoes: {
+const BL_C = {ship: -9999, shipG: BL.G, take: 300, sees: () => false, watches: () => false, hides: [{x: 0, g: 0}], buds: [{x: 1748, g: BL.G + 6, gate: 0, hold: true}], gates: [{x: -900, y: 0, h: 1}], rocks: [], flowers: [], moonDoes: {
   // on the bud, till a blow has him off it; and he's shaking before it does
   sit(M){ const u = BL_S.t % BL.T, w = u > BL.T - BL.TELL * 0.6 ? (frame >> 1 & 1) * 2 - 1 : 0; M.x += (M.bud.x + w - M.x) * 0.5; M.y = M.bud.g - 7 - Math.abs(Math.sin(M.t / 14)); return w * 2; },
   shaken(M, px0, py0){ const k = TK.ease(M.t / 26); M.x = M.fx + (px0 - M.fx) * k; M.y = M.fy + (py0 - M.fy) * k - Math.sin(k * Math.PI) * 26; if(M.t >= 26) BLK.moon('pack'); return -4 * Math.cos(M.t / 3); }}};
@@ -46,14 +47,15 @@ function blSlabs(){ const m = l1Mid(), up = BL_STONES.some(blOn); for(const c of
     c.tip += (c.want - c.tip) * 0.16; for(const b of c.bits) b.y = c.y + Math.round(BL.TIP * c.tip * b.u); if(on) P.y = blFloor(c) - P.h; } }
 // ── the blow ──
 function blBlow(){ const S = BL_S; S.jolt = 26; S.blows++; SND.hit('ridgeFall'); SND.hit('stoneLand', 0.7); for(let i = 0; i < 12; i++) burst(camX + Math.random() * VW, BL.G - 1, '#6a80a4', 1);
-  for(const s of BL_STONES){ if(s.fly) continue; const c = s.room.cells[s.i], D = BL_DOOR, there = s.r === D.room, d = Math.abs(c.tip) > 0.5 ? Math.sign(c.tip) : 0, to = d && !(there && s.i + d === D.i && D.h < 80) ? s.room.cells[s.i + d] : null, low = there && s.i === D.i;          // (a shut door's in its way; and in the doorway there's rock over it)
-    s.fly = to ? {t: 0, n: BL.HOP, h: BL.OVER, x0: s.x, x1: to.x, i: s.i + d} : {t: 0, n: d ? 24 : low ? 84 : BL.AIR, h: d ? 14 : low ? 90 : BL.UP, x0: s.x, x1: s.x, i: s.i}; if(blNear(s.x) > 0) burst(s.x, s.y - 2, '#b8c4ca', 6); }
+  for(const s of BL_STONES){ if(s.fly) continue; const c = s.room.cells[s.i], D = BL_DOOR, there = s.r === D.room, d = Math.abs(c.tip) > 0.5 ? Math.sign(c.tip) : 0, to = d ? s.room.cells[s.i + d] : null; if(there && s.i === D.i) continue;          // (down in the bud's hollow, it isn't loose any more)
+    s.fly = to ? {t: 0, n: BL.HOP, h: BL.OVER, x0: s.x, x1: to.x, i: s.i + d} : {t: 0, n: d ? 24 : BL.AIR, h: d ? 14 : BL.UP, x0: s.x, x1: s.x, i: s.i}; if(blNear(s.x) > 0) burst(s.x, s.y - 2, '#b8c4ca', 6); }
   const M = BLK.S.moon; if(M.mode === 'sit'){ M.bud.pressed = false; SND.sfx('moonNear', {gain: 0.7}); burst(M.x, M.y, '#ff7a40', 5); BLK.moon('shaken'); } }
-// ── the door ── up while Moon's on a bud; let go, it comes down, slowly and then quicker, and stops on whatever's under it
-function blDoor(){ const D = BL_DOOR, s = BL_STONES[D.room], h0 = D.h; if(BLK.S.moon.mode === 'sit'){ D.v = 0; D.h = Math.min(D.up, D.h + 4); } else { D.v += 0.045; D.h -= D.v; }
-  const on = Math.max(0, Math.abs(s.x - D.x) < 20 ? BL.G - blTop(s) : 0, P.x + P.w > D.x - 4 && P.x < D.x + 4 && P.y + P.h > BL.G - D.up ? BL.G - P.y + 1 : 0); if(D.h <= on){ if(D.v > 0.8){ SND.hit('stoneLand', 0.8 * blNear(D.x)); burst(D.x, BL.G - on, '#b8c4ca', 6); } D.h = Math.min(on, D.up); D.v = 0; } if(!h0 && D.h > 0) SND.sfx('drop'); }
-function blStone(s){ const on = blOn(s), x0 = s.x, y0 = s.y, f = s.fly; if(f){ const k = ++f.t / f.n; s.x = f.x0 + (f.x1 - f.x0) * k; s.y = BL.G - f.h * 4 * k * (1 - k); s.rot += Math.sign(f.x1 - f.x0) * 0.12;
-    if(k >= 1){ s.fly = null; s.i = f.i; s.x = f.x1; s.y = BL.G; SND.hit('stoneLand', 0.3 + 0.7 * blNear(s.x)); burst(s.x, s.y - 2, '#b8c4ca', 8); } }
+// ── the door ── up, slowly, while Moon's on the bud; let go, and it drops. With the boulder on it, up it goes, and it stays up
+function blDoor(){ const D = BL_DOOR, M = BLK.S.moon, b = BL_C.buds[0], h0 = D.h, w = blWedged(); if(w){ if(!b.pressed){ b.pressed = true; SND.sfx('drop'); } if(M.mode === 'press' || M.mode === 'sit') BLK.moon('shaken'); }
+  if(w || M.mode === 'sit'){ D.v = 0; D.h = Math.min(D.up, D.h + (w ? 1 : D.SLOW)); if(!h0) SND.hit('stoneRoll', 0.8); if(h0 < D.up && D.h === D.up) SND.hit('stoneLand', 0.8); return; }
+  D.v += 0.1; D.h -= D.v; if(D.h <= 0){ if(h0 > 1){ SND.hit('stoneLand', 0.8 * blNear(D.x)); burst(D.x, BL.G, '#b8c4ca', 6); } D.h = D.v = 0; } }
+function blStone(s){ const on = blOn(s), x0 = s.x, y0 = s.y, f = s.fly; if(f){ const k = ++f.t / f.n; s.x = f.x0 + (f.x1 - f.x0) * k; s.y = BL.G - f.h * 4 * k * (1 - k) + (s.room.cells[f.i].y - BL.G) * k; s.rot += Math.sign(f.x1 - f.x0) * 0.12;
+    if(k >= 1){ s.fly = null; s.i = f.i; s.x = f.x1; s.y = s.room.cells[s.i].y; SND.hit('stoneLand', 0.3 + 0.7 * blNear(s.x)); burst(s.x, s.y - 2, '#b8c4ca', 8); } }
   const top = blTop(s), feet = P.y + P.h;
   if(on || s.fly && s.y < y0 && P.vy >= 0 && blOver(s) && feet <= y0 - BL.H + 4 && feet > top){ P.x += s.x - x0; P.y = top - P.h; P.vy = Math.max(0, P.vy); return; }        // (whoever's on it goes with it)
   if(!ov(P.x, P.y, P.w, P.h, s.x - BL.R, top, BL.R * 2, BL.H - 1)) return;
@@ -71,10 +73,10 @@ function blFar(){ const S = BL_S, u = S.t % BL.T, k = u < 14 ? 0 : u < BL.T - 12
 function blDraw(){ const F = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
   for(const c of BL_SLABS){ if(c.x < camX - 60 || c.x > camX + VW + 60) continue; const wet = c.x > 960 && c.x < 1400; for(let i = 0; i < 6; i++) F(i ? '#3a5080' : '#4a6e9a', c.x - 3 - i, c.y + 9 + i * 2, 7 + i * 2, 2); if(wet) F('#2e4070', c.x - 8, c.y + 21, 17, 42);
     for(const b of c.bits){ F('#56708e', b.x, b.y, 8, 9); F('#d8e6f4', b.x, b.y, 8, 1); F('#34486a', b.x, b.y + 7, 8, 2); } F('#34486a', c.x - BL.HALF, c.bits[0].y, 1, 9); F('#34486a', c.x + BL.HALF - 1, c.bits[9].y, 1, 9); }
-  { const D = BL_DOOR, b = BL.G - Math.round(D.h); F('#2a3d6a', 1736, 0, 24, 168); F('#4a6e9a', 1736, 167, 24, 1); F('#4a6e9a', 1736, 0, 1, 168); F('#6a5a48', D.x - 4, b - 132, 8, 132); for(let y = b - 6; y > b - 132; y -= 18) F('#4a3e32', D.x - 4, y, 8, 2); F('#a8937a', D.x - 4, b - 132, 1, 132); F('#c8b498', D.x - 4, b - 2, 8, 2); F('#2a3d6a', D.x - 5, 0, 10, 166); }
+  { const D = BL_DOOR, b = BL.G - Math.round(D.h), n = 62; F('#2a3d6a', 1838, 0, 24, 240); F('#4a6e9a', 1838, 0, 1, 240); F('#4a6e9a', 1838, 239, 24, 1); ctx.save(); ctx.beginPath(); ctx.rect(D.x - 6, 238, 12, 62); ctx.clip(); F('#6a5a48', D.x - 4, b - n, 8, n); for(let y = b - 6; y > b - n; y -= 14) F('#4a3e32', D.x - 4, y, 8, 2); F('#a8937a', D.x - 4, b - n, 1, n); F('#c8b498', D.x - 4, b - 2, 8, 2); ctx.restore(); }
   const u = BL_S.t % BL.T; for(const p of BL_PEBBLES){ const k = u / 22, h = k < 1 && BL_S.blows ? p.up * 4 * k * (1 - k) : 0; F('#8a7f88', p.x, BL.G - p.big - h, p.big + 1, p.big); }
   for(const s of BL_STONES){ const wob = !s.fly && BL.T - u < BL.TELL ? (frame >> 1 & 1) * ((BL.TELL - BL.T + u) / BL.TELL > 0.45 ? 1 : 0) : 0; if(s.fly) F('rgba(4,8,18,0.5)', s.x - 12, BL.G, 24, 2); ctx.save(); ctx.translate(Math.round(s.x + (s.fly ? 0 : 5 * (s.room.cells[s.i].tip || 0))) + wob, Math.round(s.y - 16)); ctx.rotate(Math.round((s.rot + (s.fly ? 0 : 0.3 * (s.room.cells[s.i].tip || 0))) * 10) / 10); ctx.drawImage(BL_BALL, -17, -17); ctx.restore(); }
-  for(const [x, y] of [[372, 219], [846, 160], [1396, 160], [1892, 219]]){ const b = Math.round(Math.sin(frame / 14) * 2); for(let i = 0; i < 7; i++) F('#f4efe6', x + b + i, y - 30 + i, 2, 14 - i * 2); F('#f4efe6', x + b - 10, y - 25, 10, 4); }          // (the way on)
+  for(const [x, y] of [[372, 219], [846, 160], [1396, 160], [1900, 300]]){ const b = Math.round(Math.sin(frame / 14) * 2); for(let i = 0; i < 7; i++) F('#f4efe6', x + b + i, y - 30 + i, 2, 14 - i * 2); F('#f4efe6', x + b - 10, y - 25, 10, 4); }          // (the way on)
   BLK.draw(); }
 PG_SIGNS.push([60, 'STEP'], [548, 'THROWN'], [906, 'ACROSS'], [1500, 'THE DOOR']);
 { const y0 = PG.water, x0 = PG.waterX, play = PG.play, tick = play.tick, start = play.start, back = play.drawBackground, world = play.drawWorld, front = play.drawWorldFront, hud = play.drawHUD, key = play.key, step = play.beforeStep;

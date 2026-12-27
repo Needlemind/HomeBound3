@@ -628,3 +628,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **The blow, tried first with one boulder (Scott, 2026-12-26):** "Steady beat, and yes, build the boulder room first". Built (`LEVEL_06.md`). If it isn't fun with one boulder, the other puzzles don't get built. Its beat isn't tied to the music yet: that's for when level 6 has its own.
 
 **The boulder room works (Scott, 2026-12-26):** on Step, once it was made plainer: "That makes more sense and it was satisfying to do". No verdict yet on Thrown or Across. What made the difference, and so what every puzzle room should be held to: the goal's in sight before the puzzle is; the first thing you try does something you can see; it shows what it's about to do; and one new idea takes one move.
+
+**The Door, simpler (Scott, 2026-12-27):** "I'm not sure how to work out the door (I like the idea, but not how it works in practice) - can we simplify that challenge?" The first go broke the rule Step had taught: one new idea, one move. Now the boulder goes on the bud (`LEVEL_06.md`). No verdict yet on Thrown or Across.

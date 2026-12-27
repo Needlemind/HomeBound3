@@ -16,7 +16,7 @@
 | | The problem | What they already know | Where it's got to |
 |---|---|---|---|
 | 1 | **The boulder:** get it where he can climb it, or be thrown by it | A boulder as a step, and the launch (5) | Built, plain. Step: "it was satisfying to do" (Scott). Thrown: waiting for his verdict |
-| 2 | **The door:** it's only up while Moon's on its bud, and a blow shakes him off. The boulder has to go through as well | Leaving Moon to hold a door (2), the sprint (3) | Built, plain. Waiting for his verdict |
+| 2 | **The door:** its bud lifts it slowly, and every blow shakes Moon off before there's room. The boulder's heavier | Moon on a bud, holding a door (2); the boulder, from puzzle 1 | Made simpler, plain. Waiting for his verdict |
 | 3 | **The water:** the boulder over water, and the skim | The skim (4) | Across is built, without the skim |
 | 4 | **The big one:** all of it at once | All of it | Not begun |
 
@@ -38,15 +38,17 @@ Scott: "Steady beat, and yes, build the boulder room first".
 
 Claude's, for him to judge: the tipping slabs, four seconds, and riding it.
 
-## The door, as built (2026-12-27)
+## The door, as built (second go, 2026-12-27)
 
-- Moon sits on the bud, and the door goes up. He shakes as a blow's coming; it has him off, and the door comes down, slowly and then quicker.
-- The boulder can't get through a shut door: it just bumps. Through an open one, on the blow that shakes Moon off, it lands in the doorway, and the door comes down on it, and stops.
-- Then there are two ways on, and either will do. Moon lifts the door again, and Barnes goes over the boulder. Or he runs under the boulder while the next blow has it in the air, with the door riding on top of it.
-- From the far side he sends it on to the ledge, and climbs it.
-- He can get through by himself, with about half a second to spare. It does him no good: the ledge is too high. There's a bud on that side as well, so he can always come back.
+Scott, on the first: "I'm not sure how to work out the door (I like the idea, but not how it works in practice) - can we simplify that challenge?" It had asked for the boulder to prop the door itself, and then to be sent on to a ledge: too many moves, and two new ideas at once.
 
-Claude's, for him to judge: the second way through, and the second bud.
+- **One idea:** Moon can't stay on the bud long enough. Something heavier could.
+- Moon sits on the bud, and the door starts up, slowly. A blow shakes him off, and it drops, long before there's room to get under, even crawling.
+- The bud's in a hollow the boulder fits. Sent there, on a blow, the boulder presses the bud and stays put, so the door goes up and stays up. That's one move, the one from Step.
+- The boulder, the bud, the door and the way on are all in sight together. No ledge, and no second bud.
+- Moon shows what the bud does, but a player who guesses can send the boulder without asking him.
+
+Kept back for the big one, perhaps: the boulder stopping a door as it comes down.
 
 ## The three things
 
