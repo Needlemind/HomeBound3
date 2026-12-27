@@ -32,7 +32,7 @@ const F1_Y = (() => { const out = new Float32Array(F1.w), R = 14;
     return Math.round(s / (2 * R + 1) + (e >= 0 && e < 13 ? 13 - Math.sqrt(169 - (13 - e) * (13 - e)) : 0)); }); })();   // (every corner rubbed smooth, and the cliff's brow worn round)
 const f1y = x => F1_Y[Math.max(0, Math.min(F1.w - 1, Math.round(x)))];
 LEVEL = F1;
-for(let x = 0, a = 0; x <= F1.w; x++) if(x === F1.w || F1_Y[x] !== F1_Y[a]){ F1.solids.push({x: a, y: F1_Y[a], w: x - a, h: F1.h - F1_Y[a], t: 'g', slope: true}); a = x; }
+for(let x = 0, a = 0; x <= F1.w; x++) if(x === F1.w || F1_Y[x] !== F1_Y[a]){ F1.solids.push({x: a, y: F1_Y[a], w: x - a, h: Math.max(F1.h, F1_Y[a] + 200) - F1_Y[a], t: 'g', slope: true}); a = x; }
 // what stands on it: rocks, their corners worn round [x, y, w, h, how round on the left, on the right]. A door is a tall one with a
 // low opening, shut by roots until its button is pressed
 const F1_DOORS = [[2110, 410], [2510, 410], [3790, 440], ...F2.doors];

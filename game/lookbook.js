@@ -6,13 +6,13 @@
 
 // Where each spot starts (its sign), newest first from the left: the latest is the first thing found. The Playground's
 // own run (game/playground.js) follows at PG_O, and the level is widened by that much.
-const LB_BT_W = 2100;                                                 // level 6's first puzzle, plain: a blow moves everything loose (game/study-blow.js)
-const LB_SK = 2180;                                                  // hide and seek with the buds (game/study-seek.js)
-const LB_EC = 3280;                                                  // a reason to go on: the echo, the ridge, crumbs (game/study-echo.js)
-const LB_L1 = 4680, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
-const LB_GR = 6300, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
-const LB_LG = 7060, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
-const LB_IF = 8300, LB_GT = 8920, LB_KT = 9340, LB_PL = 9660, LB_PN = 15280, LB_AS = 15680, LB_FR = 17300, LB_GM = 17720, LB_CW = 18490, LB_GB = 19200, LB_SL = 19640;
+const LB_BT_W = 2760;                                                 // level 6's first puzzle, plain: a blow moves everything loose (game/study-blow.js)
+const LB_SK = 2840;                                                  // hide and seek with the buds (game/study-seek.js)
+const LB_EC = 3940;                                                  // a reason to go on: the echo, the ridge, crumbs (game/study-echo.js)
+const LB_L1 = 5340, LB_L1_W = 1620;                                  // level 1's three new things (game/study-level1.js)
+const LB_GR = 6960, LB_GR_W = 760;                                  // the grass (game/study-grass.js), then Lost Ground
+const LB_LG = 7720, LB_LG_W = 1240;                                 // phase 3's level-design studies (game/study-*.js) come first
+const LB_IF = 8960, LB_GT = 9580, LB_KT = 10000, LB_PL = 10320, LB_PN = 15940, LB_AS = 16340, LB_FR = 17960, LB_GM = 18380, LB_CW = 19150, LB_GB = 19860, LB_SL = 20300;
                                                                          // the Ice Forest (game/lookbook-ice.js), the Stone giants and the Kite
                                                                          // (game/lookbook-sights.js), Planet Life (game/lookbook-life.js), Panic (game/lookbook-panic.js),
                                                                          // the Area Strip (game/lookbook-areas.js),

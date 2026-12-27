@@ -20,7 +20,7 @@ LEVELS.push(
    light: LAKE, from: {x: F6.marks.start - 5, y: f1y(F6.marks.start) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
-const TITLE = {at: 0, y: 124, rows: [['LEVEL 1, KESTREL', 1], ['THE RIDE, A TEST', 'ride'], ['THE SKIM, A TEST', 'skim'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
+const TITLE = {at: 0, y: 124, rows: [['LEVEL 1, KESTREL', 1], ['THE RIDE, LEVEL 6', 'ride'], ['THE SKIM, A TEST', 'skim'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
 Object.assign(GAME, {
   swim: 0.74,                              // the boots do the work (level-04.js: it still never beats the current)
   floats: 14,                              // no underwater levels in this game (Scott): out of his depth, he floats, in it to the waist
@@ -59,7 +59,7 @@ Object.assign(GAME, {
   },
   drawStars(t){ ctx.fillStyle = '#02040c'; ctx.fillRect(0, 0, VW, VH);
     for(let i = 0; i < 60; i++){ ctx.fillStyle = (t + i * 11) % 120 < 5 ? '#ffffff' : '#3a4a70'; ctx.fillRect((i * 97) % VW, (i * 37) % VH, 1, 1); } },
-  drawTitle(t){ skimGone(); rideGone();
+  drawTitle(t){ skimGone();
     this.drawStars(t);
     ctx.fillStyle = '#16305a'; ctx.beginPath(); ctx.arc(VW / 2, VH + 150, 230, 0, 7); ctx.fill();   // the blue planet's rim
     // the title is a menu: Barnes's silver lettering on a bronze shadow (Visual Dictionary: Frame); the planet behind is the world's

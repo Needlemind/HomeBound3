@@ -57,7 +57,8 @@ function l3Wet(i, W){ const key = W.deep + i; let t = LW.tiles.get(key); if(t !=
     s.globalAlpha = l3Clamp(d / 20); s.fillStyle = g; s.fillRect(x, 0, 1, Math.min(16, d)); l.globalAlpha = l3Clamp(d / 9); l.fillStyle = W.line; l.fillRect(x, 0, 1, 1); }
   if(W.fall) lakeBeds(b, X, x => X + x < NT_EDGE ? 0 : f1y(X + x) - LK.Y);
   t = {body, sheen, line, h}; LW.tiles.set(key, t); return t; }
-function l3Water(){ if(camX + VW < NT_EDGE - 2) return; const S = F1_S, day = NT.day || NT.drawing || S.four, W = NT_WATER[day ? 'day' : 'night'], x0 = Math.max(NT_EDGE, Math.floor(camX)), x1 = Math.ceil(camX + VW) + 1, still = 1 - 0.6 * nightDark();
+function l3Water(){ if(camX + VW < NT_EDGE - 2 || camX > F5.end) return;          // (no lake past level 5: level 6 goes down into a valley, lower than the water, and dry)
+  const S = F1_S, day = NT.day || NT.drawing || S.four, W = NT_WATER[day ? 'day' : 'night'], x0 = Math.max(NT_EDGE, Math.floor(camX)), x1 = Math.ceil(camX + VW) + 1, still = 1 - 0.6 * nightDark();
   for(let i = Math.floor(x0 / LW.S); i * LW.S < x1; i++){ const t = l3Wet(i, W); if(!t) continue; ctx.globalAlpha = 1; ctx.drawImage(t.body, i * LW.S, LK.Y, LW.S, t.h); ctx.globalAlpha = still; ctx.drawImage(t.sheen, i * LW.S, LK.Y, LW.S, 16); ctx.globalAlpha = 0.4 + 0.6 * still; ctx.drawImage(t.line, i * LW.S, LK.Y, LW.S, 1); } ctx.globalAlpha = 1;
   if(day) lakeLive(x0, x1);
   for(let i = 0; i < 70; i++){ const x = LK.SHORE + 40 + hash2(i, 91) * 460, y = LK.Y + 3 + hash2(i, 92) * 54, w = 1 + hash2(i, 93) * 5 * (0.6 + 0.4 * Math.sin(frame / 30 + i)); if(x < NT_EDGE + 6 || x > x1 || y > f1y(x) - 1 && f1y(x) < LK.Y + 40) continue; ctx.globalAlpha = (0.15 + 0.4 * hash2(i, 94)) * (0.7 + 0.3 * Math.sin(frame / 24 + i * 2)) * (0.3 + 0.7 * still); ctx.fillStyle = W.glint; ctx.fillRect(Math.round(x - w / 2), Math.round(y), Math.round(w), 1); }

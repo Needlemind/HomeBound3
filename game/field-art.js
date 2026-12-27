@@ -174,7 +174,7 @@ F1_C.moonLit = M => faLit('moon', M.x, M.y - 4);
 // ── the day ──
 let F1_TERRAIN = null;
 function faSet(i){ FA.i = i; const L = faLight(); L.turf.forEach((c, k) => F1_TURF[k] = c); L.earth.forEach((c, k) => F1_EARTH[k] = c); if(F1_TERRAIN) terrainFree(F1_TERRAIN); }
-const faBuild = () => F1_TERRAIN = tiledTerrain(F1, faPaint, 64);          // (small tiles: a big one takes long enough to paint to be felt)
+const faBuild = () => F1_TERRAIN = tiledTerrain({w: F1.w, h: F6.h}, faPaint, 64);          // (small tiles: a big one takes long enough to paint to be felt)
 { F1.depth = {focus: 0, range: 0.05, far: {blur: 1.6, haze: 0}}; const play = F1.play, label = () => `${TOUCH ? 'TAP' : 'L'}  ${faLight().name}`, next = () => faSet((FA.i + 1) % 3),
     tune = () => `${TOUCH ? 'TAP' : 'V'}  ${SND.want !== 'playground' ? 'NEW' : 'OLD'} MUSIC`, swap = () => { LEVELS[lv].own = LEVELS[lv].own || LEVELS[lv].song; const to = SND.want !== 'playground' ? 'playground' : LEVELS[lv].own; LEVELS[lv].song = to; SND.want = to; if(MUSIC.context) MUSIC.play(to, {at: 'bar', section: [to === 'playground' && {trail: 'walk', trail2: 'water'}[MUSIC.state.sec], MUSIC.state.sec].find(q => q && MUSIC.pieces[to].sections[q]), fade: 1}); };   // (while Scott's choosing)
   play.drawFG = (cx, cy) => faFront(cx, cy);

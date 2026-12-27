@@ -7,7 +7,7 @@
 //   3 pool     too far to jump, and the current's against him till he's halfway: he skims. And then the slabs, the first of them clear to land on, and a boulder, over the water
 //   4 both     two boulders: one down in the pit; and one up on the bank, that he's walked right past. The bud wants one of them, and the ledge the other. Whichever he does first, it comes right
 //   the brow   the giants, near to
-//   the run    down, flat out, with loose rock leaping about in it
+//   the ride   down, on the slab they were stood on to watch (game/ride.js: it's a long way, well below the lake)
 // Every wall is a rock with a lip of its own: he can't jump it from the ground
 const F6 = (() => {
   const W = LK.Y, land = [], rocks = [], boxes = [], rooms = [], crumbs = [], marks = {}; let x = F5.end, h = 40;
@@ -32,10 +32,9 @@ const F6 = (() => {
     R.g = low; R.cells = [[u, 1, y(g)], [c, 0, y(low) + 7], [c + 90, 1, y(low)], [c + 178, 1, y(low)], [c + 300, 1, y(low)], [c + 388, 1, y(low)]]; R.door = {x: c + 238, up: 112, bud: 1, at: 4}; marks.pit = u + 74; marks.bud = c;
     go(c - 18 - x); go(3, low - 9); go(30); go(3, low); go(c + 52 - x); trough(c + 214); go(c + 262 - x); trough(c + 418); rocks.push([c + 219, y(low + 270), 44, 270 - 112, 18, 14]); wall(c + 430, 142); crumb(c + 70, low + 60); }
   // the brow; and down
-  go(120); go(170, h + 14); marks.brow = x; go(150); go(140, h - 14); marks.run = x;
-  for(let i = 0; i < 6; i++){ go(190, h - 46); go(70, h - 6); room(x + 60, [0], [[0, 0]]); go(120); if(i === 3) crumb(x - 60, h + 66); } go(220, h - 40); marks.end = x + 80; go(620, h - 14);
-  const clear = (X, r) => X < marks.water?.a - 20 || X > marks.water?.b + 100 ? !rooms.some(R => R.cells.some(c => Math.abs(c[0] - X) < 56 + r)) && !rocks.some(k => X > k[0] - r - 8 && X < k[0] + k[2] + r) : false;
+  go(120); go(170, h + 14); marks.brow = x; crumb(x - 70, h + 60); marks.browY = y(h) - 120; marks.ride = x - 230; marks.run = marks.ride + RIDE.FLAT; { const X = marks.ride, g = h; for(const [px, py] of RIDE.WAY) if(px >= RIDE.FLAT) land.push([X + px, y(g) + py]); x = land.at(-1)[0]; } marks.end = marks.ride + RIDE.END + 420;
+  const clear = (X, r) => X > marks.brow + 120 && (X < marks.run || [...RIDE.ROCKS, ...RIDE.LOGS].some(q => Math.abs(marks.ride + q - X) < 50)) ? false : X < marks.water?.a - 20 || X > marks.water?.b + 100 ? !rooms.some(R => R.cells.some(c => Math.abs(c[0] - X) < 56 + r)) && !rocks.some(k => X > k[0] - r - 8 && X < k[0] + k[2] + r) : false;
   const along = (every, r, seed) => { const o = []; for(let X = F5.end + 20, i = 0; X < x - 30; X += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(X), r)) o.push(Math.round(X)); return o; };
   const doors = rooms.filter(R => R.door), buds = doors.map(R => ({x: R.cells[R.door.bud][0], hold: true}));
-  return {land, rocks, boxes, rooms, crumbs, marks, buds, end: x, flowers: along(110, 8, 801), rocks2: along(330, 20, 802)};
+  return {land, rocks, boxes, rooms, crumbs, marks, buds, end: x, flowers: along(110, 8, 801), rocks2: along(330, 20, 802).filter(X => X < marks.brow), h: Math.max(...land.map(p => p[1])) + 240};
 })();

@@ -17,7 +17,7 @@ const L4 = {CARD: 40, STONE: 190, CALL: 290, BACK: 395, FREE: 440, BLACK: 30, UP
 F1.colliders.push(L4.wall); for(const p of LKS.pads) F1.colliders.push(p);
 const l4On = () => CUR && CUR.L === F1 && CUR.num >= 4 && CUR.num < 7, l4Past = () => F1_S.five > 0 || F1_S.six > 0;                   // (levels 5 and 6 are the same world, and all of this is on in them: S.five and S.six say which)
 const L4_END = F4.marks.far + 74;
-const L4_WET = (() => { const out = []; let a = -1; for(let x = LK.SHORE; x <= F1.w; x++){ const wet = x < F1.w && F1_Y[x] > LK.Y; if(wet && a < 0) a = x; if(!wet && a >= 0){ out.push([a, x]); a = -1; } } return out; })();       // every stretch of it, shallow or deep
+const L4_WET = (() => { const out = []; let a = -1; for(let x = LK.SHORE; x <= F1.w; x++){ const wet = x < F5.end && F1_Y[x] > LK.Y; if(wet && a < 0) a = x; if(!wet && a >= 0){ out.push([a, x]); a = -1; } } return out; })();       // every stretch of it, shallow or deep
 const L4_LAST = F4.waters.at(-1), l4Water = x => LKS.waters.find(w => x > w.a && x < w.b);
 const l4Flow = x => { const w = l4Water(x); if(!w) return 0; const u = (x - w.a) / (w.b - w.a), turn = w.turn || L4.TURN, edge = l3Clamp(Math.min(x - w.a, w.b - x) / 40 + 0.25); return edge * (w.flow > 0 || u > turn ? L4.FLOW : -L4.FLOW); };
 const l4See = (x, r = 30) => x > camX - r && x < camX + VW + r;
@@ -134,7 +134,7 @@ function l4Top(){ const S = F1_S, day = '#ffffff'; l4Petals();
   ctx.globalAlpha = 1; const s = S.stone; if(s){ ctx.fillStyle = '#5c6470'; ctx.fillRect(Math.round(s.x) - 1, Math.round(s.y) - 1, 3, 1); ctx.fillStyle = '#a8b0ba'; ctx.fillRect(Math.round(s.x) - 1, Math.round(s.y) - 2, 2, 1); } }
 // the water in front of him: only over him, whatever shape he's in (his own picture, below the line, in the water's colour); and the line itself, broken where he breaks it
 const L4_WETS = document.createElement('canvas');
-function l4Front(){ const top = LK.Y + 1; if(P.y + P.h <= top || P.skim) return; const F = playerFrame(), w = F.img.width, h = F.img.height, cut = Math.max(0, top - F.y); if(cut >= h) return; if(L4_WETS.width !== w || L4_WETS.height !== h){ L4_WETS.width = w; L4_WETS.height = h; }
+function l4Front(){ const top = LK.Y + 1; if(P.y + P.h <= top || P.skim || P.x > F5.end) return; const F = playerFrame(), w = F.img.width, h = F.img.height, cut = Math.max(0, top - F.y); if(cut >= h) return; if(L4_WETS.width !== w || L4_WETS.height !== h){ L4_WETS.width = w; L4_WETS.height = h; }
   const g = L4_WETS.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); g.drawImage(F.img, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#3e707c'; g.fillRect(0, 0, w, h); ctx.globalAlpha = 0.42; ctx.drawImage(L4_WETS, 0, cut, w, h - cut, F.x, F.y + cut, w, h - cut);
   if(F1_S.lit > 0){ ctx.globalAlpha = 0.7 * F1_S.lit; ctx.drawImage(bootsShod(F.img), F.x, F.y); }          // (but the boots shine through it)
   const m = Math.round(l1Mid()), r = P.swim > 0.7 ? 14 : 8; ctx.fillStyle = '#eaf6f0'; for(let i = -r; i <= r; i++){ const e = 1 - Math.abs(i) / (r + 1); if(hash2(i, 3 + (frame >> 3) % 7) > 1 - e * 1.1){ ctx.globalAlpha = 0.5 + 0.5 * e; ctx.fillRect(m + i, LK.Y, 1, 1); } } ctx.globalAlpha = 1; }
