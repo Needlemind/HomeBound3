@@ -6,13 +6,14 @@
 //   a door       a bud lifts it, slowly. Moon can work the bud, but every blow shakes him off, long before there's room to get under. A boulder's heavier: it goes on the bud, in its hollow, and stays
 //   a see-saw    R.saw = {x, y, half, cell, pebs}: a long slab, and the boulder comes down on one end of it by itself, every second blow (from a shelf that leans that way: a cell's 4th figure, lean, is
 //                which way it always goes from there). Whoever's out on the other end is flung, and the nearer the end the further. The pebbles on it go first, and show him
+//                And the other way about, R.sink = {cell}: he comes down hard on the end that's up (off something high: SINK), and it's the boulder that's flung, to that cell, and there it stays
 // NO TRAPS  a boulder only ever goes from place to place, and never off the ends. What comes down on him knocks him back (level 2's 48 pixels)
 //
 // blowKit(L, K, o): L the level, K its fieldKit (for Moon). o.rooms, each {start: [which cells its boulders start in], cells: [[x, does it rock, y]], door}. door: {x, up, bud (the cell that's
 // its bud's hollow), at (the first cell past it), b (the bud)}. o.T, frames from blow to blow. o.ground(x), how high the ground is. o.late(), how much quicker (or slower) to go, to keep to
 // the music. o.slow: how fast Moon lifts a door. It gives back {S, slabs, stones, doors, reset, tick, step, on(stone), top(stone), wedged(door), sit, shaken}. sit and shaken are Moon's
 //   S.t  frames    S.u  since the last blow    S.jolt  the ground's still shaking
-const BLOW = {TELL: 74, R: 16, H: 31, UP: 122, AIR: 92, OVER: 66, HOP: 42, HALF: 40, TIP: 5, SLOW: 0.045, SAW: 10, FLING: [6.5, -12.2], REACH: 0.6};
+const BLOW = {TELL: 74, R: 16, H: 31, UP: 122, AIR: 92, OVER: 66, HOP: 42, HALF: 40, TIP: 5, SLOW: 0.045, SAW: 10, FLING: [6.5, -12.2], REACH: 0.6, SINK: 90};
 function blowKit(L, K, o){
   const B = BLOW, S = {t: 0, f: 0, u: 0, T: o.T, jolt: 0, blows: 0}, slabs = [], stones = [], doors = [], saws = [];
   for(const [r, R] of o.rooms.entries()){ R.cells = R.cells.map(([x, rock, y, lean = 0]) => { const c = {x, y, lean, rock: !!rock, tip: 0, want: 0, bits: []}; if(rock){ for(let i = 0; i < 10; i++) c.bits.push({x: x - B.HALF + i * 8, y, w: 8, h: 9, t: 'g', slope: true, u: (i - 4.5) / 4.5}); slabs.push(c); } return c; });
@@ -22,16 +23,19 @@ function blowKit(L, K, o){
   L.colliders.push(...slabs.flatMap(c => c.bits), ...saws.flatMap(W => W.bits), ...stones.map(s => s.c), ...doors.map(D => D.c));
   const top = s => s.y - B.H, over = s => P.x + P.w > s.x - B.R && P.x < s.x + B.R, on = s => P.grnd && over(s) && Math.abs(P.y + P.h - top(s)) < 3, near = x => Math.max(0, 1 - Math.abs(x - l1Mid()) / 420);
   const floor = c => { let y = 1e6; for(const b of c.bits) if(P.x + P.w > b.x && P.x < b.x + b.w) y = Math.min(y, b.y); return y; };
-  const wedged = D => D.room.stones.some(s => s.i === D.bud && !s.fly), stuck = s => !!s.room.door && s.i === s.room.door.bud;
+  const wedged = D => D.room.stones.some(s => s.i === D.bud && !s.fly), stuck = s => !!s.room.door && s.i === s.room.door.bud || !!s.room.sink && s.i === s.room.sink.cell;
   // off: none of it's there (another level's on)
   function place(off){ for(const D of doors){ D.c.y = off ? -9999 : D.g - 300 - Math.round(D.h); } for(const s of stones){ s.c.x = s.x - B.R; s.c.y = off || s.fly && !(P.y + P.h <= top(s) + 4) ? -9999 : top(s); } if(off) for(const c of [...slabs, ...saws]) for(const b of c.bits) b.y = -9999; }
-  function reset(off){ Object.assign(S, {t: 0, f: 0, u: 0, jolt: 0, blows: 0, fling: 0}); for(const W of saws){ W.tip = W.hit = 0; for(const b of W.bits) b.y = W.y; W.loose = Array.from({length: W.pebs || 0}, (_, i) => ({x: W.x + W.half - 7 - i * 11, y: 0, vx: 0, vy: 0, go: 0})); } for(const D of doors) Object.assign(D, {h: 0, v: 0}); for(const c of slabs){ c.tip = c.want = 0; for(const b of c.bits) b.y = c.y; } for(const s of stones){ const c = s.room.cells[s.i0]; Object.assign(s, {i: s.i0, x: c.x, y: c.y, rot: 0, fly: null}); } place(off); }
+  function reset(off){ Object.assign(S, {t: 0, f: 0, u: 0, jolt: 0, blows: 0, fling: 0, fall: null, hard: 0}); for(const W of saws){ W.tip = W.hit = 0; for(const b of W.bits) b.y = W.y; W.loose = Array.from({length: W.pebs || 0}, (_, i) => ({x: W.x + W.half - 7 - i * 11, y: 0, vx: 0, vy: 0, go: 0})); } for(const D of doors) Object.assign(D, {h: 0, v: 0}); for(const c of slabs){ c.tip = c.want = 0; for(const b of c.bits) b.y = c.y; } for(const s of stones){ const c = s.room.cells[s.i0]; Object.assign(s, {i: s.i0, x: c.x, y: c.y, rot: 0, fly: null}); } place(off); }
   // he's stood on one, left or right of its middle: down goes that end
   function tips(){ const m = l1Mid(), up = stones.some(on); for(const c of slabs){ if(Math.abs(c.x - m) > 700 && !c.tip) continue; const at = P.grnd && !up && P.x + P.w > c.x - B.HALF && P.x < c.x + B.HALF && Math.abs(P.y + P.h - floor(c)) < 2.5; c.want = at && Math.abs(m - c.x) > 7 ? Math.sign(m - c.x) : 0;
       c.tip += (c.want - c.tip) * 0.16; if(Math.abs(c.tip) < 0.001) c.tip = 0; for(const b of c.bits) b.y = c.y + Math.round(B.TIP * c.tip * b.u); if(at) P.y = floor(c) - P.h; } }
   // the see-saw: down on the boulder's end while it's there; or his; and when it comes down, up goes the other
   const sawTop = (W, x) => W.y + B.SAW * W.tip * Math.max(-1, Math.min(1, (x - W.x) / W.half)), onSaw = W => P.grnd && P.x + P.w > W.x - W.half && P.x < W.x + W.half && Math.abs(P.y + P.h - floor(W)) < 3;
-  function saw(W){ const s = W.room.stones.find(s => s.i === W.cell && !s.fly), c = W.room.cells[W.cell], side = Math.sign(c.x - W.x), at = onSaw(W), u = (l1Mid() - W.x) / W.half, want = s ? side : at ? Math.max(-1, Math.min(1, u * 1.7)) : 0;
+  // he's come down on it. Not hard enough, and the boulder only hops
+  function stomp(W){ const s = W.room.stones.find(s => s.i === W.cell && !s.fly), k = W.room.sink, u = (l1Mid() - W.x) / W.half * Math.sign(W.x - W.room.cells[W.cell].x); if(!s || !k || u < 0.25) return; const c = W.room.cells[k.cell], go = S.hard >= B.SINK; burst(s.x, s.y - 2, '#b8c4ca', 6); SND.hit('stoneLand', 0.6);
+    s.fly = go ? {t: 0, n: 62, h: 84, x0: s.x, y0: s.y, x1: c.x, y1: c.y} : {t: 0, n: 18 + S.hard * 0.2 | 0, h: S.hard * 0.4, x0: s.x, y0: s.y, x1: s.x, y1: s.y, soft: true}; if(go){ s.i = k.cell; W.hit = 12; S.jolt = Math.max(S.jolt, 10); SND.sfx('jump'); } }
+  function saw(W){ if(S.hard > 14 && onSaw(W)) stomp(W); const s = W.room.stones.find(s => s.i === W.cell && !s.fly), c = W.room.cells[W.cell], side = Math.sign(c.x - W.x), at = onSaw(W), u = (l1Mid() - W.x) / W.half, want = s ? side : at ? Math.max(-1, Math.min(1, u * 1.7)) : 0;
     W.tip += (want - W.tip) * (W.hit > 0 ? 0.55 : 0.13); if(Math.abs(W.tip - want) < 0.002) W.tip = want; if(W.hit > 0) W.hit--; for(const b of W.bits) b.y = W.y + Math.round(B.SAW * W.tip * b.u); if(at && !S.fling) P.y = floor(W) - P.h; if(s) s.y = sawTop(W, s.x);
     for(const p of W.loose) if(p.go === 1){ p.vy += 0.5; p.x += p.vx; p.y += p.vy; const g = o.ground(p.x); if(p.y > g){ p.y = g; p.go = 2; burst(p.x, g, '#b8c4ca', 5); SND.hit('stoneLand', 0.25 * near(p.x)); } } else if(!p.go) p.y = sawTop(W, p.x); }
   function slam(W){ const c = W.room.cells[W.cell], side = Math.sign(c.x - W.x), at = onSaw(W), u = -side * (l1Mid() - W.x) / W.half; W.hit = 12; S.jolt = Math.max(S.jolt, 12); SND.hit('stoneLand', near(W.x)); burst(W.x - side * (W.half - 4), W.y - 4, '#f4efe6', 10);
@@ -50,7 +54,7 @@ function blowKit(L, K, o){
     if(w || M.mode === 'sit' && his){ D.v = 0; D.h = Math.min(D.up, D.h + (w ? D.up / 56 : o.slow || B.SLOW)); if(!h0) SND.hit('stoneRoll', 0.8); if(h0 < D.up && D.h === D.up) SND.hit('stoneLand', 0.8); return; }
     if(!D.h) return; D.v += 0.1; D.h -= D.v; if(D.h <= 0){ if(h0 > 1){ SND.hit('stoneLand', 0.8 * near(D.x)); burst(D.x, D.g, '#b8c4ca', 6); } D.h = D.v = 0; } }
   function stone(s){ const his = on(s), x0 = s.x, y0 = s.y, f = s.fly; if(f){ const k = ++f.t / f.n; s.x = f.x0 + (f.x1 - f.x0) * k; s.y = f.y0 + (f.y1 - f.y0) * k - f.h * 4 * k * (1 - k); s.rot += Math.sign(f.x1 - f.x0) * 0.12;
-      if(k >= 1){ s.fly = null; s.x = f.x1; s.y = f.y1; if(near(s.x) > 0){ SND.hit('stoneLand', 0.3 + 0.7 * near(s.x)); burst(s.x, s.y - 2, '#b8c4ca', 8); } const W = s.room.saw; if(W && s.i === W.cell) slam(W); } }
+      if(k >= 1){ s.fly = null; s.x = f.x1; s.y = f.y1; if(near(s.x) > 0){ SND.hit('stoneLand', 0.3 + 0.7 * near(s.x)); burst(s.x, s.y - 2, '#b8c4ca', 8); } const W = s.room.saw; if(W && s.i === W.cell && !f.soft) slam(W); if(s.room.sink && s.i === s.room.sink.cell && !f.soft){ S.jolt = 14; SND.sfx('splash'); burst(s.x, s.y - 6, '#eaf6f0', 26); } } }
     const t = top(s), feet = P.y + P.h;
     if(his || s.fly && s.y < y0 && P.vy >= 0 && over(s) && feet <= y0 - B.H + 4 && feet > t){ P.x += s.x - x0; P.y = t - P.h; P.vy = Math.max(0, P.vy); return; }        // (whoever's on it goes with it)
     if(!ov(P.x, P.y, P.w, P.h, s.x - B.R, t, B.R * 2, B.H - 1)) return;
@@ -58,6 +62,7 @@ function blowKit(L, K, o){
     if(feet < t + 9) P.y = t - P.h; else P.x = P.x + P.w / 2 < s.x ? s.x - B.R - P.w : s.x + B.R; }
   function tick(){ S.f += 1 + (o.late ? o.late() : 0); const t0 = S.t, T = S.T; S.t = Math.floor(S.f + 1e-6); S.u = S.t % T; if(S.jolt > 0) S.jolt--;
     const a = T - B.TELL, q = t => Math.floor((t - a) / 18), u0 = t0 % T; if(S.u >= a && S.t !== t0 && (u0 < a || q(u0) !== q(S.u))){ const k = o.loud ? o.loud() : 1; if(k > 0) SND.hit('stoneRoll', (0.4 + 0.6 * (S.u - a) / B.TELL) * k); }
+    S.hard = 0; if(!P.grnd) S.fall = Math.min(S.fall ?? 1e9, P.y); else if(S.fall !== null){ S.hard = P.y - S.fall; S.fall = null; }          // (how far he's just come down. A hop on the spot is 72)
     if(S.fling && ++S.fling > 4 && (P.grnd || P.wet || !P.push)){ S.fling = 0; P.push = 0; }
     tips(); saws.forEach(saw); if(Math.floor(S.t / T) > Math.floor(t0 / T)) blow(); stones.forEach(stone); }
   // a tipped slab's low end is a little below what's next to it: he walks up that, and doesn't catch on it. (Before he moves)

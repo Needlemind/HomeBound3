@@ -97,3 +97,4 @@ MEASURING.md.
 | 2026-12-27 | Phase 3 level design | 21:08–21:09 | 6 | levels | Level 6: the pool's current fixed |
 | 2026-12-27 | Phase 3 level design | 21:19–21:25 | 11 | levels | Level 6: The Ride, as a test |
 | 2026-12-27 | Phase 3 level design | 21:28–21:39 | 16 | levels | Level 6: The Ride in; The See-saw, in the Playground |
+| 2026-12-27 | Phase 3 level design | 21:48–21:53 | 10 | levels | Level 6: The See-saw and The Sinking in |

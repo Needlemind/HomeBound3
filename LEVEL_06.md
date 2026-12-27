@@ -19,16 +19,17 @@ It climbs all the way to the brow, and then it's down the far side. The blow com
 |---|---|---|
 | The first boulder | By itself on the path. It leaps on the blow | Nothing. He sees the rule before he needs it |
 | 1 Step | As in the Playground | One move |
-| 1 Thrown | The ledge is out of reach, even off the boulder | The same move, then being on it when the blow comes (5) |
-| 2 The door | As in the Playground | Moon on a bud (2); one move |
-| 3 The pool | A hill to run down, and water too wide to jump, with the current against him till he's halfway, and then with him (the Lake's rule). Then slabs, the first one clear to land on, and a boulder, over the water | The skim (4), one move, and the launch (5) |
-| 4 Both | **Two boulders.** One's up on the bank, in his way, and he'll most likely walk past it. The other's down in the pit, with a bud, a tall door and a high ledge | One boulder has to stay on the bud, and the ledge needs one too |
+| 2 The See-saw | The boulder comes down by itself, over and over, on one end of a long slab. A gap, and a ledge past it | Standing on the other end. No sending, no climbing |
+| 3 The door | As in the Playground | Moon on a bud (2); one move |
+| 4 The pool | A hill to run down, and water too wide to jump, with the current against him till he's halfway, and then with him (the Lake's rule) | The skim (4) |
+| 4 The Sinking | A deep basin, walled in. A spring runs into it, and out by a hole in the floor. The boulder's on the near end of a long slab; there's a rock by the far end | The see-saw the other way about: he jumps off the rock, down on to the end that's up, and it's the boulder that's flung, into the hole. The water rises, and him with it |
+| 5 Both | **Two boulders.** One's up on the bank, in his way, and he'll most likely walk past it. The other's down in the pit, with a bud, a tall door and a high ledge | One boulder has to stay on the bud, and the ledge needs one too |
 | The brow | The giants, close. The view draws back (the only time). Moon's down off his father's back and out on the end of a slab, to watch. A blow cracks it; the next breaks it loose | Nothing. Step on, and stand |
 | The Ride | Down the far side, on the slab | His weight tips it, as it's tipped every slab in the level |
 
 **The big one can be done either way round.** Send the bank's boulder down on to the bud first, and the pit's is free for the ledge. Or walk past it, use the pit's on the bud, find there's nothing left to climb on, and come back: the boulder on the bud is the step back up to the bank. There's no wrong order, and nothing to restart.
 
-**No traps:** the boulders never leave their places; the pool takes him back to the side he skims from, or on to the slabs; a door that a boulder's opened stays open.
+**No traps:** the boulders never leave their places; the pool takes him back to the side he skims from, or on to the far side; the basin's boulder is always there to be flung, and once it has been, the water's up for good; a door that a boulder's opened stays open.
 
 **Claude's, for Scott to judge:** the two boulders; the current in the pool; Moon watching from the slab; the stand-in name. The music's level 5's, lent. The background's still the lake's, with two mountains behind it, the far one heaved up and dropped: the art pass has to make this somewhere new.
 
@@ -37,8 +38,8 @@ It climbs all the way to the brow, and then it's down the far side. The blow com
 Having played it: "The blocks on the pivoting ledges, I do like them, but we play the same trick multiple times (move stone right, stand on stone for final high jump) can we be a bit more inventive here? And that last run of boulders boucing on the ground, I just run under them and get to the end of the level. No real idea what the challenge is intended to be here? It's an anti-climax, that's for sure". And, to all three below: "Yes to all three, build The Ride first".
 
 1. **The Ride takes the place of the run.** One blow too many breaks loose the slab they're standing on, and it goes down the mountain with them on it. It finishes the level's idea: first a boulder's loose, and then it's the ground under him. **He always survives it; playing it well makes it faster and smoother.** Scott, having tried it by itself: "Put The Ride into level 6, build The See-saw next". **In the level** (`game/ride.js`, `tests/ride.js`); the title has a way straight to it. It goes down into a valley well below the lake, and dry.
-2. **The See-saw takes the place of Thrown.** He's been getting out of the boulder's way; here he lets it land on the other end of his slab, and it flings him over a gap. **In the Playground, waiting for his verdict** (`game/study-blow.js`; the see-saw's in `game/blow.js`). The boulder's on a shelf that leans, so it comes down on the slab's near end by itself, every second blow, for ever: nothing's sent anywhere, and nothing's climbed. Three pebbles on the far end are flung first, and land on the ledge, so he sees what it does, and where to. How far out he stands is how far he goes: the last third of it's enough. Short, he's in a pit he can climb out of.
-3. **The Sinking takes the place of the pool's puzzle.** Everywhere else he wants to keep the boulder; here he gets rid of it: into the water, the pool rises, and he floats up to the ledge. He still skims to get there. Not begun.
+2. **The See-saw takes the place of Thrown.** He's been getting out of the boulder's way; here he lets it land on the other end of his slab, and it flings him over a gap. Scott, of the one in the Playground: "Yes, put The See-saw into level 6". **In the level.** The boulder's on a shelf that leans, so it comes down on the slab's near end by itself, every second blow, for ever: nothing's sent anywhere, and nothing's climbed. Three pebbles on the far end are flung first, and land on the ledge, so he sees what it does, and where to. How far out he stands is how far he goes: the last third of it's enough. Short, he's in a dip he can climb back out of.
+3. **The Sinking takes the place of the pool's puzzle.** Everywhere else he wants to keep the boulder; here he gets rid of it. Straight into the level, at Scott's word: "just pop it into level 6, don't worry about playground". **In the level, waiting for his verdict.** It was going to be knocked into the water and the pool would rise. But "send the boulder into a hole" is The Door again, so it's the see-saw turned about instead: last time the boulder threw him, and now he throws the boulder. It's told by the water: a spring runs in, and it all goes down the hole. A hop on the end of the slab only makes the boulder jump, and that's the hint: come down from higher. The view holds the whole basin.
 4. **The big one's made again, last**, out of those. Step and The Door stay as they are.
 
 **The Ride, as built.** One idea: **where he stands tips it**, as with every slab in the level.
@@ -61,7 +62,7 @@ Moon's at the front, having the time of his life. If Barnes is swept off, Moon d
 |---|---|---|---|
 | 1 | **The boulder:** get it where he can climb it, or be thrown by it | A boulder as a step, and the launch (5) | Tried in the Playground: "it was satisfying to do" (Scott, of Step). In the level |
 | 2 | **The door:** its bud lifts it slowly, and every blow shakes Moon off before there's room. The boulder's heavier | Moon on a bud, holding a door (2); the boulder, from puzzle 1 | Made simpler, and then: "That's it" (Scott). In the level |
-| 3 | **The water:** the boulder over water, and the skim | The skim (4) | In the level, with the skim |
+| 3 | **The water:** the skim, and then the boulder down the hole | The skim (4); the see-saw, from just before | In the level (The Sinking) |
 | 4 | **The big one:** all of it at once | All of it | In the level |
 
 Then the reward: down and away, flat out. In the level.
