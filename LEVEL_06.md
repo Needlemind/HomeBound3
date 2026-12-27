@@ -1,6 +1,6 @@
 # Level 6: the start of the mountains (no name yet)
 
-**Being designed.** The boulder puzzle is built, plain, first in the Playground, for Scott to judge (`game/study-blow.js`, test `tests/blow.js`); nothing else is. It replaces the third lake level, which was cut on 2026-12-26 (Scott: "I also wonder if we don't need another lake level. What we actually need is the start of the mountains"). That one, "Teeth", and its puzzle rooms are in git, at `828575f`.
+**The rough version's built (2026-12-27), waiting for Scott to play it.** Code: `game/level-06.js`, `level-06-land.js`, `level-06-art.js`, and `game/blow.js` (how a blow works, shared with the Playground's rooms). Test: `tests/level06.js`. On the card it's GIANTS, which is a stand-in: the name's Scott's. It replaces the third lake level, which was cut on 2026-12-26 (Scott: "I also wonder if we don't need another lake level. What we actually need is the start of the mountains"). That one, "Teeth", and its puzzle rooms are in git, at `828575f`.
 
 ## What's agreed (Scott, 2026-12-26)
 
@@ -9,18 +9,41 @@
 - **The new thing: a blow moves everything that's loose.** The stone giants fight in the background, and each blow shakes the path. At first it's a danger. Then the player learns to use it. Each blow is seen and heard coming, so it's always fair.
 - **A few minutes of being properly stuck,** on the biggest puzzle. (Agreed for the old version. Carried over.)
 
+## The level, as built (2026-12-27)
+
+Scott, on the last of the Playground rooms: "That's it, now let's build the actual level. Rough it out for me, and we can fix it there and then go for an art pass".
+
+It climbs all the way to the brow, and then it's down the far side. The blow comes once a bar of the music (230 frames, just under four seconds), all the way through, and louder the higher he gets.
+
+| | What's there | What it takes |
+|---|---|---|
+| The first boulder | By itself on the path. It leaps on the blow | Nothing. He sees the rule before he needs it |
+| 1 Step | As in the Playground | One move |
+| 1 Thrown | The ledge is out of reach, even off the boulder | The same move, then being on it when the blow comes (5) |
+| 2 The door | As in the Playground | Moon on a bud (2); one move |
+| 3 The pool | A hill to run down, and water too wide to jump, with the current against him. Then slabs and a boulder, over the water | The skim (4), two moves, and the launch (5) |
+| 4 Both | **Two boulders.** One's up on the bank, in his way, and he'll most likely walk past it. The other's down in the pit, with a bud, a tall door and a high ledge | One boulder has to stay on the bud, and the ledge needs one too |
+| The brow | The giants, close. The view draws back (the only time). Moon's down off his father's back to watch, and jumps when it lands | Nothing. Walk on, and Moon comes |
+| The run | Down, with six boulders leaping in the way | The boots (3) |
+
+**The big one can be done either way round.** Send the bank's boulder down on to the bud first, and the pit's is free for the ledge. Or walk past it, use the pit's on the bud, find there's nothing left to climb on, and come back: the boulder on the bud is the step back up to the bank. There's no wrong order, and nothing to restart.
+
+**No traps:** the boulders never leave their places; the pool only ever sends him back to the side he skims from; a door that a boulder's opened stays open.
+
+**Claude's, for Scott to judge:** the two boulders; the current in the pool; the boulders on the run; Moon watching on the brow; the stand-in name. The music's level 5's, lent. The background's still the lake's, with two mountains behind it, the far one heaved up and dropped: the art pass has to make this somewhere new.
+
 ## The puzzles: four (agreed by Scott, 2026-12-26)
 
 "Yes to four puzzles, build The Door next". (It was six. The falling stones are dropped, as there was nothing to work out; the pool joins the water.)
 
 | | The problem | What they already know | Where it's got to |
 |---|---|---|---|
-| 1 | **The boulder:** get it where he can climb it, or be thrown by it | A boulder as a step, and the launch (5) | Built, plain. Step: "it was satisfying to do" (Scott). Thrown: waiting for his verdict |
-| 2 | **The door:** its bud lifts it slowly, and every blow shakes Moon off before there's room. The boulder's heavier | Moon on a bud, holding a door (2); the boulder, from puzzle 1 | Made simpler, plain. Waiting for his verdict |
-| 3 | **The water:** the boulder over water, and the skim | The skim (4) | Across is built, without the skim |
-| 4 | **The big one:** all of it at once | All of it | Not begun |
+| 1 | **The boulder:** get it where he can climb it, or be thrown by it | A boulder as a step, and the launch (5) | Tried in the Playground: "it was satisfying to do" (Scott, of Step). In the level |
+| 2 | **The door:** its bud lifts it slowly, and every blow shakes Moon off before there's room. The boulder's heavier | Moon on a bud, holding a door (2); the boulder, from puzzle 1 | Made simpler, and then: "That's it" (Scott). In the level |
+| 3 | **The water:** the boulder over water, and the skim | The skim (4) | In the level, with the skim |
+| 4 | **The big one:** all of it at once | All of it | In the level |
 
-Then the reward: down and away, flat out.
+Then the reward: down and away, flat out. In the level.
 
 **What every room's held to** (from what made Step work): the goal's in sight; the first thing he tries does something he can see; it shows what it's about to do; one new idea.
 

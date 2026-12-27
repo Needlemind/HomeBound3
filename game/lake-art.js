@@ -103,7 +103,7 @@ const laNear = cx => FA.i === 2 && F1_S.three > 0 && LA_WET - cx * 0.045 < viewB
 function laRanges(L, cx, lift){ const [l, t, r, b] = viewBox(), wet = L.lake ? l : LA_WET - cx * 0.045;
   if(wet > l){ const F = L.layers[0]; faWrap(faGet('l0', () => faLayer(L, F)), cx * F.k, F.y - FA.TOP - lift * (0.6 + F.k * 3), F.blur, F.haze); }                                              // (the mountains, over the land that's left)
   if(!L.lake || wet > l){ ctx.save(); ctx.beginPath(); ctx.rect(Math.max(l, wet), t, r - l, b - t); ctx.clip(); laWater(L, laHorizon(L, lift)); laOne(L, L.lakes[0], 0, cx, lift); ctx.restore(); } else laOne(L, L.lakes[0], 0, cx, lift);
-  for(let i = 1; i < 5; i++) laOne(L, L.lakes[i], i, cx, lift); if(!L.lake){ const D = L.layers[4]; faFloor(L, D, D.y - FA.TOP - lift * (0.6 + D.k * 3), LA_JOIN[4].at - cx * D.k - FA.W / 2); } }
+  if(F1.beyond) F1.beyond(L, cx, lift); for(let i = 1; i < 5; i++) laOne(L, L.lakes[i], i, cx, lift); if(!L.lake){ const D = L.layers[4]; faFloor(L, D, D.y - FA.TOP - lift * (0.6 + D.k * 3), LA_JOIN[4].at - cx * D.k - FA.W / 2); } }
 function laOne(L, D, i, cx, lift){
   const [l, , r] = viewBox(), y = laAt(D, lift), J = LA_JOIN[i], X = J ? J.at - cx * D.k : l - 1, all = L.lake || X <= l, from = all ? l : X, o = laLook(L, D, true), at = v => Math.round(v * SCALE) / SCALE, x0 = J ? X : -cx * D.k, first = all ? x0 + Math.floor((l - x0) / FA.W) * FA.W : X;      // (first: where the first of its pictures goes)
     if(from < r){ if(D.willows) laWillows(L, D, y, first); else { const cv = laPic(L, i); for(let q = first; q < r; q += FA.W) depthDraw(cv, at(q), at(y - D.up), o); } laShine(L, x0, y, i, from); }

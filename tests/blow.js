@@ -11,13 +11,13 @@ const PAGE = 'file://' + path.resolve(__dirname, '..', 'index.html'), OUT = path
     window.b_run = (keys, n) => { for (let t = 0; t < n; t++) { for (const k in K) K[k] = false; for (const k of keys) K[k] = true; update(); } };
     window.b_until = (f, keys, n = 900) => { let t = 0; while (!f() && t++ < n) b_run(typeof keys === 'function' ? keys() : keys, 1); return t < n; };
     window.b_room = i => { P.x = BL_ROOMS[i].at; P.y = BL_ROOMS[i].y - 24; P.vx = P.vy = 0; PG.play.key({ code: 'KeyR' }); b_run([], 10); };
-    window.b_u = () => BL_S.t % BL.T;
+    window.b_u = () => BL_S.u;
     // to x, hopping whatever's in the way: the boulder, or a gap
     window.b_go = (x, n = 600) => b_until(() => P.grnd && Math.abs(l1Mid() - x) < 2.5, () => { const d = Math.sign(x - l1Mid()), s = BL_STONES.find(s => !s.fly && (s.x - l1Mid()) * d > 0 && Math.abs(s.x - l1Mid()) < 34 && Math.abs(x - l1Mid()) > 20), gap = P.x > 960 && P.grnd && !BL_SLABS.some(c => Math.abs(l1Mid() + d * 9 - c.x) < 40); return [d > 0 ? 'ArrowRight' : 'ArrowLeft', ...(P.grnd && (s || gap) || P.afloat ? ['ArrowUp'] : [])]; }, n);
     // stands past the boulder's middle, and waits for it to go over
     window.b_send = (s, d) => { const i = s.i; if (b_u() > 170) b_until(() => b_u() < 5 && b_u() > 0, []); b_go(s.x + d * 32); b_until(() => s.fly, [], 300); b_until(() => !s.fly, [], 200); return s.i === i + d; };
     // up on top of it
-    window.b_up = s => { b_until(() => b_u() > 95 && b_u() < 110, [], 400); b_go(s.x - 34); b_until(() => blOn(s) && Math.abs(l1Mid() - s.x) < 9, () => P.grnd && !blOn(s) ? ['ArrowUp', 'ArrowRight'] : l1Mid() < s.x - 3 ? ['ArrowRight'] : l1Mid() > s.x + 3 ? ['ArrowLeft'] : [], 120); return blOn(s); };
+    window.b_up = s => { b_until(() => b_u() > 95 && b_u() < 110, [], 400); b_go(s.x - 34); b_until(() => BLW.on(s) && Math.abs(l1Mid() - s.x) < 9, () => P.grnd && !BLW.on(s) ? ['ArrowUp', 'ArrowRight'] : l1Mid() < s.x - 3 ? ['ArrowRight'] : l1Mid() > s.x + 3 ? ['ArrowLeft'] : [], 120); return BLW.on(s); };
     b_run([], 30); });
   const s = r => E(r => { const s = BL_STONES[r]; return { i: s.i, x: Math.round(s.x), him: Math.round(l1Mid()), feet: Math.round(P.y + P.h) }; }, r);
   check('too heavy to push', await E(() => { b_run(['ArrowRight'], 150); return BL_STONES[0].i === 1 && l1Mid() < 210; }), await s(0));
@@ -28,7 +28,7 @@ const PAGE = 'file://' + path.resolve(__dirname, '..', 'index.html'), OUT = path
   check('too high without it', await E(() => { b_room(0); b_go(330); let top = 999; for (let t = 0; t < 400; t++) { b_run(t % 60 < 30 ? ['ArrowRight', 'ArrowUp'] : ['ArrowRight'], 1); top = Math.min(top, P.y + P.h); } window.b_top = top; return P.x < 358 && top > 225; }), await E(() => ({ top: b_top })));
   check('STEP', await E(() => { b_room(0); const s = BL_STONES[0], a = b_send(s, 1); b_go(280); b_until(() => b_u() > 95 && b_u() < 110, []); b_up(s); b_run(['ArrowRight', 'ArrowUp'], 20); b_run(['ArrowRight'], 30); return a && P.y + P.h === 219; }), await s(0)); await shot('1_up');
   check('THROWN: too high even off it', await E(() => { b_room(1); const s = BL_STONES[1]; const a = b_send(s, 1); b_up(s); let top = 999; for (let t = 0; t < 40; t++) { b_run(['ArrowRight', 'ArrowUp'], 1); top = Math.min(top, P.y + P.h); } window.b_top = top; return a && top > 180; }), await s(1));
-  check('THROWN', await E(() => { b_room(1); const s = BL_STONES[1], a = b_send(s, 1), u = b_up(s); window.b_i = [a, u, b_u()]; b_until(() => s.fly && s.fly.t > 40, [], 400); return a && u && blOn(s); }), await E(() => ({ i: b_i, feet: P.y + P.h }))); await shot('2_up');
+  check('THROWN', await E(() => { b_room(1); const s = BL_STONES[1], a = b_send(s, 1), u = b_up(s); window.b_i = [a, u, b_u()]; b_until(() => s.fly && s.fly.t > 40, [], 400); return a && u && BLW.on(s); }), await E(() => ({ i: b_i, feet: P.y + P.h }))); await shot('2_up');
   check('and off', await E(() => { b_run(['ArrowRight', 'ArrowUp'], 4); b_run(['ArrowRight'], 56); return P.y + P.h === 160 && P.x > 838; }), await s(1));
   check('ACROSS', await E(() => { b_room(2); const s = BL_STONES[2], a = [b_send(s, 1), b_send(s, 1), b_send(s, 1)], u = b_up(s); window.b_i = [a, u, b_u()]; b_until(() => s.fly && s.fly.t > 40, [], 400); return u && s.i === 3; }), await E(() => ({ i: b_i }))); await shot('3_up');
   check('and away', await E(() => { b_run(['ArrowRight', 'ArrowUp'], 4); b_run(['ArrowRight'], 56); return P.y + P.h === 160 && P.x > 1388; }), await s(2));
@@ -37,10 +37,10 @@ const PAGE = 'file://' + path.resolve(__dirname, '..', 'index.html'), OUT = path
   check('DOOR: with Moon on the bud, not room enough, even crawling', await E(() => { const a = b_ask(); let top = 0; b_until(() => { top = Math.max(top, BL_DOOR.h); return b_u() === 239; }, []); b_run([], 60); setCrouch(true); const h = P.h; setCrouch(false); window.b_i = [a, top, h]; return a && top > 7 && top < h - 2 && BL_DOOR.h === 0 && BLK.S.moon.mode === 'pack'; }), await E(() => ({ i: b_i }))); 
   check('DOOR: nor flat out, from the bud', await E(() => { b_room(3); b_ask(); b_until(() => b_u() === 238, ['ArrowRight', 'ArrowDown']); b_run(['ArrowRight', 'ArrowDown'], 60); return P.x + P.w <= 1846; }), await s(3));
   await E(() => { b_room(3); b_go(1692); b_run([], 15); }); await shot('4_tip');
-  check('DOOR: one move, and it is on the bud', await E(() => { b_room(3); return b_send(BL_STONES[3], 1) && blWedged(); }), await s(3)); await E(() => b_run([], 70)); await shot('4_open');
-  check('DOOR: it stays there, and the door stays up', await E(() => { b_run([], 700); return blWedged() && !BL_STONES[3].fly && BL_DOOR.h === 56; }), await s(3));
+  check('DOOR: one move, and it is on the bud', await E(() => { b_room(3); return b_send(BL_STONES[3], 1) && BLW.wedged(BL_DOOR); }), await s(3)); await E(() => b_run([], 70)); await shot('4_open');
+  check('DOOR: it stays there, and the door stays up', await E(() => { b_run([], 700); return BLW.wedged(BL_DOOR) && !BL_STONES[3].fly && BL_DOOR.h === 56; }), await s(3));
   check('DOOR: and out', await E(() => b_go(1920, 400)), await s(3));
-  check('DOOR: and Moon on the bud when it comes', await E(() => { b_room(3); b_ask(); b_go(1692, 200); b_until(() => blWedged(), [], 900); b_run([], 90); return blWedged() && BLK.S.moon.mode === 'pack' && BL_DOOR.h === 56; }), await E(() => ({ m: BLK.S.moon.mode, h: BL_DOOR.h })));
+  check('DOOR: and Moon on the bud when it comes', await E(() => { b_room(3); b_ask(); b_go(1692, 200); b_until(() => BLW.wedged(BL_DOOR), [], 900); b_run([], 90); return BLW.wedged(BL_DOOR) && BLK.S.moon.mode === 'pack' && BL_DOOR.h === 56; }), await E(() => ({ m: BLK.S.moon.mode, h: BL_DOOR.h })));
   check('DOOR: again, it is shut', await E(() => { b_room(3); return BL_DOOR.h === 0 && !BL_C.buds[0].pressed && BL_STONES[3].i === 0; }));
   check('no catching on the slabs', await E(() => { b_room(0); const s = BL_STONES[0]; let c = 0; b_send(s, -1); b_go(180); b_until(() => b_u() === 100, []); for (let t = 0; t < 14; t++) { const x = P.x; b_run(['ArrowRight'], 1); if (P.x - x < 0.4 && t > 4) c++; } window.b_c = c; return !c; }), await E(() => ({ c: b_c, him: l1Mid() })));
   await E(() => { b_room(2); b_go(1040); b_until(() => BL_STONES[2].fly && BL_STONES[2].fly.t > 20, []); }); await shot('3_over');

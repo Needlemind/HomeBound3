@@ -75,6 +75,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `boots.js` | **The boots**, the same in every level that has them (3 to 8, and from 14): how they build speed, their glow and trail, and the figures for the slide and the skim (`BOOTS`). A level calls `bootsStart`, `bootsTick` and `bootsDraw` |
 | `study-skim.js` | **The Skim**, a test on the title (4): four stretches of water, the last too deep to stand in |
 | `study-blow.js` | **A blow moves everything loose** (level 6), plain, first in the Playground: a heavy boulder, on slabs that tip |
+| `blow.js` | `blowKit(L, K, o)`: **a blow on a steady beat, and what it moves**. Boulders, slabs that tip, doors a boulder can hold open. Level 6 and the Playground share it |
 | `jukebox.js` | The jukebox (J on the title): every song and its parts |
 | `level-0N….js`, `field-….js` | The levels and the Field's art: README.md lists them, `LEVEL_0N.md` explains them |
 | `hb3.js` | The wiring: `LEVELS` (levels 1 to 3 and the Playground), `GAME` (`id: 'homebound3'`, the way on, the end card, the title's menu), start-up |

@@ -630,3 +630,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **The boulder room works (Scott, 2026-12-26):** on Step, once it was made plainer: "That makes more sense and it was satisfying to do". No verdict yet on Thrown or Across. What made the difference, and so what every puzzle room should be held to: the goal's in sight before the puzzle is; the first thing you try does something you can see; it shows what it's about to do; and one new idea takes one move.
 
 **The Door, simpler (Scott, 2026-12-27):** "I'm not sure how to work out the door (I like the idea, but not how it works in practice) - can we simplify that challenge?" The first go broke the rule Step had taught: one new idea, one move. Now the boulder goes on the bud (`LEVEL_06.md`). No verdict yet on Thrown or Across.
+
+**The Door approved, and level 6 roughed out (Scott, 2026-12-27):** "That's it, now let's build the actual level. Rough it out for me, and we can fix it there and then go for an art pass". Built (`LEVEL_06.md`). So: he plays it, it's fixed, and only then the art pass. Still open: its name; its own background; whether its music's level 5's or its own.
