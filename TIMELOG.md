@@ -103,3 +103,4 @@ MEASURING.md.
 | 2026-12-28 | Phase 3 level design | 06:43–06:49 | 11 | levels, music | Level 6: its music, a first go |
 | 2026-12-28 | Phase 3 level design | 08:15–08:24 | 14 | levels | Level 6: nothing looks made; the ground matches level 5 till the snow |
 | 2026-12-28 | Phase 3 level design | 08:33–08:38 | 10 | levels | Level 6: the sinking shows what to do |
+| 2026-12-28 | Phase 3 level design | 11:12–11:18 | 11 | levels | Level 6 works; the handover for level 7 |

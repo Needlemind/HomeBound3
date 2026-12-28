@@ -1,5 +1,7 @@
 # HOMEBOUND 3: brief for phase 3 (Level design)
 
+**Starting level 7? Read `LEVEL_07.md` instead.** (2026-12-28.) This one's from before any level was built: its rules hold, but its open questions are settled, and there are 18 levels.
+
 A handover from the chat that ran phases 1 and 2, for the chat that runs phase 3. Read this first, then the files
 it points to. Written 2026-12-21.
 

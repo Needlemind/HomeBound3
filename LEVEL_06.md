@@ -1,6 +1,6 @@
 # Level 6: Rocks
 
-**The puzzles are approved** (Scott, 2026-12-28, of the last of them: "It's working"), **and the art pass is in, waiting for his verdict.** Code: `game/level-06.js`, `level-06-land.js`, `level-06-art.js`, `mountain-art.js` (the mountains' look, and the way there), and `game/blow.js` (how a blow works, shared with the Playground's rooms). Test: `tests/level06.js`. The name's Scott's: "The level title should be ROCKS". It replaces the third lake level, which was cut on 2026-12-26 (Scott: "I also wonder if we don't need another lake level. What we actually need is the start of the mountains"). That one, "Teeth", and its puzzle rooms are in git, at `828575f`.
+**The puzzles are approved** (Scott, 2026-12-28, of the last of them: "It's working"), **and he's played it through on his phone with its art and music in: "It works. Let's crack on with the next level."** Code: `game/level-06.js`, `level-06-land.js`, `level-06-art.js`, `mountain-art.js` (the mountains' look, and the way there), and `game/blow.js` (how a blow works, shared with the Playground's rooms). Test: `tests/level06.js`. The name's Scott's: "The level title should be ROCKS". It replaces the third lake level, which was cut on 2026-12-26 (Scott: "I also wonder if we don't need another lake level. What we actually need is the start of the mountains"). That one, "Teeth", and its puzzle rooms are in git, at `828575f`.
 
 ## What's agreed (Scott, 2026-12-26)
 

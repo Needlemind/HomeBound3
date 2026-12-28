@@ -1,0 +1,57 @@
+# Level 7: the handover
+
+For the chat that designs level 7. Written 2026-12-28, the day Scott finished level 6 on his phone: "It works. Let's crack on with the next level." Nothing here is built. This file becomes level 7's own once it's agreed.
+
+## What the level has to do
+
+| | | Whose |
+|---|---|---|
+| **Where** | Mountains, up 2. It starts exactly where level 6 leaves him ("We start exactly where the previous level ends") | Scott |
+| **Leads to** | Level 8, the shelter: one quiet level, a warm still night, nothing strikes, and Moon's second runaway | Scott |
+| **Her** | Immortal's back, and stronger: a giant gold tendril holds up a mountainside. The player sees it, Barnes doesn't (BIBLE.md, how she comes into view) | Scott |
+| **The planet** | Creepers strike for the first time, after six levels of acting scared of him. So do the Airborne | proposed |
+| **Moon** | Nearly falls, and laughs | proposed |
+| **Barnes** | Frightened, holds on tighter, says no to him for the first time. He's wrong to, and it's the first real reason Moon has to go | Claude's; Scott to judge |
+| **The player** | Chooses a route while the path breaks behind him | proposed |
+| **Must have** | One new thing, and at least two old skills that only work together | Scott |
+
+## What's wrong with that, to settle first
+
+1. **There's no new thing to play yet.** "Long climbs" isn't one. Creepers, Airborne and a breaking path are three, and the rule is one.
+2. **A path that breaks behind him** was level 3's last run.
+3. **He's at the bottom.** The Ride ends in a dry, snowy valley, lower than the lake. "Higher" needs a reason, and a climb that isn't level 5's.
+4. **The time of day.** Levels 4 to 6 are one morning. Level 8 is night. So level 7 has to get him there, travelling, not by a fade while he stands.
+5. **Two families were skipped.** LEVELS.md has Roots and Puffers first met in level 6. Neither's in it. Roots are due to strike in 9 and Puffers in 14, and every family's met harmless first.
+6. **Her tendril mustn't solve his puzzle.** If the player has to use it, Barnes has seen it.
+7. Still owed, "only once level 6 works", and now it does: one small earlier-skill moment each in Lake and in Ridge.
+
+## What six levels have taught
+
+Most of these cost a rebuild.
+
+- **Puzzle first, story second.** "We've become too story obsessed, and forgotten this is meant to be played." Three levels were thrown away or remade because they'd nothing to work out: "just a repeat of the previous level", "a tech demo for skimming", "no challenge, no puzzle".
+- **The room has to tell him what to do, without words.** The commonest thing he says is that he didn't know: Lake's log, Ridge's last crack, level 6's Step, Door and Sinking. He'd even solved the Sinking the day before. So each room acts out its own answer, over and over, and stops just short of doing it (a stone lands on the see-saw; the boulder hops towards the hole).
+- **Each puzzle asks for a different move.** "We play the same trick multiple times... can we be a bit more inventive here?"
+- **The end is the hardest and the best.** "It's an anti-climax." The Ride fixed that.
+- **The right answer always works.** The Sinking ignored a good jump four times in ten. Test with a clumsy player, at every moment of the beat, as well as a perfect one.
+- **Nothing pushes him away from the answer.** "Moon pushing against me made me feel I shouldn't go that way."
+- **Few zooms,** and the camera never hunts.
+- **It looks natural.** Rock, roots and splintered wood; no straight edges. The ground starts as the last level's, to the pixel, and only changes as he travels.
+- **The music's its own score file,** heavy, low and tuneful, and it changes with the place.
+
+## How to work
+
+1. **Agree the idea in words.** One new thing, then 4 or 5 rooms. For each room, one line each: what he sees, the first thing he'll try and what that does, the answer, how the room shows it, and which old skills it needs. Say which room is weakest.
+2. **Build one room,** the one everything depends on, in the Playground. Scott plays it. Then the next.
+3. **Then the level,** rough. Then the ending. Then art, then music, each on his word.
+4. Before showing him a room: could someone who's never seen it, or has forgotten, solve it from what's on the screen? If it needs explaining in the chat, it isn't finished.
+
+Tell him about worries only if they're genuine: "bugs or inconsistencies in logic or story or contradictions to the official documentation".
+
+## Where to start in the code
+
+- Levels 1 to 6 share one ground, `F1`; each has a `-land.js` that carries on from the last. Copy the shape of `level-06-land.js`, `level-06.js` and `level-06-art.js`. ENGINE.md says how it fits together.
+- Reuse: `blow.js` (loose boulders, slabs, see-saws, doors, sluices), `ride.js`, `level-06-stone.js` (`l6Slab`, `l6Set`, `l6Roots`), `level-05-art.js` (the carved rock), `mountain-art.js` (snow, ranges, light), `level-05-stone.js` (the breath).
+- Look before showing him: `node tools/tour.js` takes pictures all along level 6, and `tools/sheet.py` puts them on one sheet. Copy them for level 7.
+- Tests: `node tests/level06.js [part]` is the pattern (each part a short, played proof). Run two or three suites at once at most. `tests/music.js` only when the music changes.
+- Phones first: he plays on one. Test at `WIDE=1560` as well as the usual width.
