@@ -26,13 +26,13 @@ The rule: it grows on fresh snow and leaves a bare track, wears down on bare roc
 
 Weakest: 5, as it's nearest to level 6's See-saw. The ending isn't settled, and mustn't be a second Ride.
 
-### 1, The Step, as built (waits for his verdict)
+### 1, The Step, as built (Scott, 2026-12-28: "I like the snowball trick, you don't need the second snowball to turn up. The idea is clear from the first one. This is great. Now let's find a sneakily deceptive way to make use of it")
 
 On the title, THE STEP, LEVEL 7 (7 on a keyboard): `game/study-step.js`; how the ball works is `game/snowball.js`; test `tests/step.js`. Plain drawing, not the level's art.
 
 - He pushes the ball by walking into it. It rolls down slopes by itself, and whoever stands below it holds it. He can hop over it, and stand on it.
 - The ledge is 93 pixels above the ball's side of it, and he jumps 72. The ball starts 16 across, and stops growing at 46. About 30 gets him up; Moon cheers at 34.
-- Left alone with a ball that's too small, he's shown: a lump drops off the fir, rolls down the bank swelling at the same rate as his, and bursts against it, twice its size.
+- Nothing else shows him: the lump that used to roll down the bank is gone.
 - The rest is as the rule above says, but for two things not in yet: wearing down on bare rock, and bursting when it's dropped. This room doesn't need them.
 
 ## What the level has to do

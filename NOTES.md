@@ -654,3 +654,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **Level 7's new thing (Scott, 2026-12-28):** offered the Sling (a creeper that stretches and flings him), the Dare (a creeper's lunge that sticks and makes a bridge) and the Snowball: "1. Sling is too much like HB2 (it had a form of sling). I prefer the snowball, feels like a continuation of what we've started in HB3. 2. Yes. 3. Yes." (2: only the Creepers strike. 3: the path doesn't break behind him.) The Sling and the Dare are retired.
 
 **The Step (Scott, 2026-12-28):** the five rooms sketched, and the first asked for: "Yes, build The Step in the Playground". Built, and waits for his verdict. No other room till he's said yes to this one.
+
+**The Step works (Scott, 2026-12-28):** "I like the snowball trick, you don't need the second snowball to turn up. The idea is clear from the first one. This is great. Now let's find a sneakily deceptive way to make use of it". The second snowball is gone. Three deceptive uses offered (What's Under It, The Theft, The Snow Was the Way); waiting for his choice, and nothing built.
