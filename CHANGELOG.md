@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-28 | Level 6: nothing in it looks made. Slabs and walls are the Ridge's rock, doors are roots, holes are sinkholes, trees have snapped. And the ground is level 5's until the snow comes | Scott: "right now they appear man made". Doors of roots, as level 2 has, are Claude's, for him to judge |
 | 2026-12-28 | Level 6 has its own music, a first go: the mountain's tune, turning cold in step with the scenery. It's in the jukebox, as Rocks | Scott: "the music needs to turn cold alongside the level". How it goes cold is Claude's, for him to judge |
 | 2026-12-28 | Level 6 is called Rocks | Scott: "The level title should be ROCKS" |
 | 2026-12-28 | Level 6's art pass: the lake runs out into a snowy valley of cliffs, falls and firs, the farthest first; the ground goes from frost to snow; things close in front and just behind the path, for depth. The big one is approved | Scott: "It's working, let's go for the art pass first"; "The background needs to smoothly transition, so we start in one place and end up somewhere else"; "Don't forget depth when constructing this level" |

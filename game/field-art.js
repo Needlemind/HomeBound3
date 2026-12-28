@@ -111,16 +111,17 @@ function faPaint(T, x0, y0, x1, y1){
   const L = F1.ground ? F1.ground(x0) : faLight(), N = (x, y) => PG_NOISE(x * 0.05, y * 0.05), S = L.side; if(y1 <= 200) return;
   const ends = []; for(let x = x0; x < x1; x++) ends.push(faTurfEnds(x));
   const turf = (x, d, lit = 0) => { const e = ends[x - x0]; T.set(x, turf.y, L.turf[d < 1 ? (lit > -0.2 ? 0 : 1) : d < e[0] - (lit < -0.1 ? 2 : 0) ? 1 : d < e[1] ? 2 : d < e[2] ? 3 : 4]); };
-  const rock = (x, y, nx, ny, foot) => { const [id, edge, ox, oy] = faFacet(x, y), crack = edge < 0.9 && id < 0.75; T.set(x, y, ramp(L.stone, 0.5 + nx * S * 0.24 - ny * 0.3 + (id - 0.5) * 0.3 + (ox * S - oy) * 0.12 - foot - (crack ? 0.3 : 0) + (!crack && edge < 2.2 && oy < 0 ? 0.12 : 0), x, y)); };
+  const carved = F1.rockBit && FA.i === LAKE && x1 > F6.marks.start;                  // (level 6's rock's the Ridge's: level-06-stone.js)
+  const rock = (x, y, nx, ny, foot) => { if(carved && x > F6.marks.start){ T.set(x, y, F1.rockBit(x, y, 0.52 + nx * S * 0.16 - ny * 0.13 - foot)); return; } const [id, edge, ox, oy] = faFacet(x, y), crack = edge < 0.9 && id < 0.75; T.set(x, y, ramp(L.stone, 0.5 + nx * S * 0.24 - ny * 0.3 + (id - 0.5) * 0.3 + (ox * S - oy) * 0.12 - foot - (crack ? 0.3 : 0) + (!crack && edge < 2.2 && oy < 0 ? 0.12 : 0), x, y)); };
   for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
     const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
     T.set(x, y, ramp([L.earth[0], L.earth[1]], 0.1 + N(x, y) * 0.4 + Math.max(0, 1 - (m > 0 ? x - ax : bx - x) / 40) * 0.5, x, y)); }
   if(F1.backs) F1.backs(T, x0, y0, x1, y1, L);                                  // (and the backs of holes: level 3's pit)
   // undergrowth behind him (the grass out in the open is drawn live: field-life.js): grass in tufts, ferns, daisies (white: the only yellow heads are the Turners')
-  for(let x = x0 - 14; x < x1 + 14; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(g < y0 - 4 || g - 28 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
+  for(let x = x0 - 14; x < x1 + 14; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(F1.buried && F1.buried(x, 1)) continue; if(g < y0 - 4 || g - 28 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
     const thick = N(x * 0.7, 9);
     if(thick > 0.52 && hash2(x, 64) < 0.07) for(let k = -3; k <= 3; k++){ const n = 8 + hash2(x, 70 + k) * 6, a = k * 0.42; for(let i = 1; i < n; i++){ const X = x + Math.sin(a) * i * 1.1, Y = g - Math.cos(a) * i + i * i * 0.035 * Math.abs(k), w = Math.sin(i / n * Math.PI) * 1.8; for(let q = 0; q <= w; q++){ T.set(X, Y + q, L.turf[k * S >= 0 ? 3 : 4]); } T.set(X, Y, L.turf[k * S > 0 ? 1 : k * S === 0 ? 2 : 3]); } }   // a fern
-    if(!FL_LIVE[x] && hash2(x, 61) < 0.2 + thick * 0.45){ const h = 2 + hash2(x, 62) * (3 + thick * 8), l = (hash2(x, 63) - 0.5) * h * 0.8, c = l * S > 0 ? 1 : 2; for(let i = 0; i <= h; i++) T.set(x + l * (i / h) * (i / h), g - i, L.turf[i > h * 0.55 ? c : i > h * 0.25 ? 3 : 4]); }
+    if(F1.buried && F1.buried(x)) continue; if(!FL_LIVE[x] && hash2(x, 61) < 0.2 + thick * 0.45){ const h = 2 + hash2(x, 62) * (3 + thick * 8), l = (hash2(x, 63) - 0.5) * h * 0.8, c = l * S > 0 ? 1 : 2; for(let i = 0; i <= h; i++) T.set(x + l * (i / h) * (i / h), g - i, L.turf[i > h * 0.55 ? c : i > h * 0.25 ? 3 : 4]); }
     if(hash2(x, 65) < 0.02){ const h = 4 + hash2(x, 66) * 5 | 0; for(let i = 0; i < h; i++) T.set(x, g - i, L.turf[2]); const w = ramp(['#8890a8', '#ffffff'], L.stars ? 0.2 : 0.99); T.set(x - 1, g - h, w); T.set(x + 1, g - h, w); T.set(x, g - h - 1, w); T.set(x, g - h + 1, w); T.set(x, g - h, L.turf[1]); } }
   for(let x = x0; x < x1; x++){ const g = F1_Y[x], lit = (F1_Y[Math.min(F1.w - 1, x + 4)] - F1_Y[Math.max(0, x - 4)]) / 8 * S * (Math.abs(x - F1_CLIFF) < 6 ? 0 : 1), depth = ends[x - x0][3];
     for(let y = Math.max(g, y0); y < y1; y++){ const d = y - g; if(d < depth){ turf.y = y; turf(x, d, lit); continue; }
@@ -136,24 +137,27 @@ function faPaint(T, x0, y0, x1, y1){
     for(let x = Math.max(F1_CLIFF - out, x0); x < Math.min(F1_CLIFF + 30, x1); x++){ const e = x - F1_CLIFF + out; if(y < F1_Y[Math.max(F1_CLIFF, x)] + 9 || e > 15 + 13 * N(x, y)) continue;
       const m = hash2(y >> 3, 31) < 0.5 ? 1 + faFringe(x, 4, 5, y >> 3) : 0; if(y % 8 < m && e < 3 + hash2(y >> 3, 32) * 9) T.set(x, y, L.turf[y % 8 < 1 ? 1 : y % 8 < 2 ? 2 : 3]); else rock(x, y, -Math.max(0, 1 - e / 7) * 0.8, y % 8 === 0 ? 0.7 : y % 8 === 1 ? -0.5 : 0, bed * 0.12 + e * 0.012); } }
   const mossy = (x, y, d, flat) => { const e = ends[x - x0]; if(!flat){ if(d < 2) T.set(x, y, L.turf[d < 1 ? 1 : 2]); return d < 2; } if(d >= e[2] * 0.72 + 1) return false; T.set(x, y, L.turf[d < 1 ? 0 : d < e[0] * 0.8 ? 1 : d < e[1] * 0.75 ? 2 : d < e[2] * 0.72 ? 3 : 4]); return true; };
+  const was = MT_NOW; if(carved) MT_NOW = mtRockLight(Math.max(x0, F6.marks.start + 1));
   for(const k of F1_ROCKS){ const [bx, by, bw, bh, a, b] = k, foot = by + bh, tall = bh > 60;
     for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const top = f1Top(k, x), l = x - bx, r = bx + bw - 1 - x, e = Math.min(l, r), flat = Math.abs(f1Top(k, Math.min(bx + bw - 1, x + 2)) - f1Top(k, Math.max(bx, x - 2))) < 5;
       for(let y = Math.max(top, y0); y < Math.min(foot, y1, F1_Y[x] + 7 + (hash2(x >> 1, 8) * 5 | 0)); y++){ const d = y - top, up = foot - 1 - y;
-        if(tall && (e < 2.2 + 2.2 * Math.sin(y * 0.11 + bx) || e < 9 && up < 9 && (9 - e) * (9 - e) + (9 - up) * (9 - up) > 81)) continue;
+        if(carved && bx > F6.marks.start){ const lone = foot < F1_Y[x] - 6, id = bx % 50, n = Math.max(0, Math.min(5, 1.4 + 0.4 * l5Out(l < r ? bx : bx + bw, y) + 1.5 * mtWob(y * 0.09, id))) * (tall ? 1 : 0.7) + (lone ? Math.pow(Math.max(0, 13 - up) / 13, 2) * 8 : 0); if((e < n && d > 1 || lone && up < 1.5 + 1.5 * mtWob(x * 0.35, id)) && !F1_ROCKS.some(o => o !== k && x > o[0] - 8 && x < o[0] + o[2] + 8 && y > f1Top(o, Math.max(o[0], Math.min(o[0] + o[2] - 1, x))) && y < o[1] + o[3])) continue; }          // (rough down its sides; and round underneath, if it's off the ground)
+        else if(tall && (e < 2.2 + 2.2 * Math.sin(y * 0.11 + bx) || e < 9 && up < 9 && (9 - e) * (9 - e) + (9 - up) * (9 - up) > 81)) continue;
         if((a || b) && mossy(x, y, d, flat)) continue;
-        if(tall){ const m = N(x * 1.3 + 9, y * 0.7) - 0.64 - Math.max(0, (S > 0 ? l : r) - bw * 0.3) * 0.012 - faFringe(x, 4, 0.05, 77); if(m > 0){ T.set(x, y, L.turf[m < 0.03 ? 4 : hash2(x >> 1, (y + (x & 1)) >> 2) < 0.4 ? 2 : 3]); continue; } }                                       // moss down its shaded side
+        if(tall && !(carved && bx > F6.marks.start)){ const m = N(x * 1.3 + 9, y * 0.7) - 0.64 - Math.max(0, (S > 0 ? l : r) - bw * 0.3) * 0.012 - faFringe(x, 4, 0.05, 77); if(m > 0){ T.set(x, y, L.turf[m < 0.03 ? 4 : hash2(x >> 1, (y + (x & 1)) >> 2) < 0.4 ? 2 : 3]); continue; } }                                       // moss down its shaded side
         const R = Math.min(14, bw / 3); rock(x, y, (l < R && a ? -(1 - l / R) : 0) + (r < R && b ? 1 - r / R : 0), d < 9 ? -0.3 : up < 7 ? 0.8 : 0, 0); } } }
   for(const [bx, by, bw, bh] of F1_BOX) for(let x = Math.max(bx, x0); x < Math.min(bx + bw, x1); x++){ const l = x - bx, r = bx + bw - 1 - x, e = Math.min(l, r), low = bh - Math.max(0, 5 - e) * 0.9 + (faFacet(x, by)[0] - 0.5) * 6 + (N(x * 2.4, by) - 0.5) * 4;   // a ledge: flat on top, broken underneath, moss hanging off it
     const hang = hash2(x >> 1, by) < 0.14 ? 5 + hash2(x >> 1, by + 1) * 9 : 0;
     for(let y = Math.max(by, y0); y < Math.min(by + bh + 14, y1); y++){ const d = y - by; if(d >= low && d > hang) break; if(mossy(x, y, d, true)) continue; if(d < hang){ T.set(x, y, L.turf[d > hang - 2 ? 1 : 3]); continue; } rock(x, y, l < 6 ? -(1 - l / 6) : r < 6 ? 1 - r / 6 : 0, d > low - 3 ? 0.8 : 0, 0.06); }
     const h = hash2(x, by + 5) < 0.35 ? 1 + hash2(x, by + 6) * 4 : 0; for(let i = 1; i <= h; i++) if(by - i >= y0 && by - i < y1) T.set(x, by - i, L.turf[i > 2 ? 1 : 2]); }
+  MT_NOW = was;
   if(F1.frost) F1.frost(T, x0, y0, x1, y1);                                 // (and what's lying on it: level 6's snow)
 }
 // a boulder that turns to watch him: field stone, a cap of moss
 function faRock(w, h){ const L = faLight(), T = new Pix(w, h); for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){ const dx = (x - w / 2 + 0.5) / (w / 2), dy = (y - h + 0.5) / h, d = Math.pow(Math.abs(dx), 2.4) + dy * dy; if(d > 1) continue;
     const top = -Math.sqrt(1 - Math.pow(Math.abs(dx), 2.4)) * h, m = y - h - top - faFringe(x, 4, 4, w); if(m < 1.5 && Math.abs(dx) < 0.8) T.set(x, y, L.turf[m < -2 ? 0 : m < -0.5 ? 1 : m < 0.6 ? 2 : 4]);
     else { const [id, edge] = faFacet(x + w * 9, y); T.set(x, y, ramp(L.stone, 0.44 + dx * L.side * 0.3 - (dy + 0.5) * 0.4 + (id - 0.5) * 0.22 - (edge < 0.9 ? 0.18 : 0) - (y > h - 3 ? 0.2 : 0), x, y)); } } return T.done(); }
-F1_C.rockArt = r => faGet((r.small ? 'rs' : 'rb') + (faLight().few || ''), () => r.small ? faRock(18, 13) : faRock(27, 19));
+F1_C.rockArt = r => l6In(r.x, () => faGet((r.small ? 'rs' : 'rb') + (r.x > F6.marks.start ? faLight().earth[1] + (r.x > F6.snowed) : ''), () => r.small ? faRock(18, 13) : faRock(27, 19)));
 
 // ── the light over it all: shafts from the sun, motes in them ──
 function faFront(cx, cy){ const L = faLight(), R = L.rayCol || '255,250,236';

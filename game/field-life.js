@@ -32,7 +32,7 @@ function flTick(){ const m = l1Mid(), feet = P.y + P.h, low = feet > f1y(m) - 8,
 function flSeeds(x, y, n){ for(let i = 0; i < n && FL.seeds.length < 16; i++) FL.seeds.push({x: x + Math.random() * 14 - 7, y: y - 6 - Math.random() * 6, vy: -0.5 - Math.random() * 0.4, s: Math.random() * 99, t: 0}); }
 
 function flGrass(){ const T = faLight().turf, S = faLight().side, lo = Math.max(0, Math.floor(camX) - 8), hi = Math.min(F1.w - 1, camX + VW + 8), rows = [[], [], [], []];
-  for(let x = lo; x <= hi; x++){ if(!FL_LIVE[x]) continue; const [h, l0] = FL_BLADE[x], g = F1_Y[x], l = l0 + FL.lean[x] * Math.min(1, h / 7), dip = Math.abs(l) > h * 0.5 ? (Math.abs(l) - h * 0.5) * 0.4 : 0, c = l0 * S > 0 ? 1 : 2;
+  for(let x = lo; x <= hi; x++){ if(!FL_LIVE[x] || F1.buried && F1.buried(x)) continue; const [h, l0] = FL_BLADE[x], g = F1_Y[x], l = l0 + FL.lean[x] * Math.min(1, h / 7), dip = Math.abs(l) > h * 0.5 ? (Math.abs(l) - h * 0.5) * 0.4 : 0, c = l0 * S > 0 ? 1 : 2;
     for(let i = 1; i <= h; i++) rows[(i > h * 0.55 ? c : i > h * 0.25 ? 3 : 4) - 1].push(Math.round(x + l * (i / h) * (i / h)), Math.round(g - i + dip * i / h)); }
   rows.forEach((r, k) => { ctx.fillStyle = T[k + 1]; for(let i = 0; i < r.length; i += 2) ctx.fillRect(r[i], r[i + 1], 1, 1); }); }
 function flAir(){ const L = faLight(), white = L.stars ? '#a4aac4' : '#ffffff';

@@ -62,11 +62,23 @@ Scott: "This is where we leave the lake behind and move on to the mountain scene
 
 - **The place** is the head of the lake: water between cliffs, with falls coming down to it off the snow. Firs stand where the willows did, and there's ice on the water.
 - **The way there.** Nothing fades. Each range of the lake runs out, and the mountains' begins past it, the farthest first, as he travels. The farthest peaks of all, and the giants, come up over the horizon as he climbs. It opens on exactly the picture level 5 ends on (tested).
-- **One number, how cold it is,** runs from 0 where he starts, to 0.6 on the brow, to 1 at the bottom of the Ride. The light, the water, the ground, the boulders and everything below follow it (`mtCold`, in `game/mountain-art.js`).
-- **The cold to come,** in the order he meets it: frost on the tips of the grass; ice at the water's edge; icicles; a few flakes; then snow in patches, and at last more snow than grass. The flowers thin out.
+- **One number, how cold it is,** runs from 0 where he starts, to 0.6 on the brow, to 1 at the bottom of the Ride. The light, the water and the far things follow it (`mtCold`, in `game/mountain-art.js`). The ground has its own (`mtLand`, below).
+- **The cold to come,** in the order he meets it: ice at the water's edge; icicles; a few flakes; then snow in patches, and at last nothing but snow. The flowers thin out.
 - **Depth.** Eight distances: the far peaks, the giants, four ranges, rocks in the water just behind the path, and the tops of firs and snowy rocks close in front, out of focus. Nothing in front ever crosses a puzzle or the Ride (tested).
 - The basins have rock behind them now, not the lake. The Ride's trunks are fallen firs.
 - No breath on the cold air: his helmet's sealed.
+
+### Second go: nothing made, and the ground (2026-12-28)
+
+Scott: "visually the tilting levels need to look natural, right now they appear man made - in fact that goes for all of the bits in this level that have been introduced. Also the scenery (the ground and the grass, etc...) needs to visually match the previous level until it transitions to snow covered, then it can have its own look".
+
+- **The slabs and see-saws** are slices of the Ridge's own rock, come away: thick in the middle, broken at the ends, turf on top, roots hanging out. Each lies across a boulder that's sunk in the ground.
+- **The rock** of every wall, ledge and basin is the Ridge's as well: carved, in folded beds. The shelf is an outcrop with a narrow waist.
+- **The doors** are roots, as they are in level 2 wherever there's an eye-plant. The first is a curtain of them in a cleft of the rock. The sluice is a cave stopped with a knot of them.
+- **The holes** are sinkholes; the spring's a crack; an eye-plant sits in its own roots, not on a plate.
+- **The Ride:** the slab's the same rock under snow. The trees have snapped, with splinters, and so have their stumps. The rocks are boulders with snow on.
+- **The ground** is level 5's, to the pixel, until just before the top of the first basin. Then the snow comes in patches. From the top of the big one it's snow, all of it (tested: `cold`).
+- What's painted moved nothing: how it plays is as it was. Code: `game/level-06-stone.js`.
 
 ## The music (2026-12-28)
 

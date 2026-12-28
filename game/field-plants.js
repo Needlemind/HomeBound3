@@ -36,7 +36,7 @@ function fpEye(look, blink){ return faGet('eye' + look + blink, () => { const L 
 FP.bud = (b, quiver) => { const L = faLight(), G = L.turf, u = b.up ?? 1; if(u < 0.05) return; const x = Math.round(b.x), rise = Math.round((b.rise || 0) * u), y = b.g - 1 - rise + Math.round((1 - u) * 9), o = b.open, S = L.side;
   ctx.save(); ctx.beginPath(); ctx.rect(x - 18, b.g - 44, 36, 45); ctx.clip();
   for(const [d, n, c] of [[-9, 4, 4], [9, 4, 4], [-6, 7, 3], [6, 7, 3], [-11, 2, 3], [11, 2, 3]]) fpLeaf(x, b.g - 1, d, n * (b.bare ? 0.6 : 1), G[c], G[d * S > 0 ? c - 2 : c - 1]);                             // broad leaves round its foot
-  fpDot(L.wood[0], x - 6, b.g - 1, 13, 2); fpDot(L.wood[1], x - 5, b.g - 2, 11, 2); fpDot(L.wood[2], x - 3, b.g - 3, 7, 1); fpDot(L.wood[3], S > 0 ? x + 1 : x - 3, b.g - 3, 3, 1);                                                    // the root-knot it sits on
+  if(F6.hasBud && F6.hasBud(b)) l6Knob(x); else fpDot(L.wood[0], x - 6, b.g - 1, 13, 2); if(!(F6.hasBud && F6.hasBud(b))){ fpDot(L.wood[1], x - 5, b.g - 2, 11, 2); fpDot(L.wood[2], x - 3, b.g - 3, 7, 1); fpDot(L.wood[3], S > 0 ? x + 1 : x - 3, b.g - 3, 3, 1); }                                                    // the root-knot it sits on
   if(rise > 3){ const sway = Math.sin(frame / 34 + b.x) * 0.9, e = y - 5, top = e + 5, n = b.g - 3 - top; for(let i = 0; i <= n; i++){ const k = i / Math.max(1, n), X = x + Math.sin(k * 3.1) * 1.6 + sway * (1 - k); fpDot(G[4], X - 1, top + i, 3, 1); fpDot(G[2], X, top + i); fpDot(G[1], X + (S > 0 ? 1 : -1), top + i); }
     if(rise > 9){ fpLeaf(x, b.g - 8, 6, 3, G[3], G[1]); fpLeaf(x, b.g - 6, -6, 3, G[3], G[2]); }
     ctx.drawImage(fpEye(Math.max(-1, Math.min(1, Math.round((b.look || 0) * 1.5))), b.blink ? 1 : 0), Math.round(x + sway) - 12, e - 12); }
@@ -47,7 +47,8 @@ FP.bud = (b, quiver) => { const L = faLight(), G = L.turf, u = b.up ?? 1; if(u <
   ctx.restore(); };
 
 // ── the boulders ── the same stones, let down into the turf and lying with the slope, tufts grown up over their straight edges
-F1_C.rockOn = r => { const w = r.small ? 18 : 27, h = r.small ? 13 : 19, SINK = 3, m = 7, gy = x => { const g = f1y(x); return Math.abs(g - r.g) < 14 ? g : r.g; }, x0 = r.x - (w >> 1), base = gy(r.x);
+F1_C.rockOn = r => l6In(r.x, () => fpRockOn(r));                         // (level 6's are in their own ground's light)
+const fpRockOn = r => { const w = r.small ? 18 : 27, h = r.small ? 13 : 19, SINK = 3, m = 7, gy = x => { const g = f1y(x); return Math.abs(g - r.g) < 14 ? g : r.g; }, x0 = r.x - (w >> 1), base = gy(r.x);
   ctx.drawImage(faGet('seat' + r.x, () => { const G = faLight().turf, art = F1_C.rockArt(r), T = new Pix(w + m * 2, h + 28), Y = h + 13 - base;                      // (the picture's own top is Y above the world's)
     const c = document.createElement('canvas'); c.width = w + m * 2; c.height = h + 28; const g = c.getContext('2d');
     for(let i = 0; i < w; i++) g.drawImage(art, i, 0, 1, h - SINK, m + i, gy(x0 + i) + Y - h + SINK, 1, h - SINK);
