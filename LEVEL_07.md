@@ -2,6 +2,30 @@
 
 For the chat that designs level 7. Written 2026-12-28, the day Scott finished level 6 on his phone: "It works. Let's crack on with the next level." Nothing here is built. This file becomes level 7's own once it's agreed.
 
+## Decided (Scott, 2026-12-28)
+
+He was offered three ideas for the one new thing (the Sling, the Dare, the Snowball), and asked whether the Creepers could be the only thing that strikes, and whether the path breaking behind him could go. His answer: "1. Sling is too much like HB2 (it had a form of sling). I prefer the snowball, feels like a continuation of what we've started in HB3. 2. Yes. 3. Yes."
+
+- **The one new thing: the snowball.** He rolls it, and it grows as it goes. The question's always how big.
+- **Only the Creepers strike.** The Airborne's first strike moves to a later level, still to be chosen.
+- **The path doesn't break behind him.**
+
+Where this disagrees with the handover below, this is right.
+
+## The rooms (Claude's sketch, 2026-12-28: proposed, waiting for Scott)
+
+The rule: it grows on fresh snow and leaves a bare track, wears down on bare rock, and bursts if it's dropped. A laden fir always drops another, and the snow fills in again, so he can't run out.
+
+| | Problem | Answer | Old skills |
+|---|---|---|---|
+| 1 Step | A ledge too high, even off the ball | Roll it away from the ledge first, to grow it | A boulder as a step (5) |
+| 2 The Squeeze | A low gap, and a high ledge past it | Keep it small, and grow it on the far side | The slide (3); a boulder as a step (5) |
+| 3 The Gully | Creepers, both sides: the first strike | Walk behind a big one; they grab that. Then sprint | Reading a strike (2); the sprint (3) |
+| 4 The Pool | Water too wide to skim | Send the ball in first, and skim to it | The skim, and landing on what floats (4) |
+| 5 The Drop | A see-saw, and two ledges | Moon holds the gate, and the ball comes down on the see-saw. Its size is how high he goes | Moon on a bud (2); the see-saw (6) |
+
+Weakest: 5, as it's nearest to level 6's See-saw. The ending isn't settled, and mustn't be a second Ride.
+
 ## What the level has to do
 
 | | | Whose |
