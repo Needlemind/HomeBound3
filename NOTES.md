@@ -652,3 +652,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **Level 6 works (Scott, 2026-12-28):** "Just ran it through on my phone. It works. Let's crack on with the next level." Level 7's done in a new chat, "to keep things efficient". What it should know is in `LEVEL_07.md`. Now that level 6 works, the small earlier-skill moments in Lake and Ridge are due.
 
 **Level 7's new thing (Scott, 2026-12-28):** offered the Sling (a creeper that stretches and flings him), the Dare (a creeper's lunge that sticks and makes a bridge) and the Snowball: "1. Sling is too much like HB2 (it had a form of sling). I prefer the snowball, feels like a continuation of what we've started in HB3. 2. Yes. 3. Yes." (2: only the Creepers strike. 3: the path doesn't break behind him.) The Sling and the Dare are retired.
+
+**The Step (Scott, 2026-12-28):** the five rooms sketched, and the first asked for: "Yes, build The Step in the Playground". Built, and waits for his verdict. No other room till he's said yes to this one.

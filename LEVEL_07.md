@@ -12,7 +12,7 @@ He was offered three ideas for the one new thing (the Sling, the Dare, the Snowb
 
 Where this disagrees with the handover below, this is right.
 
-## The rooms (Claude's sketch, 2026-12-28: proposed, waiting for Scott)
+## The rooms (Claude's sketch. Scott, 2026-12-28, asked if he was happy with them and whether to build the first: "Yes, build The Step in the Playground")
 
 The rule: it grows on fresh snow and leaves a bare track, wears down on bare rock, and bursts if it's dropped. A laden fir always drops another, and the snow fills in again, so he can't run out.
 
@@ -25,6 +25,15 @@ The rule: it grows on fresh snow and leaves a bare track, wears down on bare roc
 | 5 The Drop | A see-saw, and two ledges | Moon holds the gate, and the ball comes down on the see-saw. Its size is how high he goes | Moon on a bud (2); the see-saw (6) |
 
 Weakest: 5, as it's nearest to level 6's See-saw. The ending isn't settled, and mustn't be a second Ride.
+
+### 1, The Step, as built (waits for his verdict)
+
+On the title, THE STEP, LEVEL 7 (7 on a keyboard): `game/study-step.js`; how the ball works is `game/snowball.js`; test `tests/step.js`. Plain drawing, not the level's art.
+
+- He pushes the ball by walking into it. It rolls down slopes by itself, and whoever stands below it holds it. He can hop over it, and stand on it.
+- The ledge is 93 pixels above the ball's side of it, and he jumps 72. The ball starts 16 across, and stops growing at 46. About 30 gets him up; Moon cheers at 34.
+- Left alone with a ball that's too small, he's shown: a lump drops off the fir, rolls down the bank swelling at the same rate as his, and bursts against it, twice its size.
+- The rest is as the rule above says, but for two things not in yet: wearing down on bare rock, and bursting when it's dropped. This room doesn't need them.
 
 ## What the level has to do
 

@@ -28,7 +28,7 @@ crouch, Escape to pause, M for music on or off. On the title, Space or a click p
 - `game/score-ridge.js`: level 5's music and its sounds, all stone (the rest of the score's in `game/score.js`)
 - `game/level-05-swim.js`: level 5's first pond, and the weed after him
 - `game/level-05.js`, `game/level-05-land.js`, `game/level-05-art.js` (the ridge that breathes: its plates, its ledges, the way down), `game/level-05-stone.js` (its boulders, and the puzzle): level 5, on level 4's lake; test `tests/level05.js`
-- `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (on the title's menu); `game/study-blow.js`: level 6's puzzle rooms (the boulder, the door), first in the Playground (test `tests/blow.js`)
+- `game/boots.js`: the boots, the same in every level that has them; `game/study-skim.js`: the skim, to try (on the title's menu); `game/study-blow.js`: level 6's puzzle rooms (the boulder, the door), first in the Playground (test `tests/blow.js`); `game/snowball.js`: level 7's snowball, and `game/study-step.js`: its first room, on the title's menu (test `tests/step.js`)
 - `LEVEL_07.md`: the handover for the next level. `tools/tour.js`, `tools/sheet.py`: pictures all along level 6, on one sheet.
 - `game/level-06.js`, `game/level-06-land.js`, `game/level-06-art.js`: level 6, Rocks (test `tests/level06.js`); `game/score-rocks.js`: its music; `game/level-06-stone.js`: its slabs, doors and holes, painted; `game/mountain-art.js`: the mountains' look, the way the lake runs out into it, and the snow; `game/ride.js`: The Ride, at the end of it (test `tests/ride.js`); `game/blow.js`: how a giant's blow moves what's loose, for the level and the Playground both
 - `game/jukebox.js`: the jukebox (J on the title)
