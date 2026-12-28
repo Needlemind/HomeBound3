@@ -33,7 +33,7 @@ It climbs all the way to the brow, and then it's down the far side. The blow com
 
 **No traps:** the boulders never leave their places; the pool takes him back to the side he skims from, or on to the far side; the basin's boulder is always there to be flung, and once it has been, the water's up for good; the same in the big one, and any water Moon's let in stays, however little; the race's boulder always comes back; a door that a boulder's opened stays open.
 
-**Claude's, for Scott to judge:** the big one, all of it; the current in the pool; Moon watching from the slab. The music's level 5's, lent.
+**Claude's, for Scott to judge:** the big one, all of it; the current in the pool; Moon watching from the slab.
 
 ## What changes next (agreed by Scott, 2026-12-27)
 
@@ -67,6 +67,22 @@ Scott: "This is where we leave the lake behind and move on to the mountain scene
 - **Depth.** Eight distances: the far peaks, the giants, four ranges, rocks in the water just behind the path, and the tops of firs and snowy rocks close in front, out of focus. Nothing in front ever crosses a puzzle or the Ride (tested).
 - The basins have rock behind them now, not the lake. The Ride's trunks are fallen firs.
 - No breath on the cold air: his helmet's sealed.
+
+## The music (2026-12-28)
+
+Scott: "the music needs to turn cold alongside the level". A first go, waiting for his verdict: `game/score-rocks.js`. It's the mountain's tune still, over the same heartbeat, and a bar is still exactly one blow. It cools in seven steps, where the scenery does:
+
+| Where | Part | What's changed |
+|---|---|---|
+| The start | The last of the lake | Warm: the cave singing, low, as the Ridge ended |
+| From Step | Frost | The tune, struck. Two far notes of ice |
+| From the pool | Ice | The chords go hollow. A long, thin note, like a bow on ice; the cave's nearly gone |
+| The big one | Snow | The bright note in the tune has dropped, so it's sadder. The heaviest part |
+| The brow | The brow | The tune on the ice itself, drawn right out |
+| The Ride | The Ride | Twice the pace |
+| The end | Snowed over | The heart, further off; four notes; wind |
+
+The low end never leaves (he'd had "too twinkly" of the Ridge's first go). It isn't the darker version of the tune: that's kept for the giants' battle.
 
 ## The puzzles: four (agreed by Scott, 2026-12-26)
 

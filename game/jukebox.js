@@ -12,6 +12,7 @@ const JB_TRACKS = [
   {name: 'BOOTS', note: 'LEVEL 3', piece: 'morning', parts: [['water', 2, 'DUSK'], ['walk', 1, 'THE SNAPPERS'], ['lure', 1, 'THE BOOTS'], ['view', 2, 'THE RUN'], ['under', 1, 'THE LAKE'], ['night', 1, 'NIGHT'], ['dawn', 1, 'MORNING']]},
   {name: 'LAKE', note: 'LEVEL 4', piece: 'morning', parts: [['water', 2, 'THE WATER'], ['walk', 1, 'THE LEDGE'], ['view', 2, 'THE OPEN LAKE'], ['chase', 3, 'CAUGHT'], ['her', 2, 'SOMETHING GOLD'], ['still', 1, 'GONE'], ['dawn', 1, 'THE FAR BANK']]},
   {name: 'RIDGE', note: 'LEVEL 5', piece: 'ridge', parts: [['bank', 1, 'THE BANK'], ['weed', 2, 'THE WEED'], ['foot', 1, 'THE FOOT'], ['climb', 1, 'THE CLIMB'], ['shoulder', 1, 'THE SHOULDER'], ['sigh', 2, 'IT HOLDS ITS BREATH'], ['top', 1, 'THE TOP'], ['down', 1, 'THE WAY DOWN'], ['out', 1, 'IT BREATHES OUT']]},
+  {name: 'ROCKS', note: 'LEVEL 6', piece: 'rocks', parts: [['thaw', 1, 'THE LAST OF THE LAKE'], ['frost', 1, 'FROST'], ['ice', 1, 'ICE'], ['snow', 1, 'SNOW'], ['summit', 1, 'THE BROW'], ['slide', 1, 'THE RIDE'], ['still', 1, 'SNOWED OVER']]},
   {name: 'IMMORTAL', note: 'HER PIECE', piece: 'immortal', parts: [['lure', 1, 'THE LURE'], ['rush', 1, 'THE RUSH'], ['turn', 1, 'THE TURN'], ['collapse', 1, 'THE COLLAPSE'], ['after', 1, 'AFTER']]},
   {name: 'THE PLANET', note: 'ITS PIECE', piece: 'planet', parts: null},
   {name: 'DARKNESS', note: 'ACT 3', piece: 'darkness', parts: [['dusk', 1, 'DUSK'], ['quarrel', 1, 'THE QUARREL'], ['gone', 1, 'MOON\'S GONE'], ['alone', 1, 'ALONE']]},

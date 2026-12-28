@@ -80,7 +80,7 @@ function l6Guide(){ const S = F1_S, m = l1Mid(), R = l6Room(); if(S.over || S.id
   // it's a long way down, and the lake's view was only made for a little: from the brow on, it hardly moves
   play.drawBackground = function(cx, cy){ const b = F6.marks.browY; back.call(this, cx, F1_S.six && cy > b ? b + (cy - b) * 0.34 : cy); };
   F1.guide = () => F1_S.six ? l6Guide() : guide();
-  F1.musicNow = () => { const S = F1_S, m = l1Mid(), M = F6.marks; return !S.six ? now() : S.over ? 'out' : L6R.S.free ? 'down' : m > M.brow ? 'top' : m > M.pool - 200 ? 'shoulder' : m > M.step ? 'climb' : 'foot'; };          // (level 5's, lent: game/score-ridge.js)
+  F1.musicNow = () => { const S = F1_S, m = l1Mid(), M = F6.marks; return !S.six ? now() : S.over || L6R.S.done ? 'still' : L6R.S.free ? 'slide' : m > M.brow ? 'summit' : m > M.big - 60 ? 'snow' : m > M.pool - 200 ? 'ice' : m > M.step - 100 ? 'frost' : 'thaw'; };          // (colder as the scenery is: game/score-rocks.js)
   play.watching = () => F1_S.six > 0 && (F1_S.six < L6.FREE || F1_S.over > 0) || watching();
   play.hidePauseBtn = () => F1_S.six ? F1_S.over > 0 : noPause();
   play.drawHUD = function(){ const S = F1_S, t = S.six; hud.apply(this, arguments); if(!t) return; const a = 1 - TK.ease((t - L6.BLACK) / (L6.UP - L6.BLACK)); if(a > 0){ ctx.globalAlpha = a; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); ctx.globalAlpha = 1; } if(t > 30 && t < 230) l2Card(t - 30); }; }

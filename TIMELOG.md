@@ -100,3 +100,4 @@ MEASURING.md.
 | 2026-12-27 | Phase 3 level design | 21:48–21:53 | 10 | levels | Level 6: The See-saw and The Sinking in |
 | 2026-12-27 | Phase 3 level design | 21:59–22:06 | 12 | levels | Level 6: the big one, made again |
 | 2026-12-28 | Phase 3 level design | 06:25–06:43 | 23 | levels | Level 6: the art pass |
+| 2026-12-28 | Phase 3 level design | 06:43–06:49 | 11 | levels, music | Level 6: its music, a first go |
