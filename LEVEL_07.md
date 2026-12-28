@@ -7,7 +7,7 @@ For the chat that designs level 7. Written 2026-12-28, the day Scott finished le
 He was offered three ideas for the one new thing (the Sling, the Dare, the Snowball), and asked whether the Creepers could be the only thing that strikes, and whether the path breaking behind him could go. His answer: "1. Sling is too much like HB2 (it had a form of sling). I prefer the snowball, feels like a continuation of what we've started in HB3. 2. Yes. 3. Yes."
 
 - **The one new thing: the snowball.** He rolls it, and it grows as it goes. The question's always how big.
-- **Only the Creepers strike.** The Airborne's first strike moves to a later level, still to be chosen.
+- **Only the Creepers strike.** The Airborne's first strike moves to a later level, still to be chosen (14 is proposed).
 - **The path doesn't break behind him.**
 
 Where this disagrees with the handover below, this is right.

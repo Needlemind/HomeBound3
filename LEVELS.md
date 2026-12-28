@@ -14,15 +14,15 @@ writes each level's story there. **Bold** is Decided. Everything else is Claude'
 | 4 | **Lake** (Lake 1) | Water weed met; takes him once, at the end | **Morning again, at the water's edge, with no cut from the night. A breath. Moon wants something for himself, for the first time: he's looking for her, and his father thinks it's a game. He calls to the water, at every pond, and nothing answers. Then, out in the last, he calls as loudly as he can, and the whole lake comes: the weed's first and only sight. It has Barnes; she answers at last, one gold tendril that makes it let go; and the weed drags her under for it. Barnes thinks he kicked free. Moon sees. He called, she came, and it cost her.** (`LEVEL_04.md`) | **One thing at a time: a skim; a moving log; both together; then the lot, with the weed after him. A current carries him back to the bank he left** |
 | 5 | **Ridge** (Lake 2) | The weed's after him over one last pond, and never quite gets there. Nothing strikes on the ridge | **One more pond, with the weed at his heels: he swims for it, and just makes it. Then there's a ridge in the way, so they climb it. It breathes. Moon puts himself flat to it and listens: he thinks the thud's hers. Barnes wants the view. He jams a boulder in its breath, and it sighs, and they go up to the top on the boulder (Moon's idea); and then it's down the far side on his boots. Behind them, the whole mountainside breathes out. It never wakes.** (`LEVEL_05.md`) | **Climbing by its breath: the next step's only in reach some of the time** |
 | 6 | **Rocks** (Mountains, up 1) | Rocks strike | **The start of the mountains, straight on from the Ridge. The stone giants fight in the background, and every blow shakes loose whatever's on the path.** At first it's a danger; then he learns to use it. (`LEVEL_06.md`) | **A blow moves everything that's loose.** And boulders, ledges that rise and fall, a door Moon holds, the sprint, the slide and the skim, all back |
-| 7 | Mountains, up 2 | **Creepers strike, and nothing else does** | Higher. The vines aren't scared any more. Moon nearly falls, and laughs; and Barnes, frightened, says no to him for the first time, and he's wrong to. She's back, and stronger: a giant gold tendril holds up a mountainside. The player sees it, Barnes doesn't. (`LEVEL_07.md`) | **The snowball: he rolls it, and it grows as it goes** |
-| 8 | **The shelter (one level)** | Nothing strikes; Fungi and moss met | A warm, still night. Then **the second runaway, in the dark.** Barnes finds him by the flute, near a faint gold leaking through the rock. | Finding Moon by ear |
+| 7 | Mountains, up 2 | **Creepers strike, and nothing else does**; Roots met | Higher. The vines aren't scared any more. Moon nearly falls, and laughs; and Barnes, frightened, says no to him for the first time, and he's wrong to. She's back, and stronger: a giant gold tendril holds up a mountainside. The player sees it, Barnes doesn't. (`LEVEL_07.md`) | **The snowball: he rolls it, and it grows as it goes** |
+| 8 | **The shelter (one level)** | Nothing strikes; Fungi and moss, and Puffers, met | A warm, still night. Then **the second runaway, in the dark.** Barnes finds him by the flute, near a faint gold leaking through the rock. | Finding Moon by ear |
 | 9 | Mountains, down | Roots strike; Turners raise the alarm | **Down to the glass river. The third runaway: he doesn't come back. Barnes panics. The boots fail, so he can't catch him.** | Everything so far, at speed |
 | | **Act 2: apart** | | | |
 | 10 | River 1 (Barnes) | **Fungi and moss strike**; Snappers strike; Crystals met | **Alone.** The pack is empty and nobody pushes the buttons. | Old puzzles, without Moon |
 | 11 | Moon 1 | Nothing new | **Jelly's vision**, then the river through a child's eyes. | **Hops** |
 | 12 | River 2 (Barnes) | Crystals strike | The glass closes in on him. | **Sword of flame** |
 | 13 | Moon 2 (the Frozen Sea's edge) | **Hunting**: Water weed, Rocks | He grows fast. **The weed leaves the water completely, and it's Moon it's after, not Barnes (Decided).** **Ends on the reveal: Immortal, vast beneath the ice.** | **Climbs, glows** |
-| 14 | River 3 (Barnes) | **Puffers strike** | The player knows what's waiting. Barnes doesn't. The river opens out. | **The boots return**; sword and boots together |
+| 14 | River 3 (Barnes) | **Puffers strike**; so do the Airborne | The player knows what's waiting. Barnes doesn't. The river opens out. | **The boots return**; sword and boots together |
 | | **Act 3: together, then apart** | | | |
 | 15 | Forest 1 | **Hunting**: Turners, Fungi and moss. Trees strike | **The reunion at the river's mouth. He left a baby; he meets a teenager, too big for the pack.** | **Moon follows, and defends his own way** |
 | 16 | Forest 2 | **Hunting**: Blades, Snappers, Puffers | **Firing on all cylinders.** The happiest level in the most frightening place. | **Golden wings** |
@@ -164,13 +164,13 @@ to distrust whatever was safe last time. The tell never lies: it's shown the fir
 | Blades | **1** | **2** | 1 | 16 | **He walks through unhurt; then the same grass strikes.** Quiet again for the rest of the field |
 | Water weed | 4 | 5 | 1 | 13 | Only in the last water: snatches and just misses; comes to Moon's call; then has him, once, till Immortal makes it let go. In 5 it chases him over a pond, always just short; if he's slow it has his ankle for a second, and he kicks free. Nobody helps: she's gone. Forgotten until the sea's edge, in 13: there it leaves the water completely, and it's Moon it wants (Decided: that's what makes 13 the hunt, and 5 only a chase) |
 | Crystals | 10 | 12 | 2 | 18 | The prettiest thing on the river, turning to catch him |
-| Roots | 6 | 9 | 3 | 17 | A ridge in the ground follows his steps |
+| Roots | 7 | 9 | 2 | 17 | A ridge in the ground follows his steps |
 | Snappers | 1 | 10 | 9 | 16 | Jaws opening and closing like breathing. In level 3 they open for Moon and never for Barnes. They strike the first time Barnes is alone, because there's nobody to ask (Claude's, since level 6 changed) |
-| Puffers | 6 | **14** | 8 | 16 | Small, harmless puffs. The first burst blinds him when he has nobody with him |
+| Puffers | 8 | **14** | 6 | 16 | Small, harmless puffs. The first burst blinds him when he has nobody with him |
 | Rocks | 1 | 6 | 5 | **13** | They twist to watch him: odd, never dangerous. At the sea's edge, frozen boulders roll after Moon |
-| Airborne | 2 | Open: later than 7 (Scott, 2026-12-28) | | 18 | Pretty keys spinning down in the field; then they dive at him on a high ledge |
+| Airborne | 2 | 14 | 12 | 18 | Pretty keys spinning down in the field; then, with the river opening out and nowhere to shelter, they dive at him. **Not in 7** (Scott, 2026-12-28); 14 is Claude's proposal |
 | Fungi and moss | 8 | **10** | 2 | **15** | Soft and welcoming in the shelter; then, with Barnes alone, the ground itself lets him down |
-| Creepers | **1** | 7 | 6 | 18 | The broken promise: they take the Kestrel, then act scared of him for five levels |
+| Creepers | **1** | 7 | 6 | 18 | The broken promise: they take the Kestrel, then shrink from him in 1 to 3. In 7 they shrink again, and then they strike |
 | Turners | 1 | 9 | 8 | 15 | The flowers nobody notices any more, until they raise the alarm as Moon runs |
 | Trees | 3 | 15 | 12 | 17 | Branches lean as he passes. Gone for most of the game, then the forest |
 
@@ -183,7 +183,7 @@ to distrust whatever was safe last time. The tell never lies: it's shown the fir
 
 ## Problems to solve
 
-1. **The Airborne's first strike needs a level,** now it's not in 7. **Watch the busy levels:** 9 and 10 have two new strikes each; 15 has two hunts and the Trees' first strike; 16 and 18
+1. **Watch the busy levels:** 9, 10 and 14 have two new strikes each; 15 has two hunts and the Trees' first strike; 16 and 18
    have three hunts each.
 2. **The second and third runaways are one level apart.** Proposed: make them opposites. The second is quiet, dark and
    close by; the third is loud, bright and far. For Scott's review. **Barnes's panic look (fog, music cut, camera) is
