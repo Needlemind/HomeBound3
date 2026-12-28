@@ -16,7 +16,7 @@ LEVELS.push(
    light: LAKE, from: {x: LK.SHORE - 22, y: f1y(LK.SHORE - 17) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
   {L: F1, num: 5, name: 'RIDGE', password: 'STONE', hint: '', song: 'ridge',   // (the rough version: game/level-05.js)
    light: LAKE, from: {x: F5.marks.start - 5, y: f1y(F5.marks.start) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
-  {L: F1, num: 6, name: 'GIANTS', password: 'BLOW', hint: '', song: 'ridge',   // (the rough version: game/level-06.js. The name's a stand-in; and the music's level 5's, lent)
+  {L: F1, num: 6, name: 'ROCKS', password: 'BLOW', hint: '', song: 'ridge',   // (the rough version: game/level-06.js. The music's level 5's, lent)
    light: LAKE, from: {x: F6.marks.start - 5, y: f1y(F6.marks.start) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 

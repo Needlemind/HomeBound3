@@ -36,7 +36,7 @@ function flGrass(){ const T = faLight().turf, S = faLight().side, lo = Math.max(
     for(let i = 1; i <= h; i++) rows[(i > h * 0.55 ? c : i > h * 0.25 ? 3 : 4) - 1].push(Math.round(x + l * (i / h) * (i / h)), Math.round(g - i + dip * i / h)); }
   rows.forEach((r, k) => { ctx.fillStyle = T[k + 1]; for(let i = 0; i < r.length; i += 2) ctx.fillRect(r[i], r[i + 1], 1, 1); }); }
 function flAir(){ const L = faLight(), white = L.stars ? '#a4aac4' : '#ffffff';
-  for(const p of FL.dust){ ctx.globalAlpha = 0.75 * (1 - p.t / p.life); ctx.fillStyle = p.g ? L.turf[1] : L.earth[3]; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.w, p.w); }
+  for(const p of FL.dust){ ctx.globalAlpha = 0.75 * (1 - p.t / p.life); ctx.fillStyle = p.g ? L.turf[1] : L.dust || L.earth[3]; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.w, p.w); }
   for(const s of FL.seeds){ const x = Math.round(s.x), y = Math.round(s.y); ctx.globalAlpha = Math.min(1, s.t / 30) * 0.9; ctx.fillStyle = white; ctx.fillRect(x - 1, y, 3, 1); ctx.fillRect(x, y - 1, 1, 1); ctx.globalAlpha *= 0.6; ctx.fillRect(x + (Math.sin(frame / 37 + s.s) > 0 ? 1 : 0), y + 1, 1, 2); }
   ctx.globalAlpha = 1; }
 

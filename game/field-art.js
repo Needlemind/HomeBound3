@@ -35,7 +35,8 @@ const F1_LIGHTS = [
    lit: {amb: [0.5, 0.5, 0.68], key: '#b4bce0', edge: 0.5, dim: 0.35, low: 0.3, gold: 0.85, shadow: {len: 3, a: 0.4, col: '#080a1c'}}, moon: {amb: [0.8, 0.66, 0.8], key: '#e08ca4', edge: 0.45, dim: 0.3}, ship: {amb: [0.58, 0.6, 0.72], dim: 0.35, edge: 0.4, sky: ['#8886b8', 0.3, 18]}},
 ];
 const FA = {i: 0, cache: new Map(), lit: new Map(), W: 960, H: 230, TOP: 74};
-const faLight = () => F1_LIGHTS[FA.i];
+let MT_NOW = null;                                                          // (level 6: the lake's light, going over to the mountains': game/mountain-art.js)
+const faLight = () => MT_NOW || F1_LIGHTS[FA.i];
 const FA_N = noise2(71, 64);                                               // periodic along x: over W, at W/64 a step
 const faSin = (x, f, s) => Math.sin(x / FA.W * Math.PI * 2 * f + s);
 
@@ -107,14 +108,14 @@ function faFacet(x, y){ const X = x / 15, Y = y / 10, i0 = Math.floor(X), j0 = M
   return [id, (d2 - d1) * 10, ox, oy]; }
 
 function faPaint(T, x0, y0, x1, y1){
-  const L = faLight(), N = (x, y) => PG_NOISE(x * 0.05, y * 0.05), S = L.side; if(y1 <= 200) return;
+  const L = F1.ground ? F1.ground(x0) : faLight(), N = (x, y) => PG_NOISE(x * 0.05, y * 0.05), S = L.side; if(y1 <= 200) return;
   const ends = []; for(let x = x0; x < x1; x++) ends.push(faTurfEnds(x));
   const turf = (x, d, lit = 0) => { const e = ends[x - x0]; T.set(x, turf.y, L.turf[d < 1 ? (lit > -0.2 ? 0 : 1) : d < e[0] - (lit < -0.1 ? 2 : 0) ? 1 : d < e[1] ? 2 : d < e[2] ? 3 : 4]); };
   const rock = (x, y, nx, ny, foot) => { const [id, edge, ox, oy] = faFacet(x, y), crack = edge < 0.9 && id < 0.75; T.set(x, y, ramp(L.stone, 0.5 + nx * S * 0.24 - ny * 0.3 + (id - 0.5) * 0.3 + (ox * S - oy) * 0.12 - foot - (crack ? 0.3 : 0) + (!crack && edge < 2.2 && oy < 0 ? 0.12 : 0), x, y)); };
   for(const [ax, ay, bx, by, m] of F1_CAVES) for(let y = Math.max(ay, y0); y < Math.min(by, y1); y++) for(let x = Math.max(ax, x0); x < Math.min(bx, x1); x++){
     const q = (y - ay) / (by - ay), into = Math.abs(m) * 4 * q * (1 - q); if(m > 0 ? x < ax + 14 - into : x > bx - 12 + into) continue;
     T.set(x, y, ramp([L.earth[0], L.earth[1]], 0.1 + N(x, y) * 0.4 + Math.max(0, 1 - (m > 0 ? x - ax : bx - x) / 40) * 0.5, x, y)); }
-  if(F1.backs) F1.backs(T, x0, y0, x1, y1);                                  // (and the backs of holes: level 3's pit)
+  if(F1.backs) F1.backs(T, x0, y0, x1, y1, L);                                  // (and the backs of holes: level 3's pit)
   // undergrowth behind him (the grass out in the open is drawn live: field-life.js): grass in tufts, ferns, daisies (white: the only yellow heads are the Turners')
   for(let x = x0 - 14; x < x1 + 14; x++){ if(x < 2 || x > F1.w - 2) continue; const g = F1_Y[x]; if(g < y0 - 4 || g - 28 > y1 || Math.abs(F1_Y[Math.min(F1.w - 1, x + 3)] - g) > 6 || x > F1_CLIFF - 80 && x < F1_CLIFF + 4) continue;
     const thick = N(x * 0.7, 9);
@@ -146,12 +147,13 @@ function faPaint(T, x0, y0, x1, y1){
     const hang = hash2(x >> 1, by) < 0.14 ? 5 + hash2(x >> 1, by + 1) * 9 : 0;
     for(let y = Math.max(by, y0); y < Math.min(by + bh + 14, y1); y++){ const d = y - by; if(d >= low && d > hang) break; if(mossy(x, y, d, true)) continue; if(d < hang){ T.set(x, y, L.turf[d > hang - 2 ? 1 : 3]); continue; } rock(x, y, l < 6 ? -(1 - l / 6) : r < 6 ? 1 - r / 6 : 0, d > low - 3 ? 0.8 : 0, 0.06); }
     const h = hash2(x, by + 5) < 0.35 ? 1 + hash2(x, by + 6) * 4 : 0; for(let i = 1; i <= h; i++) if(by - i >= y0 && by - i < y1) T.set(x, by - i, L.turf[i > 2 ? 1 : 2]); }
+  if(F1.frost) F1.frost(T, x0, y0, x1, y1);                                 // (and what's lying on it: level 6's snow)
 }
 // a boulder that turns to watch him: field stone, a cap of moss
 function faRock(w, h){ const L = faLight(), T = new Pix(w, h); for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){ const dx = (x - w / 2 + 0.5) / (w / 2), dy = (y - h + 0.5) / h, d = Math.pow(Math.abs(dx), 2.4) + dy * dy; if(d > 1) continue;
     const top = -Math.sqrt(1 - Math.pow(Math.abs(dx), 2.4)) * h, m = y - h - top - faFringe(x, 4, 4, w); if(m < 1.5 && Math.abs(dx) < 0.8) T.set(x, y, L.turf[m < -2 ? 0 : m < -0.5 ? 1 : m < 0.6 ? 2 : 4]);
     else { const [id, edge] = faFacet(x + w * 9, y); T.set(x, y, ramp(L.stone, 0.44 + dx * L.side * 0.3 - (dy + 0.5) * 0.4 + (id - 0.5) * 0.22 - (edge < 0.9 ? 0.18 : 0) - (y > h - 3 ? 0.2 : 0), x, y)); } } return T.done(); }
-F1_C.rockArt = r => faGet(r.small ? 'rs' : 'rb', () => r.small ? faRock(18, 13) : faRock(27, 19));
+F1_C.rockArt = r => faGet((r.small ? 'rs' : 'rb') + (faLight().few || ''), () => r.small ? faRock(18, 13) : faRock(27, 19));
 
 // ── the light over it all: shafts from the sun, motes in them ──
 function faFront(cx, cy){ const L = faLight(), R = L.rayCol || '255,250,236';
@@ -165,7 +167,7 @@ function faFront(cx, cy){ const L = faLight(), R = L.rayCol || '255,250,236';
 // Each takes the light of the hour (engine/lighting.js, litSprite). Under rock it goes: `cover` is how deep in the dark a place is, 0 to 1,
 // in quarters. Moon keeps more of his own colour, being light himself, and his sunlit edge is coral, never honey (never near gold).
 const faCover = (x, y) => { let k = 0; for(const [ax, ay, bx, by] of F1_CAVES) if(y > ay && y <= by + 6) k = Math.max(k, Math.min(1, Math.min(x - ax, bx - x) / 26)); return Math.max(0, Math.round(k * 4) / 4); };
-function faLit(who, x, y){ const L = faLight(), k = faCover(x, y), id = who + FA.i + '/' + k; let o = FA.lit.get(id); if(o) return o; const b = L[who === 'moon' ? 'moon' : 'lit'], under = who === 'moon' ? 0.72 : 0.56;
+function faLit(who, x, y){ const L = faLight(), k = faCover(x, y), id = who + FA.i + '/' + k + (L.few ? 'm' + L.few : ''); let o = FA.lit.get(id); if(o) return o; const b = L[who === 'moon' ? 'moon' : 'lit'], under = who === 'moon' ? 0.72 : 0.56;
   o = {low: L.lit.low, gold: L.lit.gold, ...b, id, side: L.side, amb: b.amb.map((v, i) => v * (1 - k * (1 - under * [0.94, 0.96, 1.1][i]))), edge: b.edge * (1 - k), shadow: {...L.lit.shadow, len: L.lit.shadow.len * (1 - k)}}; FA.lit.set(id, o); return o; }
 F1.lit = () => faLit('lit', P.x + P.w / 2, P.y + P.h / 2);
 F1.shipLit = () => { const L = faLight(), id = 'ship' + FA.i; if(!FA.lit.has(id)) FA.lit.set(id, {...L.lit, ...L.ship, id, side: L.side, wide: 2, lamps: [[92, 36, 5], [84, 5, 4]], shadow: {...L.lit.shadow, len: L.lit.shadow.len * 1.6, a: L.lit.shadow.a * 1.4}}); return FA.lit.get(id); };   // the Kestrel: metal, so it takes the sky as well

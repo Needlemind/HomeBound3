@@ -99,3 +99,4 @@ MEASURING.md.
 | 2026-12-27 | Phase 3 level design | 21:28–21:39 | 16 | levels | Level 6: The Ride in; The See-saw, in the Playground |
 | 2026-12-27 | Phase 3 level design | 21:48–21:53 | 10 | levels | Level 6: The See-saw and The Sinking in |
 | 2026-12-27 | Phase 3 level design | 21:59–22:06 | 12 | levels | Level 6: the big one, made again |
+| 2026-12-28 | Phase 3 level design | 06:25–06:43 | 23 | levels | Level 6: the art pass |

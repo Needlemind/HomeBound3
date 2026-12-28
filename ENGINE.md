@@ -75,6 +75,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `boots.js` | **The boots**, the same in every level that has them (3 to 8, and from 14): how they build speed, their glow and trail, and the figures for the slide and the skim (`BOOTS`). A level calls `bootsStart`, `bootsTick` and `bootsDraw` |
 | `study-skim.js` | **The Skim**, a test on the title (4): four stretches of water, the last too deep to stand in |
 | `ride.js` | **The Ride**, the end of level 6: `rideKit(L, o)`, a loose slab, down the mountain, steered by where he stands on it; and `RIDE`, its figures and the way down |
+| `mountain-art.js` | **The mountains' look** (level 6), and the way the lake turns into it: `mtCold(x)`, how cold it is there, 0 to 1, which everything follows; `mtLight(c)`, the light for it; the ranges, and where each begins (`mtGap`); the snow on the ground (`F1.frost`), the flakes, and what's close in front (`MT_NEAR`) |
 | `study-blow.js` | **A blow moves everything loose** (level 6), plain, first in the Playground: a heavy boulder, on slabs that tip |
 | `blow.js` | `blowKit(L, K, o)`: **a blow on a steady beat, and what it moves**. Boulders, slabs that tip, doors a boulder can hold open, and a see-saw, that throws him, or that he throws a boulder with. A sluice gate, and a boulder he can race. Level 6 and the Playground share it |
 | `jukebox.js` | The jukebox (J on the title): every song and its parts |

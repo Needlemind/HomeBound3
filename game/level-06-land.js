@@ -42,5 +42,5 @@ const F6 = (() => {
   const clear = (X, r) => X > marks.basin - 40 && X < marks.out || X > marks.big - 40 && X < marks.top || X > marks.saw + 90 && X < marks.saw + 560 ? false : X > marks.brow + 120 && (X < marks.run || [...RIDE.ROCKS, ...RIDE.LOGS].some(q => Math.abs(marks.ride + q - X) < 50)) ? false : X < marks.water?.a - 20 || X > marks.water?.b + 100 ? !rooms.some(R => R.cells.some(c => Math.abs(c[0] - X) < 56 + r)) && !rocks.some(k => X > k[0] - r - 8 && X < k[0] + k[2] + r) : false;
   const along = (every, r, seed) => { const o = []; for(let X = F5.end + 20, i = 0; X < x - 30; X += every * (0.6 + 0.8 * hash2(i, seed)), i++) if(clear(Math.round(X), r)) o.push(Math.round(X)); return o; };
   const doors = rooms.filter(R => R.door), buds = doors.map(R => ({x: R.cells[R.door.bud][0], hold: true}));
-  return {land, rocks, boxes, rooms, crumbs, marks, buds, end: x, flowers: along(110, 8, 801), rocks2: along(330, 20, 802).filter(X => X < marks.brow), h: Math.max(...land.map(p => p[1])) + 240};
+  return {land, rocks, boxes, rooms, crumbs, marks, buds, end: x, flowers: along(110, 8, 801).filter((X, i) => hash2(i, 877) > 1.5 * (X - marks.start) / (marks.brow - marks.start) - 0.45), rocks2: along(330, 20, 802).filter(X => X < marks.brow), h: Math.max(...land.map(p => p[1])) + 240};
 })();

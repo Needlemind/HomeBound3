@@ -1,6 +1,6 @@
-# Level 6: the start of the mountains (no name yet)
+# Level 6: Rocks
 
-**The rough version's built (2026-12-27), waiting for Scott to play it.** Code: `game/level-06.js`, `level-06-land.js`, `level-06-art.js`, and `game/blow.js` (how a blow works, shared with the Playground's rooms). Test: `tests/level06.js`. On the card it's GIANTS, which is a stand-in: the name's Scott's. It replaces the third lake level, which was cut on 2026-12-26 (Scott: "I also wonder if we don't need another lake level. What we actually need is the start of the mountains"). That one, "Teeth", and its puzzle rooms are in git, at `828575f`.
+**The puzzles are approved** (Scott, 2026-12-28, of the last of them: "It's working"), **and the art pass is in, waiting for his verdict.** Code: `game/level-06.js`, `level-06-land.js`, `level-06-art.js`, `mountain-art.js` (the mountains' look, and the way there), and `game/blow.js` (how a blow works, shared with the Playground's rooms). Test: `tests/level06.js`. The name's Scott's: "The level title should be ROCKS". It replaces the third lake level, which was cut on 2026-12-26 (Scott: "I also wonder if we don't need another lake level. What we actually need is the start of the mountains"). That one, "Teeth", and its puzzle rooms are in git, at `828575f`.
 
 ## What's agreed (Scott, 2026-12-26)
 
@@ -33,7 +33,7 @@ It climbs all the way to the brow, and then it's down the far side. The blow com
 
 **No traps:** the boulders never leave their places; the pool takes him back to the side he skims from, or on to the far side; the basin's boulder is always there to be flung, and once it has been, the water's up for good; the same in the big one, and any water Moon's let in stays, however little; the race's boulder always comes back; a door that a boulder's opened stays open.
 
-**Claude's, for Scott to judge:** the big one, all of it; the current in the pool; Moon watching from the slab; the stand-in name. The music's level 5's, lent. The background's still the lake's, with two mountains behind it, the far one heaved up and dropped: the art pass has to make this somewhere new.
+**Claude's, for Scott to judge:** the big one, all of it; the current in the pool; Moon watching from the slab. The music's level 5's, lent.
 
 ## What changes next (agreed by Scott, 2026-12-27)
 
@@ -42,7 +42,7 @@ Having played it: "The blocks on the pivoting ledges, I do like them, but we pla
 1. **The Ride takes the place of the run.** One blow too many breaks loose the slab they're standing on, and it goes down the mountain with them on it. It finishes the level's idea: first a boulder's loose, and then it's the ground under him. **He always survives it; playing it well makes it faster and smoother.** Scott, having tried it by itself: "Put The Ride into level 6, build The See-saw next". **In the level** (`game/ride.js`, `tests/ride.js`). It goes down into a valley well below the lake, and dry.
 2. **The See-saw takes the place of Thrown.** He's been getting out of the boulder's way; here he lets it land on the other end of his slab, and it flings him over a gap. Scott, of the one in the Playground: "Yes, put The See-saw into level 6". **In the level.** The boulder's on a shelf that leans, so it comes down on the slab's near end by itself, every second blow, for ever: nothing's sent anywhere, and nothing's climbed. Three pebbles on the far end are flung first, and land on the ledge, so he sees what it does, and where to. How far out he stands is how far he goes: the last third of it's enough. Short, he's in a dip he can climb back out of.
 3. **The Sinking takes the place of the pool's puzzle.** Everywhere else he wants to keep the boulder; here he gets rid of it. Straight into the level, at Scott's word: "just pop it into level 6, don't worry about playground". Scott: "The Sinking works". **In the level.** It was going to be knocked into the water and the pool would rise. But "send the boulder into a hole" is The Door again, so it's the see-saw turned about instead: last time the boulder threw him, and now he throws the boulder. It's told by the water: a spring runs in, and it all goes down the hole. A hop on the end of the slab only makes the boulder jump, and that's the hint: come down from higher. The view holds the whole basin.
-4. **The big one's made again, last**, out of those. Step and The Door stay as they are. Scott: "The Sinking works, now rebuild the big one". **In the level, waiting for his verdict** (how it goes is above). While it's being judged, the title has a way straight to it.
+4. **The big one's made again, last**, out of those. Step and The Door stay as they are. Scott: "The Sinking works, now rebuild the big one". **In the level.** Scott: "It's working" (how it goes is above). While it's being judged, the title has a way straight to it.
 
 **The Ride, as built.** One idea: **where he stands tips it**, as with every slab in the level.
 
@@ -55,6 +55,18 @@ Having played it: "The blocks on the pivoting ledges, I do like them, but we pla
 | jumps right on the blow | comes up with him, high |
 
 Moon's at the front, having the time of his life. If Barnes is swept off, Moon digs his heels in and it waits, on the screen; run on ahead of it, and it comes and gets him. Test players: a good one's down in 37 seconds without a knock; a late one 42; one who only leans forward 52; one who stands still 85.
+
+## The art pass (2026-12-28)
+
+Scott: "This is where we leave the lake behind and move on to the mountain scenery. Water obviously plays a key part, so the background needs to reflect that, but we're definitely moving on to snowy territory. / The background needs to smoothly transition, so we start in one place and end up somewhere else. / The foreground needs to foreshadow the cold to come". And, while it was being made: "Don't forget depth when constructing this level".
+
+- **The place** is the head of the lake: water between cliffs, with falls coming down to it off the snow. Firs stand where the willows did, and there's ice on the water.
+- **The way there.** Nothing fades. Each range of the lake runs out, and the mountains' begins past it, the farthest first, as he travels. The farthest peaks of all, and the giants, come up over the horizon as he climbs. It opens on exactly the picture level 5 ends on (tested).
+- **One number, how cold it is,** runs from 0 where he starts, to 0.6 on the brow, to 1 at the bottom of the Ride. The light, the water, the ground, the boulders and everything below follow it (`mtCold`, in `game/mountain-art.js`).
+- **The cold to come,** in the order he meets it: frost on the tips of the grass; ice at the water's edge; icicles; a few flakes; then snow in patches, and at last more snow than grass. The flowers thin out.
+- **Depth.** Eight distances: the far peaks, the giants, four ranges, rocks in the water just behind the path, and the tops of firs and snowy rocks close in front, out of focus. Nothing in front ever crosses a puzzle or the Ride (tested).
+- The basins have rock behind them now, not the lake. The Ride's trunks are fallen firs.
+- No breath on the cold air: his helmet's sealed.
 
 ## The puzzles: four (agreed by Scott, 2026-12-26)
 
