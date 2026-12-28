@@ -80,6 +80,16 @@ Scott: "visually the tilting levels need to look natural, right now they appear 
 - **The ground** is level 5's, to the pixel, until just before the top of the first basin. Then the snow comes in patches. From the top of the big one it's snow, all of it (tested: `cold`).
 - What's painted moved nothing: how it plays is as it was. Code: `game/level-06-stone.js`.
 
+### The sinking, taught (2026-12-28)
+
+Scott, of the sinking: "Got stuck here". And: "By stuck, I mean I don't now how to get the boulder onto the hole". Nothing in the room said.
+
+- **It shows him.** Each blow shakes a stone loose. It drops on the end of the slab that's up, and the boulder hops towards the hole, and back. A stone isn't heavy enough. He is. (None falls while he's under it.)
+- **That end of the slab's** bare, pale rock, where they've been landing.
+- **The hole** has the whole surface turning round it, and going in, so it can be seen from across the basin.
+- **It's forgiving.** Coming down off the rock at all does it, stepped or jumped, at any moment of the beat. Before, stepping off never did, and a jump failed about four times in ten, whenever the boulder was in the air (`BUGS.md`).
+- The arrow, if he stands still, points to the rock; and from the rock, to the end of the slab. Tested: `taught`, `sink`.
+
 ## The music (2026-12-28)
 
 Scott: "the music needs to turn cold alongside the level". A first go, waiting for his verdict: `game/score-rocks.js`. It's the mountain's tune still, over the same heartbeat, and a bar is still exactly one blow. It cools in seven steps, where the scenery does:

@@ -11,11 +11,11 @@ const l6In = (x, fn) => { const was = MT_NOW; if(x > F6.marks.start) MT_NOW = mt
 // the rock in the ground's own tiles
 F1.rockBit = (x, y, t) => l5Bit(x, y, t);
 // ── a slab ── W long; its top's 14 down the picture, and it's 6 wider each side. Nothing about its underside's level
-const l6Slab = (id, x, W) => l6Art('slab' + id, x, L => { const T = new Pix(W + 12, 46), tu = L.turf, sn = x > F6.snowed, n = id.length * 7 + (x | 0) % 97, thick = u => 3.5 + (W > 85 ? 9.5 : 5.5) * Math.pow(1 - u * u, 0.7) + (W > 85 ? 2.6 : 1.8) * mtWob(u * 5, n) + 1.5 * (hash2(Math.floor(u * 9 + 20), n) - 0.5) * 2;
+const l6Slab = (id, x, W, bare = 0) => l6Art('slab' + id, x, L => { const T = new Pix(W + 12, 46), tu = L.turf, sn = x > F6.snowed, n = id.length * 7 + (x | 0) % 97, thick = u => 3.5 + (W > 85 ? 9.5 : 5.5) * Math.pow(1 - u * u, 0.7) + (W > 85 ? 2.6 : 1.8) * mtWob(u * 5, n) + 1.5 * (hash2(Math.floor(u * 9 + 20), n) - 0.5) * 2;
   for(let q = -4; q < W + 4; q++){ const e = Math.min(q, W - 1 - q), u = (q - W / 2) / (W / 2 + 4), off = Math.max(0, Math.round(e < 7 ? (7 - e) * (7 - e) * 0.055 + (hash2(q, n) - 0.5) : 0.75 * mtWob(q * 0.19, n + 1))), dn = thick(u), fr = sn ? 3 + 2 * mtWob(q * 0.13, n) + faFringe(q, 5, 3, n) : 2 + faFringe(q + n, 5, 6, 31);
-    for(let d = off; d < Math.max(dn, off + 1); d++){ const y = 14 + d; if(d < fr && e > -3) T.set(q + 6, y, tu[Math.min(4, d < 1 ? 0 : d < (sn ? 3 : 2) ? 1 : 2 + (d > fr * 0.7 ? 1 : 0))]); else T.set(q + 6, y, l5Bit(q + n * 13, d + n * 5, 0.64 - d / 34 - (d > dn - 2 ? 0.2 : 0) - (d < fr + 1.5 ? 0.14 : 0) + (q < 5 ? 0.1 : 0) - (W - q < 6 ? 0.12 : 0), true)); }
+    for(let d = off; d < Math.max(dn, off + 1); d++){ const y = 14 + d; const worn = bare && q > W - bare - 4 * hash2(d >> 1, 9) ? 1 : 0; if(worn && d < 4) T.set(q + 6, y, d < 1 ? '#dfe6e2' : hash2(q >> 1, d) < 0.25 ? L.stone[2] : d < 3 ? '#a9b5b8' : L.stone[3]); else if(!worn && d < fr && e > -3) T.set(q + 6, y, tu[Math.min(4, d < 1 ? 0 : d < (sn ? 3 : 2) ? 1 : 2 + (d > fr * 0.7 ? 1 : 0))]); else T.set(q + 6, y, l5Bit(q + n * 13, d + n * 5, 0.64 - d / 34 - (d > dn - 2 ? 0.2 : 0) - (d < fr + 1.5 ? 0.14 : 0) + (q < 5 ? 0.1 : 0) - (W - q < 6 ? 0.12 : 0), true)); }
     if(e > 3 && !sn && hash2(q, n + 3) < 0.09) for(let i = 0, h = 3 + hash2(q, n + 4) * 9; i < h; i++) T.set(q + 6 + Math.round(Math.sin(i * 0.5 + q)), 14 + dn + i, L.wood[2]);          // a root or two, torn, hanging out of it
-    if(e > 2){ if(!sn) l5Growth(T, q + 6, 14 + off, 500 + n, tu); else if(hash2(q, 62) < 0.1) for(let i = 1; i < 4; i++) T.set(q + 6 + (i > 2 ? 1 : 0), 14 - i, '#8fb0a8'); } } return T.done(); });
+    if(e > 2 && !(bare && q > W - bare - 4)){ if(!sn) l5Growth(T, q + 6, 14 + off, 500 + n, tu); else if(hash2(q, 62) < 0.1) for(let i = 1; i < 4; i++) T.set(q + 6 + (i > 2 ? 1 : 0), 14 - i, '#8fb0a8'); } } return T.done(); });
 // drawn a pixel's width at a time, each let down as far as that bit of it's tipped: so it leans, and its pixels don't
 function l6Lean(cv, x, y, W, tip){ for(let i = -6; i < W + 6; i += 2){ const u = Math.max(-1, Math.min(1, (i + 1 - W / 2) / (W / 2))); ctx.drawImage(cv, i + 6, 0, 2, cv.height, Math.round(x - W / 2) + i, Math.round(y - 14 + tip * u), 2, cv.height); } }
 // what it's lying across: a boulder, more in the ground than out of it. (cut off along the ground: x, y, its middle and its top)
@@ -23,6 +23,7 @@ const l6Hump = (id, x) => l6Art('hump' + id, x, L => { const W = 46, H = 40, T =
 // a picture let down into the ground: a column at a time, no further than the turf, and tufts (or snow) up over the join
 function l6Set(cv, x, y){ const X = Math.round(x - cv.width / 2), Y = Math.round(y); for(let q = 0; q < cv.width; q++){ const g = f1y(X + q) + 2, h = Math.min(cv.height, g - Y); if(h > 0) ctx.drawImage(cv, q, 0, 1, h, X + q, Y, 1, h); }
   const T = F1.ground(X).turf, sn = mtSnow(x) > 3; for(let q = 1; q < cv.width - 1; q++){ const h = sn ? 1.5 + 1.5 * mtWob((X + q) * 0.3, 7) : hash2(X + q, 81) < 0.4 ? 1 + hash2(X + q, 82) * 5 : 1, g = f1y(X + q); if(g <= Y + 2) continue; ctx.fillStyle = sn ? MT_DRIFT[0] : T[h > 3 ? 2 : 3]; ctx.fillRect(X + q, Math.round(g + 1 - h), 1, Math.ceil(h) + 1); } }
+const l6Fallen = () => l6Art('fallen', F6.marks.basin, () => { const T = new Pix(20, 16); l5Pebble(T, 10, 8, 6, 47); return T.done(); });          // what the blow shakes down on the sinking's slab
 // the pebbles on a see-saw's end
 const l6Peb = i => l6Art('peb' + i, F6.marks.saw, () => { const T = new Pix(12, 10); l5Pebble(T, 5, 6, 3, 40 + i * 3); return T.done(); });
 

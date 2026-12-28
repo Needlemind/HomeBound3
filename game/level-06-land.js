@@ -30,7 +30,7 @@ const F6 = (() => {
   go(90, h + 16); go(70); go(230, h - 40); go(130, h - 4); marks.pool = x; { const X = x, g = h, w = {a: X + 8, y: y(g - 16)}; go(26, g - 30); go(40, g - 62); go(X + 250 - x); go(110, g - 6); w.slabs = X + 290; w.b = X + 350; marks.water = w; } go(60); go(190, h + 76); go(110);
   //   the sinking. A basin, with a wall all round it, that a spring runs into, and out again by a hole in its floor. A long slab, the boulder on its near end; and past its far end a rock, to come down on it from
   marks.basin = x; { const X = x, e = h, f = e - 205, C = X + 262, w = {a: X, b: X + 400, low: y(f + 4), full: y(f + 182)}; w.y = w.low; rocks.push([X - 34, y(e), 40, 219, 0, 10]); go(1, f); go(92); go(3, f - 9); go(30); go(3, f); go(X + 204 - x); trough(X + 324, 12);
-    const R = room(X, [0], [[220, 0, -14], [111, 0, 9]], {saw: {x: C, y: y(f + 14), half: 56, cell: 0}, sink: {cell: 1}}); marks.hole = X + 111; rocks.push([X + 338, y(f + 64), 70, 78, 12, 0]); marks.rock = X + 368; wall(X + 398, 190); marks.sink = w; marks.out = x; crumb(X + 300, f + 120); }
+    const R = room(X, [0], [[220, 0, -14], [111, 0, 9]], {saw: {x: C, y: y(f + 14), half: 56, cell: 0}, sink: {cell: 1, drop: 215}}); marks.hole = X + 111; rocks.push([X + 328, y(f + 64), 80, 78, 12, 0]); marks.rock = X + 362; wall(X + 398, 190); marks.sink = w; marks.out = x; crumb(X + 300, f + 120); }
   go(130); go(120, h + 40); go(70);
   // 5 the big one. Down: a basin, a sluice in the wall he drops in by, its bud up on a hump (so a boulder won't stay on it), a slab with a boulder on, and a hole. Then up on the water, to a shelf:
   // a slab with a boulder on, and a see-saw a good run away from it. And the ledge, over a dip

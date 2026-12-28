@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-28 | Level 6: the sinking shows what to do: a stone drops on the raised end each blow, and the boulder hops towards the hole. Coming down off the rock now always works | Scott: "I don't now how to get the boulder onto the hole". The falling stone is Claude's, for him to judge |
 | 2026-12-28 | Level 6: nothing in it looks made. Slabs and walls are the Ridge's rock, doors are roots, holes are sinkholes, trees have snapped. And the ground is level 5's until the snow comes | Scott: "right now they appear man made". Doors of roots, as level 2 has, are Claude's, for him to judge |
 | 2026-12-28 | Level 6 has its own music, a first go: the mountain's tune, turning cold in step with the scenery. It's in the jukebox, as Rocks | Scott: "the music needs to turn cold alongside the level". How it goes cold is Claude's, for him to judge |
 | 2026-12-28 | Level 6 is called Rocks | Scott: "The level title should be ROCKS" |
