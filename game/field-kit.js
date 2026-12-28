@@ -11,6 +11,7 @@
 //   (a bud's up, rise, look, blink and x, S.meek, S.hint and S.reach are set by the hide and seek: game/field-seek.js.
 //   held: not to be pressed yet; ask: Moon goes and presses it without being told)
 //   (a bud with hold: Moon must stay on it. A level that has them gives him 'sit' in moonDoes, and lets him off by making it not pressed)
+//   (a bud with steep: it's on a slope, so his feet can be that much higher or lower than it)
 //   crumbs            (optional) [{x, y, got}]: glittery bits Moon goes off and fetches by himself
 //   moonDoes          (optional) {mode: M => lean}: more things for Moon to do, a level's own. While he's in one, he's away from Barnes
 // (S.brace: Moon's seen something coming at a run: -1, he ducks; 1, he stretches up)
@@ -65,7 +66,7 @@ function fieldKit(L, C){
     if(!M.placed){ M.x = px0; M.y = py0; M.placed = true; }
     if(M.mode === 'pack' || M.mode === 'hear'){ const dx = P.x - M.lx, dy = P.y + P.h - M.ly; if(Math.abs(dx) < 12 && Math.abs(dy) < 12){ M.x += dx; M.y += dy; } }   // he rides along
     M.lx = P.x; M.ly = P.y + P.h;
-    const bud = P.grnd ? C.buds.find(b => !b.pressed && (b.up ?? 1) > 0.9 && !b.held && Math.abs(mid - b.x) < 18 && Math.abs(P.y + P.h - b.g) < 3) : null;
+    const bud = P.grnd ? C.buds.find(b => !b.pressed && (b.up ?? 1) > 0.9 && !b.held && Math.abs(mid - b.x) < 18 && Math.abs(P.y + P.h - b.g) < (b.steep || 3)) : null;
     S.near = bud; S.crouchT = bud && P.crouch ? S.crouchT + 1 : 0;
     let lean = 0;
     if(C.moonDoes && C.moonDoes[M.mode]) lean = C.moonDoes[M.mode](M, px0, py0);

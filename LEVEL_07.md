@@ -19,12 +19,12 @@ The rule: it grows on fresh snow and leaves a bare track, wears down on bare roc
 | | Problem | Answer | Old skills |
 |---|---|---|---|
 | 1 Step | A ledge too high, even off the ball | Roll it away from the ledge first, to grow it | A boulder as a step (5) |
-| 2 The Squeeze | A low gap, and a high ledge past it | Keep it small, and grow it on the far side | The slide (3); a boulder as a step (5) |
-| 3 The Gully | Creepers, both sides: the first strike | Walk behind a big one; they grab that. Then sprint | Reading a strike (2); the sprint (3) |
-| 4 The Pool | Water too wide to skim | Send the ball in first, and skim to it | The skim, and landing on what floats (4) |
-| 5 The Drop | A see-saw, and two ledges | Moon holds the gate, and the ball comes down on the see-saw. Its size is how high he goes | Moon on a bud (2); the see-saw (6) |
+| 2 What's Under It | The Step again, but the biggest ball leaves him short. A door of roots under the ledge, and no eye-plant to be seen | The ball's a shovel: the plant's under the snow, up the bank. Uncover it, and Moon opens the door | Moon on an eye-plant (1, 2) |
+| 3 The Squeeze | A low gap, and a high ledge past it | Keep it small, and grow it on the far side | The slide (3); a boulder as a step (5) |
+| 4 The Gully | Creepers, both sides: the first strike | Walk behind a big one; they grab that. Then sprint | Reading a strike (2); the sprint (3) |
+| 5 The Pool | Water too wide to skim | Send the ball in first, and skim to it | The skim, and landing on what floats (4) |
 
-Weakest: 5, as it's nearest to level 6's See-saw. The ending isn't settled, and mustn't be a second Ride.
+The Drop (a see-saw, and two ledges) is gone: "Yes, build What's Under It and drop The Drop" (Scott, 2026-12-28). The ending isn't settled, and mustn't be a second Ride.
 
 ### 1, The Step, as built (Scott, 2026-12-28: "I like the snowball trick, you don't need the second snowball to turn up. The idea is clear from the first one. This is great. Now let's find a sneakily deceptive way to make use of it")
 
@@ -34,6 +34,15 @@ On the title, THE STEP, LEVEL 7 (7 on a keyboard): `game/study-step.js`; how the
 - The ledge is 93 pixels above the ball's side of it, and he jumps 72. The ball starts 16 across, and stops growing at 46. About 30 gets him up; Moon cheers at 34.
 - Nothing else shows him: the lump that used to roll down the bank is gone.
 - The rest is as the rule above says, but for two things not in yet: wearing down on bare rock, and bursting when it's dropped. This room doesn't need them.
+
+### 2, What's Under It, as built (waits for his verdict)
+
+On the title, THE SECOND ROOM, LEVEL 7 (its name would give it away); and The Step runs straight on into it. `game/study-under.js`, test `tests/under.js`. Plain drawing, not the level's art.
+
+- The same bank, ball and ledge as The Step, on purpose. The ledge is higher: from the biggest ball he's 15 pixels short.
+- The plant's far enough up the bank that a ball big enough for The Step hasn't uncovered it.
+- Fair, because: the ball strips the snow as it goes; a door has always meant an eye-plant; there's a hump in the snow with leaf-tips showing; and he starts above it, so Moon ducks and leans to it as he goes by. Moon doesn't cheer the ball here.
+- Uncovered, it stands up on its stalk and looks at him, and stays up if the snow comes back. When Moon's pressed it, the view goes to the door to watch it open, and it stays open.
 
 ## What the level has to do
 

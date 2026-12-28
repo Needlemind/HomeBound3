@@ -20,7 +20,7 @@ LEVELS.push(
    light: LAKE, from: {x: F6.marks.start - 5, y: f1y(F6.marks.start) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
-const TITLE = {at: 0, y: 108, rows: [['LEVEL 1, KESTREL', 1], ['THE BIG ONE, LEVEL 6', 'big'], ['THE STEP, LEVEL 7', 'step'], ['THE SKIM, A TEST', 'skim'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
+const TITLE = {at: 0, y: 107, gap: 10, rows: [['LEVEL 1, KESTREL', 1], ['THE BIG ONE, LEVEL 6', 'big'], ['THE STEP, LEVEL 7', 'step'], ['THE SECOND ROOM, LEVEL 7', 'under'], ['THE SKIM, A TEST', 'skim'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
 Object.assign(GAME, {
   swim: 0.74,                              // the boots do the work (level-04.js: it still never beats the current)
   floats: 14,                              // no underwater levels in this game (Scott): out of his depth, he floats, in it to the waist
@@ -31,13 +31,13 @@ Object.assign(GAME, {
   guide: () => LEVEL.guide && !gameover ? LEVEL.guide() : null,   // the hint arrow, if the level gives one
   // the title's menu, while the game's being made: up and down choose, Space or Enter starts, or click one; 1 is still level 1, and J the jukebox (game/jukebox.js). A click
   // anywhere else only gives the game the keyboard (Scott: a click used to start the Playground, so 1 could never be pressed)
-  titleKey(e){ const go = n => { if(n === 'jukebox'){ openJukebox(); return true; } if(n === 'big'){ bigGo(); return true; } if(n === 'step'){ stepGo(); return true; } if(n === 'skim'){ skimGo(); return true; } testRun = true; beginLevel(n); return true; };
+  titleKey(e){ const go = n => { if(n === 'jukebox'){ openJukebox(); return true; } if(n === 'big'){ bigGo(); return true; } if(n === 'step'){ stepGo(); return true; } if(n === 'under'){ underGo(); return true; } if(n === 'skim'){ skimGo(); return true; } testRun = true; beginLevel(n); return true; };
     if(e.code === 'Digit1') return go(1); if(e.code === 'Digit2') return go(2); if(e.code === 'Digit3') return go(3); if(e.code === 'Digit4') return go(4); if(e.code === 'Digit5') return go(5); if(e.code === 'Digit6') return go(6); if(e.code === 'Digit7') return go('step'); if(e.code === 'KeyJ') return go('jukebox');
     if(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowDown' || e.code === 'KeyS'){ const n = TITLE.rows.length; TITLE.at = (TITLE.at + (e.code === 'ArrowUp' || e.code === 'KeyW' ? n - 1 : 1)) % n; return true; }
     return e.code === 'Space' || e.code === 'Enter' ? go(TITLE.rows[TITLE.at][1]) : false; },
-  titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * 11 - 3) < 5.6);
+  titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * TITLE.gap - 3) < 5.1);
     if(i >= 0){ TITLE.at = i; return this.titleKey({code: 'Space'}); }
-    if(Math.abs(p.y - 175) < 7 && Math.abs(p.x - VW / 2) < 70){ if(p.x < VW / 2) openSelect(true); else openPass(); } return true; },   // (T and P, where they're written)
+    if(Math.abs(p.y - 179) < 6 && Math.abs(p.x - VW / 2) < 70){ if(p.x < VW / 2) openSelect(true); else openPass(); } return true; },   // (T and P, where they're written)
   onBeginLevel(n){ const E = LEVELS[n]; if(E.from){ E.L.spawn = E.from; faSet(E.light); } },   // (the time of day, and where he starts)
   tick(){ SND.cue(); },                    // the music follows him (game/sound.js)
   goal(){
@@ -58,8 +58,8 @@ Object.assign(GAME, {
     if(t > 60 && (blink >> 4) & 1) pxc(TOUCH ? 'TAP TO GO ON' : 'SPACE TO GO ON', 165, FRM.help);
   },
   drawStars(t){ ctx.fillStyle = '#02040c'; ctx.fillRect(0, 0, VW, VH);
-    for(let i = 0; i < 60; i++){ ctx.fillStyle = (t + i * 11) % 120 < 5 ? '#ffffff' : '#3a4a70'; ctx.fillRect((i * 97) % VW, (i * 37) % VH, 1, 1); } },
-  drawTitle(t){ skimGone(); stepGone();
+    for(let i = 0; i < 60; i++){ ctx.fillStyle = (t + i * TITLE.gap) % 120 < 5 ? '#ffffff' : '#3a4a70'; ctx.fillRect((i * 97) % VW, (i * 37) % VH, 1, 1); } },
+  drawTitle(t){ skimGone(); sevenGone();
     this.drawStars(t);
     ctx.fillStyle = '#16305a'; ctx.beginPath(); ctx.arc(VW / 2, VH + 150, 230, 0, 7); ctx.fill();   // the blue planet's rim
     // the title is a menu: Barnes's silver lettering on a bronze shadow (Visual Dictionary: Frame); the planet behind is the world's
@@ -67,9 +67,9 @@ Object.assign(GAME, {
     pxs(title, tx + 1, 41, s, FRM.bronze.slice(0, 3).reverse().concat(FRM.bronze[0], FRM.bronze[0])); pxs(title, tx, 40, s, FRM.silver);
     pxc('THE PLAYGROUND', 66, FRM.bronze[2]);
     ctx.drawImage(HERO.idleR, (VW - HW) >> 1, 75);
-    TITLE.rows.forEach(([name], i) => { const on = !TOUCH && i === TITLE.at, y = TITLE.y + i * 11; pxc(name, y, on || TOUCH ? FRM.text : FRM.help);
+    TITLE.rows.forEach(([name], i) => { const on = !TOUCH && i === TITLE.at, y = TITLE.y + i * TITLE.gap; pxc(name, y, on || TOUCH ? FRM.text : FRM.help);
       if(on && (t >> 4) % 4){ const x = (VW - textW(name)) >> 1; ctx.fillStyle = FRM.bronze[2]; for(let k = 0; k < 3; k++) ctx.fillRect(x - 9 + k, y + k, 1, 5 - k * 2); } });
-    pxc('T  TEST PLAY     P  PASSWORD', 172, FRM.help); if(!TOUCH) pxc('UP AND DOWN TO CHOOSE, SPACE TO START, OR CLICK', 185, FRM.bronze[2]);
+    pxc('T  TEST PLAY     P  PASSWORD', 176, FRM.help); if(!TOUCH) pxc('UP AND DOWN TO CHOOSE, SPACE TO START, OR CLICK', 187, FRM.bronze[2]);
   },
 });
 

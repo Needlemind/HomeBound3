@@ -656,3 +656,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **The Step (Scott, 2026-12-28):** the five rooms sketched, and the first asked for: "Yes, build The Step in the Playground". Built, and waits for his verdict. No other room till he's said yes to this one.
 
 **The Step works (Scott, 2026-12-28):** "I like the snowball trick, you don't need the second snowball to turn up. The idea is clear from the first one. This is great. Now let's find a sneakily deceptive way to make use of it". The second snowball is gone. Three deceptive uses offered (What's Under It, The Theft, The Snow Was the Way); waiting for his choice, and nothing built.
+
+**What's Under It (Scott, 2026-12-28):** "Yes, build What's Under It and drop The Drop". The Theft is kept as an idea for The Gully; The Snow Was the Way is retired. Built, and waits for his verdict.

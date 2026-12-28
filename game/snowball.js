@@ -23,6 +23,7 @@ function snowKit(L, o){
     for(let x = 0; x < n; x++){ if(depth[x] < 1) depth[x] = Math.min(1, depth[x] + W.HEAL); }
     const beside = !his && feet > y0 + 5 && P.y < o.ground(S.x), gap = side > 0 ? S.x - half() - P.x - P.w : P.x - S.x - half(), touch = beside && gap < 2.6, push = touch && P.grnd && d === side, s = slope(S.x);
     if(push){ S.v = side * (s * side < -0.05 ? W.UP : W.PUSH); S.pushed++; } else if(his) S.v = 0; else { S.v += s * W.ROLL; S.v *= Math.abs(s) < 0.04 ? 0.95 : 0.995; S.v = Math.max(-W.FAST, Math.min(W.FAST, S.v)); if(Math.abs(s) < 0.02 && Math.abs(S.v) < 0.04) S.v = 0; }
+    if(!push && !his && S.x > o.wall - half() - P.w - 2) S.v = Math.min(S.v, -0.3);          // up against the wall, it settles back: room for him to get in behind it, however big it is
     // he's in its way: he holds it
     let x1 = S.x + S.v; if(!push && beside && S.v){ const lim = side > 0 ? P.x + P.w + half() : P.x - half(); if(side > 0 ? S.v < 0 && x1 < lim : S.v > 0 && x1 > lim){ if(Math.abs(S.v) > 1.2) puff(l1Mid(), feet - 8, 4); x1 = side > 0 ? Math.max(lim, Math.min(S.x, lim + 1)) : Math.min(lim, Math.max(S.x, lim - 1)); if(Math.abs(x1 - S.x) > 3) x1 = S.x; S.v = 0; } }
     const lo = o.from + half(), hi = o.wall - S.d / 2; if(x1 > hi){ if(S.v > 1){ puff(o.wall, o.ground(S.x) - S.d / 2, 6); SND.hit('crumble', 0.4); } x1 = hi; S.v = push ? 0 : -S.v * 0.2; } if(x1 < lo){ x1 = lo; S.v = 0; }

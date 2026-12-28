@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-28 | Level 7's second room is What's Under It, where the snowball's not a step but a shovel. It takes the place of The Drop, and it's in the Playground to try | Scott: "Yes, build What's Under It and drop The Drop". How it's built is Claude's, for him to judge |
 | 2026-12-28 | The Step works, and the second snowball's gone from it. The snowball's next use is to be a deceptive one | Scott: "you don't need the second snowball to turn up. The idea is clear from the first one. This is great. Now let's find a sneakily deceptive way to make use of it" |
 | 2026-12-28 | Level 7's five rooms are agreed as sketched, and the first, The Step, is in the Playground to try. The next waits for his yes | Scott: "Yes, build The Step in the Playground". How it's built is Claude's, for him to judge |
 | 2026-12-28 | Level 7's one new thing is the snowball: he rolls it, and it grows as it goes. Only the Creepers strike in it, so the Airborne's first strike moves to a later level, not yet chosen. The path doesn't break behind him | Scott: "I prefer the snowball, feels like a continuation of what we've started in HB3. 2. Yes. 3. Yes." |

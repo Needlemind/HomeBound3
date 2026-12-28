@@ -76,6 +76,7 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `study-skim.js` | **The Skim**, a test on the title (4): four stretches of water, the last too deep to stand in |
 | `snowball.js` | **The snowball** (`snowKit(L, o)`): it grows on fresh snow, rolls down slopes, can be stood on, and never traps him |
 | `study-step.js` | **The Step**, level 7's first room, on the title (7) |
+| `study-under.js` | **What's Under It**, level 7's second room; and the list of its rooms so far (`SEVEN`), which run on one into the next |
 | `ride.js` | **The Ride**, the end of level 6: `rideKit(L, o)`, a loose slab, down the mountain, steered by where he stands on it; and `RIDE`, its figures and the way down |
 | `score-rocks.js` | **Level 6's music**: the Ridge's tune, going cold in seven parts (`F1.musicNow`, in `level-06.js`, says when). Needs `score-ridge.js` first, for its sounds |
 | `level-06-stone.js` | Level 6's loose things and doors, painted: `l6Slab`, `l6Lean` (tips a picture without turning its pixels), `l6Set` (lets one down into the ground), `l6Roots` |
