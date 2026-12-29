@@ -100,7 +100,10 @@ MEASURING.md.
 | 2026-12-27 | Phase 3 level design | 21:48–21:53 | 10 | levels | Level 6: The See-saw and The Sinking in |
 | 2026-12-27 | Phase 3 level design | 21:59–22:06 | 12 | levels | Level 6: the big one, made again |
 | 2026-12-28 | Phase 3 level design | 06:25–06:43 | 23 | levels | Level 6: the art pass |
-| 2026-12-28 | Phase 3 level design | 06:43–06:49 | 11 | levels, music | Level 6: its music, a first go |
+| 2026-12-28 | Phase 3 level design | 06:43–06:49 | 11 | music | Level 6: its music, a first go |
 | 2026-12-28 | Phase 3 level design | 08:15–08:24 | 14 | levels | Level 6: nothing looks made; the ground matches level 5 till the snow |
 | 2026-12-28 | Phase 3 level design | 08:33–08:38 | 10 | levels | Level 6: the sinking shows what to do |
 | 2026-12-28 | Phase 3 level design | 11:12–11:18 | 11 | levels | Level 6 works; the handover for level 7 |
+| 2026-12-28 | Level 7 design | 11:23–11:34 | 16 | planning | Level 7's plan critiqued: the snowball, not the sling (too like HB2); the road redrawn from the real roadmap |
+| 2026-12-28 | Level 7 design | 11:34–11:51, 17:38–17:45, 21:05–21:21 | 35 | levels | The Step built in the Playground; after Scott played it, the second snowball dropped for a deceptive use; What's Under It built, The Drop gone |
+| 2026-12-29 | Measuring | 06:23–06:35 | 17 | measuring | 25 to 28 Dec checked: Phase 3 logs itself; the level 7 chat measured and logged |
