@@ -75,10 +75,9 @@ says nothing about code; this is the code's. Where the two disagree, the bible w
 | `boots.js` | **The boots**, the same in every level that has them (3 to 8, and from 14): how they build speed, their glow and trail, and the figures for the slide and the skim (`BOOTS`). A level calls `bootsStart`, `bootsTick` and `bootsDraw` |
 | `study-skim.js` | **The Skim**, a test (not on the title's menu now: `skimGo()`): four stretches of water, the last too deep to stand in |
 | `snowball.js` | **The snowball** (`snowKit(L, o)`): it grows on fresh snow, rolls down slopes, can be stood on, and never traps him |
-| `study-step.js` | **The Step**, level 7's first room, on the title (7) |
-| `study-under.js` | **What's Under It**, level 7's second room; and the list of its rooms so far (`SEVEN`), which run on one into the next |
-| `study-squeeze.js` | **The Squeeze**, level 7's third room |
-| `study-gully.js` | **The Gully**, level 7's fourth room: the Creepers' first strike |
+| `level-07.js` | **Level 7**: its rooms, the edge and the end; `l7Go(x)` starts it anywhere |
+| `level-07-land.js` | its ground, exact, not smoothed: `F7.marks` says where everything is |
+| `level-07-art.js` | its art: `W7` is the war (`w7Pose`: how each mountain leans; `w7Row`: how that climbs it) |
 | `ride.js` | **The Ride**, the end of level 6: `rideKit(L, o)`, a loose slab, down the mountain, steered by where he stands on it; and `RIDE`, its figures and the way down |
 | `score-rocks.js` | **Level 6's music**: the Ridge's tune, going cold in seven parts (`F1.musicNow`, in `level-06.js`, says when). Needs `score-ridge.js` first, for its sounds |
 | `level-06-stone.js` | Level 6's loose things and doors, painted: `l6Slab`, `l6Lean` (tips a picture without turning its pixels), `l6Set` (lets one down into the ground), `l6Roots` |

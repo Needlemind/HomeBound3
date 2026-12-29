@@ -8,7 +8,7 @@
 // THE COLD TO COME  in the order he meets it: ice along the edges of the water; icicles; flakes, a few; snow, lying in patches, and then nothing but
 // WHITE         the world's: cool, painted, never a light (Visual Dictionary, White)
 const mtRaw = x => { const M = F6.marks; return x < M.start ? 0 : x < M.brow ? 0.6 * Math.pow((x - M.start) / (M.brow - M.start), 1.15) : Math.min(1, 0.6 + 0.4 * (x - M.brow) / (M.end - 1200 - M.brow)); };
-const MT = {N: 96, lights: [], falls: 6}, mtCold = mtRaw, mtC = () => F1_S.six > 0 ? mtRaw(l1Mid()) : 0;
+const MT = {N: 96, lights: [], falls: 6}, mtCold = mtRaw, mtOn = () => F1_S.six > 0 || F1_S.seven > 0, mtC = () => mtOn() ? mtRaw(l1Mid()) : 0;          // (level 7 starts in the same valley)
 // what the light, the water and the ground turn into
 const MT_LIGHT = {sunCol: '#f2f6fc', sky: ['#456892', '#6d90b6', '#9dbad3', '#c9dae7', '#e8eff4'], water: ['#dce8ef', '#a4c3d1', '#699eb0', '#3b788c', '#235568'], cloud: ['#8fa3bd', '#c3d1df', '#f4f8fb'],
   turf: ['#f4fafc', '#bcd8d6', '#75a3a0', '#416f76', '#234552'], earth: ['#141824', '#242c3a', '#3a4554', '#5a6877'], stone: ['#1c2330', '#39434f', '#606b78', '#929ca8', '#e4edf4'], wood: ['#181a22', '#3a3a42', '#66666c', '#aab0b4']};
@@ -19,11 +19,13 @@ const mtLand = x => TK.ease(Math.max(0, Math.min(1, (x - F6.marks.out + 20) / (F
 // c: how cold the air is, and what's far off; g: how far the ground's gone
 const mtLight = (c, g = 0) => { const n = Math.round(Math.max(0, Math.min(1, c)) * MT.N), m = Math.round(Math.max(0, Math.min(1, g)) * 24); if(!n && !m) return F1_LIGHTS[LAKE]; const id = n + m * 1000; if(MT.lights[id]) return MT.lights[id]; const A = F1_LIGHTS[LAKE], k = n / MT.N, few = Math.round(k * 6), q = few / 6, L = {...A, step: n, few}; for(const w in MT_LIGHT){ if(w === 'turf') continue; const v = MT_LAND.includes(w) ? m / 24 : k; L[w] = Array.isArray(A[w]) ? A[w].map((o, i) => l4Mix(o, MT_LIGHT[w][i], v)) : l4Mix(A[w], MT_LIGHT[w], v); }
   L.lit = {...A.lit, amb: A.lit.amb.map((v, i) => v + (MT_LIT.amb[i] - v) * q), key: l4Mix(A.lit.key, MT_LIT.key, q)}; L.rays = A.rays * (1 - 0.8 * k); L.motes = k > 0.2 ? null : A.motes; L.dust = g > 0.6 ? '#e6f0f6' : null; return MT.lights[id] = L; };
-F1.ground = x => FA.i === LAKE && x > F6.marks.start ? mtLight(0, mtLand(x + 32)) : F1_LIGHTS[FA.i];
+// (level 7: up here what's under the snow's been frozen a long time)
+const MT_FROZEN = ['#a9c2cf', '#7391a4', '#4d6679', '#364b5e', '#253547']; let mtHigh = null;
+F1.ground = x => FA.i === LAKE && x >= F7.X0 ? mtHigh || (mtHigh = {...mtLight(0, 1), turf: MT_FROZEN}) : FA.i === LAKE && x > F6.marks.start ? mtLight(0, mtLand(x + 32)) : F1_LIGHTS[FA.i];
 // the light for a piece of rock at x: the ground's, and once the snow's come, what would be moss on it is snow
 const MT_ROCKS = new Map(), mtRockLight = x => { const L = F1.ground(x - 32); if(x < F6.snowed) return L; if(!MT_ROCKS.has(L)) MT_ROCKS.set(L, {...L, turf: MT_DRIFT}); return MT_ROCKS.get(L); };
 // is the grass at x under the snow? (over: or anything else that grows there)
-F1.buried = (x, over) => { if(FA.i !== LAKE || x < F6.marks.out - 40) return false; const d = mtSnow(x); return over ? d > 2.5 : d > 1.5 && hash2(x, 733) < Math.min(0.93, d * 0.16); };
+F1.buried = (x, over) => { if(FA.i !== LAKE || x < F6.marks.out - 40) return false; if(x >= F7.X0) return true; const d = mtSnow(x); return over ? d > 2.5 : d > 1.5 && hash2(x, 733) < Math.min(0.93, d * 0.16); };
 
 // ── painting them ──
 const MT_ROCK = [['#7f93b6', '#98abc9', '#b4c4d9'], ['#475d87', '#667ca3', '#8fa3c1', '#b9c8da'], ['#2f4060', '#495d7c', '#6e839f', '#9fb0c2'], ['#1a273d', '#2e405a', '#4c627b', '#7f93a5'], ['#132231', '#213849', '#3a5661', '#6f8d92']],
@@ -72,7 +74,7 @@ const mtFall = (i, h, w, f) => faGet(`fall${i}/${h}/${w}/${f}`, () => { const W 
 const mtLip = (i, n, x) => faGet(`lip${i}/${n}/${x}`, () => { const a = mtPic(i, n).getContext('2d').getImageData(Math.round(x), 0, 1, MT_RANGE[i].up).data; let y = 0; const G = MT_RANGE[i].up; for(y = G - 6; y > 0; y--) if(!a[y * 4 + 3]) break; const P = hex(MT_ROCK[i][0]); let top = y + 1; for(; top < G - 8; top++){ const d = Math.abs(a[top * 4] - P[0]) + Math.abs(a[top * 4 + 2] - P[2]); if(d < 40) break; } return Math.max(y + 1, top - 3); });
 
 // ── drawing them ──
-F1.range = (L, D, i, cx, lift) => { if(!(F1_S.six > 0)) return laOne(L, D, i, cx, lift); const [l, t, r, b] = viewBox(), X = Math.round((mtGap(i) - cx * D.k) * SCALE) / SCALE, y = laAt(D, lift), at = v => Math.round(v * SCALE) / SCALE, R = MT_RANGE[i], part = (a, z, fn) => { if(z <= a) return; ctx.save(); ctx.beginPath(); ctx.rect(a, t, z - a, b - t); ctx.clip(); fn(); ctx.restore(); };
+F1.range = (L, D, i, cx, lift) => { if(!mtOn()) return laOne(L, D, i, cx, lift); const [l, t, r, b] = viewBox(), X = Math.round((mtGap(i) - cx * D.k) * SCALE) / SCALE, y = laAt(D, lift), at = v => Math.round(v * SCALE) / SCALE, R = MT_RANGE[i], part = (a, z, fn) => { if(z <= a) return; ctx.save(); ctx.beginPath(); ctx.rect(a, t, z - a, b - t); ctx.clip(); fn(); ctx.restore(); };
   if(X >= r) return laOne(L, D, i, cx, lift); if(X > l) part(l, X, () => laOne(L, D, i, cx, lift));
   part(Math.max(l, X), r, () => { const o = mtLook(i); for(let q = Math.max(0, Math.floor((l - X) / FA.W)); X + q * FA.W < r; q++){ const n = Math.min(q, R.n - 1), x = X + q * FA.W; depthDraw(mtPic(i, n), at(x), at(y - R.up), o); if(R.falls) for(const [fx, w] of R.falls[n]){ if(x + fx < l - 12 || x + fx > r + 12) continue; const lip = mtLip(i, n, fx), h = R.up - lip, f = Math.floor(frame / 5 + fx) % MT.falls; depthDraw(mtFall(i, h, w, f), at(x + fx - (Math.ceil(w) + 10) / 2), at(y - h), o); } }
     mtFloes(i, D, y, cx, l, r); laShine(L, LA_JOIN[i].at - cx * D.k, y, i, Math.max(l, X));
@@ -105,7 +107,7 @@ const mtBall = (k, which, few) => !few ? l5BallArt(k, which) : faGet(`ballm${whi
 
 // ── what's lying on the ground ── (after it's painted: field-art.js, faPaint)
 // how deep the snow is at x: none, then patches, then all of it, over everything
-const mtSnow = x => { const g = mtLand(x); return g <= 0 ? 0 : Math.max(0, Math.min(12, (g * 1.75 - 0.52 + (PG_NOISE(x * 0.017, 31) - 0.5) * 2.2 * (1 - g * 0.75)) * 9)); };
+const mtSnow = x => { if(F7.inZone(x)) return 0; const g = mtLand(x); return g <= 0 ? 0 : Math.max(0, Math.min(12, (g * 1.75 - 0.52 + (PG_NOISE(x * 0.017, 31) - 0.5) * 2.2 * (1 - g * 0.75)) * 9)); };
 F1.frost = (T, x0, y0, x1, y1) => { if(x1 < F6.marks.start || FA.i !== LAKE) return; const N = MT_DRIFT;
   // first, frost: just the tips of the grass, and not many. Then snow, thin at the edges of a patch and deep in the middle
   const lie = (x, g, s, d, steep) => { const c = mtRaw(x); if(d <= 0){ if(mtLand(x) > 0 && hash2(x >> 1, s + 40) < mtLand(x)) T.set(x, g, N[1]); return; } if(steep) d *= 0.45; const n = d + faFringe(x, 6, Math.min(5, d * 0.5), s + 43) + 0.8 * mtWob(x * 0.21, s), up = d > 5 ? 2 : d > 2 ? 1 : 0; for(let y = -up; y < n; y++) T.set(x, g + y, N[y < 1 - up ? 0 : y < n * 0.45 ? 0 : y < n * 0.72 ? 1 : y < n - 1 ? 2 : 3]); };
@@ -127,6 +129,6 @@ F1.frost = (T, x0, y0, x1, y1) => { if(x1 < F6.marks.start || FA.i !== LAKE) ret
 // ── the snow coming down ── a few of them, to begin with. Some near, and quick; most of them further off
 function mtFlakes(cx, cy){ const c = mtC(); if(c < 0.17) return; const n = Math.round(Math.pow((c - 0.17) / 0.83, 1.25) * 150), W = VW + 30, H = VH + 20, blow = 0.35 + c * 0.9; for(let i = 0; i < n; i++){ const near = hash2(i, 401) < 0.16, p = near ? 1.15 : 0.35 + 0.5 * hash2(i, 402), v = (near ? 0.95 : 0.4 + 0.35 * hash2(i, 403)), x = (((hash2(i, 404) * W - frame * blow * v - cx * p + Math.sin(frame / 40 + i) * 5) % W) + W) % W - 15, y = (((hash2(i, 405) * H + frame * v - cy * p) % H) + H) % H - 10; ctx.globalAlpha = near ? 0.9 : 0.45 + 0.35 * hash2(i, 406); ctx.fillStyle = near ? '#ffffff' : '#eaf2f9'; if(near) ctx.fillRect(Math.round(x), Math.round(y), 2, 2); else ctx.fillRect(Math.round(x), Math.round(y), 1, 1); } ctx.globalAlpha = 1; }
 
-{ const play = F1.play, start = play.start, tick = play.tick, fg = play.drawFG; play.start = function(){ MT_NOW = null; start.apply(this, arguments); if(F1_S.six > 0) MT_NOW = mtLight(0); };
-  play.tick = function(){ tick.call(this); MT_NOW = F1_S.six > 0 && FA.i === LAKE ? mtLight(mtC(), mtLand(l1Mid())) : null; if(F1_S.six > 1 && mtDone < MT_JOBS.length) MT_JOBS[mtDone++](); };
+{ const play = F1.play, start = play.start, tick = play.tick, fg = play.drawFG; play.start = function(){ MT_NOW = null; start.apply(this, arguments); if(mtOn()) MT_NOW = mtLight(0); };
+  play.tick = function(){ tick.call(this); MT_NOW = mtOn() && FA.i === LAKE ? mtLight(mtC(), mtLand(l1Mid())) : null; if((F1_S.six > 1 || F1_S.seven > 1) && mtDone < MT_JOBS.length) MT_JOBS[mtDone++](); };
   play.drawFG = function(cx, cy){ if(fg) fg.call(this, cx, cy); if(F1_S.six > 0) { mtFlakes(cx, cy); mtFront(cx); } }; }

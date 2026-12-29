@@ -1,6 +1,29 @@
-# Level 7: the handover
+# Level 7
 
-For the chat that designs level 7. Written 2026-12-28, the day Scott finished level 6 on his phone: "It works. Let's crack on with the next level." Nothing here is built. This file becomes level 7's own once it's agreed.
+## As built, the whole level (2026-12-29. Waits for Scott's verdict)
+
+"Ok, enough of the playground business (that menu screen looks awful now). Let's just actually build the level, and don't forget the warring mountains in the background, I am most intrigued as to how you're going to represent that?" (Scott)
+
+One level on real ground, from where Rocks leaves him: `game/level-07.js`, `game/level-07-land.js`, `game/level-07-art.js`; test `tests/level07.js`. LEVEL 7 on the title (7 on a keyboard). Everything here that isn't in quotes is Claude's, for Scott to judge. The Playground rooms described further down are now in it, unchanged as puzzles; their own files are gone (git has them).
+
+1 The Step, 2 What's Under It, 3 The Squeeze, 4 The Gully, as below. Then:
+
+- **5, The Pool.** Under a hanging tongue of ice, so he can't leap. The water's 714 across, and a skim doesn't reach. A rock stands just under the surface near the start, and lumps fall off the ice on to it, sit there, and break up. A big ball (30 or more) glides out and lodges on it; a skim carries him to it, and it flings him on, right across. A small one melts, and another drops. The current brings him back, so nobody's stuck.
+- **6, The Edge.** A ravine, and the mountains on the far side of it. Moon hops down, pushes a little snowball off the edge, nearly goes with it, and laughs. Barnes shakes his head: no. He holds him tighter, and Moon's quiet from then on. And Moon was right. A small ball breaks up on the way down, and only brings a little snow. A big one (34 or more) rolls all the way, growing, to the foot of the mountain; there's a silence; and all its snow comes down, and fills the ravine level. If he's down in it, it lifts him out.
+- **The end.** That mountain was holding its own against the other. Bare, it comes over. A giant gold tendril comes up out of the snow, and holds it. Barnes walks on, and doesn't look round. Moon does.
+
+**The warring mountains.** Not creatures: "It has to feel like the planet moving, not a creature." Each is one great piece of rock, drawn a few rows at a time, so it can lean, slowly, and the lean starts at the foot and reaches the top last. One leans on the other; snow comes off where they meet; they grind; the other gives, then heaves from underneath, and drops. The thud's heard most of a second late. They look like any far range till one of them moves, and there's more of them the higher he climbs. It takes 21 seconds to go round.
+
+**Evening** comes as he goes along: morning at the start, rose and violet at the edge.
+
+**Not in yet:** its own music (it borrows level 6's), and a proper art pass on the foreground. Ball wear on bare rock, and bursting when dropped, were never needed.
+
+---
+
+# The handover (2026-12-28), and the rooms as they were first built
+
+
+For the chat that designs level 7. Written 2026-12-28, the day Scott finished level 6 on his phone: "It works. Let's crack on with the next level." (Nothing was built then.)
 
 ## Decided (Scott, 2026-12-28)
 

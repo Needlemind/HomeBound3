@@ -78,7 +78,7 @@ function l6Guide(){ const S = F1_S, m = l1Mid(), R = l6Room(); if(S.over || S.id
   play.camY = function(){ const S = F1_S, y0 = camy.call(this); if(S.six) S.low6 += ((l1Mid() > F6.marks.basin + 6 && l1Mid() < F6.marks.out - 60 || l1Mid() > F6.marks.big + 6 && l1Mid() < F6.marks.shelf2 ? 34 : 0) - S.low6) * 0.04; const y = y0 - (S.six ? S.low6 : 0); return l6Riding() && (L6R.S.free || L6R.S.on) ? L6R.cam.y() : y; };
   play.move = function(){ if(l6Riding()) L6R.move(this); else movePlayer(this); };
   // it's a long way down, and the lake's view was only made for a little: from the brow on, it hardly moves
-  play.drawBackground = function(cx, cy){ const b = F6.marks.browY; back.call(this, cx, F1_S.six && cy > b ? b + (cy - b) * 0.34 : cy); };
+  play.drawBackground = function(cx, cy){ const b = F6.marks.browY; back.call(this, cx, mtOn() && cy > b ? b + (cy - b) * 0.34 : cy); };
   F1.guide = () => F1_S.six ? l6Guide() : guide();
   F1.musicNow = () => { const S = F1_S, m = l1Mid(), M = F6.marks; return !S.six ? now() : S.over || L6R.S.done ? 'still' : L6R.S.free ? 'slide' : m > M.brow ? 'summit' : m > M.big - 60 ? 'snow' : m > M.pool - 200 ? 'ice' : m > M.step - 100 ? 'frost' : 'thaw'; };          // (colder as the scenery is: game/score-rocks.js)
   play.watching = () => F1_S.six > 0 && (F1_S.six < L6.FREE || F1_S.over > 0) || watching();

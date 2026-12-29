@@ -665,4 +665,4 @@ Also being able to jump up from one platform directly to the one above it breaks
 
 **The Gully (Scott, 2026-12-29):** "Yes, build The Gully with The Theft in it" Built, and waits for his verdict.
 
-**Level 7, build it (Scott, 2026-12-29):** "Ok, enough of the playground business (that menu screen looks awful now). Let's just actually build the level, and don't forget the warring mountains in the background, I am most intrigued as to how you're going to represent that?"
+**Level 7, build it (Scott, 2026-12-29):** "Ok, enough of the playground business (that menu screen looks awful now). Let's just actually build the level, and don't forget the warring mountains in the background, I am most intrigued as to how you're going to represent that?" Built the same evening, and waits for his verdict: see the top of `LEVEL_07.md`.

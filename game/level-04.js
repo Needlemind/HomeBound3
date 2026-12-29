@@ -15,7 +15,7 @@
 //   S.four  frames    S.dips  times he's ended up in deep water    S.skims  times he's skimmed    S.fol  what's following    S.over  frames of the end
 const L4 = {CARD: 40, STONE: 190, CALL: 290, BACK: 395, FREE: 440, BLACK: 30, UP: 130, WALL: LK.SHORE - 540, TURN: 0.68, FLOW: 1.35, END: 540, wall: {x: LK.SHORE - 550, y: -999, w: 10, h: 900, t: 'g'}};
 F1.colliders.push(L4.wall); for(const p of LKS.pads) F1.colliders.push(p);
-const l4On = () => CUR && CUR.L === F1 && CUR.num >= 4 && CUR.num < 7, l4Past = () => F1_S.five > 0 || F1_S.six > 0;                   // (levels 5 and 6 are the same world, and all of this is on in them: S.five and S.six say which)
+const l4On = () => CUR && CUR.L === F1 && CUR.num >= 4 && CUR.num < 8, l4Past = () => F1_S.five > 0 || F1_S.six > 0 || F1_S.seven > 0;                   // (levels 5, 6 and 7 are the same world, and all of this is on in them: S.five and S.six say which)
 const L4_END = F4.marks.far + 74;
 const L4_WET = (() => { const out = []; let a = -1; for(let x = LK.SHORE; x <= F1.w; x++){ const wet = x < F5.end && F1_Y[x] > LK.Y; if(wet && a < 0) a = x; if(!wet && a >= 0){ out.push([a, x]); a = -1; } } return out; })();       // every stretch of it, shallow or deep
 const L4_LAST = F4.waters.at(-1), l4Water = x => LKS.waters.find(w => x > w.a && x < w.b);
