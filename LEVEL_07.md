@@ -20,7 +20,7 @@ The rule: it grows on fresh snow and leaves a bare track, wears down on bare roc
 |---|---|---|---|
 | 1 Step | A ledge too high, even off the ball | Roll it away from the ledge first, to grow it | A boulder as a step (5) |
 | 2 What's Under It | The Step again, but the biggest ball leaves him short. A door of roots under the ledge, and no eye-plant to be seen | The ball's a shovel: the plant's under the snow, up the bank. Uncover it, and Moon opens the door | Moon on an eye-plant (1, 2) |
-| 3 The Squeeze | A low gap, and a high ledge past it | Keep it small, and grow it on the far side | The slide (3); a boulder as a step (5) |
+| 3 The Squeeze | A low gap, and a high ledge past it. The bank down to it is deep in snow, so by the bottom the ball's too big | He slides down first. That gets him through, and takes the snow off, so the ball follows and stays small; past the gap, he grows it | The slide (3); a boulder as a step (5) |
 | 4 The Gully | Creepers, both sides: the first strike | Walk behind a big one; they grab that. Then sprint | Reading a strike (2); the sprint (3) |
 | 5 The Pool | Water too wide to skim | Send the ball in first, and skim to it | The skim, and landing on what floats (4) |
 
@@ -35,7 +35,7 @@ On the title, THE STEP, LEVEL 7 (7 on a keyboard): `game/study-step.js`; how the
 - Nothing else shows him: the lump that used to roll down the bank is gone.
 - The rest is as the rule above says, but for two things not in yet: wearing down on bare rock, and bursting when it's dropped. This room doesn't need them.
 
-### 2, What's Under It, as built (waits for his verdict)
+### 2, What's Under It, as built (Scott, 2026-12-29: "It does land though you may want to give it a little animated jiggle, to catch the unsuspecting players’ eye. Also perhaps making the rolling snowball more of an Indiana jones style threat? That could be fun." Of the leaf-tips and Moon's lean: "Just right." Is it a yes, and build The Squeeze next: "Yes please." The jiggle and the chase wait for his verdict)
 
 On the title, THE SECOND ROOM, LEVEL 7 (its name would give it away); and The Step runs straight on into it. `game/study-under.js`, test `tests/under.js`. Plain drawing, not the level's art.
 
@@ -43,6 +43,19 @@ On the title, THE SECOND ROOM, LEVEL 7 (its name would give it away); and The St
 - The plant's far enough up the bank that a ball big enough for The Step hasn't uncovered it.
 - Fair, because: the ball strips the snow as it goes; a door has always meant an eye-plant; there's a hump in the snow with leaf-tips showing; and he starts above it, so Moon ducks and leans to it as he goes by. Moon doesn't cheer the ball here.
 - Uncovered, it stands up on its stalk and looks at him, and stays up if the snow comes back. When Moon's pressed it, the view goes to the door to watch it open, and it stays open.
+- **It jiggles:** it shakes the snow off as it comes up, and gives a wriggle every couple of seconds till it's pressed.
+- **The chase:** once the view's been to the door and back, the great ball he's made shakes, and comes down the bank after him. It's a run to the door, a few seconds long, and it bursts on the rock behind him. If he keeps running it's always just behind; caught, he's bowled over once (44 pixels), it goes on by, and nothing's lost. If he's already let the ball past him to the bottom, there's no chase. Kept short, so the ending still has room to be bigger.
+
+### 3, The Squeeze, as built (waits for his verdict)
+
+On the title, THE SQUEEZE, LEVEL 7; and the second room runs straight on into it. `game/study-squeeze.js`, test `tests/squeeze.js`. Plain drawing, not the level's art.
+
+- Two rooms have said "make it big". Here a ball rolled straight down the snow is always too big, and bursts on the rock. Its snow goes back over the bank, and another drops off the fir, so trying the same again doesn't work.
+- Sliding (or, slower, crawling) takes the snow off as he goes. A slide begun almost anywhere on the bank clears enough. The snow takes well over a minute to come back.
+- Shown by his own slide, which he has to do anyway to see what's past the gap; and by bare rock at the top, where the ball rolls and doesn't grow.
+- He can always get back through the gap. The ball, once through, stays through.
+
+**To settle in the rough level:** he has the boots by level 7 (LEVELS.md), but only The Squeeze has them so far. With them on in the second room he could slide over the buried plant, and a slide takes the snow off. So there the plant has to be too deep for a slide, or lie where he can't get up speed.
 
 ## What the level has to do
 

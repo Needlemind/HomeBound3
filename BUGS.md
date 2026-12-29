@@ -55,6 +55,7 @@ the top of the next session's work.
 | 2026-12-25 | Scott | engine | all | When the view drew back, the background stayed the size it was, so the willows and hills seemed to grow into giants |
 | 2026-12-27 | Scott | game | 6 Rocks | The pool's current pulled right up to the edge of the first tipping slab, and the boulder was sat where he'd land, so unless a skim was perfect he was dragged off as he reached for it |
 | 2026-12-28 | Scott | game | 6 Rocks | The sinking: coming down hard on the slab did nothing if the boulder was in the air at the time, about four times in ten, so the right answer looked wrong |
+| 2026-12-28 | Claude | tests | 5 Ridge | Six of level 5's checks failed once The Step was in: its level and the test's own list of stones had the same short name. The game itself was never touched by it |
 
 ## Recovered from history
 

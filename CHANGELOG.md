@@ -4,6 +4,9 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-29 | Level 7: What's Under It works. Its plant jiggles to catch the eye, and the ball he's made comes down after him, a short chase to the door | Scott: "It does land though you may want to give it a little animated jiggle, to catch the unsuspecting players’ eye. Also perhaps making the rolling snowball more of an Indiana jones style threat? That could be fun." How the chase goes is Claude's, for him to judge |
+| 2026-12-29 | Level 7's third room, The Squeeze, is in the Playground to try. His slide clears the snow, so the ball can follow him down and stay small | Scott, asked if it should be next: "Yes please." The slide clearing the snow is Claude's, for him to judge |
+| 2026-12-29 | The Skim, a test, comes off the title's menu to make room (level 4 has it) | Claude's, for Scott to judge |
 | 2026-12-28 | Level 7's second room is What's Under It, where the snowball's not a step but a shovel. It takes the place of The Drop, and it's in the Playground to try | Scott: "Yes, build What's Under It and drop The Drop". How it's built is Claude's, for him to judge |
 | 2026-12-28 | The Step works, and the second snowball's gone from it. The snowball's next use is to be a deceptive one | Scott: "you don't need the second snowball to turn up. The idea is clear from the first one. This is great. Now let's find a sneakily deceptive way to make use of it" |
 | 2026-12-28 | Level 7's five rooms are agreed as sketched, and the first, The Step, is in the Playground to try. The next waits for his yes | Scott: "Yes, build The Step in the Playground". How it's built is Claude's, for him to judge |

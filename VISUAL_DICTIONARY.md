@@ -68,7 +68,7 @@ An entry gives the word, what it is, then what is Decided, Proposed or Open, the
 
 *See also:* Gold, Water.
 
-*Playground: The Skim, on the title.*
+*The Skim, a test (game/study-skim.js), and level 4.*
 
 ## C
 

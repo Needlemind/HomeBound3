@@ -14,14 +14,14 @@ const ST_C = {ship: -9999, shipG: 300, take: 300, sees: () => false, watches: ()
 const STB = snowKit(STP, {ground: x => Math.min(300, x >= ST_X.WALL ? 293 : stY(x)), from: ST_X.FROM, wall: ST_X.WALL, at: 402, size: 16, enough: ST_X.BIG, onBig(){ STK.S.moon.bud = {}; STK.moon('joy'); SND.sfx('moonYes'); }});
 const ST_S = {idle: 0, lead: 0};
 // a hand's breadth short, and he hauls himself up. (So a ball that looks big enough is)
-function stHaul(){ const f = P.y + P.h, l = ST_X.LEDGE; if(!P.grnd && P.vy > -3 && (K.ArrowRight || K.KeyD) && P.x + P.w >= ST_X.WALL - 2 && P.x < ST_X.WALL && f > l && f <= l + 7){ P.y = l - P.h; P.vy = 0; P.vx = Math.max(P.vx, 1); } }
+function stHaul(X = ST_X){ const f = P.y + P.h, l = X.LEDGE; if(!P.grnd && P.vy > -3 && (K.ArrowRight || K.KeyD) && P.x + P.w >= X.WALL - 2 && P.x < X.WALL && f > l && f <= l + 7){ P.y = l - P.h; P.vy = 0; P.vx = Math.max(P.vx, 1); } }
 // the hint arrow, if he's stood about: to the far side of the ball; then up the bank; and when it's big enough, to the ledge
 function stGuide(){ const S = STB.S; if(ST_S.idle < 900 || l1Mid() > ST_X.WALL) return null; if(S.d >= ST_X.BIG) return S.x < 405 ? {x: S.x, y: STB.top() - 8} : {x: ST_X.WALL + 12, y: ST_X.LEDGE - 8}; return l1Mid() < S.x ? {x: S.x + STB.half() + 8, y: stY(S.x) - 28} : {x: S.x - 70, y: stY(S.x - 70) - 12}; }
 STP.guide = stGuide;
 STP.play = {
   start(){ Object.assign(F1_S, {three: 0, two: 0, lake: 0, epic: 0, turn: 0, six: 0, five: 0}); STK.reset(); STB.reset(); Object.assign(ST_S, {idle: 0, lead: 0}); },
   tick(){ STB.tick(); STK.tick(); ST_S.idle = Object.values(K).some(Boolean) ? 0 : ST_S.idle + 1; },
-  beforeStep: stHaul,
+  beforeStep: () => stHaul(),
   // the ledge and the ball are both on the screen from the foot of the bank; and up the bank he sees more of what's below him
   camX(){ const m = l1Mid(), l = m < 300 ? 62 : m < ST_X.WALL ? 62 - Math.min(1, (m - 300) / 60) * 40 : 30; ST_S.lead += (l - ST_S.lead) * 0.06; return m - VW / 2 + ST_S.lead; },
   camY: () => P.y - VH * (l1Mid() < ST_X.WALL ? 0.62 : 0.55),
@@ -47,7 +47,7 @@ function stFar(){ const F = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect
 function stLoose(){ const f = stFir(), g = stY(ST_X.FIR); ctx.fillStyle = 'rgba(40,62,94,0.25)'; ctx.fillRect(ST_X.FIR - 24, g + 1, 52, 2); ctx.drawImage(f, ST_X.FIR - 45, g - 119);
   for(let y = ST_X.LEDGE + 3; y < 296; y++){ const w = stEdge(y); if(w > 0){ ctx.fillStyle = ST_ROCK[2]; ctx.fillRect(ST_X.WALL - w, y, w + 3, 1); ctx.fillStyle = ST_ROCK[(y >> 2) % 5 ? 1 : 0]; ctx.fillRect(ST_X.WALL - w, y, 1, 1); } } }
 // the snow lying: deep where it's fresh, gone where a ball's been. In front of his feet, so he's in it, not on it
-function stSnow(Y = stY, kit = STB, w = STP.w){ const a = Math.max(0, Math.floor(camX) - 1), b = Math.min(w, camX + VW + 2); for(let x = a; x < b; x++){ const g = Y(x), s = x >= ST_X.WALL - 1 ? 1 : kit.snow(x), h = Math.round(s * (5 + Math.sin(x / 13) * 0.9 + Math.sin(x / 5) * 0.5)); if(h < 1) continue; const over = x >= ST_X.WALL && x < ST_X.WALL + 4 ? 2 : 0;
+function stSnow(Y = stY, kit = STB, w = STP.w, wall = ST_X.WALL){ const a = Math.max(0, Math.floor(camX) - 1), b = Math.min(w, camX + VW + 2); for(let x = a; x < b; x++){ const g = Y(x), s = x >= wall - 1 ? 1 : kit.snow(x), h = Math.round(s * (5 + Math.sin(x / 13) * 0.9 + Math.sin(x / 5) * 0.5)); if(h < 1) continue; const over = x >= wall && x < wall + 4 ? 2 : 0;
     ctx.fillStyle = ST_WHITE[3]; ctx.fillRect(x, g - 2, 1, 1); ctx.fillStyle = ST_WHITE[2]; ctx.fillRect(x, g - 1, 1, h - 1 + over); ctx.fillStyle = ST_WHITE[1]; ctx.fillRect(x, g + h - 2 + over, 1, 2); ctx.fillStyle = ST_WHITE[0]; ctx.fillRect(x, g + h + over, 1, 1); } }
 // (how it's started: study-under.js)
 const ST_LEVEL = {L: STP, num: 7, name: 'THE STEP', hint: '', song: 'rocks', light: LAKE, from: {...STP.spawn}, build(){ this.terrain = tiledTerrain(STP, (...a) => stPaint(...a.slice(0, 5)), 64); }};
