@@ -660,3 +660,5 @@ Also being able to jump up from one platform directly to the one above it breaks
 **What's Under It (Scott, 2026-12-28):** "Yes, build What's Under It and drop The Drop". The Theft is kept as an idea for The Gully; The Snow Was the Way is retired. Built, and waits for his verdict.
 
 **The second room works; the chase; The Squeeze (Scott, 2026-12-29):** "It does land though you may want to give it a little animated jiggle, to catch the unsuspecting players’ eye. Also perhaps making the rolling snowball more of an Indiana jones style threat? That could be fun." "Just right." (the clues) "Yes please." (is it a yes, and The Squeeze next). All built, and wait for his verdict.
+
+**The Squeeze (Scott, 2026-12-29):** "The snowball should not be allowed to get too big to fit through the squeeze. That's a fundamental flaw in what is otherwise a fun twist in the snowball theme." Changed so the ball always fits.

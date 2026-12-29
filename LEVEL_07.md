@@ -20,7 +20,7 @@ The rule: it grows on fresh snow and leaves a bare track, wears down on bare roc
 |---|---|---|---|
 | 1 Step | A ledge too high, even off the ball | Roll it away from the ledge first, to grow it | A boulder as a step (5) |
 | 2 What's Under It | The Step again, but the biggest ball leaves him short. A door of roots under the ledge, and no eye-plant to be seen | The ball's a shovel: the plant's under the snow, up the bank. Uncover it, and Moon opens the door | Moon on an eye-plant (1, 2) |
-| 3 The Squeeze | A low gap, and a high ledge past it. The bank down to it is deep in snow, so by the bottom the ball's too big | He slides down first. That gets him through, and takes the snow off, so the ball follows and stays small; past the gap, he grows it | The slide (3); a boulder as a step (5) |
+| 3 The Squeeze | A low gap, and a high ledge past it. The ball he needs over there is on this side | He sends the ball through the gap, a snug fit; slides through after it; and grows it on the far side, where the snow's deep | The slide (3); a boulder as a step (5) |
 | 4 The Gully | Creepers, both sides: the first strike | Walk behind a big one; they grab that. Then sprint | Reading a strike (2); the sprint (3) |
 | 5 The Pool | Water too wide to skim | Send the ball in first, and skim to it | The skim, and landing on what floats (4) |
 
@@ -50,10 +50,12 @@ On the title, THE SECOND ROOM, LEVEL 7 (its name would give it away); and The St
 
 On the title, THE SQUEEZE, LEVEL 7; and the second room runs straight on into it. `game/study-squeeze.js`, test `tests/squeeze.js`. Plain drawing, not the level's art.
 
-- Two rooms have said "make it big". Here a ball rolled straight down the snow is always too big, and bursts on the rock. Its snow goes back over the bank, and another drops off the fir, so trying the same again doesn't work.
-- Sliding (or, slower, crawling) takes the snow off as he goes. A slide begun almost anywhere on the bank clears enough. The snow takes well over a minute to come back.
-- Shown by his own slide, which he has to do anyway to see what's past the gap; and by bare rock at the top, where the ball rolls and doesn't grow.
-- He can always get back through the gap. The ball, once through, stays through.
+- **The ball always fits.** Scott, 2026-12-29: "The snowball should not be allowed to get too big to fit through the squeeze. That's a fundamental flaw in what is otherwise a fun twist in the snowball theme." (As first built, a ball rolled down deep snow got too big and burst on the rock, and he had to clear the snow with a slide first. Gone.)
+- There's only a dusting of snow on this side, so the ball comes to the gap a snug fit, however it's rolled about, and goes through. It grows again as soon as it's past.
+- The gap's too low for him to stand in: he slides after it, or crawls.
+- Past the gap the snow's deep, and there's The Step's high ledge: there he grows it, and climbs.
+- He can go through the gap both ways, so if he goes first he can come back for the ball. The ball, once through, stays through.
+- Sliding or crawling still takes the snow off where he goes. Nothing depends on it now.
 
 **To settle in the rough level:** he has the boots by level 7 (LEVELS.md), but only The Squeeze has them so far. With them on in the second room he could slide over the buried plant, and a slide takes the snow off. So there the plant has to be too deep for a slide, or lie where he can't get up speed.
 

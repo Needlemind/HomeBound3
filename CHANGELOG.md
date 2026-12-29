@@ -4,6 +4,7 @@ One dated line per decision, and whose it was.
 
 | Date | Decision | Whose |
 |---|---|---|
+| 2026-12-29 | Level 7, The Squeeze: the ball can't get too big for the gap. A dusting of snow on this side, deep snow past it. It no longer bursts, and he needn't clear the snow first | Scott: "The snowball should not be allowed to get too big to fit through the squeeze. That's a fundamental flaw in what is otherwise a fun twist in the snowball theme." |
 | 2026-12-29 | Level 7: What's Under It works. Its plant jiggles to catch the eye, and the ball he's made comes down after him, a short chase to the door | Scott: "It does land though you may want to give it a little animated jiggle, to catch the unsuspecting players’ eye. Also perhaps making the rolling snowball more of an Indiana jones style threat? That could be fun." How the chase goes is Claude's, for him to judge |
 | 2026-12-29 | Level 7's third room, The Squeeze, is in the Playground to try. His slide clears the snow, so the ball can follow him down and stay small | Scott, asked if it should be next: "Yes please." The slide clearing the snow is Claude's, for him to judge |
 | 2026-12-29 | The Skim, a test, comes off the title's menu to make room (level 4 has it) | Claude's, for Scott to judge |
