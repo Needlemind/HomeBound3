@@ -52,6 +52,9 @@ the top of the next session's work.
 | 2026-12-23 | Scott | game | 3 Boots | Jumping back up out of the pit, Barnes caught on the very edge of its left side, standing on thin air, and couldn't walk left onto the ground |
 | 2026-12-23 | Scott | engine | all | On a phone he couldn't slide or skim: Down was under the same thumb as Left and Right, and he stops as soon as that thumb lifts (now an Action button on the other side) |
 | 2026-12-24 | Scott | game | 4 Lake | It was slow to draw, and slower the deeper the water: at the last lake a frame took nearly twice as long as in level 1. The water was drawn a column at a time and the background was mostly empty picture (now painted once, and cut to size) |
+| 2026-12-25 | Scott | engine | all | When the view drew back, the background stayed the size it was, so the willows and hills seemed to grow into giants |
+| 2026-12-27 | Scott | game | 6 Rocks | The pool's current pulled right up to the edge of the first tipping slab, and the boulder was sat where he'd land, so unless a skim was perfect he was dragged off as he reached for it |
+| 2026-12-28 | Scott | game | 6 Rocks | The sinking: coming down hard on the slab did nothing if the boulder was in the air at the time, about four times in ten, so the right answer looked wrong |
 
 ## Recovered from history
 
@@ -72,6 +75,3 @@ The commit is in brackets.
 | 2026-12-24 | Claude | art | 3 Boots | On the widest screens a hill had a faint seam where the lake first comes into sight: two pictures of it overlapped by 4 px |
 | 2026-12-24 | Scott | game | jukebox | Lake was missing two of its parts, the open lake and the fight: the list is written by hand and had fallen behind |
 | 2026-12-24 | Scott | game | 5 Reeds | At the end the view shot off to level 3 and stopped on a Snapper: Lake's closing camera move was still on, aiming at weed that is not in this level |
-| 2026-12-25 | Scott | engine | all | When the view drew back, the background stayed the size it was, so the willows and hills seemed to grow into giants |
-| 2026-12-27 | Scott | game | 6 Rocks | The pool's current pulled right up to the edge of the first tipping slab, and the boulder was sat where he'd land, so unless a skim was perfect he was dragged off as he reached for it |
-| 2026-12-28 | Scott | game | 6 Rocks | The sinking: coming down hard on the slab did nothing if the boulder was in the air at the time, about four times in ten, so the right answer looked wrong |
