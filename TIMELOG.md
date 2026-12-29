@@ -107,4 +107,4 @@ MEASURING.md.
 | 2026-12-28 | Level 7 design | 11:23–11:34 | 16 | planning | Level 7's plan critiqued: the snowball, not the sling (too like HB2); the road redrawn from the real roadmap |
 | 2026-12-28 | Level 7 design | 11:34–11:51, 17:38–17:45, 21:05–21:21 | 35 | levels | The Step built in the Playground; after Scott played it, the second snowball dropped for a deceptive use; What's Under It built, The Drop gone |
 | 2026-12-29 | Measuring | 06:23–06:35 | 17 | measuring | 25 to 28 Dec checked: Phase 3 logs itself; the level 7 chat measured and logged |
-| 2026-12-29 | Level 7 design | 06:28, 09:13–09:24, 14:20–14:24 | 30 | levels | What's Under It works: its plant jiggles, and the ball chases him to the door; The Squeeze built in the Playground, then changed so the ball always fits |
+| 2026-12-29 | Level 7 design | 06:28, 09:13–09:24, 14:20–14:24, 21:57–22:10 | 48 | levels | What's Under It works: its plant jiggles, and the ball chases him to the door; The Squeeze built in the Playground, then changed so the ball always fits; The Gully |

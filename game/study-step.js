@@ -14,7 +14,7 @@ const ST_C = {ship: -9999, shipG: 300, take: 300, sees: () => false, watches: ()
 const STB = snowKit(STP, {ground: x => Math.min(300, x >= ST_X.WALL ? 293 : stY(x)), from: ST_X.FROM, wall: ST_X.WALL, at: 402, size: 16, enough: ST_X.BIG, onBig(){ STK.S.moon.bud = {}; STK.moon('joy'); SND.sfx('moonYes'); }});
 const ST_S = {idle: 0, lead: 0};
 // a hand's breadth short, and he hauls himself up. (So a ball that looks big enough is)
-function stHaul(X = ST_X){ const f = P.y + P.h, l = X.LEDGE; if(!P.grnd && P.vy > -3 && (K.ArrowRight || K.KeyD) && P.x + P.w >= X.WALL - 2 && P.x < X.WALL && f > l && f <= l + 7){ P.y = l - P.h; P.vy = 0; P.vx = Math.max(P.vx, 1); } }
+function stHaul(X = ST_X, by = 7){ const f = P.y + P.h, l = X.LEDGE; if(!P.grnd && P.vy > -3 && (K.ArrowRight || K.KeyD) && P.x + P.w >= X.WALL - 2 && P.x < X.WALL && f > l && f <= l + by){ P.y = l - P.h; P.vy = 0; P.vx = Math.max(P.vx, 1); } }
 // the hint arrow, if he's stood about: to the far side of the ball; then up the bank; and when it's big enough, to the ledge
 function stGuide(){ const S = STB.S; if(ST_S.idle < 900 || l1Mid() > ST_X.WALL) return null; if(S.d >= ST_X.BIG) return S.x < 405 ? {x: S.x, y: STB.top() - 8} : {x: ST_X.WALL + 12, y: ST_X.LEDGE - 8}; return l1Mid() < S.x ? {x: S.x + STB.half() + 8, y: stY(S.x) - 28} : {x: S.x - 70, y: stY(S.x - 70) - 12}; }
 STP.guide = stGuide;

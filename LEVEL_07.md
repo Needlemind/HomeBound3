@@ -21,7 +21,7 @@ The rule: it grows on fresh snow and leaves a bare track, wears down on bare roc
 | 1 Step | A ledge too high, even off the ball | Roll it away from the ledge first, to grow it | A boulder as a step (5) |
 | 2 What's Under It | The Step again, but the biggest ball leaves him short. A door of roots under the ledge, and no eye-plant to be seen | The ball's a shovel: the plant's under the snow, up the bank. Uncover it, and Moon opens the door | Moon on an eye-plant (1, 2) |
 | 3 The Squeeze | A low gap, and a high ledge past it. The ball he needs over there is on this side | He sends the ball through the gap, a snug fit; slides through after it; and grows it on the far side, where the snow's deep | The slide (3); a boulder as a step (5) |
-| 4 The Gully | Creepers, both sides: the first strike | Walk behind a big one; they grab that. Then sprint | Reading a strike (2); the sprint (3) |
+| 4 The Gully | A crack too wide but at a full sprint, and Creepers all the way to it: the first strike. Each knock breaks his run | Take a big ball in. They steal it, and squabble over it; and while they've got it, sprint, and leap | Reading a strike (2); the sprint (3) |
 | 5 The Pool | Water too wide to skim | Send the ball in first, and skim to it | The skim, and landing on what floats (4) |
 
 The Drop (a see-saw, and two ledges) is gone: "Yes, build What's Under It and drop The Drop" (Scott, 2026-12-28). The ending isn't settled, and mustn't be a second Ride.
@@ -46,7 +46,7 @@ On the title, THE SECOND ROOM, LEVEL 7 (its name would give it away); and The St
 - **It jiggles:** it shakes the snow off as it comes up, and gives a wriggle every couple of seconds till it's pressed.
 - **The chase:** once the view's been to the door and back, the great ball he's made shakes, and comes down the bank after him. It's a run to the door, a few seconds long, and it bursts on the rock behind him. If he keeps running it's always just behind; caught, he's bowled over once (44 pixels), it goes on by, and nothing's lost. If he's already let the ball past him to the bottom, there's no chase. Kept short, so the ending still has room to be bigger.
 
-### 3, The Squeeze, as built (waits for his verdict)
+### 3, The Squeeze, as built (Scott was asked if it works now, if the chase in the second room is right, and, "if it's a yes to both", whether to build The Gully. 2026-12-29: "Yes, build The Gully with The Theft in it". Taken as a yes to both)
 
 On the title, THE SQUEEZE, LEVEL 7; and the second room runs straight on into it. `game/study-squeeze.js`, test `tests/squeeze.js`. Plain drawing, not the level's art.
 
@@ -56,6 +56,20 @@ On the title, THE SQUEEZE, LEVEL 7; and the second room runs straight on into it
 - Past the gap the snow's deep, and there's The Step's high ledge: there he grows it, and climbs.
 - He can go through the gap both ways, so if he goes first he can come back for the ball. The ball, once through, stays through.
 - Sliding or crawling still takes the snow off where he goes. Nothing depends on it now.
+
+### 4, The Gully, as built (waits for his verdict)
+
+Scott, 2026-12-29: "Yes, build The Gully with The Theft in it". On the title, THE GULLY, LEVEL 7; and The Squeeze runs straight on into it. `game/study-gully.js`, test `tests/gully.js`. Plain drawing, not the level's art.
+
+- **The lie:** the first three shrink from him, as they have since level 1. The first in the gully draws back too, and this time it's winding up. Drawing back is their tell from here on, with the planet's sound, and a brighter brown. After it, the first three aren't afraid of him any more either: they lean at him.
+- **They can't throw him back out.** BIBLE.md: 48 pixels at most, then nothing touches him for a second and a half. So what a knock costs him is his run. (The sketch had them shove him back out; that would have broken the rule.) Step back when one winds up, and it misses.
+- **The crack** at the far end needs a full sprint. Without the ball he never gets the speed. There's a step up out of it, and they leave him be down there.
+- **What it looks like he should do:** fill the crack with a snowball.
+- **The Theft:** the ball's no sooner in than they have it off him, all ten, up over his head, and squabble over it. While they've got it, they haven't got him.
+- **How big:** a ball rolled straight in is crushed before he's there. Taken up the bank first, it gives him the time, and two seconds and more to spare. Moon cheers when it's big enough.
+- The leap can be made from anywhere in the last 31 pixels. (At full tilt the boots carry him a little further: only here, so far.)
+- Over, they drop it and come after him, and fall short.
+- Another ball always drops off the fir, and the snow comes back.
 
 **To settle in the rough level:** he has the boots by level 7 (LEVELS.md), but only The Squeeze has them so far. With them on in the second room he could slide over the buried plant, and a slide takes the snow off. So there the plant has to be too deep for a slide, or lie where he can't get up speed.
 

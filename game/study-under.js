@@ -62,7 +62,7 @@ function unHump(){ if(UN_S.bare || UNB.snow(UN_B.x) < 0.9) return; for(let i = -
 function unHeap(){ for(let i = -26; i <= 12; i++){ const x = UN_X.WALL - 4 + i, g = Math.min(300, x >= UN_X.WALL ? UN_X.FLOOR : stY(x)), h = Math.round(9 * Math.cos(i / (i < 0 ? 27 : 13) * Math.PI / 2) + Math.sin(i * 1.7) * 1.2); if(h < 1) continue; ctx.fillStyle = ST_WHITE[3]; ctx.fillRect(x, g - h, 1, 1); ctx.fillStyle = ST_WHITE[2]; ctx.fillRect(x, g - h + 1, 1, h); if(i > 2){ ctx.fillStyle = ST_WHITE[1]; ctx.fillRect(x, g - h + 2, 1, h - 2); } } }
 const UN_LEVEL = {L: UN, num: 7, name: 'THE SECOND ROOM', hint: '', song: 'rocks', light: LAKE, from: {...UN.spawn}, build(){ this.terrain = tiledTerrain(UN, unPaint, 64); }};
 // the rooms of level 7 so far, in order: finish one, and the next begins. They're only in the list of levels while they're being played
-const SEVEN = [ST_LEVEL, UN_LEVEL];          // (and The Squeeze: study-squeeze.js)
+const SEVEN = [ST_LEVEL, UN_LEVEL];          // (and The Squeeze, study-squeeze.js; and The Gully, study-gully.js)
 function sevenGo(n){ sevenGone(); LEVELS.push(...SEVEN); testRun = true; beginLevel(LEVELS.indexOf(SEVEN[n])); }
 function sevenGone(){ for(const q of SEVEN){ const i = LEVELS.indexOf(q); if(i >= 0) LEVELS.splice(i, 1); } }
 const stepGo = () => sevenGo(0), underGo = () => sevenGo(1);

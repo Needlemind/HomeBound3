@@ -20,7 +20,7 @@ LEVELS.push(
    light: LAKE, from: {x: F6.marks.start - 5, y: f1y(F6.marks.start) - 24}, build(){ this.terrain = F1_TERRAIN || faBuild(); }},
 );
 
-const TITLE = {at: 0, y: 107, gap: 10, rows: [['LEVEL 1, KESTREL', 1], ['THE BIG ONE, LEVEL 6', 'big'], ['THE STEP, LEVEL 7', 'step'], ['THE SECOND ROOM, LEVEL 7', 'under'], ['THE SQUEEZE, LEVEL 7', 'squeeze'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
+const TITLE = {at: 0, y: 106, gap: 9, rows: [['LEVEL 1, KESTREL', 1], ['THE BIG ONE, LEVEL 6', 'big'], ['THE STEP, LEVEL 7', 'step'], ['THE SECOND ROOM, LEVEL 7', 'under'], ['THE SQUEEZE, LEVEL 7', 'squeeze'], ['THE GULLY, LEVEL 7', 'gully'], ['THE PLAYGROUND', 0], ['JUKEBOX', 'jukebox']]};
 Object.assign(GAME, {
   swim: 0.74,                              // the boots do the work (level-04.js: it still never beats the current)
   floats: 14,                              // no underwater levels in this game (Scott): out of his depth, he floats, in it to the waist
@@ -31,11 +31,11 @@ Object.assign(GAME, {
   guide: () => LEVEL.guide && !gameover ? LEVEL.guide() : null,   // the hint arrow, if the level gives one
   // the title's menu, while the game's being made: up and down choose, Space or Enter starts, or click one; 1 is still level 1, and J the jukebox (game/jukebox.js). A click
   // anywhere else only gives the game the keyboard (Scott: a click used to start the Playground, so 1 could never be pressed)
-  titleKey(e){ const go = n => { if(n === 'jukebox'){ openJukebox(); return true; } if(n === 'big'){ bigGo(); return true; } if(n === 'step'){ stepGo(); return true; } if(n === 'squeeze'){ sevenGo(2); return true; } if(n === 'under'){ underGo(); return true; } if(n === 'skim'){ skimGo(); return true; } testRun = true; beginLevel(n); return true; };
+  titleKey(e){ const go = n => { if(n === 'jukebox'){ openJukebox(); return true; } if(n === 'big'){ bigGo(); return true; } if(n === 'step'){ stepGo(); return true; } if(n === 'squeeze'){ sevenGo(2); return true; } if(n === 'gully'){ sevenGo(3); return true; } if(n === 'under'){ underGo(); return true; } if(n === 'skim'){ skimGo(); return true; } testRun = true; beginLevel(n); return true; };
     if(e.code === 'Digit1') return go(1); if(e.code === 'Digit2') return go(2); if(e.code === 'Digit3') return go(3); if(e.code === 'Digit4') return go(4); if(e.code === 'Digit5') return go(5); if(e.code === 'Digit6') return go(6); if(e.code === 'Digit7') return go('step'); if(e.code === 'KeyJ') return go('jukebox');
     if(e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowDown' || e.code === 'KeyS'){ const n = TITLE.rows.length; TITLE.at = (TITLE.at + (e.code === 'ArrowUp' || e.code === 'KeyW' ? n - 1 : 1)) % n; return true; }
     return e.code === 'Space' || e.code === 'Enter' ? go(TITLE.rows[TITLE.at][1]) : false; },
-  titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * TITLE.gap - 3) < 5.1);
+  titleTap(p){ const i = TITLE.rows.findIndex((r, i) => Math.abs(p.x - VW / 2) < 80 && Math.abs(p.y - TITLE.y - i * TITLE.gap - 3) < TITLE.gap / 2 + 0.1);
     if(i >= 0){ TITLE.at = i; return this.titleKey({code: 'Space'}); }
     if(Math.abs(p.y - 179) < 6 && Math.abs(p.x - VW / 2) < 70){ if(p.x < VW / 2) openSelect(true); else openPass(); } return true; },   // (T and P, where they're written)
   onBeginLevel(n){ const E = LEVELS[n]; if(E.from){ E.L.spawn = E.from; faSet(E.light); } },   // (the time of day, and where he starts)
